@@ -1,55 +1,43 @@
-﻿using Musicmania.ResourceManagement.Providers;
-using Musicmania.Settings;
+#nullable enable
+
 using System;
 using System.Collections.Generic;
+using Musicmania.ResourceManagement.Providers;
+using Musicmania.Settings;
 
 namespace Musicmania.ResourceManagement
 {
-    public class ResourceHandleFactory
+    /// <summary>Creates providers for resource keys and owns shared provider services.</summary>
+    internal sealed class ResourceHandleFactory : IDisposable
     {
-        private readonly Dictionary<string, IResourceProvider> providers = new();
+        private readonly SpotifyResourceProvider spotify;
+        private readonly Dictionary<string, Func<IResourceProvider>> providers;
 
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="ResourceHandleFactory"/> class.
-        /// </summary>
-        /// <param name="resourceSettings">The settings containing provider configuration details.</param>
-        public ResourceHandleFactory(ResourceSettings resourceSettings)
+        public ResourceHandleFactory(ResourceSettings settings)
         {
-            if (resourceSettings == null)
+            spotify = new SpotifyResourceProvider(settings);
+            var web = new WebResourceProvider();
+            providers = new Dictionary<string, Func<IResourceProvider>>(StringComparer.Ordinal)
             {
-                throw new ArgumentNullException(nameof(resourceSettings));
-            }
-
-            RegisterProvider(AddressablesProvider.Prefix, new AddressablesProvider());
-            RegisterProvider(ResourcesFolderProvider.Prefix, new ResourcesFolderProvider());
-            RegisterProvider(WebResourceProvider.Prefix, new WebResourceProvider());
-            RegisterProvider(JsonResourceProvider.Prefix, new JsonResourceProvider());
-            RegisterProvider(SpotifyResourceProvider.Prefix, new SpotifyResourceProvider(resourceSettings));
+                [AddressablesProvider.Prefix] = () => new AddressablesProvider(),
+                [ResourcesFolderProvider.Prefix] = () => new ResourcesFolderProvider(),
+                [JsonResourceProvider.Prefix] = () => new JsonResourceProvider(),
+                [SpotifyResourceProvider.Prefix] = () => spotify,
+                [WebResourceProvider.Prefix] = () => web,
+                ["https"] = () => web,
+            };
         }
 
-        public IResourceProvider GetProvider(string prefix)
+        public IResourceProvider CreateProvider(string prefix)
         {
-            if (!providers.TryGetValue(prefix, out var provider))
+            if (!providers.TryGetValue(prefix, out var factory))
             {
-                throw new InvalidOperationException($"No provider registered for prefix '{prefix}'");
+                throw new InvalidOperationException($"No resource provider is registered for '{prefix}'.");
             }
 
-            return provider;
+            return factory();
         }
 
-        private void RegisterProvider(string prefix, IResourceProvider provider)
-        {
-            if (string.IsNullOrEmpty(prefix))
-            {
-                throw new ArgumentException("Prefix cannot be null or empty", nameof(prefix));
-            }
-
-            if (provider == null)
-            {
-                throw new ArgumentNullException(nameof(provider));
-            }
-
-            providers[prefix] = provider;
-        }
+        public void Dispose() => spotify.Dispose();
     }
 }

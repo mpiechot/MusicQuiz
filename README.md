@@ -1,54 +1,41 @@
 # MusicQuiz
 
-MusicQuiz is a Unity-based **quiz management** app built for party games and small gatherings. Rather than shipping copyrighted audio, it lets you create your own quizzes by referencing short music clips from URLs (MP3 files, YouTube links, etc.) and share them with friends. Each category collects several 15‑second snippets, and players must identify the correct title or source. The project aims to stay lightweight and data driven so anyone can extend it without touching the core code.
+MusicQuiz is a Unity music quiz for small gatherings. Players listen to a clip and identify the title or series.
 
-## Features
-- Create and share quizzes by supplying external audio links rather than bundling media
-- A single categories JSON file lists all categories, while each question has its own JSON file so users can extend the quiz by adding new category entries and question files
-- Custom `ResourceManager` loads assets via key-based handles, providing caching and letting the game swap out resource providers without touching gameplay code
-- Modular architecture that encourages contributions to questions, categories or entire gameplay modes
+## Quiz
+
+- The UI Toolkit menu loads category summaries through the catalog interface. The selected category loads its question definitions, and the selected question loads its audio.
+- On the first visit to a category, its questions are ordered by difficulty and shuffled within each difficulty. Their numbering, answer results and shown hints are retained for the current app run.
+- The Core evaluates answers as correct, close or incorrect. Saving across app restarts is tracked separately in [issue #19](https://github.com/mpiechot/MusicQuiz/issues/19).
 
 ## Getting Started
-1. Install [Unity](https://unity.com/) version **6000.1.3f1** or newer. The project uses the **Universal Render Pipeline (URP) 17.1.0**, **Post Processing 3.4.0**, and **UI Toolkit (UnityEngine.UIElements)** packages by default.
-2. Clone this repository and open the `MusicQuiz/` folder with the Unity editor.
-3. Play the sample scene and add your own categories or question files under `Assets/StreamingAssets`.
+
+1. Open `MusicQuiz/` with Unity 6000.7.1f1.
+2. Open `Assets/Scenes/AppLoad.unity` and enter Play Mode. AppLoad owns the VContainer scope and loads `CategorieScene` as the presentation scene.
+3. Run **AppNavigationTests** in the Unity Test Runner to exercise the quiz with a sample catalog and two generated clips. The normal AppLoad scene shows an empty catalog state until a production `IQuizCatalog` is registered.
+
+The imported legacy content and its original files are documented in [the archive](Archive/LegacyUnity/README.md). Local music lives under the ignored `MusicQuiz/Assets/Musicmania/Music/` directory.
+
 See [AGENTS.md](AGENTS.md) for development rules and conventions.
 
 ## Solutions
 
-- Open `MusicQuiz.Core.sln` for the existing Unity-independent quiz models and answer logic. Build it from the repository root with `dotnet build MusicQuiz.Core.sln`.
+- Open `Core/MusicQuiz.Core.sln` for the existing Unity-independent quiz models and answer logic. Build it from the repository root with `dotnet build Core/MusicQuiz.Core.sln`.
 - Open `MusicQuiz/` in Unity to generate the Unity solution. Enable **Local packages** under **Preferences → External Tools** to include the Core sources in the generated solution.
 
-Both solutions compile the same Core files from the local package at `Packages/com.musicmania.core`. The Unity scene's `AppInitializer` configures VContainer, and `ScreenCreator` injects the existing screen prefabs.
+Both solutions compile the same Core files from the local package at `Core/Package`. The Unity scene's `AppInitializer` configures VContainer, and `ScreenCreator` injects the existing screen prefabs.
 
 ## Project Structure
+- `Core/` – standalone solution, .NET project, and the shared source package
 - `MusicQuiz/` – Unity project root
   - `Assets/`
-    - `Musicmania/` – core quiz logic and assets
-      - `Questions/` – JSON question definitions referencing audio URLs
+    - `Musicmania/` – Unity startup, screens, and assets
       - `ResourceManagement/` – asset loading abstractions
-      - Additional folders such as `Data/`, `UI/`, `SaveManagement/` and utilities
-    - `StreamingAssets/` – `categories.json` and individual question files
+    - `StreamingAssets/` – existing `Games.json` reference data
   - `Packages/` and `ProjectSettings/` – Unity configuration files
 - `MusicQuiz-Architecture.drawio` – diagram outlining the high‑level architecture
 - `GamesMusicDifficulty.ods` – spreadsheet with question metadata
 
-## Code Example
-**Loading assets via the `ResourceManager`:**
+## Verification
 
-```csharp
-var imageHandle = resourceManager.GetResource<Sprite>(questionData.ImageResourceKey);
-var audioHandle = resourceManager.GetResource<AudioClip>(questionData.AudioResourceKey);
-
-var sprite = await imageHandle.LoadAsync(cancellationToken);
-var clip = await audioHandle.LoadAsync(cancellationToken);
-
-image.sprite = sprite;
-audioSource.clip = clip;
-
-imageHandle.Unload();
-audioHandle.Unload();
-```
-
----
-This README provides an overview of the project. Feel free to expand it with additional details as the game evolves.
+Run the Core tests from the repository root with `dotnet test Core/MusicQuiz.Core.sln`. In Unity, run the Edit Mode tests for build scene and prefab references and the Play Mode tests for navigation and resource ownership.

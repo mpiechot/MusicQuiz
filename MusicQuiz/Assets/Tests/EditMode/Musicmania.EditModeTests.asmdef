@@ -1,0 +1,13 @@
+{
+  "name": "Musicmania.EditModeTests",
+  "references": [
+    "Musicmania"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false,
+  "includePlatforms": [
+    "Editor"
+  ]
+}

@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 
 using Cysharp.Threading.Tasks;
 using System.Threading;
@@ -29,7 +29,7 @@ namespace Musicmania.ResourceManagement.Providers
         }
 
         /// <inheritdoc />
-        public void Unload()
+        public void Unload(Object? asset)
         {
             if (loadedResource != null)
             {

@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 
 using Musicmania.Exceptions;
 using UnityEngine;
@@ -10,6 +10,12 @@ namespace Musicmania.Settings.Ui
     {
         [SerializeField]
         private ButtonStyle? buttonStyle;
+
+        [SerializeField]
+        private Sprite? fallbackImage;
+
+        /// <summary>Gets the shared fallback image for missing or failed artwork.</summary>
+        public Sprite FallbackImage => SerializeFieldNotAssignedException.ThrowIfNull(fallbackImage);
 
         public ButtonStyle ButtonStyle => SerializeFieldNotAssignedException.ThrowIfNull(buttonStyle);
 

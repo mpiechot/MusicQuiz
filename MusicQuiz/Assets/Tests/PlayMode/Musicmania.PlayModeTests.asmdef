@@ -1,0 +1,15 @@
+{
+  "name": "Musicmania.PlayModeTests",
+  "references": [
+    "Musicmania",
+    "Musicmania.Core",
+    "VContainer",
+    "UniTask",
+    "Unity.Addressables",
+    "Unity.ResourceManager"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}

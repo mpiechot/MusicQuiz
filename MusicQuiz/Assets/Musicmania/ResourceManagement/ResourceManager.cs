@@ -1,53 +1,45 @@
-﻿#nullable enable
+#nullable enable
 
-using Musicmania.ResourceManagement.Providers;
-using Musicmania.Settings;
 using System;
-using System.Collections.Generic;
+using Musicmania.Settings;
 
 namespace Musicmania.ResourceManagement
 {
-    /// <summary>
-    /// Manages resources by providing access to resources via <see cref="IResourceHandle"/>.
-    /// </summary>
-    public class ResourceManager : IDisposable
+    /// <summary>Resolves resource keys into typed, cached handles.</summary>
+    public sealed class ResourceManager : IDisposable
     {
         private readonly ResourceCache cache;
-        private readonly ResourceSettings resourceSettings;
 
+        /// <summary>Initializes a new instance of the <see cref="ResourceManager"/> class.</summary>
+        /// <param name="resourceSettings">The settings for the available providers.</param>
         public ResourceManager(ResourceSettings resourceSettings)
         {
-            this.resourceSettings = resourceSettings ?? throw new ArgumentNullException(nameof(resourceSettings));
-            cache = new ResourceCache(this.resourceSettings);
+            cache = new ResourceCache(resourceSettings);
         }
 
-        /// <summary>
-        ///  Gets a resource handle for the specified key.
-        /// </summary>
-        /// <typeparam name="T">The type of the resource to load.</typeparam>
-        /// <param name="key">The key to identify the resource, in the format 'prefix://path'.</param>
-        /// <returns>The resource handle for the specified key.</returns>
-        /// <exception cref="InvalidOperationException">Thrown when no provider is registered for the specified prefix.</exception>
-        public ResourceHandle<T> GetResource<T>(string key) where T : UnityEngine.Object
+        /// <summary>Returns the handle for the resource and asset type.</summary>
+        /// <typeparam name="T">The type of asset to load.</typeparam>
+        /// <param name="key">The resource key in the form prefix://path.</param>
+        /// <returns>The cached resource handle.</returns>
+        public ResourceHandle<T> GetResource<T>(string key)
+            where T : UnityEngine.Object
         {
-            var (prefix, path) = ParseKey(key);
+            if (string.IsNullOrWhiteSpace(key))
+            {
+                throw new ArgumentException("A resource key is required.", nameof(key));
+            }
 
-            return cache.GetResourceHandle<T>(prefix, path);
+            var parts = key.Split(new[] { "://" }, 2, StringSplitOptions.None);
+            if (parts.Length != 2 || parts[0].Length == 0 || parts[1].Length == 0)
+            {
+                throw new ArgumentException("Use a resource key in the form prefix://path.", nameof(key));
+            }
+
+            var path = parts[0] is "http" or "https" ? key : parts[1];
+            return cache.GetResourceHandle<T>(parts[0], path);
         }
 
         /// <inheritdoc />
-        public void Dispose()
-        {
-            throw new NotImplementedException();
-        }
-
-        private static (string prefix, string path) ParseKey(string key)
-        {
-            var parts = key.Split(new[] { "://" }, 2, StringSplitOptions.None);
-            if (parts.Length != 2)
-                throw new ArgumentException("Key must be in format 'prefix://path'");
-
-            return (parts[0], parts[1]);
-        }
+        public void Dispose() => cache.Dispose();
     }
 }

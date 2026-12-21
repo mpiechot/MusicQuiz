@@ -1,88 +1,96 @@
-﻿#nullable enable
+#nullable enable
 
-using Musicmania.Exceptions;
-using Musicmania.ResourceManagement;
-using Musicmania.Utils;
-using Cysharp.Threading.Tasks;
 using System;
 using System.Threading;
+using Cysharp.Threading.Tasks;
+using Musicmania.Exceptions;
+using Musicmania.ResourceManagement;
 using UnityEngine;
 
 namespace Musicmania
 {
-    public class AudioPlayer : MonoBehaviour
+    /// <summary>Plays and owns the lease of the current quiz clip.</summary>
+    public sealed class AudioPlayer : MonoBehaviour
     {
         [SerializeField]
         private AudioSource? audioSource;
 
-        private AudioSource AudioSource => SerializeFieldNotAssignedException.ThrowIfNull(audioSource, nameof(audioSource));
-
+        private CancellationTokenSource? loading;
+        private ResourceLease<AudioClip>? clip;
         private ResourceHandle<AudioClip>? currentHandle;
-        private AudioClip? currentClip;
-        private readonly CancellableTaskCollection taskCollection = new();
 
-        /// <summary>
-        ///     Loads the given audio clip and starts playback.
-        /// </summary>
-        /// <param name="audioToLoad">Handle to the audio resource to play.</param>
-        /// <exception cref="ArgumentNullException">Thrown if <paramref name="audioToLoad"/> is null.</exception>
-        public void LoadAndPlay(ResourceHandle<AudioClip> audioToLoad)
+        private AudioSource Source => SerializeFieldNotAssignedException.ThrowIfNull(audioSource);
+
+        /// <summary>Loads the selected clip and replaces any previous playback.</summary>
+        /// <param name="handle">The clip handle.</param>
+        /// <returns>Whether playback started before the request was replaced or cancelled.</returns>
+        public async UniTask<bool> LoadAndPlayAsync(ResourceHandle<AudioClip> handle)
         {
-            if (audioToLoad == null)
-            {
-                throw new ArgumentNullException(nameof(audioToLoad));
-            }
-
-            if (currentHandle == audioToLoad && audioToLoad.IsLoaded)
+            if (currentHandle == handle && clip != null)
             {
                 Restart();
-                return;
+                return true;
             }
 
-            currentHandle = audioToLoad;
+            Stop();
+            using var request = new CancellationTokenSource();
+            loading = request;
+            try
+            {
+                var acquired = await handle.AcquireAsync(request.Token);
+                if (loading != request || request.IsCancellationRequested)
+                {
+                    acquired.Dispose();
+                    return false;
+                }
 
-            taskCollection.CancelExecution();
-            taskCollection.StartExecution(ct => LoadAndPlayAsync(audioToLoad, ct));
+                clip = acquired;
+                currentHandle = handle;
+                Source.clip = acquired.Asset;
+                Source.Play();
+                return true;
+            }
+            catch (OperationCanceledException) when (request.IsCancellationRequested)
+            {
+                return false;
+            }
+            finally
+            {
+                if (loading == request)
+                {
+                    loading = null;
+                }
+            }
         }
 
-        private async UniTask LoadAndPlayAsync(ResourceHandle<AudioClip> handle, CancellationToken cancellationToken)
-        {
-            var clip = await handle.LoadAsync(cancellationToken);
-            currentClip = clip;
-            Play(clip);
-        }
-
-        private void Play(AudioClip clip)
-        {
-            AudioSource.clip = clip;
-            AudioSource.Play();
-        }
-
-        /// <summary>
-        ///     Stops playback of the current audio clip.
-        /// </summary>
+        /// <summary>Cancels pending audio and releases the active clip.</summary>
         public void Stop()
         {
-            AudioSource.Stop();
-        }
+            var request = loading;
+            loading = null;
+            request?.Cancel();
 
-        /// <summary>
-        ///     Restarts playback of the loaded audio clip if available.
-        /// </summary>
-        public void Restart()
-        {
-            if (currentClip == null)
+            if (audioSource != null)
             {
-                return;
+                audioSource.Stop();
+                audioSource.clip = null;
             }
 
-            AudioSource.Stop();
-            AudioSource.Play();
+            clip?.Dispose();
+            clip = null;
+            currentHandle = null;
         }
 
-        private void OnDestroy()
+        /// <summary>Starts the current clip from the beginning.</summary>
+        public void Restart()
         {
-            taskCollection.Dispose();
+            if (clip != null)
+            {
+                Source.Stop();
+                Source.Play();
+            }
         }
+
+        private void OnDestroy() => Stop();
     }
 }

@@ -1,22 +1,11 @@
 #nullable enable
 
-using Cysharp.Threading.Tasks;
+using System;
+
 namespace Musicmania.ResourceManagement
 {
-    /// <summary>
-    /// Interface for a resource provider that handles loading and unloading of resources.
-    /// </summary>
-    public interface IResourceHandle
+    /// <summary>Represents a cached resource that its owner can release.</summary>
+    public interface IResourceHandle : IDisposable
     {
-        /// <summary>
-        /// Gets the count of references to the resource.
-        /// </summary>
-        int RefCount { get; }
-
-        /// <summary>
-        /// Gets a value indicating whether the resource is already loaded or not.
-        /// </summary>
-        bool IsLoaded { get; }
     }
-
 }

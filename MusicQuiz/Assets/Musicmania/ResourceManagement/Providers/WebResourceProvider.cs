@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 
 using Cysharp.Threading.Tasks;
 using System;
@@ -62,9 +62,12 @@ namespace Musicmania.ResourceManagement.Providers
             return (T)(UnityEngine.Object)clip;
         }
 
-        public void Unload()
+        public void Unload(UnityEngine.Object? asset)
         {
-            // Kein globales Unload notwendig
+            if (asset != null)
+            {
+                UnityEngine.Object.Destroy(asset);
+            }
         }
 
         private static string GetCachePathForUrl(string url)

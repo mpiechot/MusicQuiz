@@ -1,8 +1,7 @@
 #nullable enable
 
 using System;
-using System.Collections.Generic;
-using Musicmania;
+using Cysharp.Threading.Tasks;
 using Musicmania.Data.Categories;
 using Musicmania.Exceptions;
 using Musicmania.Questions;
@@ -16,141 +15,204 @@ using VContainer;
 
 namespace Musicmania.Ui.Screens
 {
-    /// <summary>
-    ///     Screen for running the music quiz.
-    /// </summary>
-    public class QuizScreen : ScreenBase
+    /// <summary>Displays the active quiz session and forwards player actions.</summary>
+    public sealed class QuizScreen : ScreenBase
     {
-        [SerializeField]
-        private UIDocument? document;
+        private ResourceManager? resources;
+        private IThemeProvider? theme;
+        private AudioPlayer? player;
+        private QuestionListPresenter? questionList;
+        private ResourceImage? artwork;
+        private QuizQuestion? selected;
+        private TextField answer = null!;
+        private Button submit = null!;
+        private Button repeat = null!;
+        private Button hint = null!;
+        private Button exit = null!;
+        private int audioRequest;
+        private bool initialized;
 
-        private ResourceManager? resourceManager;
-        private ScreenManager? screenManager;
-        private IThemeProvider? themeProvider;
-        private AudioPlayer? audioPlayer;
-        private QuizScreenNavigationComposite? navigation;
-        private QuestionListPresenter? questionListPresenter;
-        private TextInputControl? answerInput;
-        private QuestionPresenter? selectedQuestion;
-        private CategoryData? selectedCategory;
-
-        private UIDocument Document => SerializeFieldNotAssignedException.ThrowIfNull(document);
-
-        private QuizScreenNavigationComposite Navigation => NotInitializedException.ThrowIfNull(navigation);
-
-        private TextInputControl AnswerInput => NotInitializedException.ThrowIfNull(answerInput);
-
-        private QuestionListPresenter QuestionListPresenter =>
-            ShowNotCalledException.ThrowIfNull(questionListPresenter);
-
-        [Inject]
-        private void Construct(
-            ResourceManager resourceManager,
-            ScreenManager screenManager,
-            IThemeProvider themeProvider,
-            AudioPlayer audioPlayer)
-        {
-            this.resourceManager = resourceManager;
-            this.screenManager = screenManager;
-            this.themeProvider = themeProvider;
-            this.audioPlayer = audioPlayer;
-        }
-
-        /// <summary>
-        ///     Initializes the quiz screen after the prefab's UI document is active.
-        /// </summary>
-        internal void Initialize()
-        {
-            var root = Document.rootVisualElement;
-            var navigationRoot = root.Q("quizScreenNavigation") ?? root;
-            navigation = new QuizScreenNavigationComposite(
-                NotInitializedException.ThrowIfNull(themeProvider),
-                NotInitializedException.ThrowIfNull(screenManager),
-                navigationRoot);
-
-            var inputRoot = root.Q("answerInputRoot") ?? root;
-            answerInput = new TextInputControl();
-            inputRoot.Add(answerInput);
-            answerInput.OnTextChanged += OnAnswerChanged;
-        }
-
-        /// <summary>
-        ///     Shows the quiz screen for the given category with the provided questions.
-        /// </summary>
-        public void Show(CategoryData categoryToLoad, IReadOnlyList<QuestionData> questions)
-        {
-            selectedCategory = categoryToLoad ?? throw new ArgumentNullException(nameof(categoryToLoad));
-
-            var root = Document.rootVisualElement;
-            var listRoot = root.Q("questionList") ?? root;
-
-            questionListPresenter?.Dispose();
-            questionListPresenter = new QuestionListPresenter(
-                NotInitializedException.ThrowIfNull(themeProvider),
-                NotInitializedException.ThrowIfNull(resourceManager),
-                NotInitializedException.ThrowIfNull(audioPlayer),
-                listRoot,
-                questions,
-                selectedCategory.Name);
-            questionListPresenter.QuestionClicked += OnQuestionClicked;
-
-            AnswerInput.Text = string.Empty;
-
-            base.Show();
-            Navigation.Show();
-        }
-
-        /// <summary>
-        ///     Shows the quiz screen with no questions.
-        /// </summary>
-        public void Show(CategoryData categoryToLoad) => Show(categoryToLoad, Array.Empty<QuestionData>());
+        /// <summary>Raised when the player returns to the main menu.</summary>
+        public event Action? ExitRequested;
 
         /// <inheritdoc />
         public override void Hide()
         {
-            Navigation.Hide();
-
-            QuestionListPresenter.QuestionClicked -= OnQuestionClicked;
-            QuestionListPresenter.Dispose();
-            questionListPresenter = null;
-
+            InvalidatePlayback();
+            ReleaseQuestions();
+            artwork?.Dispose();
+            selected = null;
             base.Hide();
         }
 
-        private void OnQuestionClicked(object? sender, QuestionPresenter presenter)
+        internal void Initialize()
         {
-            selectedQuestion = presenter;
-            var save = presenter.GetSaveData();
-            AnswerInput.Text = save?.LastAnswer ?? string.Empty;
+            answer = Root.Q<TextField>("answer");
+            submit = Root.Q<Button>("submit");
+            repeat = Root.Q<Button>("repeat");
+            hint = Root.Q<Button>("hint");
+            exit = Root.Q<Button>("exit");
+
+            submit.clicked += Submit;
+            repeat.clicked += Repeat;
+            hint.clicked += RevealHint;
+            exit.clicked += Exit;
+            answer.RegisterCallback<KeyDownEvent>(SubmitOnEnter, TrickleDown.TrickleDown);
+
+            var provider = NotInitializedException.ThrowIfNull(theme);
+            artwork = new ResourceImage(NotInitializedException.ThrowIfNull(resources), provider.CurrentTheme.FallbackImage);
+            artwork.AddToClassList("question-artwork");
+            Root.Q("artwork").Add(artwork);
+            initialized = true;
         }
 
-        private void OnAnswerChanged(object? sender, string text)
+        internal void Bind(CategoryData category, QuizSession session)
         {
-            if (selectedQuestion == null)
+            ReleaseQuestions();
+            selected = null;
+            answer.SetValueWithoutNotify(string.Empty);
+            Root.Q<Label>("categoryTitle").text = category.Name;
+            Root.Q<Label>("playbackStatus").text = string.Empty;
+
+            questionList = new QuestionListPresenter(NotInitializedException.ThrowIfNull(theme), session.Questions);
+            questionList.Selected += SelectQuestion;
+            Root.Q<ScrollView>("questionList").Add(questionList);
+            RefreshQuestion();
+        }
+
+        [Inject]
+        private void Construct(ResourceManager resourceManager, IThemeProvider themeProvider, AudioPlayer audioPlayer)
+        {
+            resources = resourceManager;
+            theme = themeProvider;
+            player = audioPlayer;
+        }
+
+        private void SelectQuestion(QuizQuestion question)
+        {
+            selected = question;
+            answer.SetValueWithoutNotify(question.Answer);
+            RefreshQuestion();
+            PlayAsync(question).Forget();
+        }
+
+        private void Submit()
+        {
+            selected?.SubmitAnswer(answer.value);
+            RefreshQuestion();
+        }
+
+        private void SubmitOnEnter(KeyDownEvent evt)
+        {
+            if (evt.keyCode is KeyCode.Return or KeyCode.KeypadEnter)
             {
+                Submit();
+                evt.StopPropagation();
+            }
+        }
+
+        private void Repeat()
+        {
+            if (selected != null)
+            {
+                PlayAsync(selected).Forget();
+            }
+        }
+
+        private void RevealHint()
+        {
+            selected?.RevealHint();
+            RefreshQuestion();
+        }
+
+        private void Exit() => ExitRequested?.Invoke();
+
+        private async UniTask PlayAsync(QuizQuestion question)
+        {
+            var version = ++audioRequest;
+            var audio = NotInitializedException.ThrowIfNull(player);
+            var status = Root.Q<Label>("playbackStatus");
+            var key = question.Definition.AudioResourceKey;
+            if (string.IsNullOrWhiteSpace(key))
+            {
+                audio.Stop();
+                status.text = "Für diese Frage ist kein Clip verfügbar.";
                 return;
             }
 
-            selectedQuestion.UpdateSaveData(text);
-
-            if (string.Equals(selectedQuestion.Question.Name, text, StringComparison.OrdinalIgnoreCase))
+            status.text = "Clip wird geladen …";
+            try
             {
-                OnCorrectAnswer();
+                var handle = NotInitializedException.ThrowIfNull(resources).GetResource<AudioClip>(key);
+                if (await audio.LoadAndPlayAsync(handle) && version == audioRequest)
+                {
+                    status.text = string.Empty;
+                }
+            }
+            catch (Exception exception)
+            {
+                if (version == audioRequest)
+                {
+                    audio.Stop();
+                    status.text = "Der Clip konnte nicht geladen werden.";
+                    Debug.LogWarning(exception.Message);
+                }
             }
         }
 
-        private void OnCorrectAnswer()
+        private void RefreshQuestion()
         {
-            // Future implementation for correct answers.
+            answer.SetEnabled(selected != null);
+            submit.SetEnabled(selected != null);
+            repeat.SetEnabled(selected != null);
+            hint.SetEnabled(selected?.HasNextHint == true);
+            Root.Q<Label>("answerPrompt").text = selected == null
+                ? "Frage auswählen"
+                : selected.Definition.AskForExactName ? "Gesucht ist der Titel." : "Gesucht ist die Reihe.";
+            Root.Q<Label>("answerResult").text = selected?.Result switch
+            {
+                AnswerResult.Correct => "Richtig",
+                AnswerResult.Close => "Fast richtig",
+                AnswerResult.Incorrect => "Falsch",
+                _ => string.Empty,
+            };
+            Root.Q<Label>("currentHint").text = selected?.CurrentHint ?? string.Empty;
+            artwork?.ShowImage(selected?.Result == AnswerResult.Correct ? selected.Definition.ImageResourceKey : null);
+            questionList?.Refresh(selected);
+        }
+
+        private void InvalidatePlayback()
+        {
+            audioRequest++;
+            if (player != null)
+            {
+                player.Stop();
+            }
+        }
+
+        private void ReleaseQuestions()
+        {
+            if (questionList != null)
+            {
+                questionList.Selected -= SelectQuestion;
+                questionList.Dispose();
+                questionList = null;
+            }
         }
 
         private void OnDestroy()
         {
-            navigation?.Dispose();
-            questionListPresenter?.Dispose();
-
-            AnswerInput.OnTextChanged -= OnAnswerChanged;
-            AnswerInput.Dispose();
+            InvalidatePlayback();
+            ReleaseQuestions();
+            artwork?.Dispose();
+            if (initialized)
+            {
+                submit.clicked -= Submit;
+                repeat.clicked -= Repeat;
+                hint.clicked -= RevealHint;
+                exit.clicked -= Exit;
+                answer.UnregisterCallback<KeyDownEvent>(SubmitOnEnter, TrickleDown.TrickleDown);
+            }
         }
     }
 }

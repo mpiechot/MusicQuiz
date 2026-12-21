@@ -1,6 +1,5 @@
-﻿#nullable enable
+#nullable enable
 
-using TMPro;
 using UnityEngine;
 
 namespace Musicmania.Settings.Ui
@@ -9,9 +8,6 @@ namespace Musicmania.Settings.Ui
     public class ButtonStyle : ScriptableObject
     {
         [Header("Text Settings")]
-        [field: SerializeField]
-        public TMP_FontAsset Font { get; set; } = null!;
-
         [field: SerializeField]
         public int FontSize { get; set; } = 36;
 

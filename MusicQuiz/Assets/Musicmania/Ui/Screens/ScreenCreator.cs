@@ -3,6 +3,7 @@
 using Musicmania.Settings.Ui;
 using Musicmania.Ui.Screens;
 using Musicmania.Ui.Screens.MainMenu;
+using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
@@ -14,6 +15,7 @@ namespace Musicmania.Screens
     public class ScreenCreator
     {
         private readonly IObjectResolver resolver;
+        private readonly Transform parent;
         private readonly QuizScreen quizScreenPrefab;
         private readonly MainScreen mainScreenPrefab;
 
@@ -22,9 +24,11 @@ namespace Musicmania.Screens
         /// </summary>
         /// <param name="resolver">The scene scope's resolver.</param>
         /// <param name="prefabs">The existing screen prefabs.</param>
-        public ScreenCreator(IObjectResolver resolver, ScreenPrefabCollection prefabs)
+        /// <param name="parent">The scene scope that owns the screen instances.</param>
+        public ScreenCreator(IObjectResolver resolver, ScreenPrefabCollection prefabs, Transform parent)
         {
             this.resolver = resolver;
+            this.parent = parent;
             quizScreenPrefab = prefabs.QuizScreenPrefab;
             mainScreenPrefab = prefabs.MainScreenPrefab;
         }
@@ -35,7 +39,7 @@ namespace Musicmania.Screens
         /// <returns>The quiz screen instance.</returns>
         public QuizScreen CreateQuizScreen()
         {
-            var quizScreen = resolver.Instantiate(quizScreenPrefab);
+            var quizScreen = resolver.Instantiate(quizScreenPrefab, parent);
             quizScreen.Initialize();
             return quizScreen;
         }
@@ -46,7 +50,7 @@ namespace Musicmania.Screens
         /// <returns>The main screen instance.</returns>
         public MainScreen CreateMainScreen()
         {
-            var mainScreen = resolver.Instantiate(mainScreenPrefab);
+            var mainScreen = resolver.Instantiate(mainScreenPrefab, parent);
             mainScreen.Initialize();
             return mainScreen;
         }

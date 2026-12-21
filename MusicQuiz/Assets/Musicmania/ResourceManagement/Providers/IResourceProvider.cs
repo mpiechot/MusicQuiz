@@ -28,7 +28,8 @@ namespace Musicmania.ResourceManagement.Providers
         /// <summary>
         /// Unloads the resource asynchronously.
         /// </summary>
-        void Unload();
+        /// <param name="asset">The acquired asset, if loading completed.</param>
+        void Unload(Object? asset);
 
         /// <summary>
         /// Saves the current state of the resource, if applicable.
