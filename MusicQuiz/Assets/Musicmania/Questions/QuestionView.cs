@@ -32,7 +32,7 @@ namespace Musicmania.Questions
 
         private ResourceHandle<AudioClip> AudioResourceHandle => NotInitializedException.ThrowIfNull(audioResourceHandle);
 
-        public void Initialize(QuestionData questionData, MusicmaniaContext context)
+        public void Initialize(QuestionData questionData, ResourceManager resourceManager)
         {
             if (isInitialized)
             {
@@ -40,8 +40,8 @@ namespace Musicmania.Questions
             }
 
             this.questionData = questionData;
-            imageResourceHandle = context.ResourceManager.GetResource<Sprite>(questionData.ImageResourceKey);
-            audioResourceHandle = context.ResourceManager.GetResource<AudioClip>(questionData.AudioResourceKey);
+            imageResourceHandle = resourceManager.GetResource<Sprite>(questionData.ImageResourceKey);
+            audioResourceHandle = resourceManager.GetResource<AudioClip>(questionData.AudioResourceKey);
             taskCollection.StartExecution(InitializeAsync);
 
             isInitialized = true;

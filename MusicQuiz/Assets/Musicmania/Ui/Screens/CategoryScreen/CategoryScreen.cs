@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 
 using Musicmania.Data.Categories;
 using Musicmania.Disks;
@@ -18,12 +18,6 @@ namespace Musicmania.Ui.Screens
         private CategoryDisk? diskPrefab;
 
         private List<CategoryDisk> availableCategories = new();
-
-        public override void Initialize(MusicmaniaContext contextToUse)
-        {
-            base.Initialize(contextToUse);
-            //diskPrefab = Context.Settings.ScreenPrefabCollection.CategoryDiskPrefab;
-        }
 
         /// <inheritdoc />
         public override void Show()
@@ -49,7 +43,7 @@ namespace Musicmania.Ui.Screens
             //{
             //    var disk = Instantiate(diskPrefab, categoryParent);
 
-            //    disk.Initialize(category.Name, Context);
+            //    disk.Initialize(category.Name);
             //    disk.AssignData(category);
             //    availableCategories.Add(disk);
             //    Debug.Log("Created Category Disk for: " + category.Name);

@@ -1,14 +1,18 @@
-﻿#nullable enable
+#nullable enable
 
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Musicmania.Data.Categories;
 using Musicmania.Exceptions;
+using Musicmania.ResourceManagement;
+using Musicmania.Settings;
 using Musicmania.Ui.Presenter;
+using Musicmania.Ui.Theming;
 using Musicmania.Utils;
 using UnityEngine;
 using UnityEngine.UIElements;
+using VContainer;
 
 namespace Musicmania.Ui.Screens.MainMenu
 {
@@ -20,6 +24,10 @@ namespace Musicmania.Ui.Screens.MainMenu
         [SerializeField]
         private UIDocument? document;
 
+        private ResourceManager? resourceManager;
+        private ResourceSettings? resourceSettings;
+        private ScreenManager? screenManager;
+        private IThemeProvider? themeProvider;
         private MainScreenNavigationComposite? navigation;
         private CategoryListPresenter? categoryListPresenter;
         private readonly CancellableTaskCollection taskCollection = new();
@@ -28,17 +36,27 @@ namespace Musicmania.Ui.Screens.MainMenu
 
         private MainScreenNavigationComposite Navigation => NotInitializedException.ThrowIfNull(navigation);
 
-        /// <summary>
-        ///     Initializes the main screen with the provided context.
-        /// </summary>
-        /// <param name="contextToUse">The application context.</param>
-        public override void Initialize(MusicmaniaContext contextToUse)
+        [Inject]
+        private void Construct(
+            ResourceManager resourceManager,
+            ResourceSettings resourceSettings,
+            ScreenManager screenManager,
+            IThemeProvider themeProvider)
         {
-            base.Initialize(contextToUse);
+            this.resourceManager = resourceManager;
+            this.resourceSettings = resourceSettings;
+            this.screenManager = screenManager;
+            this.themeProvider = themeProvider;
+        }
 
+        /// <summary>
+        ///     Initializes the main screen after the prefab's UI document is active.
+        /// </summary>
+        internal void Initialize()
+        {
             var root = Document.rootVisualElement;
             var navigationRoot = root.Q("mainScreenNavigation") ?? throw new InvalidOperationException("mainScreenNavigation element not found");
-            navigation = new MainScreenNavigationComposite(contextToUse, navigationRoot);
+            navigation = new MainScreenNavigationComposite(NotInitializedException.ThrowIfNull(themeProvider), navigationRoot);
 
             taskCollection.StartExecution(InitializeCategoriesAsync);
         }
@@ -77,11 +95,18 @@ namespace Musicmania.Ui.Screens.MainMenu
         /// <param name="cancellationToken">Cancellation token for async operations.</param>
         private async UniTask InitializeCategoriesAsync(CancellationToken cancellationToken)
         {
-            var categoriesResource = Context.ResourceManager.GetResource<CategoriesCollectionData>(Context.Settings.ResourceSettings.CategoriesFileLocation);
+            var resources = NotInitializedException.ThrowIfNull(resourceManager);
+            var settings = NotInitializedException.ThrowIfNull(resourceSettings);
+            var categoriesResource = resources.GetResource<CategoriesCollectionData>(settings.CategoriesFileLocation);
             var categories = await categoriesResource.LoadAsync(cancellationToken);
             var root = Document.rootVisualElement;
             var listRoot = root.Q("categoryList") ?? root;
-            categoryListPresenter = new CategoryListPresenter(Context, listRoot, categories);
+            categoryListPresenter = new CategoryListPresenter(
+                NotInitializedException.ThrowIfNull(themeProvider),
+                resources,
+                NotInitializedException.ThrowIfNull(screenManager),
+                listRoot,
+                categories);
         }
     }
 }

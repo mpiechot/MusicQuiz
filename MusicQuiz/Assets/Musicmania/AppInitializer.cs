@@ -1,40 +1,46 @@
 #nullable enable
 
-using Musicmania.Data.Categories;
 using Musicmania.Exceptions;
+using Musicmania.ResourceManagement;
+using Musicmania.Screens;
 using Musicmania.Settings;
-using Musicmania.Utils;
-using System.Collections.Generic;
+using Musicmania.Ui.Theming;
 using UnityEngine;
+using VContainer;
+using VContainer.Unity;
 
 namespace Musicmania
 {
     /// <summary>
-    ///     The AppInitializer class is responsible for initializing the application.
-    ///     It sets up the necessary data and shows the category screen at the start.
+    ///     Configures the application services for the scene.
     /// </summary>
-    public class AppInitializer : MonoBehaviour
+    public sealed class AppInitializer : LifetimeScope
     {
-        /// <summary>
-        ///     Serialized field for the application data.
-        /// </summary>
         [SerializeField]
         private MusicmaniaSettings? settings;
 
-        /// <summary>
-        ///     Serialized field for the audio player.
-        /// </summary>
         [SerializeField]
         private AudioPlayer? audioPlayer;
 
-        void Awake()
+        /// <inheritdoc />
+        protected override void Configure(IContainerBuilder builder)
         {
-            SerializeFieldNotAssignedException.ThrowIfNull(settings, nameof(settings));
-            SerializeFieldNotAssignedException.ThrowIfNull(audioPlayer, nameof(audioPlayer));
+            var appSettings = SerializeFieldNotAssignedException.ThrowIfNull(settings, nameof(settings));
+            var player = SerializeFieldNotAssignedException.ThrowIfNull(audioPlayer, nameof(audioPlayer));
 
-            var context = new MusicmaniaContext(settings, audioPlayer);
+            builder.RegisterInstance(appSettings.ResourceSettings);
+            builder.RegisterComponent(player);
+            builder.Register(_ => appSettings.ScreenPrefabCollection, Lifetime.Scoped);
 
-            context.ScreenManager.ShowMainScreen();
+            // The existing resource manager does not implement disposal. Keep its ownership outside VContainer.
+            builder.RegisterInstance(new ResourceManager(appSettings.ResourceSettings));
+            builder.Register<IThemeProvider>(
+                _ => new ThemeProvider(appSettings.UiTheme, appSettings.ColorProfile),
+                Lifetime.Scoped);
+
+            builder.Register<ScreenCreator>(Lifetime.Scoped);
+            builder.Register<ScreenManager>(Lifetime.Scoped);
+            builder.RegisterBuildCallback(resolver => resolver.Resolve<ScreenManager>().ShowMainScreen());
         }
     }
 }

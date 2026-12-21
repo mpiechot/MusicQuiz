@@ -17,6 +17,14 @@
       },
       "hash": "8d0231780ead66aba3ad5ad3373158d5de0bc533"
     },
+    "com.musicmania.core": {
+      "version": "file:../../Packages/com.musicmania.core",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.unity.nuget.newtonsoft-json": "3.2.2"
+      }
+    },
     "com.unity.2d.animation": {
       "version": "17.0.4",
       "depth": 0,
@@ -310,6 +318,13 @@
         "com.unity.modules.ui": "1.0.0",
         "com.unity.modules.imgui": "1.0.0"
       }
+    },
+    "jp.hadashikick.vcontainer": {
+      "version": "https://github.com/hadashiA/VContainer.git?path=VContainer/Assets/VContainer#1.20.0",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "71932d27fe56dc16dafa4b1edcde7e9dcace7955"
     },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",

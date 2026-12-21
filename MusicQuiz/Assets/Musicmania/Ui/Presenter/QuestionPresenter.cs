@@ -18,7 +18,7 @@ namespace Musicmania.Ui.Presenter
     public sealed class QuestionPresenter : VisualElement, IDisposable
     {
         private readonly ButtonControl button;
-        private readonly MusicmaniaContext context;
+        private readonly AudioPlayer audioPlayer;
         private readonly string category;
         private readonly ResourceHandle<AudioClip> audioResourceHandle;
 
@@ -28,12 +28,13 @@ namespace Musicmania.Ui.Presenter
         /// <param name="question">Question to display.</param>
         /// <param name="categoryName">Current quiz category.</param>
         /// <param name="buttonStyle">Style to apply to the button.</param>
-        /// <param name="contextToUse">The application context.</param>
-        public QuestionPresenter(QuestionData question, string categoryName, ButtonStyle buttonStyle, MusicmaniaContext contextToUse)
+        /// <param name="resourceManager">The resource manager.</param>
+        /// <param name="audioPlayer">The audio player.</param>
+        public QuestionPresenter(QuestionData question, string categoryName, ButtonStyle buttonStyle, ResourceManager resourceManager, AudioPlayer audioPlayer)
         {
             Question = question ?? throw new ArgumentNullException(nameof(question));
             category = categoryName ?? throw new ArgumentNullException(nameof(categoryName));
-            context = contextToUse ?? throw new ArgumentNullException(nameof(contextToUse));
+            this.audioPlayer = audioPlayer ?? throw new ArgumentNullException(nameof(audioPlayer));
 
             button = new ButtonControl(buttonStyle ?? throw new ArgumentNullException(nameof(buttonStyle)))
             {
@@ -42,7 +43,7 @@ namespace Musicmania.Ui.Presenter
             button.OnClick += OnButtonClicked;
             Add(button);
 
-            audioResourceHandle = context.ResourceManager.GetResource<AudioClip>(question.AudioResourceKey);
+            audioResourceHandle = resourceManager.GetResource<AudioClip>(question.AudioResourceKey);
         }
 
         /// <summary>
@@ -98,7 +99,7 @@ namespace Musicmania.Ui.Presenter
 
         private void OnButtonClicked(object? sender, EventArgs e)
         {
-            context.AudioPlayer.LoadAndPlay(audioResourceHandle);
+            audioPlayer.LoadAndPlay(audioResourceHandle);
             OnClicked?.Invoke(this, EventArgs.Empty);
         }
     }

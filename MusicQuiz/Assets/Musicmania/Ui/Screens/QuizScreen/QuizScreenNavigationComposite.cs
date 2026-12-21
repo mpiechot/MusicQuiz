@@ -4,6 +4,7 @@ using System;
 using Musicmania;
 using Musicmania.Settings.Ui;
 using Musicmania.Ui.Controls;
+using Musicmania.Ui.Theming;
 using UnityEngine.UIElements;
 
 namespace Musicmania.Ui.Screens
@@ -13,22 +14,27 @@ namespace Musicmania.Ui.Screens
     /// </summary>
     public sealed class QuizScreenNavigationComposite : VisualElement, IDisposable
     {
-        private readonly MusicmaniaContext context;
+        private readonly IThemeProvider themeProvider;
+        private readonly ScreenManager screenManager;
         private readonly ButtonControl settingsButton;
         private readonly ButtonControl exitButton;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="QuizScreenNavigationComposite"/> class.
         /// </summary>
-        public QuizScreenNavigationComposite(MusicmaniaContext contextToUse, VisualElement parent)
+        /// <param name="themeProvider">The theme provider.</param>
+        /// <param name="screenManager">The application navigation service.</param>
+        /// <param name="parent">The parent element to attach to.</param>
+        public QuizScreenNavigationComposite(IThemeProvider themeProvider, ScreenManager screenManager, VisualElement parent)
         {
-            context = contextToUse ?? throw new ArgumentNullException(nameof(contextToUse));
+            this.themeProvider = themeProvider ?? throw new ArgumentNullException(nameof(themeProvider));
+            this.screenManager = screenManager ?? throw new ArgumentNullException(nameof(screenManager));
             _ = parent ?? throw new ArgumentNullException(nameof(parent));
 
             style.flexGrow = 1;
             parent.Add(this);
 
-            context.ThemeProvider.ThemeChanged += OnThemeChanged;
+            themeProvider.ThemeChanged += OnThemeChanged;
 
             settingsButton = CreateButton("Settings", OnSettingsClicked);
             exitButton = CreateButton("Exit", OnExitClicked);
@@ -49,7 +55,7 @@ namespace Musicmania.Ui.Screens
         /// <inheritdoc />
         public void Dispose()
         {
-            context.ThemeProvider.ThemeChanged -= OnThemeChanged;
+            themeProvider.ThemeChanged -= OnThemeChanged;
 
             settingsButton.OnClick -= OnSettingsClicked;
             exitButton.OnClick -= OnExitClicked;
@@ -58,7 +64,7 @@ namespace Musicmania.Ui.Screens
             exitButton.Dispose();
         }
 
-        private UITheme Theme => context.ThemeProvider.CurrentTheme;
+        private UITheme Theme => themeProvider.CurrentTheme;
 
         private ButtonControl CreateButton(string text, EventHandler onClick)
         {
@@ -81,7 +87,7 @@ namespace Musicmania.Ui.Screens
 
         private void OnExitClicked(object? sender, EventArgs e)
         {
-            context.ScreenManager.ShowMainScreen();
+            screenManager.ShowMainScreen();
         }
     }
 }

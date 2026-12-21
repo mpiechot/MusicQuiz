@@ -20017,6 +20017,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3462993c3f03b4a4e94366c4f3849434, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  parentReference:
+    TypeName:
+  autoRun: 1
+  autoInjectGameObjects: []
   settings: {fileID: 11400000, guid: 22c953b5a59312e4b950710bb19ce730, type: 2}
   audioPlayer: {fileID: 955225747}
 --- !u!1 &1621235630

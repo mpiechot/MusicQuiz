@@ -23,19 +23,20 @@ namespace Musicmania.Ui.Presenter
         private readonly Image thumbnailImage;
         private readonly CancellableTaskCollection taskCollection = new();
         private readonly ResourceHandle<Sprite> thumbnailResourceHandle;
-        private readonly MusicmaniaContext context;
+        private readonly ScreenManager screenManager;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CategoryPresenter"/> class.
         /// </summary>
         /// <param name="category">The category to display.</param>
         /// <param name="buttonStyle">The style to apply to the button.</param>
-        /// <param name="contextToUse">The application context.</param>
+        /// <param name="resourceManager">The resource manager.</param>
+        /// <param name="screenManager">The application navigation service.</param>
         /// <exception cref="ArgumentNullException">Thrown when a required argument is null.</exception>
-        public CategoryPresenter(CategoryData category, ButtonStyle buttonStyle, MusicmaniaContext contextToUse)
+        public CategoryPresenter(CategoryData category, ButtonStyle buttonStyle, ResourceManager resourceManager, ScreenManager screenManager)
         {
             Category = category ?? throw new ArgumentNullException(nameof(category));
-            context = contextToUse ?? throw new ArgumentNullException(nameof(contextToUse));
+            this.screenManager = screenManager ?? throw new ArgumentNullException(nameof(screenManager));
 
             button = new ButtonControl(buttonStyle ?? throw new ArgumentNullException(nameof(buttonStyle)))
             {
@@ -48,7 +49,7 @@ namespace Musicmania.Ui.Presenter
             Add(thumbnailImage);
             Add(button);
 
-            thumbnailResourceHandle = context.ResourceManager.GetResource<Sprite>(category.ThumbnailResourceKey);
+            thumbnailResourceHandle = resourceManager.GetResource<Sprite>(category.ThumbnailResourceKey);
             taskCollection.StartExecution(LoadThumbnailAsync);
         }
 
@@ -96,7 +97,7 @@ namespace Musicmania.Ui.Presenter
 
         private void OnButtonClicked(object? sender, EventArgs e)
         {
-            context.ScreenManager.ShowQuizScreen(Category);
+            screenManager.ShowQuizScreen(Category);
         }
     }
 }

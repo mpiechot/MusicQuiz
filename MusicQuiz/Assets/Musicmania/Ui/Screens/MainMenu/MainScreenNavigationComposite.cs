@@ -3,6 +3,7 @@
 using System;
 using Musicmania.Settings.Ui;
 using Musicmania.Ui.Controls;
+using Musicmania.Ui.Theming;
 using UnityEngine.UIElements;
 
 namespace Musicmania.Ui.Screens.MainMenu
@@ -12,7 +13,7 @@ namespace Musicmania.Ui.Screens.MainMenu
     /// </summary>
     public sealed class MainScreenNavigationComposite : VisualElement, IDisposable
     {
-        private readonly MusicmaniaContext context;
+        private readonly IThemeProvider themeProvider;
 
         private readonly ButtonControl settingsButton;
         private readonly ButtonControl openQuestionManagerButton;
@@ -22,18 +23,18 @@ namespace Musicmania.Ui.Screens.MainMenu
         /// <summary>
         ///     Initializes a new instance of the <see cref="MainScreenNavigationComposite"/> class.
         /// </summary>
-        /// <param name="contextToUse">The application context.</param>
+        /// <param name="themeProvider">The theme provider.</param>
         /// <param name="parent">The parent element to attach to.</param>
         /// <exception cref="ArgumentNullException">Thrown when any required parameter is null.</exception>
-        public MainScreenNavigationComposite(MusicmaniaContext contextToUse, VisualElement parent)
+        public MainScreenNavigationComposite(IThemeProvider themeProvider, VisualElement parent)
         {
-            context = contextToUse ?? throw new ArgumentNullException(nameof(contextToUse));
+            this.themeProvider = themeProvider ?? throw new ArgumentNullException(nameof(themeProvider));
             _ = parent ?? throw new ArgumentNullException(nameof(parent));
 
             style.flexGrow = 1;
             parent.Add(this);
 
-            context.ThemeProvider.ThemeChanged += OnThemeChanged;
+            themeProvider.ThemeChanged += OnThemeChanged;
 
             settingsButton = CreateButton("Settings", OnSettingsButtonClicked);
             openQuestionManagerButton = CreateButton("Question Manager", OnOpenQuestionManagerButtonClicked);
@@ -56,7 +57,7 @@ namespace Musicmania.Ui.Screens.MainMenu
         /// <inheritdoc />
         public void Dispose()
         {
-            context.ThemeProvider.ThemeChanged -= OnThemeChanged;
+            themeProvider.ThemeChanged -= OnThemeChanged;
 
             settingsButton.OnClick -= OnSettingsButtonClicked;
             openQuestionManagerButton.OnClick -= OnOpenQuestionManagerButtonClicked;
@@ -69,7 +70,7 @@ namespace Musicmania.Ui.Screens.MainMenu
             quitButton.Dispose();
         }
 
-        private UITheme Theme => context.ThemeProvider.CurrentTheme;
+        private UITheme Theme => themeProvider.CurrentTheme;
 
         private ButtonControl CreateButton(string text, EventHandler onClick)
         {

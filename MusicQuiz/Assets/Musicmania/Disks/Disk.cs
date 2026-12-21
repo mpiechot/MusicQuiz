@@ -51,10 +51,6 @@ namespace Musicmania.Disks
 
         protected ColorProfile ColorProfile => SerializeFieldNotAssignedException.ThrowIfNull(colorProfile);
 
-        private MusicmaniaContext? context;
-
-        protected MusicmaniaContext Context => NotInitializedException.ThrowIfNull(context);
-
         protected DiskState DiskState
         {
             get => diskState;
@@ -98,12 +94,11 @@ namespace Musicmania.Disks
 
         public event EventHandler? DiskClicked;
 
-        public void Initialize(string diskLabel, MusicmaniaContext contextToUse)
+        public void Initialize(string diskLabel)
         {
             SerializeFieldNotAssignedException.ThrowIfNull(colorProfile, nameof(colorProfile));
             SerializeFieldNotAssignedException.ThrowIfNull(diskButton, nameof(diskButton));
 
-            context = contextToUse;
             //BackgroundImage.material.color = colorProfile.unknownColor;
             DiskState = DiskState.Normal;
             Label.text = diskLabel;

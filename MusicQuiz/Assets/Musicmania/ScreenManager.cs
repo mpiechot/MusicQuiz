@@ -27,10 +27,10 @@ namespace Musicmania
         /// <summary>
         ///     Initializes a new instance of the ScreenManager class.
         /// </summary>
-        /// <param name="context">The MusicQuizContext instance.</param>
-        public ScreenManager(MusicmaniaContext context)
+        /// <param name="screenCreator">The factory for screen prefabs.</param>
+        public ScreenManager(ScreenCreator screenCreator)
         {
-            screenCreator = new ScreenCreator(context);
+            this.screenCreator = screenCreator;
         }
 
         /// <summary>

@@ -14,6 +14,13 @@ MusicQuiz is a Unity-based **quiz management** app built for party games and sma
 3. Play the sample scene and add your own categories or question files under `Assets/StreamingAssets`.
 See [AGENTS.md](AGENTS.md) for development rules and conventions.
 
+## Solutions
+
+- Open `MusicQuiz.Core.sln` for the existing Unity-independent quiz models and answer logic. Build it from the repository root with `dotnet build MusicQuiz.Core.sln`.
+- Open `MusicQuiz/` in Unity to generate the Unity solution. Enable **Local packages** under **Preferences → External Tools** to include the Core sources in the generated solution.
+
+Both solutions compile the same Core files from the local package at `Packages/com.musicmania.core`. The Unity scene's `AppInitializer` configures VContainer, and `ScreenCreator` injects the existing screen prefabs.
+
 ## Project Structure
 - `MusicQuiz/` – Unity project root
   - `Assets/`
@@ -30,8 +37,8 @@ See [AGENTS.md](AGENTS.md) for development rules and conventions.
 **Loading assets via the `ResourceManager`:**
 
 ```csharp
-var imageHandle = context.ResourceManager.GetResource<Sprite>(questionData.ImageResourceKey);
-var audioHandle = context.ResourceManager.GetResource<AudioClip>(questionData.AudioResourceKey);
+var imageHandle = resourceManager.GetResource<Sprite>(questionData.ImageResourceKey);
+var audioHandle = resourceManager.GetResource<AudioClip>(questionData.AudioResourceKey);
 
 var sprite = await imageHandle.LoadAsync(cancellationToken);
 var clip = await audioHandle.LoadAsync(cancellationToken);

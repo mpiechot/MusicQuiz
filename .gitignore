@@ -32,6 +32,10 @@ ExportedObj/
 *.csproj
 *.unityproj
 *.sln
+/MusicQuiz/*.slnx
+!/MusicQuiz.Core.sln
+!/src/Musicmania.Core/Musicmania.Core.csproj
+/src/Musicmania.Core/bin/
 *.suo
 *.tmp
 *.user

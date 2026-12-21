@@ -6,10 +6,13 @@ using Musicmania;
 using Musicmania.Data.Categories;
 using Musicmania.Exceptions;
 using Musicmania.Questions;
+using Musicmania.ResourceManagement;
 using Musicmania.Ui.Controls;
 using Musicmania.Ui.Presenter;
+using Musicmania.Ui.Theming;
 using UnityEngine;
 using UnityEngine.UIElements;
+using VContainer;
 
 namespace Musicmania.Ui.Screens
 {
@@ -21,6 +24,10 @@ namespace Musicmania.Ui.Screens
         [SerializeField]
         private UIDocument? document;
 
+        private ResourceManager? resourceManager;
+        private ScreenManager? screenManager;
+        private IThemeProvider? themeProvider;
+        private AudioPlayer? audioPlayer;
         private QuizScreenNavigationComposite? navigation;
         private QuestionListPresenter? questionListPresenter;
         private TextInputControl? answerInput;
@@ -36,14 +43,30 @@ namespace Musicmania.Ui.Screens
         private QuestionListPresenter QuestionListPresenter =>
             ShowNotCalledException.ThrowIfNull(questionListPresenter);
 
-        /// <inheritdoc />
-        public override void Initialize(MusicmaniaContext context)
+        [Inject]
+        private void Construct(
+            ResourceManager resourceManager,
+            ScreenManager screenManager,
+            IThemeProvider themeProvider,
+            AudioPlayer audioPlayer)
         {
-            base.Initialize(context);
+            this.resourceManager = resourceManager;
+            this.screenManager = screenManager;
+            this.themeProvider = themeProvider;
+            this.audioPlayer = audioPlayer;
+        }
 
+        /// <summary>
+        ///     Initializes the quiz screen after the prefab's UI document is active.
+        /// </summary>
+        internal void Initialize()
+        {
             var root = Document.rootVisualElement;
             var navigationRoot = root.Q("quizScreenNavigation") ?? root;
-            navigation = new QuizScreenNavigationComposite(context, navigationRoot);
+            navigation = new QuizScreenNavigationComposite(
+                NotInitializedException.ThrowIfNull(themeProvider),
+                NotInitializedException.ThrowIfNull(screenManager),
+                navigationRoot);
 
             var inputRoot = root.Q("answerInputRoot") ?? root;
             answerInput = new TextInputControl();
@@ -62,7 +85,13 @@ namespace Musicmania.Ui.Screens
             var listRoot = root.Q("questionList") ?? root;
 
             questionListPresenter?.Dispose();
-            questionListPresenter = new QuestionListPresenter(Context, listRoot, questions, selectedCategory.Name);
+            questionListPresenter = new QuestionListPresenter(
+                NotInitializedException.ThrowIfNull(themeProvider),
+                NotInitializedException.ThrowIfNull(resourceManager),
+                NotInitializedException.ThrowIfNull(audioPlayer),
+                listRoot,
+                questions,
+                selectedCategory.Name);
             questionListPresenter.QuestionClicked += OnQuestionClicked;
 
             AnswerInput.Text = string.Empty;

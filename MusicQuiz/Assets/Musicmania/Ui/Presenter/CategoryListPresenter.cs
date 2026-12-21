@@ -3,7 +3,9 @@
 using System;
 using System.Collections.Generic;
 using Musicmania.Data.Categories;
+using Musicmania.ResourceManagement;
 using Musicmania.Settings.Ui;
+using Musicmania.Ui.Theming;
 using UnityEngine.UIElements;
 
 namespace Musicmania.Ui.Presenter
@@ -13,31 +15,38 @@ namespace Musicmania.Ui.Presenter
     /// </summary>
     public sealed class CategoryListPresenter : VisualElement, IDisposable
     {
-        private readonly MusicmaniaContext context;
+        private readonly IThemeProvider themeProvider;
 
         private readonly List<CategoryPresenter> categoryPresenters = new();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="CategoryListPresenter"/> class.
         /// </summary>
-        /// <param name="contextToUse">The application context.</param>
+        /// <param name="themeProvider">The theme provider.</param>
+        /// <param name="resourceManager">The resource manager.</param>
+        /// <param name="screenManager">The application navigation service.</param>
         /// <param name="parent">The parent element to attach to.</param>
         /// <param name="categories">The categories to present.</param>
         /// <exception cref="ArgumentNullException">Thrown when any argument is null.</exception>
-        public CategoryListPresenter(MusicmaniaContext contextToUse, VisualElement parent, CategoriesCollectionData categories)
+        public CategoryListPresenter(
+            IThemeProvider themeProvider,
+            ResourceManager resourceManager,
+            ScreenManager screenManager,
+            VisualElement parent,
+            CategoriesCollectionData categories)
         {
-            context = contextToUse ?? throw new ArgumentNullException(nameof(contextToUse));
+            this.themeProvider = themeProvider ?? throw new ArgumentNullException(nameof(themeProvider));
             _ = parent ?? throw new ArgumentNullException(nameof(parent));
             _ = categories ?? throw new ArgumentNullException(nameof(categories));
 
             style.flexDirection = FlexDirection.Column;
             parent.Add(this);
 
-            context.ThemeProvider.ThemeChanged += OnThemeChanged;
+            themeProvider.ThemeChanged += OnThemeChanged;
 
             foreach (var category in categories.Categories)
             {
-                var presenter = new CategoryPresenter(category, Theme.ButtonStyle, context);
+                var presenter = new CategoryPresenter(category, Theme.ButtonStyle, resourceManager, screenManager);
                 Add(presenter);
                 categoryPresenters.Add(presenter);
             }
@@ -46,7 +55,7 @@ namespace Musicmania.Ui.Presenter
         /// <inheritdoc />
         public void Dispose()
         {
-            context.ThemeProvider.ThemeChanged -= OnThemeChanged;
+            themeProvider.ThemeChanged -= OnThemeChanged;
 
             foreach (var presenter in categoryPresenters)
             {
@@ -54,7 +63,7 @@ namespace Musicmania.Ui.Presenter
             }
         }
 
-        private UITheme Theme => context.ThemeProvider.CurrentTheme;
+        private UITheme Theme => themeProvider.CurrentTheme;
 
         private void OnThemeChanged(object? sender, UITheme e)
         {
