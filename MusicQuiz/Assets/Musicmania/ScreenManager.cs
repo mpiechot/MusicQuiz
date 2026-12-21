@@ -2,48 +2,50 @@
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using Musicmania.Data.Categories;
 using Musicmania.Questions;
 using Musicmania.Screens;
-using Musicmania.Sqlite;
 using Musicmania.Ui.Screens;
 using Musicmania.Ui.Screens.MainMenu;
 using UnityEngine;
 
 namespace Musicmania
 {
-    /// <summary>Coordinates category loading and the app's active screen.</summary>
+    /// <summary>
+    ///     Coordinates question pack navigation and displays the status of progress saves.
+    /// </summary>
     public sealed class ScreenManager : IDisposable
     {
         private readonly ScreenCreator screenCreator;
-        private readonly IQuizCatalog? catalog;
-        private readonly ProgressWriteQueue? saves;
-        private readonly IQuizProgressStore? progressStore;
-        private string? activePack;
+        private readonly IQuizCatalog catalog;
+        private readonly IQuizProgressStore progressStore;
+        private readonly string profileId;
+        private readonly ProgressWriteQueue saves;
         private readonly Dictionary<string, (int Version, QuizSession Session)> sessions = new(StringComparer.Ordinal);
-        private readonly System.Random random = new();
+        private readonly CancellationTokenSource lifetime = new();
+        private string? activePack;
         private CancellationTokenSource? loadingCategory;
         private MainScreen? menu;
         private QuizScreen? quiz;
         private ScreenBase? current;
-        private readonly CancellationTokenSource lifetime = new();
 
-        /// <summary>Initializes a new instance of the <see cref="ScreenManager"/> class.</summary>
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="ScreenManager"/> class.
+        /// </summary>
         /// <param name="screenCreator">The factory for the UI Toolkit screens.</param>
-        /// <param name="catalogs">The catalog supplied by the app configuration, if available.</param>
-        public ScreenManager(ScreenCreator screenCreator, IEnumerable<IQuizCatalog> catalogs)
+        /// <param name="catalog">The source of the pack summaries displayed in the menu.</param>
+        /// <param name="progressStore">The store for sessions and progress snapshots.</param>
+        /// <param name="profileId">The active profile used to load and save sessions.</param>
+        public ScreenManager(ScreenCreator screenCreator, IQuizCatalog catalog, IQuizProgressStore progressStore, string profileId)
         {
             this.screenCreator = screenCreator;
-            catalog = catalogs.LastOrDefault();
-            progressStore = catalog as IQuizProgressStore;
-            if (progressStore != null)
-            {
-                saves = new ProgressWriteQueue(progressStore, SqliteQuizStore.LocalProfile);
-            }
+            this.catalog = catalog;
+            this.progressStore = progressStore;
+            this.profileId = profileId;
+            saves = new ProgressWriteQueue(progressStore, profileId);
         }
 
         /// <summary>Shows the menu and loads category summaries.</summary>
@@ -55,12 +57,6 @@ namespace Musicmania
             menu = screen;
             menu.CategorySelected += OpenCategory;
             ChangeScreen(screen);
-            if (catalog == null)
-            {
-                screen.SetStatus("Kein Fragenkatalog konfiguriert.");
-                return;
-            }
-
             screen.SetStatus("Fragen-Pakete werden geladen …");
             try
             {
@@ -103,7 +99,7 @@ namespace Musicmania
 
         private async UniTask LoadCategoryAsync(CategoryData category)
         {
-            if (catalog == null || menu == null)
+            if (menu == null)
             {
                 return;
             }
@@ -122,9 +118,7 @@ namespace Musicmania
                 if (!sessions.TryGetValue(category.Id, out var saved) || saved.Version != category.Version)
                 {
                     mainScreen.SetStatus("Fragen werden geladen …");
-                    var session = progressStore == null
-                        ? new QuizSession(await catalog.LoadQuestionsAsync(category.Id, request.Token), random)
-                        : await progressStore.OpenAsync(SqliteQuizStore.LocalProfile, category.Id, request.Token);
+                    var session = await progressStore.OpenAsync(profileId, category.Id, request.Token);
                     request.Token.ThrowIfCancellationRequested();
                     if (session.Questions.Count == 0)
                     {
@@ -146,7 +140,7 @@ namespace Musicmania
                 }
 
                 activePack = category.Id;
-                quiz.Bind(category, saved.Session, saves != null);
+                quiz.Bind(category, saved.Session);
                 ChangeScreen(quiz);
                 mainScreen.SetStatus(string.Empty);
             }
@@ -170,13 +164,13 @@ namespace Musicmania
             }
         }
 
-        internal Task PendingProgress => saves?.FlushAsync() ?? Task.CompletedTask;
+        internal Task FlushPendingProgressAsync() => saves.FlushAsync();
 
         internal async UniTask FlushProgress()
         {
             try
             {
-                await PendingProgress;
+                await FlushPendingProgressAsync();
                 if (quiz != null)
                 {
                     quiz.SetSaveStatus(string.Empty, false);
@@ -193,13 +187,14 @@ namespace Musicmania
                 {
                     menu.SetStatus("Fortschritt konnte nicht gespeichert werden. Öffne das Quiz erneut, um es zu versuchen.");
                 }
+
                 Debug.LogWarning(exception.Message);
             }
         }
 
         private void QueueProgress(QuestionProgress progress)
         {
-            if (activePack != null && saves != null)
+            if (activePack != null)
             {
                 saves.Enqueue(activePack, progress);
                 quiz?.SetSaveStatus("Wird gespeichert …", false);
@@ -214,12 +209,13 @@ namespace Musicmania
         private async UniTask ResetProgressAsync()
         {
             var packId = activePack;
-            if (packId == null || progressStore == null)
+            if (packId == null)
             {
                 return;
             }
 
             var screen = quiz;
+            var token = lifetime.Token;
             if (screen != null)
             {
                 screen.SetResetPending(true);
@@ -227,10 +223,14 @@ namespace Musicmania
 
             try
             {
-                await PendingProgress;
-                await progressStore.ResetAsync(SqliteQuizStore.LocalProfile, packId, CancellationToken.None);
+                await FlushPendingProgressAsync();
+                await progressStore.ResetAsync(profileId, packId, token);
+                token.ThrowIfCancellationRequested();
                 sessions.Remove(packId);
                 ReturnToMenu();
+            }
+            catch (OperationCanceledException) when (token.IsCancellationRequested)
+            {
             }
             catch (Exception exception)
             {
@@ -262,14 +262,9 @@ namespace Musicmania
 
         private async UniTask RefreshMenuProgress(MainScreen screen, CancellationToken token)
         {
-            if (progressStore == null || catalog == null)
-            {
-                return;
-            }
-
             try
             {
-                await PendingProgress;
+                await FlushPendingProgressAsync();
                 var categories = await catalog.LoadCategoriesAsync(token);
                 if (!token.IsCancellationRequested && screen != null && current == screen && loadingCategory == null)
                 {

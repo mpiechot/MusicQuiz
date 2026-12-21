@@ -38,11 +38,15 @@ namespace Musicmania.Questions
             AskForExactName = askForExactName;
         }
 
-        /// <summary>Gets the catalog's durable question identifier.</summary>
+        /// <summary>
+        ///     Gets the catalog's durable question identifier.
+        /// </summary>
         [JsonProperty("id")]
         public string Id { get; private set; } = string.Empty;
 
-        /// <summary>Gets the compatible content revision.</summary>
+        /// <summary>
+        ///     Gets the compatible content revision.
+        /// </summary>
         [JsonProperty("revision")]
         public int Revision { get; private set; } = 1;
 
@@ -53,33 +57,31 @@ namespace Musicmania.Questions
         public string Solution { get; private set; } = string.Empty;
 
         /// <summary>
-        ///     Gets or sets the image resource key.
-        ///     This is used to load the resource via the Unity resource manager
+        ///     Gets the resource key for the image displayed after the question is solved.
         /// </summary>
         [JsonProperty("imageResourceKey")]
         public string ImageResourceKey { get; private set; } = string.Empty;
 
         /// <summary>
-        ///     Gets or sets a value indicating whether the user is asked for the exakt name or just the overall series name.
+        ///     Gets a value indicating whether the answer must name the exact title instead of its series.
         /// </summary>
         [JsonProperty("exact")]
         public bool AskForExactName { get; private set; }
 
         /// <summary>
-        ///     Gets or sets the audio resource key.
-        ///     This is used to load the resource via the Unity resource manager
+        ///     Gets the resource key for the question's audio clip.
         /// </summary>
         [JsonProperty("audioResourceKey")]
         public string AudioResourceKey { get; private set; } = string.Empty;
 
         /// <summary>
-        ///     Gets the list of available tipps for the question.
+        ///     Gets the hints in the order they may be revealed.
         /// </summary>
         [JsonProperty("tipps")]
         public List<string> Tipps { get; } = new();
 
         /// <summary>
-        ///     Gets or sets the difficulty level of the question.
+        ///     Gets the difficulty level used when assigning question positions.
         /// </summary>
         [JsonProperty("difficulty")]
         public QuestionDifficulty Difficulty { get; private set; }

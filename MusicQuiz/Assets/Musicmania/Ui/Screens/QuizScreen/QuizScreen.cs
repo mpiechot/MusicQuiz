@@ -34,7 +34,9 @@ namespace Musicmania.Ui.Screens
         private Button resetProgress = null!;
         private CancellationTokenSource? prefetch;
         private ResourceLease<AudioClip>? prefetched;
+        private string? prefetchedKey;
         private int audioRequest;
+        private bool resetConfirmationPending;
         private bool initialized;
 
         /// <summary>Raised when the player returns to the main menu.</summary>
@@ -81,7 +83,7 @@ namespace Musicmania.Ui.Screens
             initialized = true;
         }
 
-        internal void Bind(CategoryData category, QuizSession session, bool persistent)
+        internal void Bind(CategoryData category, QuizSession session)
         {
             ReleaseQuestions();
             selected = null;
@@ -92,8 +94,7 @@ namespace Musicmania.Ui.Screens
             questionList = new QuestionListPresenter(NotInitializedException.ThrowIfNull(theme), session.Questions);
             questionList.Selected += SelectQuestion;
             Root.Q("questionList").Add(questionList);
-            resetProgress.style.display = persistent ? DisplayStyle.Flex : DisplayStyle.None;
-            resetProgress.text = "Fortschritt zurücksetzen";
+            SetResetPending(false);
             SetSaveStatus(string.Empty, false);
             RefreshQuestion();
         }
@@ -106,6 +107,7 @@ namespace Musicmania.Ui.Screens
 
         internal void SetResetPending(bool value)
         {
+            resetConfirmationPending = false;
             Root.SetEnabled(!value);
             resetProgress.text = value ? "Wird zurückgesetzt …" : "Fortschritt zurücksetzen";
         }
@@ -169,14 +171,14 @@ namespace Musicmania.Ui.Screens
 
         private void ConfirmReset()
         {
-            var button = resetProgress;
-            if (button.text == "Zurücksetzen bestätigen")
+            if (resetConfirmationPending)
             {
                 ResetRequested?.Invoke();
             }
             else
             {
-                button.text = "Zurücksetzen bestätigen";
+                resetConfirmationPending = true;
+                resetProgress.text = "Zurücksetzen bestätigen";
             }
         }
 
@@ -186,6 +188,11 @@ namespace Musicmania.Ui.Screens
             var audio = NotInitializedException.ThrowIfNull(player);
             var status = Root.Q<Label>("playbackStatus");
             var key = question.Definition.AudioResourceKey;
+            if (key != prefetchedKey)
+            {
+                ReleasePrefetch();
+            }
+
             if (string.IsNullOrWhiteSpace(key))
             {
                 audio.Stop();
@@ -197,16 +204,22 @@ namespace Musicmania.Ui.Screens
             try
             {
                 var handle = NotInitializedException.ThrowIfNull(resources).GetResource<AudioClip>(key);
-                if (await audio.LoadAndPlayAsync(handle) && version == audioRequest)
+                var playing = await audio.LoadAndPlayAsync(handle);
+                if (version == audioRequest)
                 {
-                    status.text = string.Empty;
-                    PrefetchNext(question).Forget();
+                    ReleasePrefetch();
+                    if (playing)
+                    {
+                        status.text = string.Empty;
+                        PrefetchNext(question).Forget();
+                    }
                 }
             }
             catch (Exception exception)
             {
                 if (version == audioRequest)
                 {
+                    ReleasePrefetch();
                     audio.Stop();
                     status.text = "Der Clip konnte nicht geladen werden.";
                     Debug.LogWarning(exception.Message);
@@ -216,7 +229,6 @@ namespace Musicmania.Ui.Screens
 
         private async UniTask PrefetchNext(QuizQuestion current)
         {
-            ReleasePrefetch();
             var next = questionList?.FindNext(current);
             if (next == null)
             {
@@ -224,15 +236,14 @@ namespace Musicmania.Ui.Screens
             }
 
             var key = next.Definition.AudioResourceKey;
-            if (!(key.StartsWith("media://", StringComparison.Ordinal) ||
-                key.StartsWith("resources://", StringComparison.Ordinal) ||
-                key.StartsWith("addressables://Assets/Music/", StringComparison.Ordinal)))
+            if (!ResourceManager.CanPrefetchAudio(key))
             {
                 return;
             }
 
             using var request = new CancellationTokenSource();
             prefetch = request;
+            prefetchedKey = key;
             try
             {
                 var clip = await NotInitializedException.ThrowIfNull(resources).GetResource<AudioClip>(key).AcquireAsync(request.Token);
@@ -257,6 +268,10 @@ namespace Musicmania.Ui.Screens
                 if (prefetch == request)
                 {
                     prefetch = null;
+                    if (prefetched == null)
+                    {
+                        prefetchedKey = null;
+                    }
                 }
             }
         }
@@ -265,6 +280,7 @@ namespace Musicmania.Ui.Screens
         {
             var request = prefetch;
             prefetch = null;
+            prefetchedKey = null;
             request?.Cancel();
             prefetched?.Dispose();
             prefetched = null;

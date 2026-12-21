@@ -33,19 +33,25 @@ namespace Musicmania.Questions
             }
         }
 
-        /// <summary>Gets the stable display number in the current pack.</summary>
+        /// <summary>
+        ///     Gets the stable display number in the current pack.
+        /// </summary>
         public int Number { get; }
 
         /// <summary>Gets the question definition.</summary>
         public QuestionData Definition { get; }
 
-        /// <summary>Gets the latest submitted answer.</summary>
+        /// <summary>
+        ///     Gets the latest submitted answer.
+        /// </summary>
         public string Answer { get; private set; } = string.Empty;
 
         /// <summary>Gets the result of the latest attempt.</summary>
         public AnswerResult Result { get; private set; }
 
-        /// <summary>Gets whether the question has been answered correctly at least once.</summary>
+        /// <summary>
+        ///     Gets a value indicating whether the question has been answered correctly at least once.
+        /// </summary>
         public bool IsSolved { get; private set; }
 
         /// <summary>Gets a value indicating whether another hint can be revealed.</summary>
@@ -78,7 +84,10 @@ namespace Musicmania.Questions
                 : AnswerResult.Incorrect;
         }
 
-        /// <summary>Captures the current durable state without transient UI fields.</summary>
+        /// <summary>
+        ///     Captures the current state for persistence.
+        /// </summary>
+        /// <returns>The question progress to save for this profile and pack.</returns>
         public QuestionProgress CaptureProgress() =>
             new(Definition.Id, Number, Definition.Revision, Answer, Result, IsSolved, revealedHintCount);
 

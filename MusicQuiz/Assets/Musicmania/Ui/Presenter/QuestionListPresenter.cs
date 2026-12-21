@@ -11,7 +11,9 @@ using UnityEngine.UIElements;
 
 namespace Musicmania.Ui.Presenter
 {
-    /// <summary>Virtualizes the numbered question buttons.</summary>
+    /// <summary>
+    ///     Virtualizes the numbered question buttons.
+    /// </summary>
     internal sealed class QuestionListPresenter : VisualElement, IDisposable
     {
         private readonly IThemeProvider themeProvider;

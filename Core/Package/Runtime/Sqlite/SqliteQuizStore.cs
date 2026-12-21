@@ -7,24 +7,37 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using CsSqlite;
+using Musicmania.Data;
 using Musicmania.Data.Categories;
 using Musicmania.Questions;
 using Newtonsoft.Json;
 
 namespace Musicmania.Sqlite
 {
-    /// <summary>Stores an installed catalog and player progress in a local SQLite database.</summary>
-    public sealed partial class SqliteQuizStore : IQuizCatalog, IQuizProgressStore
+    /// <summary>
+    ///     Maps the installed catalog and saved progress to a local SQLite database.
+    /// </summary>
+    public sealed partial class SqliteQuizStore : IQuizCatalog, IQuizProgressStore, IQuizMediaCatalog
     {
-        public const string LocalProfile = "local";
         private const int SchemaVersion = 1;
         private readonly string path;
+        private readonly string localProfileId;
         private readonly SemaphoreSlim access = new(1, 1);
         private readonly Random random = new();
         private bool initialized;
 
-        public SqliteQuizStore(string path) => this.path = path;
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="SqliteQuizStore"/> class.
+        /// </summary>
+        /// <param name="path">The path to the SQLite database.</param>
+        /// <param name="localProfileId">The profile used for menu totals and legacy saves.</param>
+        public SqliteQuizStore(string path, string localProfileId = "local")
+        {
+            this.path = path;
+            this.localProfileId = localProfileId;
+        }
 
+        /// <inheritdoc />
         public Task<IReadOnlyList<CategoryData>> LoadCategoriesAsync(CancellationToken cancellationToken) =>
             Run<IReadOnlyList<CategoryData>>(db =>
             {
@@ -34,33 +47,33 @@ namespace Musicmania.Sqlite
                            COALESCE(SUM(q.solved),0)
                     FROM pack p LEFT JOIN member m ON m.pack_id=p.id
                     LEFT JOIN progress q ON q.pack_id=p.id AND q.question_id=m.question_id AND q.profile_id=?
-                    GROUP BY p.id ORDER BY p.name,p.id", LocalProfile);
+                    GROUP BY p.id ORDER BY p.name,p.id", localProfileId);
                 using var rows = cmd.ExecuteReader();
                 while (rows.Read())
                 {
-                    packs.Add(new CategoryData
-                    {
-                        Id = rows.GetString(0),
-                        Name = rows.GetString(1),
-                        ThumbnailResourceKey = rows.GetString(2),
-                        Version = rows.GetInt(3),
-                        QuestionCount = rows.GetInt(4),
-                        SolvedCount = rows.GetInt(5),
-                    });
+                    packs.Add(new CategoryData(
+                        id: rows.GetString(0),
+                        name: rows.GetString(1),
+                        thumbnailResourceKey: rows.GetString(2),
+                        version: rows.GetInt(3),
+                        questionCount: rows.GetInt(4),
+                        solvedCount: rows.GetInt(5)));
                 }
 
                 return packs;
             }, cancellationToken);
 
+        /// <inheritdoc />
         public Task<IReadOnlyList<QuestionData>> LoadQuestionsAsync(string categoryId, CancellationToken cancellationToken) =>
             Run<IReadOnlyList<QuestionData>>(db => ReadQuestions(db, categoryId), cancellationToken);
 
-        public Task<QuizSession> OpenAsync(string profileId, string packId, CancellationToken token) =>
+        /// <inheritdoc />
+        public Task<QuizSession> OpenAsync(string profileId, string packId, CancellationToken cancellationToken) =>
             Run(db => Transaction(db, () =>
             {
                 RequireId(profileId);
                 RequireId(packId);
-                var version = Scalar(db, "SELECT version FROM pack WHERE id=?", packId);
+                var version = ReadPackVersion(db, packId);
                 if (version == 0)
                 {
                     throw new InvalidOperationException("The selected question pack is not installed.");
@@ -92,10 +105,11 @@ namespace Musicmania.Sqlite
                     }
                 }
 
-                token.ThrowIfCancellationRequested();
+                cancellationToken.ThrowIfCancellationRequested();
                 return session;
-            }), token);
+            }), cancellationToken);
 
+        /// <inheritdoc />
         public Task SaveAsync(string profileId, string packId, QuestionProgress progress) =>
             Run(db => Transaction(db, () =>
             {
@@ -112,16 +126,28 @@ namespace Musicmania.Sqlite
                     DateTimeOffset.UtcNow.ToString("O"), profileId, packId);
             }), CancellationToken.None);
 
-        public Task ResetAsync(string profileId, string packId, CancellationToken token) =>
-            Run(db => Execute(db, "DELETE FROM pack_progress WHERE profile_id=? AND pack_id=?", profileId, packId), token);
+        /// <inheritdoc />
+        public Task ResetAsync(string profileId, string packId, CancellationToken cancellationToken) =>
+            Run(db => Execute(db, "DELETE FROM pack_progress WHERE profile_id=? AND pack_id=?", profileId, packId), cancellationToken);
 
-        /// <summary>Installs a pack and its explicit membership in one transaction.</summary>
+        /// <summary>
+        ///     Installs a pack and its explicit membership in one transaction.
+        /// </summary>
+        /// <param name="pack">The question pack and its definitions.</param>
+        /// <param name="token">The token that cancels the installation before commit.</param>
+        /// <returns>A task that completes after the pack is installed.</returns>
         public Task InstallAsync(QuestionPack pack, CancellationToken token = default)
         {
             ValidatePack(pack);
             return Run(db => Transaction(db, () => Install(db, pack, token)), token);
         }
 
+        /// <summary>
+        ///     Reads the installed pack and its question definitions for export or editing.
+        /// </summary>
+        /// <param name="packId">The stable identifier of the installed pack.</param>
+        /// <param name="token">The token that cancels the read.</param>
+        /// <returns>The installed pack and its question definitions.</returns>
         public Task<QuestionPack> ReadPackAsync(string packId, CancellationToken token) =>
             Run(db =>
             {
@@ -146,7 +172,7 @@ namespace Musicmania.Sqlite
 
         private static int Install(SqliteConnection db, QuestionPack pack, CancellationToken token, bool portable = false)
         {
-            var installed = Scalar(db, "SELECT version FROM pack WHERE id=?", pack.Id);
+            var installed = ReadPackVersion(db, pack.Id);
             if (installed > pack.Version)
             {
                 throw new InvalidOperationException("A newer version of this question pack is already installed.");
@@ -194,9 +220,12 @@ namespace Musicmania.Sqlite
                 Execute(db, @"INSERT INTO question(id,revision,solution,exact,difficulty,hints,audio,image)
                     VALUES(?,?,?,?,?,?,COALESCE(?,''),COALESCE(?,'')) ON CONFLICT(id) DO UPDATE SET revision=excluded.revision,
                     solution=excluded.solution,exact=excluded.exact,difficulty=excluded.difficulty,
-                    hints=excluded.hints,audio=excluded.audio,image=excluded.image WHERE excluded.revision>question.revision",
+                    hints=excluded.hints,
+                    audio=CASE WHEN ?=1 AND excluded.audio='' THEN question.audio ELSE excluded.audio END,
+                    image=CASE WHEN ?=1 AND excluded.image='' THEN question.image ELSE excluded.image END
+                    WHERE excluded.revision>question.revision",
                     question.Id, question.Revision, question.Solution, question.AskForExactName ? 1 : 0,
-                    (int)question.Difficulty, hints, question.AudioResourceKey, question.ImageResourceKey);
+                    (int)question.Difficulty, hints, question.AudioResourceKey, question.ImageResourceKey, portable ? 1 : 0, portable ? 1 : 0);
                 if (portable && revision == question.Revision)
                 {
                     Execute(db, @"UPDATE question SET audio=CASE WHEN audio='' THEN COALESCE(?,'') ELSE audio END,
@@ -294,7 +323,7 @@ namespace Musicmania.Sqlite
             }
         }
 
-        private static T Transaction<T>(SqliteConnection db, Func<T> operation)
+        private static T Transaction<T>(SqliteConnection db, Func<T> operation, Action? compensate = null)
         {
             db.ExecuteNonQuery("BEGIN IMMEDIATE");
             try
@@ -305,7 +334,15 @@ namespace Musicmania.Sqlite
             }
             catch
             {
-                db.ExecuteNonQuery("ROLLBACK");
+                try
+                {
+                    compensate?.Invoke();
+                }
+                finally
+                {
+                    db.ExecuteNonQuery("ROLLBACK");
+                }
+
                 throw;
             }
         }

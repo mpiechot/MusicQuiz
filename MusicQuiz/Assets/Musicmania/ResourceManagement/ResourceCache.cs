@@ -2,7 +2,7 @@
 
 using System;
 using System.Collections.Generic;
-using Musicmania.Sqlite;
+using Musicmania.Data;
 
 namespace Musicmania.ResourceManagement
 {
@@ -13,9 +13,9 @@ namespace Musicmania.ResourceManagement
         private readonly ResourceHandleFactory factory;
         private bool disposed;
 
-        public ResourceCache(SqliteQuizStore? store)
+        public ResourceCache(IQuizMediaCatalog? mediaCatalog)
         {
-            factory = new ResourceHandleFactory(store);
+            factory = new ResourceHandleFactory(mediaCatalog);
         }
 
         public ResourceHandle<T> GetResourceHandle<T>(string prefix, string path)

@@ -3,7 +3,7 @@
 using System;
 using System.Collections.Generic;
 using Musicmania.ResourceManagement.Providers;
-using Musicmania.Sqlite;
+using Musicmania.Data;
 
 namespace Musicmania.ResourceManagement
 {
@@ -12,7 +12,7 @@ namespace Musicmania.ResourceManagement
     {
         private readonly Dictionary<string, Func<IResourceProvider>> providers;
 
-        public ResourceHandleFactory(SqliteQuizStore? store)
+        public ResourceHandleFactory(IQuizMediaCatalog? mediaCatalog)
         {
             providers = new Dictionary<string, Func<IResourceProvider>>(StringComparer.Ordinal)
             {
@@ -21,12 +21,12 @@ namespace Musicmania.ResourceManagement
                 [JsonResourceProvider.Prefix] = () => new JsonResourceProvider(),
             };
 
-            if (store != null)
+            if (mediaCatalog != null)
             {
-                var local = new LocalMediaProvider(store);
-                providers["media"] = () => local;
-                var web = new WebResourceProvider(store);
-                providers["web"] = () => web;
+                var local = new LocalMediaProvider(mediaCatalog);
+                providers[LocalMediaProvider.Prefix] = () => local;
+                var web = new WebResourceProvider(mediaCatalog);
+                providers[WebResourceProvider.Prefix] = () => web;
             }
         }
 
@@ -39,6 +39,5 @@ namespace Musicmania.ResourceManagement
 
             return factory();
         }
-
     }
 }

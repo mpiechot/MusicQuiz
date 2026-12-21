@@ -8,23 +8,28 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
-using Musicmania.Sqlite;
+using Musicmania.Data;
 using UnityEngine;
 using UnityEngine.Networking;
 using Object = UnityEngine.Object;
 
 namespace Musicmania.ResourceManagement.Providers
 {
-    /// <summary>Resolves explicitly authorized web clips with a bounded, regenerable file cache.</summary>
+    /// <summary>
+    ///     Resolves explicitly authorized web clips with a bounded, regenerable file cache.
+    /// </summary>
     internal sealed class WebResourceProvider : IResourceProvider
     {
         private const int MaxClipBytes = 8 * 1024 * 1024;
         private const long CacheBudgetBytes = 64 * 1024 * 1024;
-        private readonly SqliteQuizStore store;
+        private readonly IQuizMediaCatalog mediaCatalog;
         private readonly SemaphoreSlim cacheWrites = new(1, 1);
 
-        public WebResourceProvider(SqliteQuizStore store) => this.store = store;
+        public WebResourceProvider(IQuizMediaCatalog mediaCatalog) => this.mediaCatalog = mediaCatalog;
 
+        public static string Prefix => "web";
+
+        /// <inheritdoc />
         public async UniTask<T> LoadAsync<T>(string key, CancellationToken token) where T : Object
         {
             if (typeof(T) != typeof(AudioClip))
@@ -32,7 +37,7 @@ namespace Musicmania.ResourceManagement.Providers
                 throw new NotSupportedException("Web clips require an AudioClip request.");
             }
 
-            var source = await store.ResolveWebClipAsync(key, token)
+            var source = await mediaCatalog.ResolveWebClipAsync(key, token)
                 ?? throw new FileNotFoundException("No authorized web clip is registered for this reference.");
             var folder = Path.Combine(Application.temporaryCachePath, "Musicmania", "Cache");
             var cachePath = Path.Combine(folder, CacheName(key, source.Version));
@@ -81,6 +86,7 @@ namespace Musicmania.ResourceManagement.Providers
             return (T)(Object)DownloadHandlerAudioClip.GetContent(request);
         }
 
+        /// <inheritdoc />
         public void Unload(Object? asset)
         {
             if (asset != null)
@@ -89,6 +95,7 @@ namespace Musicmania.ResourceManagement.Providers
             }
         }
 
+        /// <inheritdoc />
         public void Save() => throw new NotSupportedException();
 
         private static UnityWebRequest CreateRequest(string uri)

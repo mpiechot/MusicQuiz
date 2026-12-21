@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
@@ -15,9 +16,14 @@ using UnityEngine.Networking;
 
 namespace Musicmania
 {
-    /// <summary>Loads the bundled pack and exposes the local SQLite catalog.</summary>
-    internal sealed class InstalledQuizCatalog : IQuizCatalog, IQuizProgressStore
+    /// <summary>
+    ///     Installs the bundled questions before serving the first catalog read.
+    /// </summary>
+    internal sealed class InstalledQuizCatalog : IQuizCatalog
     {
+        private const string BundledPackId = "games";
+        private const string BundledVersionFile = "Games.pack.version.txt";
+        private const string BundledPackFile = "Games.pack.json";
         private readonly SqliteQuizStore database;
         private readonly string streamingRoot;
         private readonly string persistentRoot;
@@ -32,14 +38,26 @@ namespace Musicmania
             this.legacyDirectory = legacyDirectory;
         }
 
+        /// <inheritdoc />
         public async Task<IReadOnlyList<CategoryData>> LoadCategoriesAsync(CancellationToken cancellationToken)
         {
             if (!started)
             {
-                if (!await database.IsBuiltInInstalledAsync(cancellationToken))
+                var versionFile = await ReadBundledFileAsync(BundledVersionFile, cancellationToken);
+                if (!int.TryParse(versionFile.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out var version) || version < 1)
                 {
-                    var json = await ReadSeedAsync(cancellationToken);
+                    throw new InvalidDataException("The bundled pack version is invalid.");
+                }
+
+                if (!await database.IsBuiltInCurrentAsync(BundledPackId, version, cancellationToken))
+                {
+                    var json = await ReadBundledFileAsync(BundledPackFile, cancellationToken);
                     var pack = QuizJson.Deserialize<QuestionPack>(json);
+                    if (pack.Id != BundledPackId || pack.Version != version)
+                    {
+                        throw new InvalidDataException("The bundled pack does not match its version file.");
+                    }
+
                     var unmatched = await database.ImportBuiltInAsync(pack, legacyDirectory,
                         Path.Combine(persistentRoot, "LegacyBackup", "saves"), cancellationToken);
                     if (unmatched > 0)
@@ -54,21 +72,12 @@ namespace Musicmania
             return await database.LoadCategoriesAsync(cancellationToken);
         }
 
+        /// <inheritdoc />
         public Task<IReadOnlyList<QuestionData>> LoadQuestionsAsync(string categoryId, CancellationToken cancellationToken) =>
             database.LoadQuestionsAsync(categoryId, cancellationToken);
 
-        public Task<QuizSession> OpenAsync(string profileId, string packId, CancellationToken token) =>
-            database.OpenAsync(profileId, packId, token);
-
-        public Task SaveAsync(string profileId, string packId, QuestionProgress progress) =>
-            database.SaveAsync(profileId, packId, progress);
-
-        public Task ResetAsync(string profileId, string packId, CancellationToken token) =>
-            database.ResetAsync(profileId, packId, token);
-
-        private async Task<string> ReadSeedAsync(CancellationToken token)
+        private async Task<string> ReadBundledFileAsync(string fileName, CancellationToken token)
         {
-            const string fileName = "Games.pack.json";
             if (!streamingRoot.Contains("://", StringComparison.Ordinal))
             {
                 return await File.ReadAllTextAsync(Path.Combine(streamingRoot, fileName), token);

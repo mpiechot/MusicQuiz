@@ -6,28 +6,49 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using CsSqlite;
 using Musicmania.Questions;
 using Newtonsoft.Json;
 
 namespace Musicmania.Sqlite
 {
+    /// <summary>
+    ///     Loads the built-in catalog and migrates legacy progress.
+    /// </summary>
     public sealed partial class SqliteQuizStore
     {
         private const string BuiltInImport = "legacy-games-v1";
 
-        public Task<bool> IsBuiltInInstalledAsync(CancellationToken token) =>
-            Run(db => Scalar(db, "SELECT COUNT(*) FROM import_history WHERE id=?", BuiltInImport) != 0, token);
+        /// <summary>
+        ///     Checks whether the shipped version of the pack is installed and legacy migration is complete.
+        /// </summary>
+        /// <param name="packId">The stable identifier of the bundled pack.</param>
+        /// <param name="version">The version shipped with the application.</param>
+        /// <param name="token">The token that cancels the lookup.</param>
+        /// <returns>Whether the catalog can use the installed pack without reading the full bundle.</returns>
+        public Task<bool> IsBuiltInCurrentAsync(string packId, int version, CancellationToken token) =>
+            Run(db => ReadPackVersion(db, packId) >= version && HasMigratedLegacyProgress(db), token);
 
-        /// <summary>Installs the bundled pack and tries to migrate uniquely matched legacy states once.</summary>
+        /// <summary>
+        ///     Installs a newer bundled pack and migrates uniquely matched legacy scores once.
+        /// </summary>
+        /// <param name="pack">The bundled pack and its questions.</param>
+        /// <param name="legacyDirectory">The directory containing the old JSON saves.</param>
+        /// <param name="backupDirectory">The directory where original saves are copied before migration.</param>
+        /// <param name="token">The token that cancels the installation before commit.</param>
         /// <returns>The number of legacy question files that could not be matched or parsed.</returns>
         public Task<int> ImportBuiltInAsync(QuestionPack pack, string legacyDirectory, string backupDirectory, CancellationToken token)
         {
             ValidatePack(pack);
             return Run(db =>
             {
-                if (Scalar(db, "SELECT COUNT(*) FROM import_history WHERE id=?", BuiltInImport) != 0)
+                if (HasMigratedLegacyProgress(db))
                 {
-                    return 0;
+                    return Transaction(db, () =>
+                    {
+                        InstallBuiltInIfNewer(db, pack, token);
+                        return 0;
+                    });
                 }
 
                 var states = new List<QuestionProgress>();
@@ -99,28 +120,24 @@ namespace Musicmania.Sqlite
 
                 return Transaction(db, () =>
                 {
-                    if (Scalar(db, "SELECT COUNT(*) FROM import_history WHERE id=?", BuiltInImport) != 0)
+                    var installedVersion = InstallBuiltInIfNewer(db, pack, token);
+                    if (HasMigratedLegacyProgress(db))
                     {
                         return 0;
                     }
 
-                    if (Scalar(db, "SELECT version FROM pack WHERE id=?", pack.Id) == 0)
-                    {
-                        Install(db, pack, token);
-                    }
-
                     if (states.Count > 0 && Scalar(db, "SELECT COUNT(*) FROM pack_progress WHERE profile_id=? AND pack_id=?",
-                        LocalProfile, pack.Id) == 0)
+                        localProfileId, pack.Id) == 0)
                     {
                         var now = DateTimeOffset.UtcNow.ToString("O");
                         Execute(db, @"INSERT INTO pack_progress(profile_id,pack_id,pack_version,created_at,changed_at)
-                            VALUES(?,?,?,?,?)", LocalProfile, pack.Id,
+                            VALUES(?,?,?,?,?)", localProfileId, pack.Id,
                             Scalar(db, "SELECT version FROM pack WHERE id=?", pack.Id), now, now);
                         foreach (var item in states)
                         {
                             if (Scalar(db, "SELECT COUNT(*) FROM member WHERE pack_id=? AND question_id=?", pack.Id, item.QuestionId) != 0)
                             {
-                                InsertProgress(db, LocalProfile, pack.Id, item);
+                                InsertProgress(db, localProfileId, pack.Id, item);
                             }
                         }
                     }
@@ -130,6 +147,24 @@ namespace Musicmania.Sqlite
                     return skipped;
                 });
             }, token);
+        }
+
+        private static int ReadPackVersion(SqliteConnection db, string packId) =>
+            Scalar(db, "SELECT version FROM pack WHERE id=?", packId);
+
+        private static bool HasMigratedLegacyProgress(SqliteConnection db) =>
+            Scalar(db, "SELECT COUNT(*) FROM import_history WHERE id=?", BuiltInImport) != 0;
+
+        private static int InstallBuiltInIfNewer(SqliteConnection db, QuestionPack pack, CancellationToken token)
+        {
+            var installedVersion = ReadPackVersion(db, pack.Id);
+            if (installedVersion < pack.Version)
+            {
+                Install(db, pack, token);
+                return pack.Version;
+            }
+
+            return installedVersion;
         }
 
         private static string LegacyName(string name)

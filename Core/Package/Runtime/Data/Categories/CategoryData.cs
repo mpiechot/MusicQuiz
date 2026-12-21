@@ -3,30 +3,58 @@
 namespace Musicmania.Data.Categories
 {
     /// <summary>
-    /// Represents a category of music with a name and a thumbnail resource.
+    ///     Describes an installed question pack for the catalog menu.
+    ///     The catalog supplies the metadata and the current profile's progress counts.
     /// </summary>
-    public class CategoryData
+    public sealed class CategoryData
     {
         /// <summary>
-        ///     Gets or sets the stable identifier supplied by the catalog.
+        ///     Initializes a new instance of the <see cref="CategoryData"/> class.
         /// </summary>
-        public string Id { get; set; } = string.Empty;
-
-        public int Version { get; set; } = 1;
-
-        public int QuestionCount { get; set; }
-
-        public int SolvedCount { get; set; }
+        /// <param name="id">The stable identifier of the pack.</param>
+        /// <param name="name">The name shown in the menu.</param>
+        /// <param name="thumbnailResourceKey">The cover resource key, or an empty string when no cover is set.</param>
+        /// <param name="version">The installed version of the pack.</param>
+        /// <param name="questionCount">The number of questions currently in the pack.</param>
+        /// <param name="solvedCount">The number of those questions the current profile has solved.</param>
+        public CategoryData(string id, string name, string thumbnailResourceKey, int version, int questionCount, int solvedCount)
+        {
+            Id = id;
+            Name = name;
+            ThumbnailResourceKey = thumbnailResourceKey;
+            Version = version;
+            QuestionCount = questionCount;
+            SolvedCount = solvedCount;
+        }
 
         /// <summary>
-        ///     Gets or sets the name of the category.
+        ///     Gets the stable identifier used to open the pack and look up its progress.
         /// </summary>
-        public string Name { get; set; } = string.Empty;
+        public string Id { get; }
 
         /// <summary>
-        ///    Gets or sets the thumbnail resource key of the category.
-        ///    This is used to load the resource via the Unity resource manager
+        ///     Gets the pack name shown in the menu.
         /// </summary>
-        public string ThumbnailResourceKey { get; set; } = string.Empty;
+        public string Name { get; }
+
+        /// <summary>
+        ///     Gets the cover resource key, or an empty string when the menu should use its fallback.
+        /// </summary>
+        public string ThumbnailResourceKey { get; }
+
+        /// <summary>
+        ///     Gets the installed pack version used to detect changes to the pack.
+        /// </summary>
+        public int Version { get; }
+
+        /// <summary>
+        ///     Gets the number of questions that currently belong to the pack.
+        /// </summary>
+        public int QuestionCount { get; }
+
+        /// <summary>
+        ///     Gets the number of current pack questions solved by the active profile.
+        /// </summary>
+        public int SolvedCount { get; }
     }
 }

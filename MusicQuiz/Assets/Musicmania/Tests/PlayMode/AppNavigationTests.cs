@@ -3,14 +3,14 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
-using Musicmania.Data.Categories;
 using Musicmania.Questions;
 using Musicmania.ResourceManagement;
-using Musicmania.Settings;
+using Musicmania.Sqlite;
 using Musicmania.Ui.Screens;
 using Musicmania.Ui.Screens.MainMenu;
 using NUnit.Framework;
@@ -40,26 +40,30 @@ namespace Musicmania.Tests
         [UnityTest]
         public IEnumerator AppLoadInstallsTheBundledGamesPack()
         {
-            var root = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "musicmania-unity-" + Guid.NewGuid().ToString("N"));
+            var root = Path.Combine(Path.GetTempPath(), "musicmania-unity-" + Guid.NewGuid().ToString("N"));
             storageRoot = root;
-            var db = new Musicmania.Sqlite.SqliteQuizStore(System.IO.Path.Combine(root, "musicmania.db"));
-            var catalog = new InstalledQuizCatalog(db, Application.streamingAssetsPath, root, System.IO.Path.Combine(root, "saves"));
-            using (LifetimeScope.Enqueue(builder => builder.RegisterInstance<IQuizCatalog>(catalog)))
+            var db = new SqliteQuizStore(Path.Combine(root, "musicmania.db"));
+            var catalog = new InstalledQuizCatalog(db, Application.streamingAssetsPath, root, Path.Combine(root, "saves"));
+            using (LifetimeScope.Enqueue(builder =>
+            {
+                builder.RegisterInstance(db);
+                builder.RegisterInstance<IQuizCatalog>(catalog);
+            }))
             {
                 yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Additive);
             }
 
             yield return WaitFor(() => FindButton<MainScreen>("Games · 0/47") != null);
-            Assert.That(Object.FindFirstObjectByType<AudioPlayer>().GetComponent<AudioSource>().clip, Is.Null);
+            Assert.That(Object.FindAnyObjectByType<AudioPlayer>().GetComponent<AudioSource>().clip, Is.Null);
         }
 
         [UnityTest]
         public IEnumerator AppLoadRestoresSavedAnswerAndHintAfterSceneRestart()
         {
-            var root = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "musicmania-unity-" + Guid.NewGuid().ToString("N"));
+            var root = Path.Combine(Path.GetTempPath(), "musicmania-unity-" + Guid.NewGuid().ToString("N"));
             storageRoot = root;
-            var path = System.IO.Path.Combine(root, "musicmania.db");
-            var db = new Musicmania.Sqlite.SqliteQuizStore(path);
+            var path = Path.Combine(root, "musicmania.db");
+            var db = new SqliteQuizStore(path);
             var question = new QuestionData("Song One", string.Empty, QuestionDifficulty.Easy, true, "one");
             question.Tipps.Add("A saved hint");
             var install = db.InstallAsync(new QuestionPack
@@ -69,7 +73,7 @@ namespace Musicmania.Tests
                 Questions = new[] { question },
             });
             yield return install.AsUniTask().ToCoroutine();
-            using (LifetimeScope.Enqueue(builder => builder.RegisterInstance<IQuizCatalog>(db)))
+            using (UseTestPack(db))
             {
                 yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Additive);
             }
@@ -88,7 +92,7 @@ namespace Musicmania.Tests
 
             yield return SceneManager.UnloadSceneAsync("CategorieScene");
             yield return SceneManager.UnloadSceneAsync("AppLoad");
-            using (LifetimeScope.Enqueue(builder => builder.RegisterInstance<IQuizCatalog>(new Musicmania.Sqlite.SqliteQuizStore(path))))
+            using (UseTestPack(new SqliteQuizStore(path)))
             {
                 yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Additive);
             }
@@ -108,27 +112,39 @@ namespace Musicmania.Tests
         {
             yield return RegisterTestClips();
 
-            var catalog = new TestCatalog();
-            using (LifetimeScope.Enqueue(builder => builder.RegisterInstance<IQuizCatalog>(catalog)))
+            var root = Path.Combine(Path.GetTempPath(), "musicmania-unity-" + Guid.NewGuid().ToString("N"));
+            storageRoot = root;
+            var db = new SqliteQuizStore(Path.Combine(root, "musicmania.db"));
+            var first = new QuestionData("Song One", $"addressables://{FirstKey}", QuestionDifficulty.Easy, true, "one");
+            var second = new QuestionData("Song Two", $"addressables://{SecondKey}", QuestionDifficulty.Medium, true, "two");
+            second.Tipps.Add("Second hint");
+            yield return db.InstallAsync(new QuestionPack
+            {
+                Id = "games",
+                Name = "Games",
+                Questions = new[] { first, second },
+            }).AsUniTask().ToCoroutine();
+            using (UseTestPack(db))
             {
                 yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Additive);
             }
 
-            yield return WaitFor(() => FindButton<MainScreen>("Games") != null);
+            yield return WaitFor(() => FindButton<MainScreen>("Games · 0/2") != null);
             var menu = FindRoot<MainScreen>()!;
             Assert.That(menu.Q<Image>(className: "category-image").sprite, Is.Not.Null);
 
-            Click(FindButton<MainScreen>("Games")!);
+            Click(FindButton<MainScreen>("Games · 0/2")!);
             yield return WaitFor(() => FindButton<QuizScreen>("Frage 1") != null);
             var quiz = FindRoot<QuizScreen>()!;
             Assert.That(menu.style.display.value, Is.EqualTo(DisplayStyle.None));
-            var source = Object.FindFirstObjectByType<AudioPlayer>().GetComponent<AudioSource>();
+            var source = Object.FindAnyObjectByType<AudioPlayer>().GetComponent<AudioSource>();
+            var testClips = clips!;
 
             Click(FindButton<QuizScreen>("Frage 1")!);
-            yield return WaitFor(() => source.clip == clips.First);
+            yield return WaitFor(() => source.clip == testClips.First);
             Click(FindButton<QuizScreen>("Frage 2")!);
-            yield return WaitFor(() => source.clip == clips.Second);
-            Assert.That(clips.Released, Does.Contain(FirstKey));
+            yield return WaitFor(() => source.clip == testClips.Second);
+            Assert.That(testClips.Released, Does.Contain(FirstKey));
 
             quiz.Q<TextField>("answer").value = "Song Two";
             Click(quiz.Q<Button>("submit"));
@@ -139,15 +155,15 @@ namespace Musicmania.Tests
             Click(quiz.Q<Button>("exit"));
             Assert.That(menu.style.display.value, Is.EqualTo(DisplayStyle.Flex));
             Assert.That(source.clip, Is.Null);
-            Assert.That(clips.Released, Does.Contain(SecondKey));
+            Assert.That(testClips.Released, Does.Contain(SecondKey));
 
-            Click(FindButton<MainScreen>("Games")!);
+            yield return WaitFor(() => FindButton<MainScreen>("Games · 1/2") != null);
+            Click(FindButton<MainScreen>("Games · 1/2")!);
             yield return WaitFor(() => FindButton<QuizScreen>("Frage 2") != null);
             Click(FindButton<QuizScreen>("Frage 2")!);
-            yield return WaitFor(() => source.clip == clips.Second);
+            yield return WaitFor(() => source.clip == testClips.Second);
 
             Assert.That(quiz.Q<Label>("answerResult").text, Is.EqualTo("Richtig"));
-            Assert.That(catalog.QuestionLoads, Is.EqualTo(1));
         }
 
         [UnityTest]
@@ -161,11 +177,11 @@ namespace Musicmania.Tests
 
             return UniTask.ToCoroutine(async () =>
             {
-                var files = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "musicmania-unity-" + Guid.NewGuid().ToString("N"));
+                var files = Path.Combine(Path.GetTempPath(), "musicmania-unity-" + Guid.NewGuid().ToString("N"));
                 storageRoot = files;
-                System.IO.Directory.CreateDirectory(files);
-                var source = System.IO.Path.Combine(files, "tone.wav");
-                var db = new Musicmania.Sqlite.SqliteQuizStore(System.IO.Path.Combine(files, "musicmania.db"));
+                Directory.CreateDirectory(files);
+                var source = Path.Combine(files, "tone.wav");
+                var db = new SqliteQuizStore(Path.Combine(files, "musicmania.db"));
                 await Task.Run(() =>
                 {
                     var configuration = new System.Diagnostics.ProcessStartInfo(executable!)
@@ -185,37 +201,29 @@ namespace Musicmania.Tests
 
                 var key = await db.ImportClipAsync(source, TimeSpan.FromSeconds(.25), TimeSpan.FromSeconds(.5),
                     executable!, string.Empty, string.Empty, false, CancellationToken.None);
-                System.IO.File.Delete(source);
+                File.Delete(source);
 
-                var settings = ScriptableObject.CreateInstance<ResourceSettings>();
+                using var manager = new ResourceManager(db);
+                var handle = manager.GetResource<AudioClip>(key);
+                var elapsed = System.Diagnostics.Stopwatch.StartNew();
+                using var first = await handle.AcquireAsync(CancellationToken.None);
+                TestContext.Out.WriteLine($"First local clip acquire: {elapsed.Elapsed.TotalMilliseconds:F1} ms.");
+                using var second = await handle.AcquireAsync(CancellationToken.None);
+                Assert.That(first.Asset.length, Is.InRange(.4f, .65f));
+                Assert.That(second.Asset, Is.SameAs(first.Asset));
+                first.Dispose();
+                var player = new GameObject("Local clip smoke test", typeof(AudioSource));
                 try
                 {
-                    using var manager = new ResourceManager(settings, db);
-                    var handle = manager.GetResource<AudioClip>(key);
-                    var elapsed = System.Diagnostics.Stopwatch.StartNew();
-                    using var first = await handle.AcquireAsync(CancellationToken.None);
-                    TestContext.Out.WriteLine($"First local clip acquire: {elapsed.Elapsed.TotalMilliseconds:F1} ms.");
-                    using var second = await handle.AcquireAsync(CancellationToken.None);
-                    Assert.That(first.Asset.length, Is.InRange(.4f, .65f));
-                    Assert.That(second.Asset, Is.SameAs(first.Asset));
-                    first.Dispose();
-                    var player = new GameObject("Local clip smoke test", typeof(AudioSource));
-                    try
-                    {
-                        var audio = player.GetComponent<AudioSource>();
-                        audio.clip = second.Asset;
-                        audio.Play();
-                        Assert.That(audio.isPlaying, Is.True);
-                        audio.Stop();
-                    }
-                    finally
-                    {
-                        Object.Destroy(player);
-                    }
+                    var audio = player.GetComponent<AudioSource>();
+                    audio.clip = second.Asset;
+                    audio.Play();
+                    Assert.That(audio.isPlaying, Is.True);
+                    audio.Stop();
                 }
                 finally
                 {
-                    Object.Destroy(settings);
+                    Object.Destroy(player);
                 }
             });
         }
@@ -226,34 +234,26 @@ namespace Musicmania.Tests
             yield return RegisterTestClips();
             yield return UniTask.ToCoroutine(async () =>
             {
-                var settings = ScriptableObject.CreateInstance<ResourceSettings>();
-                try
-                {
-                    using var resources = new ResourceManager(settings);
-                    var handleA = resources.GetResource<AudioClip>($"addressables://{FirstKey}");
-                    var handleB = resources.GetResource<AudioClip>($"addressables://{SecondKey}");
-                    using var first = await handleA.AcquireAsync(CancellationToken.None);
-                    using var second = await handleB.AcquireAsync(CancellationToken.None);
-                    using var shared = await handleA.AcquireAsync(CancellationToken.None);
+                using var resources = new ResourceManager();
+                var handleA = resources.GetResource<AudioClip>($"addressables://{FirstKey}");
+                var handleB = resources.GetResource<AudioClip>($"addressables://{SecondKey}");
+                using var first = await handleA.AcquireAsync(CancellationToken.None);
+                using var second = await handleB.AcquireAsync(CancellationToken.None);
+                using var shared = await handleA.AcquireAsync(CancellationToken.None);
 
-                    Assert.That(first.Asset, Is.SameAs(shared.Asset));
-                    Assert.That(clips!.Provided.Count(key => key == FirstKey), Is.EqualTo(1));
-                    first.Dispose();
-                    Assert.That(clips.Released, Is.Empty);
+                Assert.That(first.Asset, Is.SameAs(shared.Asset));
+                Assert.That(clips!.Provided.Count(key => key == FirstKey), Is.EqualTo(1));
+                first.Dispose();
+                Assert.That(clips.Released, Is.Empty);
 
-                    shared.Dispose();
-                    await UniTask.WaitUntil(() => clips.Released.Count > 0).Timeout(TimeSpan.FromSeconds(5));
-                    Assert.That(clips.Released, Is.EqualTo(new[] { FirstKey }));
-                    Assert.That(second.Asset, Is.SameAs(clips.Second));
+                shared.Dispose();
+                await UniTask.WaitUntil(() => clips.Released.Count > 0).Timeout(TimeSpan.FromSeconds(5));
+                Assert.That(clips.Released, Is.EqualTo(new[] { FirstKey }));
+                Assert.That(second.Asset, Is.SameAs(clips.Second));
 
-                    second.Dispose();
-                    await UniTask.WaitUntil(() => clips.Released.Count > 1).Timeout(TimeSpan.FromSeconds(5));
-                    Assert.That(clips.Released, Is.EqualTo(new[] { FirstKey, SecondKey }));
-                }
-                finally
-                {
-                    Object.Destroy(settings);
-                }
+                second.Dispose();
+                await UniTask.WaitUntil(() => clips.Released.Count > 1).Timeout(TimeSpan.FromSeconds(5));
+                Assert.That(clips.Released, Is.EqualTo(new[] { FirstKey, SecondKey }));
             });
         }
 
@@ -311,7 +311,7 @@ namespace Musicmania.Tests
 
             if (storageRoot != null)
             {
-                System.IO.Directory.Delete(storageRoot, true);
+                Directory.Delete(storageRoot, true);
                 storageRoot = null;
             }
 
@@ -362,7 +362,7 @@ namespace Musicmania.Tests
         private static VisualElement? FindRoot<T>()
             where T : ScreenBase
         {
-            var screen = Object.FindFirstObjectByType<T>();
+            var screen = Object.FindAnyObjectByType<T>();
             return screen == null ? null : screen.GetComponent<UIDocument>().rootVisualElement;
         }
 
@@ -379,27 +379,12 @@ namespace Musicmania.Tests
             button.SendEvent(evt);
         }
 
-        private sealed class TestCatalog : IQuizCatalog
-        {
-            public int QuestionLoads { get; private set; }
-
-            public Task<IReadOnlyList<CategoryData>> LoadCategoriesAsync(CancellationToken cancellationToken)
+        private static IDisposable UseTestPack(SqliteQuizStore database) =>
+            LifetimeScope.Enqueue(builder =>
             {
-                return Task.FromResult<IReadOnlyList<CategoryData>>(new[]
-                {
-                    new CategoryData { Id = "games", Name = "Games" },
-                });
-            }
-
-            public Task<IReadOnlyList<QuestionData>> LoadQuestionsAsync(string categoryId, CancellationToken cancellationToken)
-            {
-                QuestionLoads++;
-                var first = new QuestionData("Song One", $"addressables://{FirstKey}", QuestionDifficulty.Easy, true);
-                var second = new QuestionData("Song Two", $"addressables://{SecondKey}", QuestionDifficulty.Medium, true);
-                second.Tipps.Add("Second hint");
-                return Task.FromResult<IReadOnlyList<QuestionData>>(new[] { first, second });
-            }
-        }
+                builder.RegisterInstance(database);
+                builder.RegisterInstance<IQuizCatalog>(database);
+            });
 
         private sealed class PendingClipProvider : Musicmania.ResourceManagement.Providers.IResourceProvider
         {

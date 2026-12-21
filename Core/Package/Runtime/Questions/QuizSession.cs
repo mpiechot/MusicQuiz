@@ -21,7 +21,12 @@ namespace Musicmania.Questions
         {
         }
 
-        /// <summary>Restores existing positions and appends new questions in shuffled difficulty groups.</summary>
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="QuizSession"/> class from saved progress.
+        /// </summary>
+        /// <param name="questions">The definitions currently included in the pack.</param>
+        /// <param name="random">The random sequence used to order new questions within each difficulty.</param>
+        /// <param name="saved">The positions and states already assigned to the profile's pack.</param>
         public QuizSession(IEnumerable<QuestionData> questions, Random random, IReadOnlyList<QuestionProgress> saved)
         {
             var definitions = questions.ToList();

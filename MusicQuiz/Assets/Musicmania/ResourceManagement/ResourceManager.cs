@@ -1,8 +1,7 @@
 #nullable enable
 
 using System;
-using Musicmania.Settings;
-using Musicmania.Sqlite;
+using Musicmania.Data;
 
 namespace Musicmania.ResourceManagement
 {
@@ -12,11 +11,10 @@ namespace Musicmania.ResourceManagement
         private readonly ResourceCache cache;
 
         /// <summary>Initializes a new instance of the <see cref="ResourceManager"/> class.</summary>
-        /// <param name="resourceSettings">The settings for the available providers.</param>
-        /// <param name="store">The app-managed media registry.</param>
-        public ResourceManager(ResourceSettings resourceSettings, SqliteQuizStore? store = null)
+        /// <param name="mediaCatalog">The app-managed media registry.</param>
+        public ResourceManager(IQuizMediaCatalog? mediaCatalog = null)
         {
-            cache = new ResourceCache(store);
+            cache = new ResourceCache(mediaCatalog);
         }
 
         /// <summary>Returns the handle for the resource and asset type.</summary>
@@ -42,5 +40,10 @@ namespace Musicmania.ResourceManagement
 
         /// <inheritdoc />
         public void Dispose() => cache.Dispose();
+
+        internal static bool CanPrefetchAudio(string key) =>
+            key.StartsWith("media://", StringComparison.Ordinal) ||
+            key.StartsWith("resources://", StringComparison.Ordinal) ||
+            key.StartsWith("addressables://Assets/Music/", StringComparison.Ordinal);
     }
 }

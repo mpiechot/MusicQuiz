@@ -4,23 +4,28 @@ using System;
 using System.IO;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using Musicmania.Sqlite;
+using Musicmania.Data;
 using UnityEngine;
 using UnityEngine.Networking;
 using Object = UnityEngine.Object;
 
 namespace Musicmania.ResourceManagement.Providers
 {
-    /// <summary>Loads app-managed audio or artwork from persistent storage.</summary>
+    /// <summary>
+    ///     Loads app-managed audio or artwork from persistent storage.
+    /// </summary>
     internal sealed class LocalMediaProvider : IResourceProvider
     {
-        private readonly SqliteQuizStore store;
+        private readonly IQuizMediaCatalog mediaCatalog;
 
-        public LocalMediaProvider(SqliteQuizStore store) => this.store = store;
+        public LocalMediaProvider(IQuizMediaCatalog mediaCatalog) => this.mediaCatalog = mediaCatalog;
 
+        public static string Prefix => "media";
+
+        /// <inheritdoc />
         public async UniTask<T> LoadAsync<T>(string key, CancellationToken cancellationToken) where T : Object
         {
-            var path = await store.ResolveMediaAsync(key, cancellationToken);
+            var path = await mediaCatalog.ResolveMediaAsync(key, cancellationToken);
             if (path == null)
             {
                 throw new FileNotFoundException("The selected pack has no installed file for this media reference.");
@@ -46,6 +51,7 @@ namespace Musicmania.ResourceManagement.Providers
             throw new NotSupportedException("Local media supports clips and sprites.");
         }
 
+        /// <inheritdoc />
         public void Unload(Object? asset)
         {
             if (asset is Sprite sprite)
@@ -59,6 +65,7 @@ namespace Musicmania.ResourceManagement.Providers
             }
         }
 
+        /// <inheritdoc />
         public void Save() => throw new NotSupportedException();
     }
 }

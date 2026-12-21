@@ -15,6 +15,8 @@ namespace Musicmania.Core.Tests
     [TestFixture]
     public sealed class SqliteQuizStoreTests
     {
+        private const string LocalProfileId = "local";
+
         private string directory = null!;
         private string database = null!;
 
@@ -107,6 +109,56 @@ namespace Musicmania.Core.Tests
         }
 
         [Test]
+        public async Task NewBundledVersionKeepsLegacyProgressAndInstallsNewQuestions()
+        {
+            var token = CancellationToken.None;
+            var old = Path.Combine(directory, "saves");
+            var backup = Path.Combine(directory, "backup");
+            Directory.CreateDirectory(old);
+            await File.WriteAllTextAsync(Path.Combine(old, "Alpha.json"), """
+                {"questionSaves":[{"categoryTags":1,"position":4,"lastAnswer":"Alpha","tippcount":0}]}
+                """);
+
+            var original = Question("a", "Alpha");
+            var store = new SqliteQuizStore(database);
+            await store.ImportBuiltInAsync(Pack("games", original), old, backup, token);
+            Assert.That(await store.IsBuiltInCurrentAsync("games", 1, token), Is.True);
+            Assert.That(await store.IsBuiltInCurrentAsync("games", 2, token), Is.False);
+
+            var update = Pack("games", original, Question("b", "Beta"));
+            update.Version = 2;
+            await store.ImportBuiltInAsync(update, old, backup, token);
+            Assert.That(await store.IsBuiltInCurrentAsync("games", 2, token), Is.True);
+            var session = await Open(store, LocalProfileId, "games");
+            Assert.That(session.Questions.Select(question => question.Number), Is.EqualTo(new[] { 5, 6 }));
+            Assert.That(session.Questions[0].IsSolved, Is.True);
+            Assert.That(await store.IsBuiltInCurrentAsync("games", 1, token), Is.True);
+        }
+
+        [Test]
+        public async Task MetadataOnlyRevisionPreservesExistingMediaReferences()
+        {
+            var token = CancellationToken.None;
+            var source = new SqliteQuizStore(database);
+            var update = Pack("games", new QuestionData("Corrected Title", string.Empty, QuestionDifficulty.Easy, true, "one", 2));
+            update.Version = 2;
+            await source.InstallAsync(update);
+            var archive = Path.Combine(directory, "metadata.musicquiz");
+            await source.ExportPackageAsync("games", archive, false, token);
+
+            var target = new SqliteQuizStore(Path.Combine(directory, "recipient", "musicmania.db"));
+            var original = new QuestionData("Title", "resources://clip", QuestionDifficulty.Easy, true, "one", 1, "resources://cover");
+            await target.InstallAsync(Pack("games", original));
+            await target.ImportPackageAsync(archive, token);
+
+            var installed = (await target.LoadQuestionsAsync("games", token)).Single();
+            Assert.That(installed.Revision, Is.EqualTo(2));
+            Assert.That(installed.Solution, Is.EqualTo("Corrected Title"));
+            Assert.That(installed.AudioResourceKey, Is.EqualTo(original.AudioResourceKey));
+            Assert.That(installed.ImageResourceKey, Is.EqualTo(original.ImageResourceKey));
+        }
+
+        [Test]
         public async Task ConflictingDefinitionRollsBackTheEntireInstallation()
         {
             var store = new SqliteQuizStore(database);
@@ -147,9 +199,9 @@ namespace Musicmania.Core.Tests
             var released = new QuestionData("Alpha", permitted, QuestionDifficulty.Easy, true, "one");
             var restricted = new QuestionData("Beta", privateClip, QuestionDifficulty.Easy, true, "two");
             await store.InstallAsync(Pack("games", released, restricted));
-            var state = (await Open(store, SqliteQuizStore.LocalProfile, "games")).Questions.Single(item => item.Definition.Id == "one");
+            var state = (await Open(store, LocalProfileId, "games")).Questions.Single(item => item.Definition.Id == "one");
             state.SubmitAnswer("Alpha");
-            await store.SaveAsync(SqliteQuizStore.LocalProfile, "games", state.CaptureProgress());
+            await store.SaveAsync(LocalProfileId, "games", state.CaptureProgress());
 
             var export = Path.Combine(directory, "games.musicquiz");
             await store.ExportPackageAsync("games", export, true, token);
@@ -170,7 +222,7 @@ namespace Musicmania.Core.Tests
             Assert.That(definitions.Single(item => item.Id == "one").AudioResourceKey, Is.EqualTo(permitted));
             Assert.That(definitions.Single(item => item.Id == "two").AudioResourceKey, Is.Empty);
             Assert.That(File.Exists(await target.ResolveMediaAsync(permitted["media://".Length..], token)), Is.True);
-            Assert.That((await Open(target, SqliteQuizStore.LocalProfile, "games")).Questions.All(item => !item.IsSolved));
+            Assert.That((await Open(target, LocalProfileId, "games")).Questions.All(item => !item.IsSolved));
         }
 
         [Test]
@@ -221,16 +273,16 @@ namespace Musicmania.Core.Tests
             var catalogTime = timer.Elapsed.TotalMilliseconds;
 
             timer.Restart();
-            var session = await Open(store, SqliteQuizStore.LocalProfile, "all");
+            var session = await Open(store, LocalProfileId, "all");
             var firstOpen = timer.Elapsed.TotalMilliseconds;
             var item = session.Questions[0];
             item.SubmitAnswer(item.Definition.Solution);
             timer.Restart();
-            await store.SaveAsync(SqliteQuizStore.LocalProfile, "all", item.CaptureProgress());
+            await store.SaveAsync(LocalProfileId, "all", item.CaptureProgress());
             var answerWrite = timer.Elapsed.TotalMilliseconds;
 
             timer.Restart();
-            var reopened = await Open(store, SqliteQuizStore.LocalProfile, "all");
+            var reopened = await Open(store, LocalProfileId, "all");
             TestContext.Out.WriteLine($"Catalog {catalogTime:F1} ms, first open {firstOpen:F1} ms, " +
                 $"progress commit {answerWrite:F1} ms, reopen {timer.Elapsed.TotalMilliseconds:F1} ms.");
             Assert.That(summaries.Select(pack => pack.QuestionCount), Is.EqualTo(new[] { 1000, 300 }));
@@ -259,7 +311,7 @@ namespace Musicmania.Core.Tests
 
             public QuestionProgress? Saved { get; private set; }
 
-            public Task<QuizSession> OpenAsync(string profileId, string packId, CancellationToken token) =>
+            public Task<QuizSession> OpenAsync(string profileId, string packId, CancellationToken cancellationToken) =>
                 throw new NotSupportedException();
 
             public Task SaveAsync(string profileId, string packId, QuestionProgress progress)
@@ -273,7 +325,7 @@ namespace Musicmania.Core.Tests
                 return Task.CompletedTask;
             }
 
-            public Task ResetAsync(string profileId, string packId, CancellationToken token) =>
+            public Task ResetAsync(string profileId, string packId, CancellationToken cancellationToken) =>
                 throw new NotSupportedException();
         }
 
