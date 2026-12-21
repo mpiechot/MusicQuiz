@@ -1,0 +1,64 @@
+#nullable enable
+
+using System;
+using System.IO;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using Musicmania.Sqlite;
+using UnityEngine;
+using UnityEngine.Networking;
+using Object = UnityEngine.Object;
+
+namespace Musicmania.ResourceManagement.Providers
+{
+    /// <summary>Loads app-managed audio or artwork from persistent storage.</summary>
+    internal sealed class LocalMediaProvider : IResourceProvider
+    {
+        private readonly SqliteQuizStore store;
+
+        public LocalMediaProvider(SqliteQuizStore store) => this.store = store;
+
+        public async UniTask<T> LoadAsync<T>(string key, CancellationToken cancellationToken) where T : Object
+        {
+            var path = await store.ResolveMediaAsync(key, cancellationToken);
+            if (path == null)
+            {
+                throw new FileNotFoundException("The selected pack has no installed file for this media reference.");
+            }
+
+            var uri = new Uri(path).AbsoluteUri;
+            if (typeof(T) == typeof(AudioClip))
+            {
+                using var request = UnityWebRequestMultimedia.GetAudioClip(uri, AudioType.MPEG);
+                ((DownloadHandlerAudioClip)request.downloadHandler).compressed = true;
+                await request.SendWebRequest().WithCancellation(cancellationToken);
+                return (T)(Object)DownloadHandlerAudioClip.GetContent(request);
+            }
+
+            if (typeof(T) == typeof(Sprite))
+            {
+                using var request = UnityWebRequestTexture.GetTexture(uri, true);
+                await request.SendWebRequest().WithCancellation(cancellationToken);
+                var texture = DownloadHandlerTexture.GetContent(request);
+                return (T)(Object)Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(.5f, .5f));
+            }
+
+            throw new NotSupportedException("Local media supports clips and sprites.");
+        }
+
+        public void Unload(Object? asset)
+        {
+            if (asset is Sprite sprite)
+            {
+                Object.Destroy(sprite.texture);
+            }
+
+            if (asset != null)
+            {
+                Object.Destroy(asset);
+            }
+        }
+
+        public void Save() => throw new NotSupportedException();
+    }
+}

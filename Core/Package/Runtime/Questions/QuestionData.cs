@@ -24,13 +24,27 @@ namespace Musicmania.Questions
         /// <param name="audioResourceKey">The clip resource key.</param>
         /// <param name="difficulty">The difficulty group.</param>
         /// <param name="askForExactName">Whether to ask for a title instead of a series.</param>
-        public QuestionData(string solution, string audioResourceKey, QuestionDifficulty difficulty, bool askForExactName)
+        /// <param name="id">A durable ID supplied by the catalog.</param>
+        /// <param name="revision">The compatible revision of this question.</param>
+        /// <param name="imageResourceKey">The optional artwork key.</param>
+        public QuestionData(string solution, string audioResourceKey, QuestionDifficulty difficulty, bool askForExactName, string id = "", int revision = 1, string imageResourceKey = "")
         {
+            Id = id;
+            Revision = revision;
+            ImageResourceKey = imageResourceKey;
             Solution = solution;
             AudioResourceKey = audioResourceKey;
             Difficulty = difficulty;
             AskForExactName = askForExactName;
         }
+
+        /// <summary>Gets the catalog's durable question identifier.</summary>
+        [JsonProperty("id")]
+        public string Id { get; private set; } = string.Empty;
+
+        /// <summary>Gets the compatible content revision.</summary>
+        [JsonProperty("revision")]
+        public int Revision { get; private set; } = 1;
 
         /// <summary>
         ///     Gets the expected answer for the question.
@@ -69,11 +83,5 @@ namespace Musicmania.Questions
         /// </summary>
         [JsonProperty("difficulty")]
         public QuestionDifficulty Difficulty { get; private set; }
-
-        /// <summary>
-        ///     Gets or sets the list of savestates for this question.
-        /// </summary>
-        [JsonProperty("questionSaves")]
-        public List<QuestionSaveData> QuestionSaves { get; } = new();
     }
 }

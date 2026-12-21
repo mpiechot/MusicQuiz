@@ -2,6 +2,7 @@
 
 using System;
 using Musicmania.Settings;
+using Musicmania.Sqlite;
 
 namespace Musicmania.ResourceManagement
 {
@@ -12,9 +13,10 @@ namespace Musicmania.ResourceManagement
 
         /// <summary>Initializes a new instance of the <see cref="ResourceManager"/> class.</summary>
         /// <param name="resourceSettings">The settings for the available providers.</param>
-        public ResourceManager(ResourceSettings resourceSettings)
+        /// <param name="store">The app-managed media registry.</param>
+        public ResourceManager(ResourceSettings resourceSettings, SqliteQuizStore? store = null)
         {
-            cache = new ResourceCache(resourceSettings);
+            cache = new ResourceCache(store);
         }
 
         /// <summary>Returns the handle for the resource and asset type.</summary>
@@ -35,8 +37,7 @@ namespace Musicmania.ResourceManagement
                 throw new ArgumentException("Use a resource key in the form prefix://path.", nameof(key));
             }
 
-            var path = parts[0] is "http" or "https" ? key : parts[1];
-            return cache.GetResourceHandle<T>(parts[0], path);
+            return cache.GetResourceHandle<T>(parts[0], parts[1]);
         }
 
         /// <inheritdoc />

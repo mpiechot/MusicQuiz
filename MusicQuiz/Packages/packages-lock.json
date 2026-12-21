@@ -12,8 +12,16 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.unity.nuget.newtonsoft-json": "3.2.2"
+        "com.unity.nuget.newtonsoft-json": "3.2.2",
+        "com.nuskey.sqlite3.unity": "1.2.0"
       }
+    },
+    "com.nuskey.sqlite3.unity": {
+      "version": "https://github.com/nuskey8/CsSqlite.git?path=src/CsSqlite.Unity/Assets/CsSqlite.Unity#v1.2.0",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "3b2e62c22c5efa6c8a8a29c77fdd983b6f5f761c"
     },
     "com.unity.2d.animation": {
       "version": "17.0.4",

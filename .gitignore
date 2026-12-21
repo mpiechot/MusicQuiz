@@ -35,6 +35,7 @@ ExportedObj/
 /MusicQuiz/*.slnx
 !/Core/MusicQuiz.Core.sln
 !/Core/Musicmania.Core.csproj
+!/Core/Sqlite/Musicmania.Sqlite.csproj
 !/Core/Tests/Musicmania.Core.Tests.csproj
 /Core/**/[Bb]in/
 *.suo

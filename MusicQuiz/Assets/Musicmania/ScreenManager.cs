@@ -4,10 +4,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using Musicmania.Data.Categories;
 using Musicmania.Questions;
 using Musicmania.Screens;
+using Musicmania.Sqlite;
 using Musicmania.Ui.Screens;
 using Musicmania.Ui.Screens.MainMenu;
 using UnityEngine;
@@ -19,12 +21,16 @@ namespace Musicmania
     {
         private readonly ScreenCreator screenCreator;
         private readonly IQuizCatalog? catalog;
-        private readonly Dictionary<string, QuizSession> sessions = new(StringComparer.Ordinal);
+        private readonly ProgressWriteQueue? saves;
+        private readonly IQuizProgressStore? progressStore;
+        private string? activePack;
+        private readonly Dictionary<string, (int Version, QuizSession Session)> sessions = new(StringComparer.Ordinal);
         private readonly System.Random random = new();
         private CancellationTokenSource? loadingCategory;
         private MainScreen? menu;
         private QuizScreen? quiz;
         private ScreenBase? current;
+        private readonly CancellationTokenSource lifetime = new();
 
         /// <summary>Initializes a new instance of the <see cref="ScreenManager"/> class.</summary>
         /// <param name="screenCreator">The factory for the UI Toolkit screens.</param>
@@ -32,7 +38,12 @@ namespace Musicmania
         public ScreenManager(ScreenCreator screenCreator, IEnumerable<IQuizCatalog> catalogs)
         {
             this.screenCreator = screenCreator;
-            catalog = catalogs.SingleOrDefault();
+            catalog = catalogs.LastOrDefault();
+            progressStore = catalog as IQuizProgressStore;
+            if (progressStore != null)
+            {
+                saves = new ProgressWriteQueue(progressStore, SqliteQuizStore.LocalProfile);
+            }
         }
 
         /// <summary>Shows the menu and loads category summaries.</summary>
@@ -50,20 +61,20 @@ namespace Musicmania
                 return;
             }
 
-            screen.SetStatus("Kategorien werden geladen …");
+            screen.SetStatus("Fragen-Pakete werden geladen …");
             try
             {
                 var categories = await catalog.LoadCategoriesAsync(cancellationToken);
                 cancellationToken.ThrowIfCancellationRequested();
                 screen.ShowCategories(categories);
-                screen.SetStatus(categories.Count == 0 ? "Keine Kategorien verfügbar." : string.Empty);
+                screen.SetStatus(categories.Count == 0 ? "Keine Fragen-Pakete verfügbar." : string.Empty);
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
             {
             }
             catch (Exception exception)
             {
-                screen.SetStatus("Die Kategorien konnten nicht geladen werden.");
+                screen.SetStatus("Die Fragen-Pakete konnten nicht geladen werden.");
                 Debug.LogWarning(exception.Message);
             }
         }
@@ -71,6 +82,8 @@ namespace Musicmania
         /// <inheritdoc />
         public void Dispose()
         {
+            lifetime.Cancel();
+            lifetime.Dispose();
             CancelCategoryLoad();
             if (menu != null)
             {
@@ -80,6 +93,9 @@ namespace Musicmania
             if (quiz != null)
             {
                 quiz.ExitRequested -= ReturnToMenu;
+                quiz.ProgressChanged -= QueueProgress;
+                quiz.RetrySaveRequested -= RetrySave;
+                quiz.ResetRequested -= ResetProgress;
             }
         }
 
@@ -103,28 +119,34 @@ namespace Musicmania
                     throw new InvalidOperationException("The selected category has no stable identifier.");
                 }
 
-                if (!sessions.TryGetValue(category.Id, out var session))
+                if (!sessions.TryGetValue(category.Id, out var saved) || saved.Version != category.Version)
                 {
                     mainScreen.SetStatus("Fragen werden geladen …");
-                    var questions = await catalog.LoadQuestionsAsync(category.Id, request.Token);
+                    var session = progressStore == null
+                        ? new QuizSession(await catalog.LoadQuestionsAsync(category.Id, request.Token), random)
+                        : await progressStore.OpenAsync(SqliteQuizStore.LocalProfile, category.Id, request.Token);
                     request.Token.ThrowIfCancellationRequested();
-                    if (questions.Count == 0)
+                    if (session.Questions.Count == 0)
                     {
-                        mainScreen.SetStatus("Diese Kategorie enthält keine Fragen.");
+                        mainScreen.SetStatus("Dieses Fragen-Paket enthält keine Fragen.");
                         return;
                     }
 
-                    session = new QuizSession(questions, random);
-                    sessions.Add(category.Id, session);
+                    saved = (category.Version, session);
+                    sessions[category.Id] = saved;
                 }
 
                 if (quiz == null)
                 {
                     quiz = screenCreator.CreateQuizScreen();
                     quiz.ExitRequested += ReturnToMenu;
+                    quiz.ProgressChanged += QueueProgress;
+                    quiz.RetrySaveRequested += RetrySave;
+                    quiz.ResetRequested += ResetProgress;
                 }
 
-                quiz.Bind(category, session);
+                activePack = category.Id;
+                quiz.Bind(category, saved.Session, saves != null);
                 ChangeScreen(quiz);
                 mainScreen.SetStatus(string.Empty);
             }
@@ -148,12 +170,124 @@ namespace Musicmania
             }
         }
 
+        internal Task PendingProgress => saves?.FlushAsync() ?? Task.CompletedTask;
+
+        internal async UniTask FlushProgress()
+        {
+            try
+            {
+                await PendingProgress;
+                if (quiz != null)
+                {
+                    quiz.SetSaveStatus(string.Empty, false);
+                }
+            }
+            catch (Exception exception)
+            {
+                if (quiz != null)
+                {
+                    quiz.SetSaveStatus("Der Fortschritt konnte nicht gespeichert werden.", true);
+                }
+
+                if (menu != null && current == menu)
+                {
+                    menu.SetStatus("Fortschritt konnte nicht gespeichert werden. Öffne das Quiz erneut, um es zu versuchen.");
+                }
+                Debug.LogWarning(exception.Message);
+            }
+        }
+
+        private void QueueProgress(QuestionProgress progress)
+        {
+            if (activePack != null && saves != null)
+            {
+                saves.Enqueue(activePack, progress);
+                quiz?.SetSaveStatus("Wird gespeichert …", false);
+                FlushProgress().Forget();
+            }
+        }
+
+        private void RetrySave() => FlushProgress().Forget();
+
+        private void ResetProgress() => ResetProgressAsync().Forget();
+
+        private async UniTask ResetProgressAsync()
+        {
+            var packId = activePack;
+            if (packId == null || progressStore == null)
+            {
+                return;
+            }
+
+            var screen = quiz;
+            if (screen != null)
+            {
+                screen.SetResetPending(true);
+            }
+
+            try
+            {
+                await PendingProgress;
+                await progressStore.ResetAsync(SqliteQuizStore.LocalProfile, packId, CancellationToken.None);
+                sessions.Remove(packId);
+                ReturnToMenu();
+            }
+            catch (Exception exception)
+            {
+                if (screen != null)
+                {
+                    screen.SetSaveStatus("Der Fortschritt konnte nicht zurückgesetzt werden.", false);
+                }
+
+                Debug.LogWarning(exception.Message);
+            }
+            finally
+            {
+                if (screen != null)
+                {
+                    screen.SetResetPending(false);
+                }
+            }
+        }
+
         private void ReturnToMenu()
         {
             CancelCategoryLoad();
             if (menu != null)
             {
                 ChangeScreen(menu);
+                RefreshMenuProgress(menu, lifetime.Token).Forget();
+            }
+        }
+
+        private async UniTask RefreshMenuProgress(MainScreen screen, CancellationToken token)
+        {
+            if (progressStore == null || catalog == null)
+            {
+                return;
+            }
+
+            try
+            {
+                await PendingProgress;
+                var categories = await catalog.LoadCategoriesAsync(token);
+                if (!token.IsCancellationRequested && screen != null && current == screen && loadingCategory == null)
+                {
+                    screen.ShowCategories(categories);
+                    screen.SetStatus(string.Empty);
+                }
+            }
+            catch (OperationCanceledException) when (token.IsCancellationRequested)
+            {
+            }
+            catch (Exception exception)
+            {
+                if (!token.IsCancellationRequested && screen != null && current == screen)
+                {
+                    screen.SetStatus("Der Fortschritt konnte nicht geladen oder gespeichert werden.");
+                }
+
+                Debug.LogWarning(exception.Message);
             }
         }
 

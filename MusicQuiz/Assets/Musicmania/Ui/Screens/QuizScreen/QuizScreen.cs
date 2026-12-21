@@ -1,6 +1,7 @@
 #nullable enable
 
 using System;
+using System.Threading;
 using Cysharp.Threading.Tasks;
 using Musicmania.Data.Categories;
 using Musicmania.Exceptions;
@@ -29,11 +30,21 @@ namespace Musicmania.Ui.Screens
         private Button repeat = null!;
         private Button hint = null!;
         private Button exit = null!;
+        private Button retrySave = null!;
+        private Button resetProgress = null!;
+        private CancellationTokenSource? prefetch;
+        private ResourceLease<AudioClip>? prefetched;
         private int audioRequest;
         private bool initialized;
 
         /// <summary>Raised when the player returns to the main menu.</summary>
         public event Action? ExitRequested;
+
+        internal event Action<QuestionProgress>? ProgressChanged;
+
+        internal event Action? RetrySaveRequested;
+
+        internal event Action? ResetRequested;
 
         /// <inheritdoc />
         public override void Hide()
@@ -52,11 +63,15 @@ namespace Musicmania.Ui.Screens
             repeat = Root.Q<Button>("repeat");
             hint = Root.Q<Button>("hint");
             exit = Root.Q<Button>("exit");
+            retrySave = Root.Q<Button>("retrySave");
+            resetProgress = Root.Q<Button>("resetProgress");
 
             submit.clicked += Submit;
             repeat.clicked += Repeat;
             hint.clicked += RevealHint;
             exit.clicked += Exit;
+            retrySave.clicked += RetrySave;
+            resetProgress.clicked += ConfirmReset;
             answer.RegisterCallback<KeyDownEvent>(SubmitOnEnter, TrickleDown.TrickleDown);
 
             var provider = NotInitializedException.ThrowIfNull(theme);
@@ -66,7 +81,7 @@ namespace Musicmania.Ui.Screens
             initialized = true;
         }
 
-        internal void Bind(CategoryData category, QuizSession session)
+        internal void Bind(CategoryData category, QuizSession session, bool persistent)
         {
             ReleaseQuestions();
             selected = null;
@@ -76,8 +91,23 @@ namespace Musicmania.Ui.Screens
 
             questionList = new QuestionListPresenter(NotInitializedException.ThrowIfNull(theme), session.Questions);
             questionList.Selected += SelectQuestion;
-            Root.Q<ScrollView>("questionList").Add(questionList);
+            Root.Q("questionList").Add(questionList);
+            resetProgress.style.display = persistent ? DisplayStyle.Flex : DisplayStyle.None;
+            resetProgress.text = "Fortschritt zurücksetzen";
+            SetSaveStatus(string.Empty, false);
             RefreshQuestion();
+        }
+
+        internal void SetSaveStatus(string message, bool retry)
+        {
+            Root.Q<Label>("saveStatus").text = message;
+            retrySave.style.display = retry ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        internal void SetResetPending(bool value)
+        {
+            Root.SetEnabled(!value);
+            resetProgress.text = value ? "Wird zurückgesetzt …" : "Fortschritt zurücksetzen";
         }
 
         [Inject]
@@ -98,7 +128,11 @@ namespace Musicmania.Ui.Screens
 
         private void Submit()
         {
-            selected?.SubmitAnswer(answer.value);
+            if (selected != null && !string.IsNullOrWhiteSpace(answer.value) && selected.Answer != answer.value.Trim())
+            {
+                selected.SubmitAnswer(answer.value);
+                ProgressChanged?.Invoke(selected.CaptureProgress());
+            }
             RefreshQuestion();
         }
 
@@ -121,11 +155,30 @@ namespace Musicmania.Ui.Screens
 
         private void RevealHint()
         {
-            selected?.RevealHint();
+            if (selected?.HasNextHint == true)
+            {
+                selected.RevealHint();
+                ProgressChanged?.Invoke(selected.CaptureProgress());
+            }
             RefreshQuestion();
         }
 
         private void Exit() => ExitRequested?.Invoke();
+
+        private void RetrySave() => RetrySaveRequested?.Invoke();
+
+        private void ConfirmReset()
+        {
+            var button = resetProgress;
+            if (button.text == "Zurücksetzen bestätigen")
+            {
+                ResetRequested?.Invoke();
+            }
+            else
+            {
+                button.text = "Zurücksetzen bestätigen";
+            }
+        }
 
         private async UniTask PlayAsync(QuizQuestion question)
         {
@@ -147,6 +200,7 @@ namespace Musicmania.Ui.Screens
                 if (await audio.LoadAndPlayAsync(handle) && version == audioRequest)
                 {
                     status.text = string.Empty;
+                    PrefetchNext(question).Forget();
                 }
             }
             catch (Exception exception)
@@ -158,6 +212,62 @@ namespace Musicmania.Ui.Screens
                     Debug.LogWarning(exception.Message);
                 }
             }
+        }
+
+        private async UniTask PrefetchNext(QuizQuestion current)
+        {
+            ReleasePrefetch();
+            var next = questionList?.FindNext(current);
+            if (next == null)
+            {
+                return;
+            }
+
+            var key = next.Definition.AudioResourceKey;
+            if (!(key.StartsWith("media://", StringComparison.Ordinal) ||
+                key.StartsWith("resources://", StringComparison.Ordinal) ||
+                key.StartsWith("addressables://Assets/Music/", StringComparison.Ordinal)))
+            {
+                return;
+            }
+
+            using var request = new CancellationTokenSource();
+            prefetch = request;
+            try
+            {
+                var clip = await NotInitializedException.ThrowIfNull(resources).GetResource<AudioClip>(key).AcquireAsync(request.Token);
+                if (prefetch == request && clip.Asset.length <= 120f && !request.IsCancellationRequested)
+                {
+                    prefetched = clip;
+                }
+                else
+                {
+                    clip.Dispose();
+                }
+            }
+            catch (OperationCanceledException) when (request.IsCancellationRequested)
+            {
+            }
+            catch (Exception exception)
+            {
+                Debug.Log($"Optional audio prefetch was unavailable: {exception.Message}");
+            }
+            finally
+            {
+                if (prefetch == request)
+                {
+                    prefetch = null;
+                }
+            }
+        }
+
+        private void ReleasePrefetch()
+        {
+            var request = prefetch;
+            prefetch = null;
+            request?.Cancel();
+            prefetched?.Dispose();
+            prefetched = null;
         }
 
         private void RefreshQuestion()
@@ -177,13 +287,14 @@ namespace Musicmania.Ui.Screens
                 _ => string.Empty,
             };
             Root.Q<Label>("currentHint").text = selected?.CurrentHint ?? string.Empty;
-            artwork?.ShowImage(selected?.Result == AnswerResult.Correct ? selected.Definition.ImageResourceKey : null);
+            artwork?.ShowImage(selected?.IsSolved == true ? selected.Definition.ImageResourceKey : null);
             questionList?.Refresh(selected);
         }
 
         private void InvalidatePlayback()
         {
             audioRequest++;
+            ReleasePrefetch();
             if (player != null)
             {
                 player.Stop();
@@ -211,6 +322,8 @@ namespace Musicmania.Ui.Screens
                 repeat.clicked -= Repeat;
                 hint.clicked -= RevealHint;
                 exit.clicked -= Exit;
+                retrySave.clicked -= RetrySave;
+                resetProgress.clicked -= ConfirmReset;
                 answer.UnregisterCallback<KeyDownEvent>(SubmitOnEnter, TrickleDown.TrickleDown);
             }
         }

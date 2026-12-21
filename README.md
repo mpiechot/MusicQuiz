@@ -4,15 +4,15 @@ MusicQuiz is a Unity music quiz for small gatherings. Players listen to a clip a
 
 ## Quiz
 
-- The UI Toolkit menu loads category summaries through the catalog interface. The selected category loads its question definitions, and the selected question loads its audio.
-- On the first visit to a category, its questions are ordered by difficulty and shuffled within each difficulty. Their numbering, answer results and shown hints are retained for the current app run.
-- The Core evaluates answers as correct, close or incorrect. Saving across app restarts is tracked separately in [issue #19](https://github.com/mpiechot/MusicQuiz/issues/19).
+- The UI Toolkit menu shows installed question packs and their saved progress. Opening a pack loads its question metadata. Selecting a question loads its audio.
+- On the first visit to a pack, questions are grouped by difficulty and shuffled within each group. Each profile saves its question numbers, latest answers, solved status and revealed hints in local SQLite.
+- AppLoad installs the bundled Games pack on first run. Existing JSON saves are backed up before migration. See [quiz storage and packages](Documentations/quiz-storage.md) for the data format, media handling and test results.
 
 ## Getting Started
 
 1. Open `MusicQuiz/` with Unity 6000.7.1f1.
 2. Open `Assets/Musicmania/Scenes/AppLoad.unity` and enter Play Mode. AppLoad owns the VContainer scope and loads `CategorieScene` as the presentation scene.
-3. Run **AppNavigationTests** in the Unity Test Runner to exercise the quiz with a sample catalog and two generated clips. The normal AppLoad scene shows an empty catalog state until a production `IQuizCatalog` is registered.
+3. Run **AppNavigationTests** in the Unity Test Runner to verify navigation with generated clips and progress restoration after a scene restart.
 
 The legacy data and scenes are documented in [the archive](Archive/LegacyUnity/README.md). Local music lives in `MusicQuiz/Assets/Musicmania/Music/` and local quiz artwork in `MusicQuiz/Assets/Musicmania/Artwork/`. Git ignores both directories. Keep each artwork file with its Unity `.meta` file so its asset reference stays valid.
 
@@ -20,7 +20,7 @@ See [AGENTS.md](AGENTS.md) for development rules and conventions.
 
 ## Solutions
 
-- Open `Core/MusicQuiz.Core.sln` for the existing Unity-independent quiz models and answer logic. Build it from the repository root with `dotnet build Core/MusicQuiz.Core.sln`.
+- Open `Core/MusicQuiz.Core.sln` for the Unity-independent quiz models, answer logic and SQLite adapter. Build it from the repository root with `dotnet build Core/MusicQuiz.Core.sln`.
 - Open `MusicQuiz/` in Unity to generate the Unity solution. Enable **Local packages** under **Preferences → External Tools** to include the Core sources in the generated solution.
 
 Both solutions compile the same Core files from the local package at `Core/Package`. The Unity scene's `AppInitializer` configures VContainer, and `ScreenCreator` injects the existing screen prefabs.

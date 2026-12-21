@@ -1,0 +1,12 @@
+<linker>
+  <assembly fullname="Musicmania.Core">
+    <type fullname="Musicmania.Questions.QuestionPack" preserve="all" />
+    <type fullname="Musicmania.Questions.QuestionData" preserve="all" />
+  </assembly>
+  <assembly fullname="Musicmania.Sqlite">
+    <type fullname="Musicmania.Sqlite.SqliteQuizStore/LegacyFile" preserve="all" />
+    <type fullname="Musicmania.Sqlite.SqliteQuizStore/LegacyState" preserve="all" />
+    <type fullname="Musicmania.Sqlite.SqliteQuizStore/PortablePack" preserve="all" />
+    <type fullname="Musicmania.Sqlite.SqliteQuizStore/PortableMedia" preserve="all" />
+  </assembly>
+</linker>

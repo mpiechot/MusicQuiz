@@ -18,24 +18,35 @@ namespace Musicmania.Questions
         /// </summary>
         /// <param name="number">The position assigned when the category was first opened.</param>
         /// <param name="definition">The question definition supplied by the catalog.</param>
-        internal QuizQuestion(int number, QuestionData definition)
+        /// <param name="progress">The persisted state, if available.</param>
+        internal QuizQuestion(int number, QuestionData definition, QuestionProgress? progress = null)
         {
             Number = number;
             Definition = definition;
             hints = definition.Tipps.Where(hint => !string.IsNullOrWhiteSpace(hint) && hint.Trim() != "?").ToArray();
+            if (progress != null)
+            {
+                Answer = progress.Answer;
+                Result = progress.Result;
+                IsSolved = progress.Solved;
+                revealedHintCount = Math.Min(Math.Max(progress.Hints, 0), hints.Length);
+            }
         }
 
-        /// <summary>Gets the stable display number for the current app run.</summary>
+        /// <summary>Gets the stable display number in the current pack.</summary>
         public int Number { get; }
 
         /// <summary>Gets the question definition.</summary>
         public QuestionData Definition { get; }
 
-        /// <summary>Gets the last answer submitted in this session.</summary>
+        /// <summary>Gets the latest submitted answer.</summary>
         public string Answer { get; private set; } = string.Empty;
 
         /// <summary>Gets the result of the latest attempt.</summary>
         public AnswerResult Result { get; private set; }
+
+        /// <summary>Gets whether the question has been answered correctly at least once.</summary>
+        public bool IsSolved { get; private set; }
 
         /// <summary>Gets a value indicating whether another hint can be revealed.</summary>
         public bool HasNextHint => revealedHintCount < hints.Length;
@@ -58,6 +69,7 @@ namespace Musicmania.Questions
             if (string.Equals(solution, candidate, StringComparison.OrdinalIgnoreCase))
             {
                 Result = AnswerResult.Correct;
+                IsSolved = true;
                 return;
             }
 
@@ -65,6 +77,10 @@ namespace Musicmania.Questions
                 ? AnswerResult.Close
                 : AnswerResult.Incorrect;
         }
+
+        /// <summary>Captures the current durable state without transient UI fields.</summary>
+        public QuestionProgress CaptureProgress() =>
+            new(Definition.Id, Number, Definition.Revision, Answer, Result, IsSolved, revealedHintCount);
 
         /// <summary>Reveals the next available hint.</summary>
         public void RevealHint()

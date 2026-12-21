@@ -1,4 +1,4 @@
-<mxfile host="Electron" modified="2025-08-08T22:04:34.699Z" agent="5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/13.9.9 Chrome/85.0.4183.121 Electron/10.1.5 Safari/537.36" etag="xoOVtaSwhxMDsPZqYqXK" version="13.9.9" type="device"><diagram id="RerEjzyVYU0QDFocYveG" name="Seite-1">3Zvfd6I4FMf/Gh9njySA+qj215y1nc64ux2f9qQQIbOQcCBU7V+/QYIISVvHqqDn9AEuMSQ3n/tNckM7cBwub2MU+ffMxUEHdN1lB151ADBMADrZX9dd5Za+YeYGLyauLFQapuQVS2NXWlPi4qRSkDMWcBJVjQ6jFDu8YkNxzBbVYnMWVN8aIQ8rhqmDAtX6RFzuy16AXmm/w8Tzizcb9iB/EqKisOxJ4iOXLbZM8LoDxzFjPL8Kl2McZM4r/JL/7uaNp5uGxZjyXX4we/05+zG7Cyezv//pTZLbODRXX2QtLyhIZYfHiGOPxSvZaL4qPBGzlLo4q6zbgaOFTzieRsjJni7E2Aubz8NA3BniUm1c8SYcc7zcMsnG3mIWYp69tls8taXjJDkGlPeLchwG0uRvDYEpbUiOvLepuXSOuJD++Q1fQcUl2BWsyFsWc595jKLgurSOSuuEsUg65xfmfCVRRylnVdc5afyydnN2g6k7zCgWt5RRnFtuSNbw9TC86eeEpbGD3+mNjEuOYg/zjwnJuvruqMU4QJy8VMPm4GMAFF4fUIjVgQkCIRD4Y05REuWqMSfLzOmHALdX5dZWsbU02FrHwtbaA9sKg3swfDxszbPE1lSw/ctPw2eKSNAuduuaq4HX1sBrHwvezeR5GfTau9I7aBW+toLv9xQnnDDa+CrB7LZslWAYik/Omdj+jsTarQK2rwDrkvmcOGnA1YVto4ILrSq/ZsOCa1yW4A7OEt+Bgi9eIkFeq8g1a+SCpslV9wbFLDVFL+oe4dQzFejX/KUJ9dPuZ0ELQ91Fib+pf/+4N3YN/IKaw0X++qeij2i1VSBihPJkq+bHzFDCYdWCyRjUkjm18hBY75UXF3kLSjo2XflEhKm6lEVW0i5dskDVlY1vYXotDLP9I2uThT19ZH1O7fZJ3312GCpq1oIxaYfYwWqAQviB1lWL963jK91GdXbIizcqdqAmdrDbtNr1L0vtwHmqXdHuLYAfWUK0KZtm97+1/A1segMMBpcFMDxTgKEC8AQlfEiTBY5bhnC/ZRpcTJiXgvDOZz4tQ1hz6kOiaMxS2rZUTk2EN19fNCbC9mURbJ0pwZYqwsz5Tzi5VfgavWoypPFUJLysM3e4qwC3K4sO9frbsnTVJudbZPJOqL3BPFyN+PBfvnLRV+/6uxX2cZEj+C12q7n0PeDdCc6+P7n7kTx55iSZRb9Y9OeT4X/RpD603Wrsg5D3Wr2dSRU9UJcFAiJeYzAgHhXXjvCUWAnDUYYacVAwlA9C4rr5oOCEvKLndVXZsMi0jKjXGnWsq6wuMQ5JPiSH+mjPrNJsaqTY1NAMjkWz6uhhFH2lYicsHPmq2UqUKBsnORYyamsvs696zAAalx3iXEjrMnXnRfFCGO7ThDghogSNGV2D2TbfWZpc/2l9p045UyfGmN4jijwc/9EBdpAF9LMAz/ayq6nPFkVuMS/bOrf2TupW9wr8tL91b+gDnALTAuOHxV7fMB5oTqpNGB9OUtr26yYpXTnzRHOS9uX7nFOdo5NBk05W56N7RKhGFtZSkAltzIJAM0/tJANKzGs8+3Zey95zZjrI0vTNkdOdyhCcPIrlTr4kOr2n7Pocrln1nNZT6hw+FWFIqJecBWp246jtk4Bqkxhqtuxvg9KUGKqrpW8RpgWpo5Tzd78w3nk1dFA2LXkAfYzVkLgt/yEsP8wu/60OXv8P</diagram>  <diagram id="quiz-runtime-v05" name="V0.5 – Laufzeit (Vorschlag)">
+<mxfile host="Electron" modified="2025-08-08T22:04:34.699Z" agent="5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/13.9.9 Chrome/85.0.4183.121 Electron/10.1.5 Safari/537.36" etag="xoOVtaSwhxMDsPZqYqXK" version="13.9.9" type="device"><diagram id="RerEjzyVYU0QDFocYveG" name="Seite-1">3Zvfd6I4FMf/Gh9njySA+qj215y1nc64ux2f9qQQIbOQcCBU7V+/QYIISVvHqqDn9AEuMSQ3n/tNckM7cBwub2MU+ffMxUEHdN1lB151ADBMADrZX9dd5Za+YeYGLyauLFQapuQVS2NXWlPi4qRSkDMWcBJVjQ6jFDu8YkNxzBbVYnMWVN8aIQ8rhqmDAtX6RFzuy16AXmm/w8Tzizcb9iB/EqKisOxJ4iOXLbZM8LoDxzFjPL8Kl2McZM4r/JL/7uaNp5uGxZjyXX4we/05+zG7Cyezv//pTZLbODRXX2QtLyhIZYfHiGOPxSvZaL4qPBGzlLo4q6zbgaOFTzieRsjJni7E2Aubz8NA3BniUm1c8SYcc7zcMsnG3mIWYp69tls8taXjJDkGlPeLchwG0uRvDYEpbUiOvLepuXSOuJD++Q1fQcUl2BWsyFsWc595jKLgurSOSuuEsUg65xfmfCVRRylnVdc5afyydnN2g6k7zCgWt5RRnFtuSNbw9TC86eeEpbGD3+mNjEuOYg/zjwnJuvruqMU4QJy8VMPm4GMAFF4fUIjVgQkCIRD4Y05REuWqMSfLzOmHALdX5dZWsbU02FrHwtbaA9sKg3swfDxszbPE1lSw/ctPw2eKSNAuduuaq4HX1sBrHwvezeR5GfTau9I7aBW+toLv9xQnnDDa+CrB7LZslWAYik/Omdj+jsTarQK2rwDrkvmcOGnA1YVto4ILrSq/ZsOCa1yW4A7OEt+Bgi9eIkFeq8g1a+SCpslV9wbFLDVFL+oe4dQzFejX/KUJ9dPuZ0ELQ91Fib+pf/+4N3YN/IKaw0X++qeij2i1VSBihPJkq+bHzFDCYdWCyRjUkjm18hBY75UXF3kLSjo2XflEhKm6lEVW0i5dskDVlY1vYXotDLP9I2uThT19ZH1O7fZJ3312GCpq1oIxaYfYwWqAQviB1lWL963jK91GdXbIizcqdqAmdrDbtNr1L0vtwHmqXdHuLYAfWUK0KZtm97+1/A1segMMBpcFMDxTgKEC8AQlfEiTBY5bhnC/ZRpcTJiXgvDOZz4tQ1hz6kOiaMxS2rZUTk2EN19fNCbC9mURbJ0pwZYqwsz5Tzi5VfgavWoypPFUJLysM3e4qwC3K4sO9frbsnTVJudbZPJOqL3BPFyN+PBfvnLRV+/6uxX2cZEj+C12q7n0PeDdCc6+P7n7kTx55iSZRb9Y9OeT4X/RpD603Wrsg5D3Wr2dSRU9UJcFAiJeYzAgHhXXjvCUWAnDUYYacVAwlA9C4rr5oOCEvKLndVXZsMi0jKjXGnWsq6wuMQ5JPiSH+mjPrNJsaqTY1NAMjkWz6uhhFH2lYicsHPmq2UqUKBsnORYyamsvs696zAAalx3iXEjrMnXnRfFCGO7ThDghogSNGV2D2TbfWZpc/2l9p045UyfGmN4jijwc/9EBdpAF9LMAz/ayq6nPFkVuMS/bOrf2TupW9wr8tL91b+gDnALTAuOHxV7fMB5oTqpNGB9OUtr26yYpXTnzRHOS9uX7nFOdo5NBk05W56N7RKhGFtZSkAltzIJAM0/tJANKzGs8+3Zey95zZjrI0vTNkdOdyhCcPIrlTr4kOr2n7Pocrln1nNZT6hw+FWFIqJecBWp246jtk4Bqkxhqtuxvg9KUGKqrpW8RpgWpo5Tzd78w3nk1dFA2LXkAfYzVkLgt/yEsP8wu/60OXv8P</diagram>  <diagram id="quiz-runtime-v05" name="V0.5 – Laufzeit">
     <mxGraphModel dx="1000" dy="720" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1000" pageHeight="720">
       <root>
         <mxCell id="0" />
@@ -12,10 +12,10 @@
         <mxCell id="screens" value="ScreenManager&#10;MainScreen und QuizScreen" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
           <mxGeometry x="360" y="60" width="250" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="catalog" value="IQuizCatalog&#10;Übersicht und gewählte Kategorie" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+        <mxCell id="catalog" value="IQuizCatalog&#10;Übersicht und gewähltes Fragen-Paket" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
           <mxGeometry x="360" y="200" width="250" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="source" value="Produktiver Katalog&#10;Datenquelle und Format offen" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff2cc;strokeColor=#d6b656;dashed=1;" vertex="1" parent="1">
+        <mxCell id="source" value="InstalledQuizCatalog&#10;Startpaket und Altstand-Import" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
           <mxGeometry x="690" y="200" width="245" height="70" as="geometry" />
         </mxCell>
         <mxCell id="session" value="QuizSession&#10;Reihenfolge, Antworten, Tipps" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
@@ -27,7 +27,7 @@
         <mxCell id="resources" value="ResourceManager&#10;Ressourcenfreigabe pro Bezug" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
           <mxGeometry x="40" y="515" width="220" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="save" value="Speichern und Laden&#10;Separater Entwurf in Issue #19" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff2cc;strokeColor=#d6b656;dashed=1;" vertex="1" parent="1">
+        <mxCell id="save" value="SqliteQuizStore&#10;Fragen-Pakete und Fortschritt" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
           <mxGeometry x="690" y="365" width="245" height="70" as="geometry" />
         </mxCell>
         <mxCell id="edge-0" value="lädt additiv" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;" edge="1" parent="1" source="app" target="stage">
@@ -51,7 +51,10 @@
         <mxCell id="edge-6" value="bezieht Clip" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;" edge="1" parent="1" source="audio" target="resources">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="edge-7" value="später" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;" edge="1" parent="1" source="session" target="save">
+        <mxCell id="edge-7" value="IQuizProgressStore" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;" edge="1" parent="1" source="session" target="save">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-8" value="liest lokalen Katalog" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;" edge="1" parent="1" source="source" target="save">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>

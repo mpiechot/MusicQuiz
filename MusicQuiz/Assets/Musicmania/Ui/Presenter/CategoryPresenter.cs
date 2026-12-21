@@ -25,7 +25,7 @@ namespace Musicmania.Ui.Presenter
             thumbnail.ShowImage(category.ThumbnailResourceKey);
             Add(thumbnail);
 
-            button = new ButtonControl(theme.ButtonStyle) { Text = category.Name };
+            button = new ButtonControl(theme.ButtonStyle) { Text = category.QuestionCount > 0 ? $"{category.Name} · {category.SolvedCount}/{category.QuestionCount}" : category.Name };
             button.AddToClassList("category-button");
             button.OnClick += OnClicked;
             Add(button);

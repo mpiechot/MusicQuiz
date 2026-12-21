@@ -35,13 +35,72 @@ namespace Musicmania.Tests
 
         private ResourceLocationMap? locator;
         private ClipProvider? clips;
+        private string? storageRoot;
 
         [UnityTest]
-        public IEnumerator AppLoadStartsTheMenuWithoutACatalog()
+        public IEnumerator AppLoadInstallsTheBundledGamesPack()
         {
-            yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Additive);
-            yield return WaitFor(() => FindRoot<MainScreen>()?.Q<Label>("menuStatus").text == "Kein Fragenkatalog konfiguriert.");
+            var root = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "musicmania-unity-" + Guid.NewGuid().ToString("N"));
+            storageRoot = root;
+            var db = new Musicmania.Sqlite.SqliteQuizStore(System.IO.Path.Combine(root, "musicmania.db"));
+            var catalog = new InstalledQuizCatalog(db, Application.streamingAssetsPath, root, System.IO.Path.Combine(root, "saves"));
+            using (LifetimeScope.Enqueue(builder => builder.RegisterInstance<IQuizCatalog>(catalog)))
+            {
+                yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Additive);
+            }
+
+            yield return WaitFor(() => FindButton<MainScreen>("Games · 0/47") != null);
+            Assert.That(Object.FindFirstObjectByType<AudioPlayer>().GetComponent<AudioSource>().clip, Is.Null);
+        }
+
+        [UnityTest]
+        public IEnumerator AppLoadRestoresSavedAnswerAndHintAfterSceneRestart()
+        {
+            var root = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "musicmania-unity-" + Guid.NewGuid().ToString("N"));
+            storageRoot = root;
+            var path = System.IO.Path.Combine(root, "musicmania.db");
+            var db = new Musicmania.Sqlite.SqliteQuizStore(path);
+            var question = new QuestionData("Song One", string.Empty, QuestionDifficulty.Easy, true, "one");
+            question.Tipps.Add("A saved hint");
+            var install = db.InstallAsync(new QuestionPack
+            {
+                Id = "games",
+                Name = "Games",
+                Questions = new[] { question },
+            });
+            yield return install.AsUniTask().ToCoroutine();
+            using (LifetimeScope.Enqueue(builder => builder.RegisterInstance<IQuizCatalog>(db)))
+            {
+                yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Additive);
+            }
+
+            yield return WaitFor(() => FindButton<MainScreen>("Games · 0/1") != null);
             Assert.That(SceneManager.GetSceneByName("CategorieScene").isLoaded, Is.True);
+            Click(FindButton<MainScreen>("Games · 0/1")!);
+            yield return WaitFor(() => FindButton<QuizScreen>("Frage 1") != null);
+            Click(FindButton<QuizScreen>("Frage 1")!);
+            var quiz = FindRoot<QuizScreen>()!;
+            quiz.Q<TextField>("answer").value = "Song One";
+            Click(quiz.Q<Button>("submit"));
+            Click(quiz.Q<Button>("hint"));
+            Click(quiz.Q<Button>("exit"));
+            yield return WaitFor(() => FindButton<MainScreen>("Games · 1/1") != null);
+
+            yield return SceneManager.UnloadSceneAsync("CategorieScene");
+            yield return SceneManager.UnloadSceneAsync("AppLoad");
+            using (LifetimeScope.Enqueue(builder => builder.RegisterInstance<IQuizCatalog>(new Musicmania.Sqlite.SqliteQuizStore(path))))
+            {
+                yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Additive);
+            }
+
+            yield return WaitFor(() => FindButton<MainScreen>("Games · 1/1") != null);
+            Click(FindButton<MainScreen>("Games · 1/1")!);
+            yield return WaitFor(() => FindButton<QuizScreen>("Frage 1") != null);
+            Click(FindButton<QuizScreen>("Frage 1")!);
+            quiz = FindRoot<QuizScreen>()!;
+            Assert.That(quiz.Q<TextField>("answer").value, Is.EqualTo("Song One"));
+            Assert.That(quiz.Q<Label>("answerResult").text, Is.EqualTo("Richtig"));
+            Assert.That(quiz.Q<Label>("currentHint").text, Is.EqualTo("A saved hint"));
         }
 
         [UnityTest]
@@ -89,6 +148,76 @@ namespace Musicmania.Tests
 
             Assert.That(quiz.Q<Label>("answerResult").text, Is.EqualTo("Richtig"));
             Assert.That(catalog.QuestionLoads, Is.EqualTo(1));
+        }
+
+        [UnityTest]
+        public IEnumerator LoadsAnImportedClipThroughSharedLeasesAfterRemovingTheSource()
+        {
+            var executable = Environment.GetEnvironmentVariable("MUSICMANIA_FFMPEG");
+            if (string.IsNullOrWhiteSpace(executable))
+            {
+                Assert.Ignore("Set MUSICMANIA_FFMPEG to run the local MP3 playback test.");
+            }
+
+            return UniTask.ToCoroutine(async () =>
+            {
+                var files = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "musicmania-unity-" + Guid.NewGuid().ToString("N"));
+                storageRoot = files;
+                System.IO.Directory.CreateDirectory(files);
+                var source = System.IO.Path.Combine(files, "tone.wav");
+                var db = new Musicmania.Sqlite.SqliteQuizStore(System.IO.Path.Combine(files, "musicmania.db"));
+                await Task.Run(() =>
+                {
+                    var configuration = new System.Diagnostics.ProcessStartInfo(executable!)
+                    {
+                        UseShellExecute = false,
+                        CreateNoWindow = true,
+                    };
+                    foreach (var argument in new[] { "-v", "error", "-f", "lavfi", "-i", "sine=frequency=440:duration=1", source })
+                    {
+                        configuration.ArgumentList.Add(argument);
+                    }
+
+                    using var generator = System.Diagnostics.Process.Start(configuration)!;
+                    generator.WaitForExit();
+                    Assert.That(generator.ExitCode, Is.Zero);
+                });
+
+                var key = await db.ImportClipAsync(source, TimeSpan.FromSeconds(.25), TimeSpan.FromSeconds(.5),
+                    executable!, string.Empty, string.Empty, false, CancellationToken.None);
+                System.IO.File.Delete(source);
+
+                var settings = ScriptableObject.CreateInstance<ResourceSettings>();
+                try
+                {
+                    using var manager = new ResourceManager(settings, db);
+                    var handle = manager.GetResource<AudioClip>(key);
+                    var elapsed = System.Diagnostics.Stopwatch.StartNew();
+                    using var first = await handle.AcquireAsync(CancellationToken.None);
+                    TestContext.Out.WriteLine($"First local clip acquire: {elapsed.Elapsed.TotalMilliseconds:F1} ms.");
+                    using var second = await handle.AcquireAsync(CancellationToken.None);
+                    Assert.That(first.Asset.length, Is.InRange(.4f, .65f));
+                    Assert.That(second.Asset, Is.SameAs(first.Asset));
+                    first.Dispose();
+                    var player = new GameObject("Local clip smoke test", typeof(AudioSource));
+                    try
+                    {
+                        var audio = player.GetComponent<AudioSource>();
+                        audio.clip = second.Asset;
+                        audio.Play();
+                        Assert.That(audio.isPlaying, Is.True);
+                        audio.Stop();
+                    }
+                    finally
+                    {
+                        Object.Destroy(player);
+                    }
+                }
+                finally
+                {
+                    Object.Destroy(settings);
+                }
+            });
         }
 
         [UnityTest]
@@ -178,6 +307,12 @@ namespace Musicmania.Tests
                 {
                     yield return SceneManager.UnloadSceneAsync(scene);
                 }
+            }
+
+            if (storageRoot != null)
+            {
+                System.IO.Directory.Delete(storageRoot, true);
+                storageRoot = null;
             }
 
             if (locator != null)

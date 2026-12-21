@@ -12,6 +12,12 @@ namespace Musicmania.Data.Categories
         /// </summary>
         public string Id { get; set; } = string.Empty;
 
+        public int Version { get; set; } = 1;
+
+        public int QuestionCount { get; set; }
+
+        public int SolvedCount { get; set; }
+
         /// <summary>
         ///     Gets or sets the name of the category.
         /// </summary>

@@ -38,7 +38,6 @@ namespace Musicmania.Core.Tests
             session.Questions[0].SubmitAnswer(answer);
 
             Assert.That(session.Questions[0].Result, Is.EqualTo(result));
-            Assert.That(definition.QuestionSaves, Is.Empty);
         }
 
         [Test]

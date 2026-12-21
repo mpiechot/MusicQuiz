@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Package/Runtime/Sqlite/**/*.cs" />
+    <ProjectReference Include="../Musicmania.Core.csproj" />
+    <PackageReference Include="CsSqlite" Version="1.2.0" />
+  </ItemGroup>
+</Project>
