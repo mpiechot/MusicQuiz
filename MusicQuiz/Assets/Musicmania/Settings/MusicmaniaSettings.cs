@@ -16,9 +16,6 @@ namespace Musicmania.Settings
         private ScreenPrefabCollection? screenPrefabCollection;
 
         [SerializeField]
-        private DataPrefabCollection? dataPrefabCollection;
-
-        [SerializeField]
         private ColorProfile? colorProfile;
 
         [SerializeField]
@@ -35,12 +32,6 @@ namespace Musicmania.Settings
         /// </summary>
         public ScreenPrefabCollection ScreenPrefabCollection =>
             SerializeFieldNotAssignedException.ThrowIfNull(screenPrefabCollection);
-
-        /// <summary>
-        ///   Gets the data prefab collection, containing references to the prefabs used for different data from <see cref="Data"/>.
-        /// </summary>
-        public DataPrefabCollection DataPrefabCollection =>
-            SerializeFieldNotAssignedException.ThrowIfNull(dataPrefabCollection);
 
         /// <summary>
         ///   Gets the color profile, containing information about the colors used in the app.

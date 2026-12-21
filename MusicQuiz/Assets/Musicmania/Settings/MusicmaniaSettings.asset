@@ -12,5 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a15af5d78f547994ca2d2b84f8fd1c22, type: 3}
   m_Name: MusicmaniaSettings
   m_EditorClassIdentifier: 
-  <ResourceSettings>k__BackingField: {fileID: 11400000, guid: d1976adcd9005b14db301d0c147564bb, type: 2}
-  <PrefabSettings>k__BackingField: {fileID: 11400000, guid: 4a72f5f5436d614469d244e9226e9168, type: 2}
+  resourceSettings: {fileID: 11400000, guid: d1976adcd9005b14db301d0c147564bb, type: 2}
+  screenPrefabCollection: {fileID: 0}
+  colorProfile: {fileID: 0}
+  uiTheme: {fileID: 0}
