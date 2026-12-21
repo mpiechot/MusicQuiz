@@ -1,0 +1,10 @@
+{
+  "name": "com.musicmania.core",
+  "version": "0.5.0",
+  "displayName": "Musicmania Core",
+  "description": "Unity-independent quiz logic and JSON adapters.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.unity.nuget.newtonsoft-json": "3.2.2"
+  }
+}

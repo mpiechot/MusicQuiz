@@ -1,127 +1,149 @@
 #nullable enable
 
 using System;
-using System.Collections.Generic;
-using Musicmania;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using Musicmania.Data.Categories;
 using Musicmania.Exceptions;
 using Musicmania.Questions;
+using Musicmania.ResourceManagement;
 using Musicmania.Ui.Controls;
 using Musicmania.Ui.Presenter;
+using Musicmania.Ui.Theming;
+using Musicmania.Utils;
 using UnityEngine;
 using UnityEngine.UIElements;
+using VContainer;
 
 namespace Musicmania.Ui.Screens
 {
     /// <summary>
-    ///     Screen for running the music quiz.
+    /// Displays the active category and binds the quiz session to the answer controls.
     /// </summary>
-    public class QuizScreen : ScreenBase
+    public sealed class QuizScreen : ScreenBase
     {
         [SerializeField]
         private UIDocument? document;
 
+        private readonly CancellableTaskCollection tasks = new();
+        private IQuizCatalog? catalog;
+        private IThemeProvider? themeProvider;
+        private ResourceManager? resourceManager;
+        private AudioPlayer? audioPlayer;
         private QuizScreenNavigationComposite? navigation;
-        private QuestionListPresenter? questionListPresenter;
+        private QuestionListPresenter? questionList;
         private TextInputControl? answerInput;
-        private QuestionPresenter? selectedQuestion;
-        private CategoryData? selectedCategory;
+        private Label? answerFeedback;
+        private QuizSession? session;
 
-        private UIDocument Document => SerializeFieldNotAssignedException.ThrowIfNull(document);
+        public event Action? ExitRequested;
 
-        private QuizScreenNavigationComposite Navigation => NotInitializedException.ThrowIfNull(navigation);
-
-        private TextInputControl AnswerInput => NotInitializedException.ThrowIfNull(answerInput);
-
-        private QuestionListPresenter QuestionListPresenter =>
-            ShowNotCalledException.ThrowIfNull(questionListPresenter);
-
-        /// <inheritdoc />
-        public override void Initialize(MusicmaniaContext context)
+        [Inject]
+        public void Construct(
+            IQuizCatalog catalog,
+            IThemeProvider themeProvider,
+            ResourceManager resourceManager,
+            AudioPlayer audioPlayer)
         {
-            base.Initialize(context);
-
-            var root = Document.rootVisualElement;
-            var navigationRoot = root.Q("quizScreenNavigation") ?? root;
-            navigation = new QuizScreenNavigationComposite(context, navigationRoot);
-
-            var inputRoot = root.Q("answerInputRoot") ?? root;
-            answerInput = new TextInputControl();
-            inputRoot.Add(answerInput);
-            answerInput.OnTextChanged += OnAnswerChanged;
+            this.catalog = catalog;
+            this.themeProvider = themeProvider;
+            this.resourceManager = resourceManager;
+            this.audioPlayer = audioPlayer;
         }
 
-        /// <summary>
-        ///     Shows the quiz screen for the given category with the provided questions.
-        /// </summary>
-        public void Show(CategoryData categoryToLoad, IReadOnlyList<QuestionData> questions)
+        public void Show(CategoryData category)
         {
-            selectedCategory = categoryToLoad ?? throw new ArgumentNullException(nameof(categoryToLoad));
-
-            var root = Document.rootVisualElement;
-            var listRoot = root.Q("questionList") ?? root;
-
-            questionListPresenter?.Dispose();
-            questionListPresenter = new QuestionListPresenter(Context, listRoot, questions, selectedCategory.Name);
-            questionListPresenter.QuestionClicked += OnQuestionClicked;
-
-            AnswerInput.Text = string.Empty;
-
             base.Show();
-            Navigation.Show();
+            var root = SerializeFieldNotAssignedException.ThrowIfNull(document).rootVisualElement;
+            root.Q<Label>("categoryTitle").text = category.Name;
+
+            var theme = NotInitializedException.ThrowIfNull(themeProvider);
+            navigation = new QuizScreenNavigationComposite(theme, root.Q("quizScreenNavigation"), () => ExitRequested?.Invoke());
+
+            answerInput = new TextInputControl();
+            answerInput.SetEnabled(false);
+            answerInput.OnTextChanged += OnAnswerChanged;
+            root.Q("answerInputRoot").Add(answerInput);
+            answerFeedback = root.Q<Label>("answerFeedback");
+
+            tasks.StartExecution(token => LoadQuestionsAsync(category, root.Q("questionList"), token));
         }
 
-        /// <summary>
-        ///     Shows the quiz screen with no questions.
-        /// </summary>
-        public void Show(CategoryData categoryToLoad) => Show(categoryToLoad, Array.Empty<QuestionData>());
-
-        /// <inheritdoc />
-        public override void Hide()
+        private async UniTask LoadQuestionsAsync(CategoryData category, VisualElement parent, CancellationToken cancellationToken)
         {
-            Navigation.Hide();
+            var questions = await NotInitializedException.ThrowIfNull(catalog).LoadQuestionsAsync(category, cancellationToken);
+            cancellationToken.ThrowIfCancellationRequested();
 
-            QuestionListPresenter.QuestionClicked -= OnQuestionClicked;
-            QuestionListPresenter.Dispose();
-            questionListPresenter = null;
-
-            base.Hide();
+            session = new QuizSession(category.Name, questions);
+            questionList = new QuestionListPresenter(
+                NotInitializedException.ThrowIfNull(themeProvider),
+                parent,
+                session.Questions);
+            questionList.QuestionSelected += OnQuestionSelected;
         }
 
-        private void OnQuestionClicked(object? sender, QuestionPresenter presenter)
+        private void OnQuestionSelected(int index)
         {
-            selectedQuestion = presenter;
-            var save = presenter.GetSaveData();
-            AnswerInput.Text = save?.LastAnswer ?? string.Empty;
+            var quiz = NotInitializedException.ThrowIfNull(session);
+            quiz.SelectQuestion(index);
+            var input = NotInitializedException.ThrowIfNull(answerInput);
+            input.SetEnabled(true);
+            input.Text = quiz.LastAnswer;
+            ShowAnswerFeedback(quiz);
+
+            var player = NotInitializedException.ThrowIfNull(audioPlayer);
+            var audioKey = quiz.Questions[index].AudioResourceKey;
+            if (string.IsNullOrEmpty(audioKey))
+            {
+                player.Stop();
+                return;
+            }
+
+            var manager = NotInitializedException.ThrowIfNull(resourceManager);
+            player.LoadAndPlay(manager.GetResource<AudioClip>(audioKey));
         }
 
         private void OnAnswerChanged(object? sender, string text)
         {
-            if (selectedQuestion == null)
-            {
-                return;
-            }
-
-            selectedQuestion.UpdateSaveData(text);
-
-            if (string.Equals(selectedQuestion.Question.Name, text, StringComparison.OrdinalIgnoreCase))
-            {
-                OnCorrectAnswer();
-            }
+            var quiz = NotInitializedException.ThrowIfNull(session);
+            quiz.SubmitAnswer(text);
+            ShowAnswerFeedback(quiz);
         }
 
-        private void OnCorrectAnswer()
+        private void ShowAnswerFeedback(QuizSession quiz)
         {
-            // Future implementation for correct answers.
+            NotInitializedException.ThrowIfNull(answerFeedback).text = quiz.IsAnswerCorrect ? "Correct!" : string.Empty;
         }
 
-        private void OnDestroy()
+        private void OnDisable()
         {
+            tasks.CancelExecution();
             navigation?.Dispose();
-            questionListPresenter?.Dispose();
+            navigation = null;
 
-            AnswerInput.OnTextChanged -= OnAnswerChanged;
-            AnswerInput.Dispose();
+            if (questionList != null)
+            {
+                questionList.QuestionSelected -= OnQuestionSelected;
+                questionList.Dispose();
+                questionList = null;
+            }
+
+            if (answerInput != null)
+            {
+                answerInput.OnTextChanged -= OnAnswerChanged;
+                answerInput.Dispose();
+                answerInput = null;
+            }
+
+            if (audioPlayer != null)
+            {
+                audioPlayer.Stop();
+            }
+
+            session = null;
+            answerFeedback = null;
         }
+
+        private void OnDestroy() => tasks.Dispose();
     }
 }

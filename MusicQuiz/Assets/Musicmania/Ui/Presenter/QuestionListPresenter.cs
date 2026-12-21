@@ -2,82 +2,58 @@
 
 using System;
 using System.Collections.Generic;
-using Musicmania;
 using Musicmania.Questions;
 using Musicmania.Settings.Ui;
+using Musicmania.Ui.Theming;
 using UnityEngine.UIElements;
 
 namespace Musicmania.Ui.Presenter
 {
     /// <summary>
-    ///     Presents a list of questions using UI Toolkit.
+    /// Displays the question buttons and reports the selected index.
     /// </summary>
     public sealed class QuestionListPresenter : VisualElement, IDisposable
     {
-        private readonly MusicmaniaContext context;
+        private readonly IThemeProvider themeProvider;
         private readonly List<QuestionPresenter> presenters = new();
-        private readonly string category;
 
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="QuestionListPresenter"/> class.
-        /// </summary>
-        /// <param name="contextToUse">The application context.</param>
-        /// <param name="parent">Parent element to attach to.</param>
-        /// <param name="questions">Questions to present.</param>
-        /// <param name="categoryName">Current quiz category.</param>
-        public QuestionListPresenter(MusicmaniaContext contextToUse, VisualElement parent, IReadOnlyList<QuestionData> questions, string categoryName)
+        public QuestionListPresenter(IThemeProvider themeProvider, VisualElement parent, IReadOnlyList<QuestionData> questions)
         {
-            context = contextToUse ?? throw new ArgumentNullException(nameof(contextToUse));
-            _ = parent ?? throw new ArgumentNullException(nameof(parent));
-            _ = questions ?? throw new ArgumentNullException(nameof(questions));
-            category = categoryName ?? throw new ArgumentNullException(nameof(categoryName));
-
+            this.themeProvider = themeProvider;
             style.flexDirection = FlexDirection.Column;
-            parent.Add(this);
 
-            context.ThemeProvider.ThemeChanged += OnThemeChanged;
-
-            foreach (var question in questions)
+            for (var index = 0; index < questions.Count; index++)
             {
-                var presenter = new QuestionPresenter(question, category, Theme.ButtonStyle, context);
-                presenter.OnClicked += OnPresenterClicked;
+                var presenter = new QuestionPresenter(index, themeProvider.CurrentTheme.ButtonStyle);
+                presenter.Selected += SelectQuestion;
                 Add(presenter);
                 presenters.Add(presenter);
             }
+
+            parent.Add(this);
+            themeProvider.ThemeChanged += OnThemeChanged;
         }
 
-        /// <summary>
-        ///     Raised when one of the questions is clicked.
-        /// </summary>
-        public event EventHandler<QuestionPresenter>? QuestionClicked;
+        public event Action<int>? QuestionSelected;
 
-        /// <inheritdoc />
         public void Dispose()
         {
-            context.ThemeProvider.ThemeChanged -= OnThemeChanged;
+            themeProvider.ThemeChanged -= OnThemeChanged;
 
             foreach (var presenter in presenters)
             {
-                presenter.OnClicked -= OnPresenterClicked;
+                presenter.Selected -= SelectQuestion;
                 presenter.Dispose();
             }
         }
 
-        private UITheme Theme => context.ThemeProvider.CurrentTheme;
+        private void SelectQuestion(int index) => QuestionSelected?.Invoke(index);
 
-        private void OnThemeChanged(object? sender, UITheme e)
+        private void OnThemeChanged(object? sender, UITheme theme)
         {
             foreach (var presenter in presenters)
             {
-                presenter.SetTheme(e.ButtonStyle);
-            }
-        }
-
-        private void OnPresenterClicked(object? sender, EventArgs e)
-        {
-            if (sender is QuestionPresenter presenter)
-            {
-                QuestionClicked?.Invoke(this, presenter);
+                presenter.SetTheme(theme.ButtonStyle);
             }
         }
     }

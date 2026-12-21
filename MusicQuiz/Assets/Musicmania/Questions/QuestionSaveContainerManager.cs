@@ -1,5 +1,6 @@
-﻿#nullable enable
+#nullable enable
 
+using Musicmania.Settings;
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.IO;
@@ -9,13 +10,13 @@ namespace Musicmania.Questions
 {
     public class QuestionSaveContainerManager
     {
-        private readonly MusicmaniaContext musicQuizContext;
+        private readonly ResourceSettings resourceSettings;
 
         private Dictionary<string, string> questionSaveMap = new();
 
-        public QuestionSaveContainerManager(MusicmaniaContext musicQuizContext)
+        public QuestionSaveContainerManager(ResourceSettings resourceSettings)
         {
-            this.musicQuizContext = musicQuizContext;
+            this.resourceSettings = resourceSettings;
         }
 
         private void EnsureSavesAreLoaded()
@@ -25,7 +26,7 @@ namespace Musicmania.Questions
                 return;
             }
 
-            var saveLocation = Path.Combine(Application.persistentDataPath, musicQuizContext.Settings.ResourceSettings.SaveDataLocation);
+            var saveLocation = Path.Combine(Application.persistentDataPath, resourceSettings.SaveDataLocation);
 
             if (!Directory.Exists(saveLocation))
             {
@@ -56,13 +57,13 @@ namespace Musicmania.Questions
             }
 
             var newQuestionSaveContainer = new QuestionSaveContainer();
-            questionSaveMap.Add(questionName, Path.Combine(Application.persistentDataPath, musicQuizContext.Settings.ResourceSettings.SaveDataLocation, $"{questionName}.json"));
+            questionSaveMap.Add(questionName, Path.Combine(Application.persistentDataPath, resourceSettings.SaveDataLocation, $"{questionName}.json"));
             return newQuestionSaveContainer;
         }
 
         public void SaveQuestionSaves(QuestionSaveContainer questionSaveContainer, string questionName)
         {
-            var saveLocation = Path.Combine(Application.persistentDataPath, musicQuizContext.Settings.ResourceSettings.SaveDataLocation);
+            var saveLocation = Path.Combine(Application.persistentDataPath, resourceSettings.SaveDataLocation);
 
             if (!Directory.Exists(saveLocation))
             {

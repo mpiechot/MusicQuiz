@@ -1,4 +1,4 @@
-﻿using Musicmania.ResourceManagement.Providers;
+using Musicmania.ResourceManagement.Providers;
 using Musicmania.Settings;
 using System;
 using System.Collections.Generic;
@@ -7,7 +7,7 @@ namespace Musicmania.ResourceManagement
 {
     public class ResourceHandleFactory
     {
-        private readonly Dictionary<string, IResourceProvider> providers = new();
+        private readonly Dictionary<string, Func<IResourceProvider>> providers = new();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ResourceHandleFactory"/> class.
@@ -20,11 +20,12 @@ namespace Musicmania.ResourceManagement
                 throw new ArgumentNullException(nameof(resourceSettings));
             }
 
-            RegisterProvider(AddressablesProvider.Prefix, new AddressablesProvider());
-            RegisterProvider(ResourcesFolderProvider.Prefix, new ResourcesFolderProvider());
-            RegisterProvider(WebResourceProvider.Prefix, new WebResourceProvider());
-            RegisterProvider(JsonResourceProvider.Prefix, new JsonResourceProvider());
-            RegisterProvider(SpotifyResourceProvider.Prefix, new SpotifyResourceProvider(resourceSettings));
+            RegisterProvider(AddressablesProvider.Prefix, () => new AddressablesProvider());
+            RegisterProvider(ResourcesFolderProvider.Prefix, () => new ResourcesFolderProvider());
+            RegisterProvider(WebResourceProvider.Prefix, () => new WebResourceProvider());
+            RegisterProvider(JsonResourceProvider.Prefix, () => new JsonResourceProvider());
+            var spotifyProvider = new SpotifyResourceProvider(resourceSettings);
+            RegisterProvider(SpotifyResourceProvider.Prefix, () => spotifyProvider);
         }
 
         public IResourceProvider GetProvider(string prefix)
@@ -34,10 +35,10 @@ namespace Musicmania.ResourceManagement
                 throw new InvalidOperationException($"No provider registered for prefix '{prefix}'");
             }
 
-            return provider;
+            return provider();
         }
 
-        private void RegisterProvider(string prefix, IResourceProvider provider)
+        private void RegisterProvider(string prefix, Func<IResourceProvider> provider)
         {
             if (string.IsNullOrEmpty(prefix))
             {

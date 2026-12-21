@@ -1,87 +1,78 @@
-﻿#nullable enable
+#nullable enable
 
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Musicmania.Data.Categories;
 using Musicmania.Exceptions;
+using Musicmania.Questions;
+using Musicmania.ResourceManagement;
 using Musicmania.Ui.Presenter;
+using Musicmania.Ui.Theming;
 using Musicmania.Utils;
 using UnityEngine;
 using UnityEngine.UIElements;
+using VContainer;
 
 namespace Musicmania.Ui.Screens.MainMenu
 {
     /// <summary>
-    ///     Main menu screen implemented using UI Toolkit.
+    /// Displays and loads categories for the main menu.
     /// </summary>
-    public class MainScreen : ScreenBase
+    public sealed class MainScreen : ScreenBase
     {
         [SerializeField]
         private UIDocument? document;
 
+        private readonly CancellableTaskCollection tasks = new();
+        private IQuizCatalog? catalog;
+        private IThemeProvider? themeProvider;
+        private ResourceManager? resourceManager;
         private MainScreenNavigationComposite? navigation;
-        private CategoryListPresenter? categoryListPresenter;
-        private readonly CancellableTaskCollection taskCollection = new();
+        private CategoryListPresenter? categoryList;
 
-        private UIDocument Document => SerializeFieldNotAssignedException.ThrowIfNull(document);
+        public event Action<CategoryData>? CategorySelected;
 
-        private MainScreenNavigationComposite Navigation => NotInitializedException.ThrowIfNull(navigation);
-
-        /// <summary>
-        ///     Initializes the main screen with the provided context.
-        /// </summary>
-        /// <param name="contextToUse">The application context.</param>
-        public override void Initialize(MusicmaniaContext contextToUse)
+        [Inject]
+        public void Construct(IQuizCatalog catalog, IThemeProvider themeProvider, ResourceManager resourceManager)
         {
-            base.Initialize(contextToUse);
-
-            var root = Document.rootVisualElement;
-            var navigationRoot = root.Q("mainScreenNavigation") ?? throw new InvalidOperationException("mainScreenNavigation element not found");
-            navigation = new MainScreenNavigationComposite(contextToUse, navigationRoot);
-
-            taskCollection.StartExecution(InitializeCategoriesAsync);
+            this.catalog = catalog;
+            this.themeProvider = themeProvider;
+            this.resourceManager = resourceManager;
         }
 
-        /// <summary>
-        ///     Shows the main menu screen.
-        /// </summary>
         public override void Show()
         {
             base.Show();
-            Navigation.Show();
+            var root = SerializeFieldNotAssignedException.ThrowIfNull(document).rootVisualElement;
+            var theme = NotInitializedException.ThrowIfNull(themeProvider);
+            navigation = new MainScreenNavigationComposite(theme, root.Q("mainScreenNavigation"));
+
+            tasks.StartExecution(token => LoadCategoriesAsync(root.Q("categoryList"), token));
         }
 
-        /// <summary>
-        ///     Hides the main menu screen.
-        /// </summary>
-        public override void Hide()
+        private async UniTask LoadCategoriesAsync(VisualElement parent, CancellationToken cancellationToken)
         {
-            Navigation.Hide();
-            base.Hide();
+            var categories = await NotInitializedException.ThrowIfNull(catalog).LoadCategoriesAsync(cancellationToken);
+            cancellationToken.ThrowIfCancellationRequested();
+
+            categoryList = new CategoryListPresenter(
+                NotInitializedException.ThrowIfNull(themeProvider),
+                NotInitializedException.ThrowIfNull(resourceManager),
+                parent,
+                categories,
+                category => CategorySelected?.Invoke(category));
         }
 
-        /// <summary>
-        ///     Cleans up resources on destruction.
-        /// </summary>
-        private void OnDestroy()
+        private void OnDisable()
         {
+            tasks.CancelExecution();
             navigation?.Dispose();
-            categoryListPresenter?.Dispose();
-            taskCollection.Dispose();
+            navigation = null;
+            categoryList?.Dispose();
+            categoryList = null;
         }
 
-        /// <summary>
-        ///     Loads categories and creates the corresponding UI elements.
-        /// </summary>
-        /// <param name="cancellationToken">Cancellation token for async operations.</param>
-        private async UniTask InitializeCategoriesAsync(CancellationToken cancellationToken)
-        {
-            var categoriesResource = Context.ResourceManager.GetResource<CategoriesCollectionData>(Context.Settings.ResourceSettings.CategoriesFileLocation);
-            var categories = await categoriesResource.LoadAsync(cancellationToken);
-            var root = Document.rootVisualElement;
-            var listRoot = root.Q("categoryList") ?? root;
-            categoryListPresenter = new CategoryListPresenter(Context, listRoot, categories);
-        }
+        private void OnDestroy() => tasks.Dispose();
     }
 }

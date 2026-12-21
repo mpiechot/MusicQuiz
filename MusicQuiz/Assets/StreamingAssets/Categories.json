@@ -1,0 +1,8 @@
+{
+  "categories": [
+    {
+      "name": "Games",
+      "questionsFile": "Games.json"
+    }
+  ]
+}

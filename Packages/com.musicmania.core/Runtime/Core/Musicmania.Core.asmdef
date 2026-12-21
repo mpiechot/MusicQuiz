@@ -1,0 +1,6 @@
+{
+  "name": "Musicmania.Core",
+  "rootNamespace": "Musicmania.Core",
+  "references": [],
+  "noEngineReferences": true
+}

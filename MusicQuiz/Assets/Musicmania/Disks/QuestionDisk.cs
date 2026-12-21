@@ -37,9 +37,7 @@ namespace Musicmania.Disks
         /// <inheritdoc/>
         public override void OnDiskClicked()
         {
-            // TODO: Implement the quizManager field in MusicmaniaContext
             Debug.Log("Question selected: " + Data.Name + " - " + Data.Difficulty);
-            //Context.AudioPlayer.LoadAndPlay(Data.Audio);
 
             base.OnDiskClicked();
         }

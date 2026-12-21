@@ -1,0 +1,11 @@
+{
+  "name": "Musicmania.PlayModeTests",
+  "references": [
+    "Musicmania",
+    "UniTask"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}

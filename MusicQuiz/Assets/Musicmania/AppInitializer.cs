@@ -1,40 +1,45 @@
 #nullable enable
 
-using Musicmania.Data.Categories;
 using Musicmania.Exceptions;
+using Musicmania.Questions;
+using Musicmania.ResourceManagement;
+using Musicmania.Screens;
 using Musicmania.Settings;
-using Musicmania.Utils;
-using System.Collections.Generic;
+using Musicmania.Ui.Theming;
 using UnityEngine;
+using VContainer;
+using VContainer.Unity;
 
 namespace Musicmania
 {
     /// <summary>
-    ///     The AppInitializer class is responsible for initializing the application.
-    ///     It sets up the necessary data and shows the category screen at the start.
+    /// Configures the services and entry point owned by the startup scene.
     /// </summary>
-    public class AppInitializer : MonoBehaviour
+    public sealed class AppInitializer : LifetimeScope
     {
-        /// <summary>
-        ///     Serialized field for the application data.
-        /// </summary>
         [SerializeField]
         private MusicmaniaSettings? settings;
 
-        /// <summary>
-        ///     Serialized field for the audio player.
-        /// </summary>
         [SerializeField]
         private AudioPlayer? audioPlayer;
 
-        void Awake()
+        protected override void Configure(IContainerBuilder builder)
         {
-            SerializeFieldNotAssignedException.ThrowIfNull(settings, nameof(settings));
-            SerializeFieldNotAssignedException.ThrowIfNull(audioPlayer, nameof(audioPlayer));
+            var appSettings = SerializeFieldNotAssignedException.ThrowIfNull(settings);
+            var player = SerializeFieldNotAssignedException.ThrowIfNull(audioPlayer);
+            var resourceSettings = appSettings.ResourceSettings;
 
-            var context = new MusicmaniaContext(settings, audioPlayer);
+            builder.RegisterInstance(resourceSettings);
+            builder.RegisterInstance(appSettings.ScreenPrefabCollection);
+            builder.RegisterInstance(appSettings.UiTheme);
+            builder.RegisterInstance(appSettings.ColorProfile);
+            builder.RegisterComponent(player);
 
-            context.ScreenManager.ShowMainScreen();
+            builder.Register<ResourceManager>(Lifetime.Scoped);
+            builder.Register<ThemeProvider>(Lifetime.Scoped).As<IThemeProvider>();
+            builder.Register<StreamingQuizCatalog>(Lifetime.Scoped).As<IQuizCatalog>();
+            builder.Register<ScreenCreator>(Lifetime.Scoped).WithParameter(transform);
+            builder.RegisterEntryPoint<ScreenManager>(Lifetime.Scoped);
         }
     }
 }

@@ -1,37 +1,32 @@
-﻿#nullable enable
+#nullable enable
 
-using Musicmania.Settings;
+using Musicmania.Settings.Ui;
 using Musicmania.Ui.Screens;
 using Musicmania.Ui.Screens.MainMenu;
 using UnityEngine;
+using VContainer;
+using VContainer.Unity;
 
 namespace Musicmania.Screens
 {
-    public class ScreenCreator
+    /// <summary>
+    /// Creates injected screens under the GameObject that owns their lifetime.
+    /// </summary>
+    public sealed class ScreenCreator
     {
-        private QuizScreen quizScreenPrefab;
-        private MainScreen mainScreenPrefab;
-        private readonly MusicmaniaContext context;
+        private readonly IObjectResolver resolver;
+        private readonly ScreenPrefabCollection prefabs;
+        private readonly Transform parent;
 
-        public ScreenCreator(MusicmaniaContext context)
+        public ScreenCreator(IObjectResolver resolver, ScreenPrefabCollection prefabs, Transform parent)
         {
-            this.context = context;
-            quizScreenPrefab = context.Settings.ScreenPrefabCollection.QuizScreenPrefab;
-            mainScreenPrefab = context.Settings.ScreenPrefabCollection.MainScreenPrefab;
+            this.resolver = resolver;
+            this.prefabs = prefabs;
+            this.parent = parent;
         }
 
-        public QuizScreen CreateQuizScreen()
-        {
-            var quizScreen = GameObject.Instantiate(quizScreenPrefab);
-            quizScreen.Initialize(context);
-            return quizScreen;
-        }
+        public MainScreen CreateMainScreen() => resolver.Instantiate(prefabs.MainScreenPrefab, parent);
 
-        public MainScreen CreateMainScreen()
-        {
-            var mainScreen = GameObject.Instantiate(mainScreenPrefab);
-            mainScreen.Initialize(context);
-            return mainScreen;
-        }
+        public QuizScreen CreateQuizScreen() => resolver.Instantiate(prefabs.QuizScreenPrefab, parent);
     }
 }

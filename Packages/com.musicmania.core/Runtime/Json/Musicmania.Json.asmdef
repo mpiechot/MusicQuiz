@@ -1,0 +1,8 @@
+{
+  "name": "Musicmania.Json",
+  "rootNamespace": "Musicmania.Json",
+  "references": [
+    "Musicmania.Core"
+  ],
+  "noEngineReferences": true
+}

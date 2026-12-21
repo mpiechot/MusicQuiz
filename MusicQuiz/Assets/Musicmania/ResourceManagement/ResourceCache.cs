@@ -1,21 +1,20 @@
-﻿#nullable enable
+#nullable enable
 
 using Musicmania.Settings;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
-using UnityEngine;
 
 namespace Musicmania.ResourceManagement
 {
     /// <summary>
     /// Represents a cache for resource handles, allowing efficient retrieval and storage of resources.
     /// </summary>
-    public class ResourceCache
+    public class ResourceCache : IDisposable
     {
-        private readonly Dictionary<string, IResourceHandle> cache = new();
+        private readonly Dictionary<(string Prefix, string Path, Type Type), IResourceHandle> cache = new();
 
         private readonly ResourceHandleFactory handleFactory;
+        private bool disposed;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="ResourceCache"/> class.
@@ -40,7 +39,12 @@ namespace Musicmania.ResourceManagement
         /// <returns>The resource handle for the specified prefix and path.</returns>
         public ResourceHandle<T> GetResourceHandle<T>(string prefix, string path) where T : UnityEngine.Object
         {
-            var cacheKey = $"{prefix}:{path}";
+            if (disposed)
+            {
+                throw new ObjectDisposedException(nameof(ResourceCache));
+            }
+
+            var cacheKey = (prefix, path, typeof(T));
 
             if (cache.TryGetValue(cacheKey, out var existing))
             {
@@ -52,6 +56,17 @@ namespace Musicmania.ResourceManagement
             cache[cacheKey] = handler;
 
             return handler;
+        }
+
+        public void Dispose()
+        {
+            disposed = true;
+            foreach (var handle in cache.Values)
+            {
+                handle.Dispose();
+            }
+
+            cache.Clear();
         }
     }
 }
