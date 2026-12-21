@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading;
 using UnityEngine;
 using UnityEngine.Networking;
+using Object = UnityEngine.Object;
 
 namespace Musicmania.ResourceManagement.Providers
 {
