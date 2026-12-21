@@ -10,68 +10,51 @@ using UnityEngine.UIElements;
 
 namespace Musicmania.Ui.Presenter
 {
-    /// <summary>
-    ///     Presents a list of available categories using UI Toolkit.
-    /// </summary>
-    public sealed class CategoryListPresenter : VisualElement, IDisposable
+    /// <summary>Renders the available category summaries.</summary>
+    internal sealed class CategoryListPresenter : VisualElement, IDisposable
     {
         private readonly IThemeProvider themeProvider;
+        private readonly List<CategoryPresenter> presenters = new();
 
-        private readonly List<CategoryPresenter> categoryPresenters = new();
-
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="CategoryListPresenter"/> class.
-        /// </summary>
-        /// <param name="themeProvider">The theme provider.</param>
-        /// <param name="resourceManager">The resource manager.</param>
-        /// <param name="screenManager">The application navigation service.</param>
-        /// <param name="parent">The parent element to attach to.</param>
-        /// <param name="categories">The categories to present.</param>
-        /// <exception cref="ArgumentNullException">Thrown when any argument is null.</exception>
         public CategoryListPresenter(
             IThemeProvider themeProvider,
-            ResourceManager resourceManager,
-            ScreenManager screenManager,
-            VisualElement parent,
-            CategoriesCollectionData categories)
+            ResourceManager resources,
+            IEnumerable<CategoryData> categories)
         {
-            this.themeProvider = themeProvider ?? throw new ArgumentNullException(nameof(themeProvider));
-            _ = parent ?? throw new ArgumentNullException(nameof(parent));
-            _ = categories ?? throw new ArgumentNullException(nameof(categories));
-
-            style.flexDirection = FlexDirection.Column;
-            parent.Add(this);
+            this.themeProvider = themeProvider;
+            foreach (var category in categories)
+            {
+                var presenter = new CategoryPresenter(category, themeProvider.CurrentTheme, resources);
+                presenter.Selected += SelectCategory;
+                presenters.Add(presenter);
+                Add(presenter);
+            }
 
             themeProvider.ThemeChanged += OnThemeChanged;
-
-            foreach (var category in categories.Categories)
-            {
-                var presenter = new CategoryPresenter(category, Theme.ButtonStyle, resourceManager, screenManager);
-                Add(presenter);
-                categoryPresenters.Add(presenter);
-            }
         }
 
-        /// <inheritdoc />
+        public event Action<CategoryData>? Selected;
+
         public void Dispose()
         {
             themeProvider.ThemeChanged -= OnThemeChanged;
-
-            foreach (var presenter in categoryPresenters)
+            foreach (var presenter in presenters)
             {
+                presenter.Selected -= SelectCategory;
                 presenter.Dispose();
             }
+
+            RemoveFromHierarchy();
         }
 
-        private UITheme Theme => themeProvider.CurrentTheme;
+        private void SelectCategory(CategoryData category) => Selected?.Invoke(category);
 
-        private void OnThemeChanged(object? sender, UITheme e)
+        private void OnThemeChanged(object? sender, UITheme theme)
         {
-            foreach (var presenter in categoryPresenters)
+            foreach (var presenter in presenters)
             {
-                presenter.SetTheme(e.ButtonStyle);
+                presenter.ApplyTheme(theme);
             }
         }
     }
 }
-

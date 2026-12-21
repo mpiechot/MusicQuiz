@@ -17,7 +17,7 @@ namespace Musicmania.ResourceManagement.Providers
     /// <summary>
     ///     Resource provider for loading audio previews from Spotify.
     /// </summary>
-    public sealed class SpotifyResourceProvider : IResourceProvider
+    public sealed class SpotifyResourceProvider : IResourceProvider, IDisposable
     {
         public static string Prefix => "spotify";
 
@@ -64,10 +64,16 @@ namespace Musicmania.ResourceManagement.Providers
         }
 
         /// <inheritdoc />
-        public void Unload()
+        public void Unload(Object? asset)
         {
-            // Spotify previews are streamed and released by the garbage collector when no longer referenced.
+            if (asset != null)
+            {
+                Object.Destroy(asset);
+            }
         }
+
+        /// <inheritdoc />
+        public void Dispose() => tokenTaskCollection.Dispose();
 
         /// <inheritdoc />
         public void Save()

@@ -1,57 +1,57 @@
-﻿#nullable enable
+#nullable enable
 
-using Musicmania.Settings;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
-using UnityEngine;
+using Musicmania.Settings;
 
 namespace Musicmania.ResourceManagement
 {
-    /// <summary>
-    /// Represents a cache for resource handles, allowing efficient retrieval and storage of resources.
-    /// </summary>
-    public class ResourceCache
+    /// <summary>Caches one handle per resource key and requested asset type.</summary>
+    internal sealed class ResourceCache : IDisposable
     {
-        private readonly Dictionary<string, IResourceHandle> cache = new();
+        private readonly Dictionary<(string Prefix, string Path, Type Type), IResourceHandle> cache = new();
+        private readonly ResourceHandleFactory factory;
+        private bool disposed;
 
-        private readonly ResourceHandleFactory handleFactory;
-
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="ResourceCache"/> class.
-        /// </summary>
-        /// <param name="resourceSettings">The settings that determine how resource providers are configured.</param>
-        public ResourceCache(ResourceSettings resourceSettings)
+        public ResourceCache(ResourceSettings settings)
         {
-            if (resourceSettings == null)
-            {
-                throw new ArgumentNullException(nameof(resourceSettings));
-            }
-
-            handleFactory = new ResourceHandleFactory(resourceSettings);
+            factory = new ResourceHandleFactory(settings);
         }
 
-        /// <summary>
-        /// Gets a resource handle for the specified prefix and path.
-        /// </summary>
-        /// <typeparam name="T">The type of the resource to load.</typeparam>
-        /// <param name="prefix">The prefix used to identify the resource provider.</param>
-        /// <param name="path">The path to the resource.</param>
-        /// <returns>The resource handle for the specified prefix and path.</returns>
-        public ResourceHandle<T> GetResourceHandle<T>(string prefix, string path) where T : UnityEngine.Object
+        public ResourceHandle<T> GetResourceHandle<T>(string prefix, string path)
+            where T : UnityEngine.Object
         {
-            var cacheKey = $"{prefix}:{path}";
+            if (disposed)
+            {
+                throw new ObjectDisposedException(nameof(ResourceCache));
+            }
 
-            if (cache.TryGetValue(cacheKey, out var existing))
+            var key = (prefix, path, typeof(T));
+            if (cache.TryGetValue(key, out var existing))
             {
                 return (ResourceHandle<T>)existing;
             }
 
-            var provider = handleFactory.GetProvider(prefix);
-            var handler = new ResourceHandle<T>(path, provider);
-            cache[cacheKey] = handler;
+            var handle = new ResourceHandle<T>(path, factory.CreateProvider(prefix));
+            cache.Add(key, handle);
+            return handle;
+        }
 
-            return handler;
+        public void Dispose()
+        {
+            if (disposed)
+            {
+                return;
+            }
+
+            disposed = true;
+            foreach (var handle in cache.Values)
+            {
+                handle.Dispose();
+            }
+
+            cache.Clear();
+            factory.Dispose();
         }
     }
 }

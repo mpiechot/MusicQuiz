@@ -1,103 +1,49 @@
 #nullable enable
 
-using Cysharp.Threading.Tasks;
 using System;
-using System.Threading;
-using Musicmania;
 using Musicmania.Data.Categories;
 using Musicmania.ResourceManagement;
 using Musicmania.Settings.Ui;
 using Musicmania.Ui.Controls;
-using Musicmania.Utils;
-using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Musicmania.Ui.Presenter
 {
-    /// <summary>
-    ///     Presents a category including its thumbnail using a themed <see cref="ButtonControl"/>.
-    /// </summary>
-    public sealed class CategoryPresenter : VisualElement, IDisposable
+    /// <summary>Presents a category and its artwork.</summary>
+    internal sealed class CategoryPresenter : VisualElement, IDisposable
     {
         private readonly ButtonControl button;
-        private readonly Image thumbnailImage;
-        private readonly CancellableTaskCollection taskCollection = new();
-        private readonly ResourceHandle<Sprite> thumbnailResourceHandle;
-        private readonly ScreenManager screenManager;
+        private readonly ResourceImage thumbnail;
 
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="CategoryPresenter"/> class.
-        /// </summary>
-        /// <param name="category">The category to display.</param>
-        /// <param name="buttonStyle">The style to apply to the button.</param>
-        /// <param name="resourceManager">The resource manager.</param>
-        /// <param name="screenManager">The application navigation service.</param>
-        /// <exception cref="ArgumentNullException">Thrown when a required argument is null.</exception>
-        public CategoryPresenter(CategoryData category, ButtonStyle buttonStyle, ResourceManager resourceManager, ScreenManager screenManager)
+        public CategoryPresenter(CategoryData category, UITheme theme, ResourceManager resources)
         {
-            Category = category ?? throw new ArgumentNullException(nameof(category));
-            this.screenManager = screenManager ?? throw new ArgumentNullException(nameof(screenManager));
+            Category = category;
+            AddToClassList("category-row");
 
-            button = new ButtonControl(buttonStyle ?? throw new ArgumentNullException(nameof(buttonStyle)))
-            {
-                Text = category.Name,
-            };
-            button.OnClick += OnButtonClicked;
+            thumbnail = new ResourceImage(resources, theme.FallbackImage);
+            thumbnail.AddToClassList("category-image");
+            thumbnail.ShowImage(category.ThumbnailResourceKey);
+            Add(thumbnail);
 
-            thumbnailImage = new Image();
-
-            Add(thumbnailImage);
+            button = new ButtonControl(theme.ButtonStyle) { Text = category.Name };
+            button.AddToClassList("category-button");
+            button.OnClick += OnClicked;
             Add(button);
-
-            thumbnailResourceHandle = resourceManager.GetResource<Sprite>(category.ThumbnailResourceKey);
-            taskCollection.StartExecution(LoadThumbnailAsync);
         }
 
-        /// <summary>
-        ///     Gets the category represented by this presenter.
-        /// </summary>
+        public event Action<CategoryData>? Selected;
+
         public CategoryData Category { get; }
 
-        /// <summary>
-        ///     Applies a new theme to the underlying button.
-        /// </summary>
-        /// <param name="style">The style to apply.</param>
-        /// <exception cref="ArgumentNullException">Thrown if <paramref name="style"/> is null.</exception>
-        public void SetTheme(ButtonStyle style)
-        {
-            button.SetTheme(style ?? throw new ArgumentNullException(nameof(style)));
-        }
+        public void ApplyTheme(UITheme theme) => button.SetTheme(theme.ButtonStyle);
 
-        /// <summary>
-        ///     Releases resources used by the presenter.
-        /// </summary>
         public void Dispose()
         {
-            taskCollection.Dispose();
-
-            thumbnailImage.sprite = null;
-            thumbnailResourceHandle.Unload();
-
-            button.OnClick -= OnButtonClicked;
+            thumbnail.Dispose();
+            button.OnClick -= OnClicked;
             button.Dispose();
         }
 
-        private async UniTask LoadThumbnailAsync(CancellationToken cancellationToken)
-        {
-            try
-            {
-                var sprite = await thumbnailResourceHandle.LoadAsync(cancellationToken);
-                thumbnailImage.sprite = sprite;
-            }
-            catch (Exception ex)
-            {
-                Debug.LogError($"Failed to load category thumbnail: {ex.Message}");
-            }
-        }
-
-        private void OnButtonClicked(object? sender, EventArgs e)
-        {
-            screenManager.ShowQuizScreen(Category);
-        }
+        private void OnClicked(object? sender, EventArgs e) => Selected?.Invoke(Category);
     }
 }

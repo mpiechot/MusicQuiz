@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <Style src="../QuizScreens.uss" />
+  <ui:VisualElement class="screen">
+    <ui:Label name="categoryTitle" class="title" />
+    <ui:VisualElement name="artwork" />
+    <ui:Label name="answerPrompt" class="status" />
+    <ui:Label name="playbackStatus" class="status" />
+    <ui:TextField name="answer" label="Antwort" />
+    <ui:VisualElement class="actions">
+      <ui:Button name="submit" text="Prüfen" />
+      <ui:Button name="repeat" text="Noch einmal hören" />
+      <ui:Button name="hint" text="Tipp" />
+    </ui:VisualElement>
+    <ui:Label name="answerResult" class="status" />
+    <ui:Label name="currentHint" class="status" />
+    <ui:ScrollView name="questionList" class="list" />
+    <ui:VisualElement class="actions">
+      <ui:Button name="exit" text="Zurück" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

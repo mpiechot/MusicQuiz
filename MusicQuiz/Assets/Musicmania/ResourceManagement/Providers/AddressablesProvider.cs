@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 
 using Cysharp.Threading.Tasks;
 using System.Threading;
@@ -26,18 +26,22 @@ namespace Musicmania.ResourceManagement.Providers
             await operation.WithCancellation(cancellationToken);
 
             if (operation.Status != AsyncOperationStatus.Succeeded || operation.Result == null)
-                throw new System.Exception($"Failed to load addressable asset with key '{key}'.");
+            {
+                throw new System.InvalidOperationException(
+                    $"Failed to load addressable asset with key '{key}'.", operation.OperationException);
+            }
 
             return operation.Result;
         }
 
         /// <inheritdoc />
-        public void Unload()
+        public void Unload(Object? asset)
         {
-            if (handle.HasValue)
+            var operation = handle;
+            handle = null;
+            if (operation.HasValue && operation.Value.IsValid())
             {
-                Addressables.Release(handle.Value);
-                handle = null;
+                Addressables.Release(operation.Value);
             }
         }
 

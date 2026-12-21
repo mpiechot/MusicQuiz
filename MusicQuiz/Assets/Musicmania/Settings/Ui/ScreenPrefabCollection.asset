@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11a96ad85bd631744a692cd58e425e27, type: 3}
   m_Name: ScreenPrefabCollection
   m_EditorClassIdentifier: 
-  mainScreenPrefab: {fileID: 0}
-  quizScreenPrefab: {fileID: 7262182138084161216, guid: cf224cdb0120faa4bad0ecd340eb4df5, type: 3}
+  mainScreenPrefab: {fileID: 1004, guid: 1fab3d9282784e258d32e8d401f70cf9, type: 3}
+  quizScreenPrefab: {fileID: 1004, guid: 9e4b9f1453554bb3ab4189bec95c7c0e, type: 3}

@@ -11,9 +11,7 @@ using VContainer.Unity;
 
 namespace Musicmania
 {
-    /// <summary>
-    ///     Configures the application services for the scene.
-    /// </summary>
+    /// <summary>Owns the application lifetime in the AppLoad scene.</summary>
     public sealed class AppInitializer : LifetimeScope
     {
         [SerializeField]
@@ -25,22 +23,19 @@ namespace Musicmania
         /// <inheritdoc />
         protected override void Configure(IContainerBuilder builder)
         {
-            var appSettings = SerializeFieldNotAssignedException.ThrowIfNull(settings, nameof(settings));
-            var player = SerializeFieldNotAssignedException.ThrowIfNull(audioPlayer, nameof(audioPlayer));
+            var appSettings = SerializeFieldNotAssignedException.ThrowIfNull(settings);
+            var player = SerializeFieldNotAssignedException.ThrowIfNull(audioPlayer);
 
             builder.RegisterInstance(appSettings.ResourceSettings);
             builder.RegisterComponent(player);
             builder.Register(_ => appSettings.ScreenPrefabCollection, Lifetime.Scoped);
-
-            // The existing resource manager does not implement disposal. Keep its ownership outside VContainer.
-            builder.RegisterInstance(new ResourceManager(appSettings.ResourceSettings));
+            builder.Register<ResourceManager>(Lifetime.Scoped);
             builder.Register<IThemeProvider>(
                 _ => new ThemeProvider(appSettings.UiTheme, appSettings.ColorProfile),
                 Lifetime.Scoped);
-
-            builder.Register<ScreenCreator>(Lifetime.Scoped);
+            builder.Register<ScreenCreator>(Lifetime.Scoped).WithParameter(transform);
             builder.Register<ScreenManager>(Lifetime.Scoped);
-            builder.RegisterBuildCallback(resolver => resolver.Resolve<ScreenManager>().ShowMainScreen());
+            builder.RegisterEntryPoint<AppStart>(Lifetime.Scoped);
         }
     }
 }

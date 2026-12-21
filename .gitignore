@@ -33,9 +33,10 @@ ExportedObj/
 *.unityproj
 *.sln
 /MusicQuiz/*.slnx
-!/MusicQuiz.Core.sln
-!/src/Musicmania.Core/Musicmania.Core.csproj
-/src/Musicmania.Core/bin/
+!/Core/MusicQuiz.Core.sln
+!/Core/Musicmania.Core.csproj
+!/Core/Tests/Musicmania.Core.Tests.csproj
+/Core/**/[Bb]in/
 *.suo
 *.tmp
 *.user
@@ -74,3 +75,15 @@ crashlytics-build.properties
 # ignore music samples
 **/Music/
 **/ToInsert/
+
+# Local quiz artwork and its former locations
+/MusicQuiz/Assets/Musicmania/Artwork/
+/MusicQuiz/Assets/Musicmania/Artwork.meta
+/MusicQuiz/Assets/Musicmania/_CreatedScriptableObjects/QuestionDisks/Games/
+/MusicQuiz/Assets/Musicmania/_CreatedScriptableObjects/QuestionDisks/Games.meta
+/Archive/LegacyUnity/Assets/Musicmania/_CreatedScriptableObjects/QuestionDisks/Games/
+/Archive/LegacyUnity/Assets/Musicmania/_CreatedScriptableObjects/QuestionDisks/Games.meta
+/MusicQuiz/Assets/Sprites/*_img.jpg
+/MusicQuiz/Assets/Sprites/*_img.jpg.meta
+/MusicQuiz/Assets/Sprites/New-blog-graphic.jpg
+/MusicQuiz/Assets/Sprites/New-blog-graphic.jpg.meta

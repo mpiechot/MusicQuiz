@@ -1,70 +1,179 @@
 #nullable enable
 
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using Musicmania.Data.Categories;
-using Musicmania.Exceptions;
+using Musicmania.Questions;
 using Musicmania.Screens;
 using Musicmania.Ui.Screens;
 using Musicmania.Ui.Screens.MainMenu;
-using System.Collections.Generic;
+using UnityEngine;
 
 namespace Musicmania
 {
-    /// <summary>
-    ///     The ScreenManager class is responsible for managing the different screens in the application.
-    ///     It provides methods to show and hide these screens.
-    /// </summary>
-    public class ScreenManager
+    /// <summary>Coordinates category loading and the app's active screen.</summary>
+    public sealed class ScreenManager : IDisposable
     {
         private readonly ScreenCreator screenCreator;
-        private MainScreen? mainScreen;
-        private QuizScreen? quizScreen;
+        private readonly IQuizCatalog? catalog;
+        private readonly Dictionary<string, QuizSession> sessions = new(StringComparer.Ordinal);
+        private readonly System.Random random = new();
+        private CancellationTokenSource? loadingCategory;
+        private MainScreen? menu;
+        private QuizScreen? quiz;
+        private ScreenBase? current;
 
-        private MainScreen MainScreen => mainScreen != null ? mainScreen : throw new NotInitializedException();
-        private QuizScreen QuizScreen => quizScreen != null ? quizScreen : throw new NotInitializedException();
-
-        private ScreenBase? currentScreen;
-
-        /// <summary>
-        ///     Initializes a new instance of the ScreenManager class.
-        /// </summary>
-        /// <param name="screenCreator">The factory for screen prefabs.</param>
-        public ScreenManager(ScreenCreator screenCreator)
+        /// <summary>Initializes a new instance of the <see cref="ScreenManager"/> class.</summary>
+        /// <param name="screenCreator">The factory for the UI Toolkit screens.</param>
+        /// <param name="catalogs">The catalog supplied by the app configuration, if available.</param>
+        public ScreenManager(ScreenCreator screenCreator, IEnumerable<IQuizCatalog> catalogs)
         {
             this.screenCreator = screenCreator;
+            catalog = catalogs.SingleOrDefault();
         }
 
-        /// <summary>
-        ///     Shows the QuizScreen. 
-        ///     If it's not initialized, it creates a new one.
-        /// </summary>
-        /// <param name="category">The CategoryDiskData instance.</param>
-        public void ShowQuizScreen(CategoryData category)
+        /// <summary>Shows the menu and loads category summaries.</summary>
+        /// <param name="cancellationToken">The app start token.</param>
+        /// <returns>The menu loading operation.</returns>
+        public async UniTask StartAsync(CancellationToken cancellationToken)
         {
-            if (quizScreen == null)
+            var screen = screenCreator.CreateMainScreen();
+            menu = screen;
+            menu.CategorySelected += OpenCategory;
+            ChangeScreen(screen);
+            if (catalog == null)
             {
-                quizScreen = screenCreator.CreateQuizScreen();
+                screen.SetStatus("Kein Fragenkatalog konfiguriert.");
+                return;
             }
 
-            if (currentScreen != quizScreen && currentScreen != null)
+            screen.SetStatus("Kategorien werden geladen …");
+            try
             {
-                currentScreen.Hide();
+                var categories = await catalog.LoadCategoriesAsync(cancellationToken);
+                cancellationToken.ThrowIfCancellationRequested();
+                screen.ShowCategories(categories);
+                screen.SetStatus(categories.Count == 0 ? "Keine Kategorien verfügbar." : string.Empty);
             }
-
-            QuizScreen.Show(category);
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+            }
+            catch (Exception exception)
+            {
+                screen.SetStatus("Die Kategorien konnten nicht geladen werden.");
+                Debug.LogWarning(exception.Message);
+            }
         }
 
-        /// <summary>
-        ///     Shows the CategoryScreen. 
-        ///     If it's not initialized, it creates a new one.
-        /// </summary>
-        public void ShowMainScreen()
+        /// <inheritdoc />
+        public void Dispose()
         {
-            if (mainScreen == null)
+            CancelCategoryLoad();
+            if (menu != null)
             {
-                mainScreen = screenCreator.CreateMainScreen();
+                menu.CategorySelected -= OpenCategory;
             }
 
-            MainScreen.Show();
+            if (quiz != null)
+            {
+                quiz.ExitRequested -= ReturnToMenu;
+            }
+        }
+
+        private void OpenCategory(CategoryData category) => LoadCategoryAsync(category).Forget();
+
+        private async UniTask LoadCategoryAsync(CategoryData category)
+        {
+            if (catalog == null || menu == null)
+            {
+                return;
+            }
+
+            var mainScreen = menu;
+            CancelCategoryLoad();
+            using var request = new CancellationTokenSource();
+            loadingCategory = request;
+            try
+            {
+                if (string.IsNullOrWhiteSpace(category.Id))
+                {
+                    throw new InvalidOperationException("The selected category has no stable identifier.");
+                }
+
+                if (!sessions.TryGetValue(category.Id, out var session))
+                {
+                    mainScreen.SetStatus("Fragen werden geladen …");
+                    var questions = await catalog.LoadQuestionsAsync(category.Id, request.Token);
+                    request.Token.ThrowIfCancellationRequested();
+                    if (questions.Count == 0)
+                    {
+                        mainScreen.SetStatus("Diese Kategorie enthält keine Fragen.");
+                        return;
+                    }
+
+                    session = new QuizSession(questions, random);
+                    sessions.Add(category.Id, session);
+                }
+
+                if (quiz == null)
+                {
+                    quiz = screenCreator.CreateQuizScreen();
+                    quiz.ExitRequested += ReturnToMenu;
+                }
+
+                quiz.Bind(category, session);
+                ChangeScreen(quiz);
+                mainScreen.SetStatus(string.Empty);
+            }
+            catch (OperationCanceledException) when (request.IsCancellationRequested)
+            {
+            }
+            catch (Exception exception)
+            {
+                if (!request.IsCancellationRequested && mainScreen != null)
+                {
+                    mainScreen.SetStatus("Die Fragen konnten nicht geladen werden.");
+                    Debug.LogWarning(exception.Message);
+                }
+            }
+            finally
+            {
+                if (loadingCategory == request)
+                {
+                    loadingCategory = null;
+                }
+            }
+        }
+
+        private void ReturnToMenu()
+        {
+            CancelCategoryLoad();
+            if (menu != null)
+            {
+                ChangeScreen(menu);
+            }
+        }
+
+        private void CancelCategoryLoad()
+        {
+            var request = loadingCategory;
+            loadingCategory = null;
+            request?.Cancel();
+        }
+
+        private void ChangeScreen(ScreenBase next)
+        {
+            if (current == next)
+            {
+                return;
+            }
+
+            current?.Hide();
+            current = next;
+            next.Show();
         }
     }
 }

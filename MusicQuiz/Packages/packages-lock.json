@@ -7,18 +7,8 @@
       "dependencies": {},
       "hash": "2e993ff18f28c931602a07292df0b0804eebef99"
     },
-    "com.huggingface.api": {
-      "version": "https://github.com/huggingface/unity-api.git",
-      "depth": 0,
-      "source": "git",
-      "dependencies": {
-        "com.unity.textmeshpro": "3.0.6",
-        "com.unity.nuget.newtonsoft-json": "3.0.1"
-      },
-      "hash": "8d0231780ead66aba3ad5ad3373158d5de0bc533"
-    },
     "com.musicmania.core": {
-      "version": "file:../../Packages/com.musicmania.core",
+      "version": "file:../../Core/Package",
       "depth": 0,
       "source": "local",
       "dependencies": {
@@ -291,14 +281,6 @@
         "com.unity.modules.jsonserialize": "1.0.0"
       }
     },
-    "com.unity.textmeshpro": {
-      "version": "5.0.0",
-      "depth": 1,
-      "source": "builtin",
-      "dependencies": {
-        "com.unity.ugui": "2.0.0"
-      }
-    },
     "com.unity.timeline": {
       "version": "6.7.0",
       "depth": 0,
@@ -308,15 +290,6 @@
         "com.unity.modules.animation": "1.0.0",
         "com.unity.modules.audio": "1.0.0",
         "com.unity.modules.particlesystem": "1.0.0"
-      }
-    },
-    "com.unity.ugui": {
-      "version": "2.7.0",
-      "depth": 0,
-      "source": "builtin",
-      "dependencies": {
-        "com.unity.modules.ui": "1.0.0",
-        "com.unity.modules.imgui": "1.0.0"
       }
     },
     "jp.hadashikick.vcontainer": {

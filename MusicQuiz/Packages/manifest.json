@@ -1,8 +1,7 @@
 {
   "dependencies": {
     "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.5.11",
-    "com.huggingface.api": "https://github.com/huggingface/unity-api.git",
-    "com.musicmania.core": "file:../../Packages/com.musicmania.core",
+    "com.musicmania.core": "file:../../Core/Package",
     "com.unity.2d.animation": "17.0.4",
     "com.unity.2d.pixel-perfect": "6.0.0",
     "com.unity.2d.psdimporter": "16.0.3",
@@ -19,7 +18,6 @@
     "com.unity.render-pipelines.universal": "17.7.0",
     "com.unity.test-framework": "1.9.0",
     "com.unity.timeline": "6.7.0",
-    "com.unity.ugui": "2.7.0",
     "com.unity.modules.accessibility": "1.0.0",
     "com.unity.modules.adaptiveperformance": "1.0.0",
     "com.unity.modules.ai": "1.0.0",
