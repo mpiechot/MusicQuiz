@@ -1,7 +1,9 @@
-#nullable enable
+﻿#nullable enable
 
+using Musicmania.ResourceManagement.Providers;
 using Musicmania.Settings;
 using System;
+using System.Collections.Generic;
 
 namespace Musicmania.ResourceManagement
 {
@@ -11,10 +13,12 @@ namespace Musicmania.ResourceManagement
     public class ResourceManager : IDisposable
     {
         private readonly ResourceCache cache;
+        private readonly ResourceSettings resourceSettings;
 
         public ResourceManager(ResourceSettings resourceSettings)
         {
-            cache = new ResourceCache(resourceSettings);
+            this.resourceSettings = resourceSettings ?? throw new ArgumentNullException(nameof(resourceSettings));
+            cache = new ResourceCache(this.resourceSettings);
         }
 
         /// <summary>
@@ -32,7 +36,10 @@ namespace Musicmania.ResourceManagement
         }
 
         /// <inheritdoc />
-        public void Dispose() => cache.Dispose();
+        public void Dispose()
+        {
+            throw new NotImplementedException();
+        }
 
         private static (string prefix, string path) ParseKey(string key)
         {

@@ -1,7 +1,0 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
-  <ui:VisualElement style="flex-grow: 1; background-color: rgb(26, 28, 33); color: rgb(240, 240, 242); padding: 32px;">
-    <ui:Label text="Musicmania" style="font-size: 40px; -unity-font-style: bold; margin-bottom: 20px;" />
-    <ui:ScrollView name="categoryList" style="flex-grow: 1;" />
-    <ui:VisualElement name="mainScreenNavigation" />
-  </ui:VisualElement>
-</ui:UXML>

@@ -4,13 +4,22 @@ using UnityEngine;
 
 namespace Musicmania.Ui.Screens
 {
-    /// <summary>
-    /// A prefab-backed application screen.
-    /// </summary>
     public abstract class ScreenBase : MonoBehaviour
     {
-        public virtual void Show() => gameObject.SetActive(true);
+        /// <summary>
+        ///     Shows the screen.
+        /// </summary>
+        public virtual void Show()
+        {
+            gameObject.SetActive(true);
+        }
 
-        public virtual void Hide() => gameObject.SetActive(false);
+        /// <summary>
+        ///     Hides the screen.
+        /// </summary>
+        public virtual void Hide()
+        {
+            gameObject.SetActive(false);
+        }
     }
 }

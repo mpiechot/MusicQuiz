@@ -16,6 +16,7 @@ namespace Musicmania.Disks
         public override void OnDiskClicked()
         {
             Debug.Log("Load Category " + Data.Name + " ...");
+            //Context.ScreenManager.ShowQuizScreen(Data);
 
             base.OnDiskClicked();
         }

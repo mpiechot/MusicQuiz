@@ -3,30 +3,52 @@
 using Musicmania.Settings.Ui;
 using Musicmania.Ui.Screens;
 using Musicmania.Ui.Screens.MainMenu;
-using UnityEngine;
 using VContainer;
 using VContainer.Unity;
 
 namespace Musicmania.Screens
 {
     /// <summary>
-    /// Creates injected screens under the GameObject that owns their lifetime.
+    ///     Creates and injects the screen prefabs.
     /// </summary>
-    public sealed class ScreenCreator
+    public class ScreenCreator
     {
         private readonly IObjectResolver resolver;
-        private readonly ScreenPrefabCollection prefabs;
-        private readonly Transform parent;
+        private readonly QuizScreen quizScreenPrefab;
+        private readonly MainScreen mainScreenPrefab;
 
-        public ScreenCreator(IObjectResolver resolver, ScreenPrefabCollection prefabs, Transform parent)
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="ScreenCreator"/> class.
+        /// </summary>
+        /// <param name="resolver">The scene scope's resolver.</param>
+        /// <param name="prefabs">The existing screen prefabs.</param>
+        public ScreenCreator(IObjectResolver resolver, ScreenPrefabCollection prefabs)
         {
             this.resolver = resolver;
-            this.prefabs = prefabs;
-            this.parent = parent;
+            quizScreenPrefab = prefabs.QuizScreenPrefab;
+            mainScreenPrefab = prefabs.MainScreenPrefab;
         }
 
-        public MainScreen CreateMainScreen() => resolver.Instantiate(prefabs.MainScreenPrefab, parent);
+        /// <summary>
+        ///     Creates and initializes the quiz screen.
+        /// </summary>
+        /// <returns>The quiz screen instance.</returns>
+        public QuizScreen CreateQuizScreen()
+        {
+            var quizScreen = resolver.Instantiate(quizScreenPrefab);
+            quizScreen.Initialize();
+            return quizScreen;
+        }
 
-        public QuizScreen CreateQuizScreen() => resolver.Instantiate(prefabs.QuizScreenPrefab, parent);
+        /// <summary>
+        ///     Creates and initializes the main screen.
+        /// </summary>
+        /// <returns>The main screen instance.</returns>
+        public MainScreen CreateMainScreen()
+        {
+            var mainScreen = resolver.Instantiate(mainScreenPrefab);
+            mainScreen.Initialize();
+            return mainScreen;
+        }
     }
 }

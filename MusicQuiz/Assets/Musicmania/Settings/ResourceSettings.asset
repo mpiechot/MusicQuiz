@@ -13,4 +13,3 @@ MonoBehaviour:
   m_Name: ResourceSettings
   m_EditorClassIdentifier: 
   <SaveDataLocation>k__BackingField: saves
-  <CategoriesFileLocation>k__BackingField: Categories.json

@@ -23,17 +23,17 @@ namespace Musicmania.Ui.Presenter
         ///     Initializes a new instance of the <see cref="CategoryListPresenter"/> class.
         /// </summary>
         /// <param name="themeProvider">The theme provider.</param>
-        /// <param name="resourceManager">The thumbnail resource manager.</param>
+        /// <param name="resourceManager">The resource manager.</param>
+        /// <param name="screenManager">The application navigation service.</param>
         /// <param name="parent">The parent element to attach to.</param>
         /// <param name="categories">The categories to present.</param>
-        /// <param name="selectCategory">The category selection callback.</param>
         /// <exception cref="ArgumentNullException">Thrown when any argument is null.</exception>
         public CategoryListPresenter(
             IThemeProvider themeProvider,
             ResourceManager resourceManager,
+            ScreenManager screenManager,
             VisualElement parent,
-            CategoriesCollectionData categories,
-            Action<CategoryData> selectCategory)
+            CategoriesCollectionData categories)
         {
             this.themeProvider = themeProvider ?? throw new ArgumentNullException(nameof(themeProvider));
             _ = parent ?? throw new ArgumentNullException(nameof(parent));
@@ -46,7 +46,7 @@ namespace Musicmania.Ui.Presenter
 
             foreach (var category in categories.Categories)
             {
-                var presenter = new CategoryPresenter(category, Theme.ButtonStyle, resourceManager, selectCategory);
+                var presenter = new CategoryPresenter(category, Theme.ButtonStyle, resourceManager, screenManager);
                 Add(presenter);
                 categoryPresenters.Add(presenter);
             }

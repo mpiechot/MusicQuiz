@@ -1,59 +1,70 @@
 #nullable enable
 
 using Musicmania.Data.Categories;
+using Musicmania.Exceptions;
 using Musicmania.Screens;
 using Musicmania.Ui.Screens;
 using Musicmania.Ui.Screens.MainMenu;
-using VContainer.Unity;
+using System.Collections.Generic;
 
 namespace Musicmania
 {
     /// <summary>
-    /// Owns the screen transition and starts the application at the main menu.
+    ///     The ScreenManager class is responsible for managing the different screens in the application.
+    ///     It provides methods to show and hide these screens.
     /// </summary>
-    public sealed class ScreenManager : IStartable
+    public class ScreenManager
     {
         private readonly ScreenCreator screenCreator;
         private MainScreen? mainScreen;
         private QuizScreen? quizScreen;
+
+        private MainScreen MainScreen => mainScreen != null ? mainScreen : throw new NotInitializedException();
+        private QuizScreen QuizScreen => quizScreen != null ? quizScreen : throw new NotInitializedException();
+
         private ScreenBase? currentScreen;
 
+        /// <summary>
+        ///     Initializes a new instance of the ScreenManager class.
+        /// </summary>
+        /// <param name="screenCreator">The factory for screen prefabs.</param>
         public ScreenManager(ScreenCreator screenCreator)
         {
             this.screenCreator = screenCreator;
         }
 
-        public void Start() => ShowMainScreen();
-
+        /// <summary>
+        ///     Shows the QuizScreen. 
+        ///     If it's not initialized, it creates a new one.
+        /// </summary>
+        /// <param name="category">The CategoryDiskData instance.</param>
         public void ShowQuizScreen(CategoryData category)
         {
             if (quizScreen == null)
             {
                 quizScreen = screenCreator.CreateQuizScreen();
-                quizScreen.ExitRequested += ShowMainScreen;
             }
 
-            currentScreen?.Hide();
-            currentScreen = quizScreen;
-            quizScreen.Show(category);
+            if (currentScreen != quizScreen && currentScreen != null)
+            {
+                currentScreen.Hide();
+            }
+
+            QuizScreen.Show(category);
         }
 
+        /// <summary>
+        ///     Shows the CategoryScreen. 
+        ///     If it's not initialized, it creates a new one.
+        /// </summary>
         public void ShowMainScreen()
         {
             if (mainScreen == null)
             {
                 mainScreen = screenCreator.CreateMainScreen();
-                mainScreen.CategorySelected += ShowQuizScreen;
             }
 
-            if (currentScreen == mainScreen)
-            {
-                return;
-            }
-
-            currentScreen?.Hide();
-            currentScreen = mainScreen;
-            mainScreen.Show();
+            MainScreen.Show();
         }
     }
 }

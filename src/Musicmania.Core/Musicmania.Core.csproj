@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../../Packages/com.musicmania.core/Runtime/Core/**/*.cs" />
+    <Compile Include="../../Packages/com.musicmania.core/Runtime/**/*.cs" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.2" />
   </ItemGroup>
 </Project>

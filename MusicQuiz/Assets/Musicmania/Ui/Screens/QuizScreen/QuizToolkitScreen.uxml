@@ -1,9 +1,0 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
-  <ui:VisualElement style="flex-grow: 1; background-color: rgb(26, 28, 33); color: rgb(240, 240, 242); padding: 32px;">
-    <ui:Label name="categoryTitle" style="font-size: 36px; -unity-font-style: bold; margin-bottom: 16px;" />
-    <ui:VisualElement name="answerInputRoot" />
-    <ui:Label name="answerFeedback" />
-    <ui:ScrollView name="questionList" style="flex-grow: 1;" />
-    <ui:VisualElement name="quizScreenNavigation" />
-  </ui:VisualElement>
-</ui:UXML>

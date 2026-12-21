@@ -18,6 +18,7 @@ namespace Musicmania.Questions
         [SerializeField]
         private AudioSource? audioSource;
 
+        private QuestionData? questionData;
         private bool isInitialized;
         private ResourceHandle<Sprite>? imageResourceHandle;
         private ResourceHandle<AudioClip>? audioResourceHandle;
@@ -38,6 +39,7 @@ namespace Musicmania.Questions
                 return;
             }
 
+            this.questionData = questionData;
             imageResourceHandle = resourceManager.GetResource<Sprite>(questionData.ImageResourceKey);
             audioResourceHandle = resourceManager.GetResource<AudioClip>(questionData.AudioResourceKey);
             taskCollection.StartExecution(InitializeAsync);
@@ -61,8 +63,8 @@ namespace Musicmania.Questions
             Image.sprite = null;
             AudioSource.clip = null;
 
-            imageResourceHandle?.Unload();
-            audioResourceHandle?.Unload();
+            ImageResourceHandle.Unload();
+            AudioResourceHandle.Unload();
         }
     }
 }

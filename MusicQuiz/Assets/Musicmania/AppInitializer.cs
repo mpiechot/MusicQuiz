@@ -1,7 +1,6 @@
 #nullable enable
 
 using Musicmania.Exceptions;
-using Musicmania.Questions;
 using Musicmania.ResourceManagement;
 using Musicmania.Screens;
 using Musicmania.Settings;
@@ -13,7 +12,7 @@ using VContainer.Unity;
 namespace Musicmania
 {
     /// <summary>
-    /// Configures the services and entry point owned by the startup scene.
+    ///     Configures the application services for the scene.
     /// </summary>
     public sealed class AppInitializer : LifetimeScope
     {
@@ -23,23 +22,25 @@ namespace Musicmania
         [SerializeField]
         private AudioPlayer? audioPlayer;
 
+        /// <inheritdoc />
         protected override void Configure(IContainerBuilder builder)
         {
-            var appSettings = SerializeFieldNotAssignedException.ThrowIfNull(settings);
-            var player = SerializeFieldNotAssignedException.ThrowIfNull(audioPlayer);
-            var resourceSettings = appSettings.ResourceSettings;
+            var appSettings = SerializeFieldNotAssignedException.ThrowIfNull(settings, nameof(settings));
+            var player = SerializeFieldNotAssignedException.ThrowIfNull(audioPlayer, nameof(audioPlayer));
 
-            builder.RegisterInstance(resourceSettings);
-            builder.RegisterInstance(appSettings.ScreenPrefabCollection);
-            builder.RegisterInstance(appSettings.UiTheme);
-            builder.RegisterInstance(appSettings.ColorProfile);
+            builder.RegisterInstance(appSettings.ResourceSettings);
             builder.RegisterComponent(player);
+            builder.Register(_ => appSettings.ScreenPrefabCollection, Lifetime.Scoped);
 
-            builder.Register<ResourceManager>(Lifetime.Scoped);
-            builder.Register<ThemeProvider>(Lifetime.Scoped).As<IThemeProvider>();
-            builder.Register<StreamingQuizCatalog>(Lifetime.Scoped).As<IQuizCatalog>();
-            builder.Register<ScreenCreator>(Lifetime.Scoped).WithParameter(transform);
-            builder.RegisterEntryPoint<ScreenManager>(Lifetime.Scoped);
+            // The existing resource manager does not implement disposal. Keep its ownership outside VContainer.
+            builder.RegisterInstance(new ResourceManager(appSettings.ResourceSettings));
+            builder.Register<IThemeProvider>(
+                _ => new ThemeProvider(appSettings.UiTheme, appSettings.ColorProfile),
+                Lifetime.Scoped);
+
+            builder.Register<ScreenCreator>(Lifetime.Scoped);
+            builder.Register<ScreenManager>(Lifetime.Scoped);
+            builder.RegisterBuildCallback(resolver => resolver.Resolve<ScreenManager>().ShowMainScreen());
         }
     }
 }

@@ -34,10 +34,8 @@ ExportedObj/
 *.sln
 /MusicQuiz/*.slnx
 !/MusicQuiz.Core.sln
-!/src/**/*.csproj
-!/tests/**/*.csproj
-/src/**/[Bb]in/
-/tests/**/[Bb]in/
+!/src/Musicmania.Core/Musicmania.Core.csproj
+/src/Musicmania.Core/bin/
 *.suo
 *.tmp
 *.user

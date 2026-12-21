@@ -1,6 +1,5 @@
-#nullable enable
+﻿#nullable enable
 
-using System;
 using Cysharp.Threading.Tasks;
 using Musicmania.ResourceManagement.Providers;
 using Musicmania.Utils;
@@ -17,9 +16,7 @@ namespace Musicmania.ResourceManagement
     {
         private readonly string key;
         private readonly IResourceProvider provider;
-        private readonly SemaphoreSlim loadGate = new(1, 1);
         private T? resource;
-        private bool disposed;
 
         /// <summary>
         /// Initializes a new instance of a <see cref="ResourceHandle{T}"/>.
@@ -42,39 +39,16 @@ namespace Musicmania.ResourceManagement
         /// <inheritdoc />
         public async UniTask<T> LoadAsync(CancellationToken cancellationToken)
         {
-            await loadGate.WaitAsync(cancellationToken);
-            try
+            if (IsLoaded && resource != null)
             {
-                ThrowIfDisposed();
-                cancellationToken.ThrowIfCancellationRequested();
-
-                if (IsLoaded && resource != null)
-                {
-                    RefCount++;
-                    return resource;
-                }
-
-                try
-                {
-                    var loaded = await provider.LoadAsync<T>(key, cancellationToken);
-                    ThrowIfDisposed();
-                    cancellationToken.ThrowIfCancellationRequested();
-
-                    resource = loaded;
-                    IsLoaded = true;
-                    RefCount = 1;
-                    return loaded;
-                }
-                catch
-                {
-                    provider.Unload();
-                    throw;
-                }
+                RefCount++;
+                return resource;
             }
-            finally
-            {
-                loadGate.Release();
-            }
+
+            resource = await provider.LoadAsync<T>(key, cancellationToken);
+            IsLoaded = true;
+            RefCount = 1;
+            return resource;
         }
 
         /// <inheritdoc />
@@ -85,32 +59,8 @@ namespace Musicmania.ResourceManagement
                 return;
             }
 
-            ReleaseResource();
-        }
-
-        /// <inheritdoc />
-        public void Dispose()
-        {
-            disposed = true;
-            if (IsLoaded)
-            {
-                ReleaseResource();
-            }
-        }
-
-        private void ThrowIfDisposed()
-        {
-            if (disposed)
-            {
-                throw new ObjectDisposedException(nameof(ResourceHandle<T>));
-            }
-        }
-
-        private void ReleaseResource()
-        {
             provider.Unload();
-            resource = null;
-            RefCount = 0;
+            resource = default;
             IsLoaded = false;
         }
     }

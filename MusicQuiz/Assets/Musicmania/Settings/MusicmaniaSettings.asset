@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: MusicmaniaSettings
   m_EditorClassIdentifier: 
   resourceSettings: {fileID: 11400000, guid: d1976adcd9005b14db301d0c147564bb, type: 2}
-  screenPrefabCollection: {fileID: 11400000, guid: 73cbfba0224476249b2363d4af2d694e, type: 2}
-  colorProfile: {fileID: 11400000, guid: e2ac5bd20ce7caa48a38a5e2eed9e41b, type: 2}
-  uiTheme: {fileID: 11400000, guid: 17e13c9c887c4019a4127dc127c4dd95, type: 2}
+  screenPrefabCollection: {fileID: 0}
+  colorProfile: {fileID: 0}
+  uiTheme: {fileID: 0}

@@ -43,7 +43,7 @@ namespace Musicmania.ResourceManagement.Providers
         }
 
         /// <inheritdoc />
-        public async UniTask<T> LoadAsync<T>(string key, CancellationToken cancellationToken) where T : UnityEngine.Object
+        public async UniTask<T> LoadAsync<T>(string key, CancellationToken cancellationToken) where T : Object
         {
             if (typeof(T) != typeof(AudioClip))
             {
@@ -59,7 +59,7 @@ namespace Musicmania.ResourceManagement.Providers
             var track = await GetTrackInfoWithRefreshAsync(trackId, cancellationToken);
             var clip = await DownloadAudioClipAsync(trackId, track, cancellationToken);
 
-            return (T)(UnityEngine.Object)clip;
+            return (T)(Object)clip;
         }
 
         /// <inheritdoc />
