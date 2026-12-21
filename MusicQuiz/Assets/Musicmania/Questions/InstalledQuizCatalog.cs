@@ -30,6 +30,13 @@ namespace Musicmania
         private readonly string legacyDirectory;
         private bool started;
 
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="InstalledQuizCatalog"/> class.
+        /// </summary>
+        /// <param name="database">The SQLite store used to install and read packs.</param>
+        /// <param name="streamingRoot">The bundled asset directory or platform-specific URI.</param>
+        /// <param name="persistentRoot">The app-owned directory for permanent data and backups.</param>
+        /// <param name="legacyDirectory">The directory containing historical progress files.</param>
         public InstalledQuizCatalog(SqliteQuizStore database, string streamingRoot, string persistentRoot, string legacyDirectory)
         {
             this.database = database;
@@ -76,6 +83,12 @@ namespace Musicmania
         public Task<IReadOnlyList<QuestionData>> LoadQuestionsAsync(string categoryId, CancellationToken cancellationToken) =>
             database.LoadQuestionsAsync(categoryId, cancellationToken);
 
+        /// <summary>
+        ///     Reads bundled metadata through ordinary file I/O or UnityWebRequest for URI-backed StreamingAssets.
+        /// </summary>
+        /// <param name="fileName">The bundled metadata file name.</param>
+        /// <param name="token">The cancellation token.</param>
+        /// <returns>The file contents.</returns>
         private async Task<string> ReadBundledFileAsync(string fileName, CancellationToken token)
         {
             if (!streamingRoot.Contains("://", StringComparison.Ordinal))

@@ -25,8 +25,15 @@ namespace Musicmania.ResourceManagement.Providers
         private readonly IQuizMediaCatalog mediaCatalog;
         private readonly SemaphoreSlim cacheWrites = new(1, 1);
 
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="WebResourceProvider"/> class.
+        /// </summary>
+        /// <param name="mediaCatalog">The registry of authorized HTTPS media sources.</param>
         public WebResourceProvider(IQuizMediaCatalog mediaCatalog) => this.mediaCatalog = mediaCatalog;
 
+        /// <summary>
+        ///     Gets the authorized web resource key prefix.
+        /// </summary>
         public static string Prefix => "web";
 
         /// <inheritdoc />
@@ -98,6 +105,11 @@ namespace Musicmania.ResourceManagement.Providers
         /// <inheritdoc />
         public void Save() => throw new NotSupportedException();
 
+        /// <summary>
+        ///     Creates a compressed MP3 request that must be disposed by the caller.
+        /// </summary>
+        /// <param name="uri">The authorized remote or cached local URI.</param>
+        /// <returns>The configured audio download request.</returns>
         private static UnityWebRequest CreateRequest(string uri)
         {
             var request = UnityWebRequestMultimedia.GetAudioClip(uri, AudioType.MPEG);
@@ -105,6 +117,12 @@ namespace Musicmania.ResourceManagement.Providers
             return request;
         }
 
+        /// <summary>
+        ///     Derives a filesystem-safe name from the stable clip identity and version, independent of URL.
+        /// </summary>
+        /// <param name="id">The registered clip identifier.</param>
+        /// <param name="version">The registered clip version.</param>
+        /// <returns>The filename of the cached MP3.</returns>
         private static string CacheName(string id, int version)
         {
             using var sha = SHA256.Create();
@@ -112,6 +130,12 @@ namespace Musicmania.ResourceManagement.Providers
             return BitConverter.ToString(hash).Replace("-", string.Empty) + ".mp3";
         }
 
+        /// <summary>
+        ///     Writes through a temporary file and evicts least-recently-used clips to honor the cache budget.
+        /// </summary>
+        /// <param name="folder">The regenerable clip directory.</param>
+        /// <param name="path">The target cache file path.</param>
+        /// <param name="bytes">The downloaded MP3 contents.</param>
         private static void SaveClip(string folder, string path, byte[] bytes)
         {
             Directory.CreateDirectory(folder);
@@ -147,6 +171,11 @@ namespace Musicmania.ResourceManagement.Providers
             }
         }
 
+        /// <summary>
+        ///     Serializes optional cache maintenance off the Unity thread; I/O failures must not stop playback.
+        /// </summary>
+        /// <param name="update">The cache maintenance operation.</param>
+        /// <returns>The completion of the best-effort cache update.</returns>
         private async UniTask TryUpdateCacheAsync(Action update)
         {
             await cacheWrites.WaitAsync();

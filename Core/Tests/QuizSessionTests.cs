@@ -6,9 +6,15 @@ using NUnit.Framework;
 
 namespace Musicmania.Core.Tests
 {
+    /// <summary>
+    ///     Verifies the core quiz ordering, answer evaluation and hint behavior without Unity.
+    /// </summary>
     [TestFixture]
     public sealed class QuizSessionTests
     {
+        /// <summary>
+        ///     Verifies that difficulty groups remain ordered and the initial shuffle assigns sequential display numbers.
+        /// </summary>
         [Test]
         public void GroupsByDifficultyAndNumbersShuffledQuestionsOnce()
         {
@@ -26,6 +32,11 @@ namespace Musicmania.Core.Tests
                 Is.EqualTo(new[] { "Second", "First", "Hard" }));
         }
 
+        /// <summary>
+        ///     Verifies the expected domain result for the supplied answer.
+        /// </summary>
+        /// <param name="answer">The candidate answer.</param>
+        /// <param name="result">The expected answer classification.</param>
         [TestCase(" SONg one ", AnswerResult.Correct)]
         [TestCase("Song on", AnswerResult.Close)]
         [TestCase("Completely wrong", AnswerResult.Incorrect)]
@@ -40,6 +51,9 @@ namespace Musicmania.Core.Tests
             Assert.That(session.Questions[0].Result, Is.EqualTo(result));
         }
 
+        /// <summary>
+        ///     Verifies that blank and placeholder hints do not enter the reveal sequence.
+        /// </summary>
         [Test]
         public void RevealsOnlyActualHintsFromTheDefinition()
         {
@@ -63,8 +77,12 @@ namespace Musicmania.Core.Tests
             Assert.That(question.HasNextHint, Is.False);
         }
 
+        /// <summary>
+        ///     Provides a deterministic shuffle for the question ordering test.
+        /// </summary>
         private sealed class ZeroRandom : Random
         {
+            /// <inheritdoc />
             public override int Next(int maxValue) => 0;
         }
     }

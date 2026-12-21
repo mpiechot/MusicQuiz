@@ -41,6 +41,11 @@ namespace Musicmania.ResourceManagement
         /// <inheritdoc />
         public void Dispose() => cache.Dispose();
 
+        /// <summary>
+        ///     Checks whether a resource belongs to a source eligible for optional local audio prefetch.
+        /// </summary>
+        /// <param name="key">The resource key including its provider prefix.</param>
+        /// <returns>Whether the key matches a prefetchable source.</returns>
         internal static bool CanPrefetchAudio(string key) =>
             key.StartsWith("media://", StringComparison.Ordinal) ||
             key.StartsWith("resources://", StringComparison.Ordinal) ||

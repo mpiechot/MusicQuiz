@@ -125,6 +125,10 @@ namespace Musicmania.Sqlite
             }
         }
 
+        /// <summary>
+        ///     Deletes temporary files or compensates files published by a failed transaction.
+        /// </summary>
+        /// <param name="paths">The files to remove.</param>
         private static void DeleteFiles(IEnumerable<string> paths)
         {
             foreach (var path in paths)
@@ -133,6 +137,13 @@ namespace Musicmania.Sqlite
             }
         }
 
+        /// <summary>
+        ///     Validates archive membership, bounds, media references and file hashes before the database transaction; stages only allowlisted media.
+        /// </summary>
+        /// <param name="source">The portable archive path.</param>
+        /// <param name="prepared">The staged media files that the caller owns and must clean up.</param>
+        /// <param name="token">The cancellation token.</param>
+        /// <returns>The validated pack with rewritten or verified media references.</returns>
         private QuestionPack PreparePackage(string source, ICollection<(PortableMedia Asset, string Temp)> prepared, CancellationToken token)
         {
             using var zip = ZipFile.OpenRead(source);
@@ -225,6 +236,13 @@ namespace Musicmania.Sqlite
             return manifest.Pack;
         }
 
+        /// <summary>
+        ///     Reads an archive entry with an explicit expanded-size limit, independent of the reported ZIP metadata.
+        /// </summary>
+        /// <param name="entry">The archive entry to read.</param>
+        /// <param name="maxBytes">The maximum permitted uncompressed byte count.</param>
+        /// <param name="token">The cancellation token.</param>
+        /// <returns>The validated entry bytes.</returns>
         private static byte[] ReadEntry(ZipArchiveEntry entry, long maxBytes, CancellationToken token)
         {
             using var source = entry.Open();
@@ -245,6 +263,13 @@ namespace Musicmania.Sqlite
             return output.ToArray();
         }
 
+        /// <summary>
+        ///     Copies a question definition with replacement media keys, without copying progress or changing identity.
+        /// </summary>
+        /// <param name="question">The source definition.</param>
+        /// <param name="audio">The replacement audio key.</param>
+        /// <param name="image">The replacement image key.</param>
+        /// <returns>The copied definition with its existing hints and revision.</returns>
         private static QuestionData CopyDefinition(QuestionData question, string audio, string image)
         {
             var copy = new QuestionData(question.Solution, audio, question.Difficulty,
@@ -253,6 +278,12 @@ namespace Musicmania.Sqlite
             return copy;
         }
 
+        /// <summary>
+        ///     Checks the basic file signature against the allowed declared extension; this is not complete media decoding or license verification.
+        /// </summary>
+        /// <param name="bytes">The media contents.</param>
+        /// <param name="extension">The declared extension.</param>
+        /// <returns>Whether the signature matches a supported format.</returns>
         private static bool HasMediaHeader(byte[] bytes, string extension)
         {
             if (bytes.Length < 8)
@@ -270,12 +301,24 @@ namespace Musicmania.Sqlite
             };
         }
 
+        /// <summary>
+        ///     Represents the versioned exchange manifest without personal progress.
+        /// </summary>
         private sealed class PortablePack
         {
+            /// <summary>
+            ///     Gets or sets the portable manifest format version.
+            /// </summary>
             public int Format { get; set; }
 
+            /// <summary>
+            ///     Gets or sets the portable pack definition.
+            /// </summary>
             public QuestionPack? Pack { get; set; }
 
+            /// <summary>
+            ///     Gets or sets the explicitly released media entries contained in the archive.
+            /// </summary>
             public PortableMedia[] Media { get; set; } = Array.Empty<PortableMedia>();
         }
     }

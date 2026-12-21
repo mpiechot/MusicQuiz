@@ -13,11 +13,22 @@ namespace Musicmania.ResourceManagement
         private readonly ResourceHandleFactory factory;
         private bool disposed;
 
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="ResourceCache"/> class.
+        /// </summary>
+        /// <param name="mediaCatalog">The optional registry of authorized media.</param>
         public ResourceCache(IQuizMediaCatalog? mediaCatalog)
         {
             factory = new ResourceHandleFactory(mediaCatalog);
         }
 
+        /// <summary>
+        ///     Reuses one typed handle per provider and path; acquiring and releasing assets is the handle's responsibility.
+        /// </summary>
+        /// <typeparam name="T">The requested Unity asset type.</typeparam>
+        /// <param name="prefix">The registered provider prefix.</param>
+        /// <param name="path">The provider-specific resource key.</param>
+        /// <returns>The shared typed resource handle.</returns>
         public ResourceHandle<T> GetResourceHandle<T>(string prefix, string path)
             where T : UnityEngine.Object
         {
@@ -37,6 +48,7 @@ namespace Musicmania.ResourceManagement
             return handle;
         }
 
+        /// <inheritdoc />
         public void Dispose()
         {
             if (disposed)

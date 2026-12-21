@@ -20,6 +20,9 @@ namespace Musicmania.Sqlite
         private const long MaxMediaBytes = 32 * 1024 * 1024;
         private const string LocalPrefix = "media://";
 
+        /// <summary>
+        ///     Gets the permanent, content-addressed media directory next to the database.
+        /// </summary>
         private string MediaRoot => Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path))!, "Media");
 
         /// <inheritdoc />
@@ -149,9 +152,19 @@ namespace Musicmania.Sqlite
             }
         }
 
+        /// <summary>
+        ///     Validates a lowercase SHA-256 identifier before using it as a file reference.
+        /// </summary>
+        /// <param name="id">The candidate media identifier.</param>
+        /// <returns>Whether the identifier is a lowercase hexadecimal SHA-256 digest.</returns>
         private static bool IsAssetId(string id) =>
             id != null && id.Length == 64 && id.All(character => character is >= '0' and <= '9' or >= 'a' and <= 'f');
 
+        /// <summary>
+        ///     Computes the content identifier without loading the complete file into memory.
+        /// </summary>
+        /// <param name="file">The local media file to hash.</param>
+        /// <returns>The lowercase hexadecimal SHA-256 digest.</returns>
         private static string Hash(string file)
         {
             using var stream = File.OpenRead(file);
@@ -159,6 +172,13 @@ namespace Musicmania.Sqlite
             return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", string.Empty).ToLowerInvariant();
         }
 
+        /// <summary>
+        ///     Publishes a staged file only if absent, verifies an existing file before reuse, and records newly published paths for rollback.
+        /// </summary>
+        /// <param name="db">The connection with an active transaction.</param>
+        /// <param name="media">The validated media manifest entry.</param>
+        /// <param name="staged">The staged file whose hash matches the entry.</param>
+        /// <param name="published">The files created by the current transaction.</param>
         private void StoreMedia(SqliteConnection db, PortableMedia media, string staged, ICollection<string> published)
         {
             var existing = ReadMedia(db, media.Id);
@@ -186,6 +206,12 @@ namespace Musicmania.Sqlite
                 media.ExportAllowed ? 1 : 0);
         }
 
+        /// <summary>
+        ///     Reads the local media metadata without opening the media file itself.
+        /// </summary>
+        /// <param name="db">The open database connection.</param>
+        /// <param name="id">The content identifier.</param>
+        /// <returns>The registered media metadata, or null if not installed.</returns>
         private static PortableMedia? ReadMedia(SqliteConnection db, string id)
         {
             if (!IsAssetId(id))
@@ -202,20 +228,44 @@ namespace Musicmania.Sqlite
             } : null;
         }
 
+        /// <summary>
+        ///     Represents validated content metadata in a portable pack manifest.
+        /// </summary>
         private sealed class PortableMedia
         {
+            /// <summary>
+            ///     Gets or sets the lowercase SHA-256 identifier.
+            /// </summary>
             public string Id { get; set; } = string.Empty;
 
+            /// <summary>
+            ///     Gets or sets the permitted file extension.
+            /// </summary>
             public string Extension { get; set; } = string.Empty;
 
+            /// <summary>
+            ///     Gets or sets the exact uncompressed file size in bytes.
+            /// </summary>
             public long Bytes { get; set; }
 
+            /// <summary>
+            ///     Gets or sets the attribution credit for the media.
+            /// </summary>
             public string Attribution { get; set; } = string.Empty;
 
+            /// <summary>
+            ///     Gets or sets the license recorded for the media.
+            /// </summary>
             public string License { get; set; } = string.Empty;
 
+            /// <summary>
+            ///     Gets or sets a value indicating whether the media may be embedded in exports.
+            /// </summary>
             public bool ExportAllowed { get; set; }
 
+            /// <summary>
+            ///     Gets the derived file name for the content-addressed media.
+            /// </summary>
             [JsonIgnore]
             public string FileName => Id + Extension;
         }

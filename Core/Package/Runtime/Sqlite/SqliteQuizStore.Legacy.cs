@@ -149,12 +149,30 @@ namespace Musicmania.Sqlite
             }, token);
         }
 
+        /// <summary>
+        ///     Reads the installed version, using zero to indicate an absent pack.
+        /// </summary>
+        /// <param name="db">The open database connection.</param>
+        /// <param name="packId">The identifier of the pack.</param>
+        /// <returns>The installed version or zero.</returns>
         private static int ReadPackVersion(SqliteConnection db, string packId) =>
             Scalar(db, "SELECT version FROM pack WHERE id=?", packId);
 
+        /// <summary>
+        ///     Checks the import marker so a reset does not restore old JSON progress.
+        /// </summary>
+        /// <param name="db">The open database connection.</param>
+        /// <returns>Whether the one-time legacy import already completed.</returns>
         private static bool HasMigratedLegacyProgress(SqliteConnection db) =>
             Scalar(db, "SELECT COUNT(*) FROM import_history WHERE id=?", BuiltInImport) != 0;
 
+        /// <summary>
+        ///     Installs a newer bundled catalog without downgrading an existing pack.
+        /// </summary>
+        /// <param name="db">The connection with an active transaction.</param>
+        /// <param name="pack">The bundled pack.</param>
+        /// <param name="token">The cancellation token.</param>
+        /// <returns>The resulting installed version.</returns>
         private static int InstallBuiltInIfNewer(SqliteConnection db, QuestionPack pack, CancellationToken token)
         {
             var installedVersion = ReadPackVersion(db, pack.Id);
@@ -167,6 +185,11 @@ namespace Musicmania.Sqlite
             return installedVersion;
         }
 
+        /// <summary>
+        ///     Normalizes historical titles and maps known legacy aliases for migration only.
+        /// </summary>
+        /// <param name="name">The historical title.</param>
+        /// <returns>The normalized lookup key.</returns>
         private static string LegacyName(string name)
         {
             var key = string.Concat(name.ToLowerInvariant().Where(char.IsLetterOrDigit));
@@ -184,21 +207,45 @@ namespace Musicmania.Sqlite
             };
         }
 
+        /// <summary>
+        ///     Represents the historical JSON question container used exclusively for migration.
+        /// </summary>
         private sealed class LegacyFile
         {
+            /// <summary>
+            ///     Gets or sets a value indicating whether the historical question required an exact title.
+            /// </summary>
             public bool Exact { get; set; }
 
+            /// <summary>
+            ///     Gets or sets the optional legacy progress records.
+            /// </summary>
             public LegacyState?[]? QuestionSaves { get; set; }
         }
 
+        /// <summary>
+        ///     Represents one historical category-specific progress record.
+        /// </summary>
         private sealed class LegacyState
         {
+            /// <summary>
+            ///     Gets or sets the historical category bitmask.
+            /// </summary>
             public int CategoryTags { get; set; }
 
+            /// <summary>
+            ///     Gets or sets the original zero-based question position.
+            /// </summary>
             public int Position { get; set; } = -1;
 
+            /// <summary>
+            ///     Gets or sets the saved answer, if present.
+            /// </summary>
             public string? LastAnswer { get; set; }
 
+            /// <summary>
+            ///     Gets or sets the number of hints previously revealed.
+            /// </summary>
             public int TippCount { get; set; }
         }
     }

@@ -18,8 +18,15 @@ namespace Musicmania.ResourceManagement.Providers
     {
         private readonly IQuizMediaCatalog mediaCatalog;
 
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="LocalMediaProvider"/> class.
+        /// </summary>
+        /// <param name="mediaCatalog">The registry that resolves app-owned file paths.</param>
         public LocalMediaProvider(IQuizMediaCatalog mediaCatalog) => this.mediaCatalog = mediaCatalog;
 
+        /// <summary>
+        ///     Gets the local media resource key prefix.
+        /// </summary>
         public static string Prefix => "media";
 
         /// <inheritdoc />

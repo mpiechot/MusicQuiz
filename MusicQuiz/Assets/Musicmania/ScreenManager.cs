@@ -97,6 +97,11 @@ namespace Musicmania
 
         private void OpenCategory(CategoryData category) => LoadCategoryAsync(category).Forget();
 
+        /// <summary>
+        ///     Restores or reuses the active profile's pack session; a newer selection cancels the previous request.
+        /// </summary>
+        /// <param name="category">The selected question pack summary.</param>
+        /// <returns>The category loading operation.</returns>
         private async UniTask LoadCategoryAsync(CategoryData category)
         {
             if (menu == null)
@@ -164,8 +169,16 @@ namespace Musicmania
             }
         }
 
+        /// <summary>
+        ///     Flushes pending snapshots without updating Unity UI, including from the bounded quit handler.
+        /// </summary>
+        /// <returns>The task that completes when pending progress is committed or propagates a write error.</returns>
         internal Task FlushPendingProgressAsync() => saves.FlushAsync();
 
+        /// <summary>
+        ///     Flushes pending progress and reports recoverable persistence failures in the visible UI.
+        /// </summary>
+        /// <returns>The asynchronous save and status operation.</returns>
         internal async UniTask FlushProgress()
         {
             try
@@ -192,6 +205,10 @@ namespace Musicmania
             }
         }
 
+        /// <summary>
+        ///     Queues an immutable progress snapshot against the currently active pack and starts a best-effort flush.
+        /// </summary>
+        /// <param name="progress">The changed question state.</param>
         private void QueueProgress(QuestionProgress progress)
         {
             if (activePack != null)
@@ -206,6 +223,10 @@ namespace Musicmania
 
         private void ResetProgress() => ResetProgressAsync().Forget();
 
+        /// <summary>
+        ///     Flushes pending writes before deleting progress, then invalidates the cached session so the next open can assign new positions.
+        /// </summary>
+        /// <returns>The asynchronous reset operation.</returns>
         private async UniTask ResetProgressAsync()
         {
             var packId = activePack;
@@ -250,6 +271,9 @@ namespace Musicmania
             }
         }
 
+        /// <summary>
+        ///     Returns to the menu and refreshes saved progress without blocking navigation.
+        /// </summary>
         private void ReturnToMenu()
         {
             CancelCategoryLoad();
@@ -260,6 +284,12 @@ namespace Musicmania
             }
         }
 
+        /// <summary>
+        ///     Updates pack totals after saving and ignores results that would overwrite a newer navigation state.
+        /// </summary>
+        /// <param name="screen">The menu instance to update.</param>
+        /// <param name="token">The application lifetime cancellation token.</param>
+        /// <returns>The asynchronous menu refresh operation.</returns>
         private async UniTask RefreshMenuProgress(MainScreen screen, CancellationToken token)
         {
             try
@@ -286,6 +316,9 @@ namespace Musicmania
             }
         }
 
+        /// <summary>
+        ///     Cancels an in-flight pack selection before another screen can become active.
+        /// </summary>
         private void CancelCategoryLoad()
         {
             var request = loadingCategory;
@@ -293,6 +326,10 @@ namespace Musicmania
             request?.Cancel();
         }
 
+        /// <summary>
+        ///     Changes visibility only when the target differs from the current screen.
+        /// </summary>
+        /// <param name="next">The screen to show.</param>
         private void ChangeScreen(ScreenBase next)
         {
             if (current == next)

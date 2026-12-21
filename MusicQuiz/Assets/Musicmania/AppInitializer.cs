@@ -56,6 +56,10 @@ namespace Musicmania
             builder.RegisterEntryPoint<AppStart>(Lifetime.Scoped);
         }
 
+        /// <summary>
+        ///     Flushes pending progress when Unity moves the app to the background.
+        /// </summary>
+        /// <param name="paused">Whether the application is being paused.</param>
         private void OnApplicationPause(bool paused)
         {
             if (paused && Container != null)
@@ -64,6 +68,9 @@ namespace Musicmania
             }
         }
 
+        /// <summary>
+        ///     Attempts a bounded final flush without assuming an abrupt process termination triggers this callback.
+        /// </summary>
         private void OnApplicationQuit()
         {
             if (Container == null)

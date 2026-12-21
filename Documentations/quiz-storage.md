@@ -17,6 +17,26 @@ AppLoad installiert beim ersten Start `Games.pack.json` mit der Paket-ID `games`
 
 Die zuletzt eingegebene Antwort und ihre Bewertung werden getrennt vom gelösten Zustand gespeichert. „Fortschritt zurücksetzen“ mit Bestätigung löscht die Positionen, Antworten und Tipps des aktiven Profils für das Paket. Beim nächsten Öffnen wird neu gemischt. Schreibfehler bleiben in der Warteschlange und können erneut versucht werden. Menüwechsel und App-Pause lösen das Speichern aus. Beim regulären Beenden wartet Unity bis zu 500 ms. Ein abrupter Prozessabbruch kann Änderungen seit dem letzten Commit verlieren.
 
+## Verantwortlichkeiten und Abhängigkeitsgrenzen
+
+| Komponente | Vertrag und Verantwortung |
+| --- | --- |
+| `QuizSession`, `QuizQuestion`, `QuestionProgress` (Core) | Ordnen Fragen, bewerten Antworten, verwalten Hinweise und erzeugen Fortschritts-Snapshots. Keine Unity-, SQLite- oder Dateisystemabhängigkeit. |
+| `IQuizCatalog`, `IQuizProgressStore`, `IQuizMediaCatalog` (Core) | Getrennte, schmale Lese-/Schreibverträge. Katalogleser brauchen keine Export- oder Speichermethoden; Medienprovider kennen keine SQL-Abfragen. |
+| `SqliteQuizStore` (Adapter) | Implementiert die drei Verträge; serialisiert den Datenbankzugriff pro Instanz und führt blockierende I/O außerhalb des aufrufenden Threads aus. Die Partial-Dateien trennen Schema, Migration, Medien und Paketaustausch im Quellcode, bilden aber weiterhin eine gemeinsame Implementierung. |
+| `ProgressWriteQueue` (Core) | Hält pro Profil/Paket/Frage den neuesten ausstehenden Snapshot; ein fehlgeschlagener Commit bleibt wiederholbar. Überschreibt keine neuere ausstehende Änderung durch einen älteren abgeschlossenen Schreibvorgang. |
+| `AppInitializer`, `InstalledQuizCatalog` | Unity-Kompositionswurzel und Installation des gebündelten Katalogs. Eine Scoped-Store-Instanz wird für den Katalog, den Fortschritt und die Medienregistrierung verwendet. |
+| `ScreenManager`, `QuizScreen`, Presenter | Koordinieren Navigation, Status und Ereignisse; fachliche Bewertung und dauerhafte Ordnung werden nicht im UI neu implementiert. |
+| `ResourceManager`, Provider, `ResourceHandle<T>`, `ResourceLease<T>` | Auflösung nach Quelltyp, gemeinsames Laden und Besitz der Assets. Der aktive AudioPlayer hält seine eigene Lease; optionales Prefetching hält höchstens einen weiteren kurzen Clip und gibt ihn unabhängig frei. |
+
+### Invarianten und Fehlergrenzen
+
+- Die Reihenfolge und der Fortschritt gehören dem Paar Profil/Paket. Eine Änderung der Paketmitgliedschaft ersetzt keine Frage-ID und verschiebt keine bereits vergebenen Positionen.
+- Ein Import veröffentlicht Mediendateien erst nach Prüfung; der Store verfolgt neu verschobene Dateien für eine kompensierende Bereinigung bei Transaktionsfehlern. Datenbank und Dateisystem sind dabei nicht eine gemeinsame ACID-Transaktion; ein abrupter Prozessabbruch kann unreferenzierte Dateien hinterlassen.
+- Die UI zeigt nur bei einer gelösten Frage das Lösungsbild. Ein nachfolgender falscher Versuch verändert zwar die letzte Bewertung, aber nicht das frühere Lösen.
+- Optionale Cache-/Prefetch-Fehler dürfen keinen normal abspielbaren lokalen Clip blockieren. Beim Wechsel der Frage oder des Screens werden laufende Anfragen entwertet, veraltete Ergebnisse dürfen die neue Anzeige nicht überschreiben.
+- Bei neuen Features zunächst prüfen, welcher Vertrag bzw. welche Verantwortung betroffen ist. Werden Medienintegration, Paketaustausch oder Navigation wesentlich komplexer, weitere spezialisierte Adapter/Anwendungsdienste extrahieren, statt die vorhandenen Klassen weiter mit fachfremden Aufgaben anzureichern.
+
 ## Migration aus JSON
 
 AppLoad sichert alle alten JSON-Dateien aus `saves/` unter `LegacyBackup/saves/` und lässt die Ursprünge bestehen. Importiert wird die bisherige Games-Kategorie, wenn Titel oder bekannte Altbezeichnung eindeutig und Position frei sind. Alte nullbasierte Positionen werden einsbasiert. Bei archivierten Aliasen bleiben die bisherigen Antworten und deren Bewertung anhand des alten Titels erhalten. Fragezeichen aus dem alten Format gelten als leere Antwort. Überzählige und unzuordenbare Dateien bleiben in der Sicherung. Der Import meldet deren Zahl einmal im Unity-Log. Ein isolierter Probelauf mit den vorhandenen Spielständen hat 79 Dateien gesichert und für 44 Fragen die gespeicherte Position übernommen. Vier davon hatten Antworten. Für 34 alte Fragendateien gab es keine eindeutige Entsprechung im installierten Paket.

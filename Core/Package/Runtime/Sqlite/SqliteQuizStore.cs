@@ -170,6 +170,14 @@ namespace Musicmania.Sqlite
                 };
             }, token);
 
+        /// <summary>
+        ///     Installs the validated definitions and replaces pack membership without resetting saved positions.
+        /// </summary>
+        /// <param name="db">The connection with an active transaction.</param>
+        /// <param name="pack">The validated pack.</param>
+        /// <param name="token">The cancellation token checked before committing.</param>
+        /// <param name="portable">Whether missing portable media references may preserve installed references.</param>
+        /// <returns>The number of questions in the installed pack.</returns>
         private static int Install(SqliteConnection db, QuestionPack pack, CancellationToken token, bool portable = false)
         {
             var installed = ReadPackVersion(db, pack.Id);
@@ -240,6 +248,12 @@ namespace Musicmania.Sqlite
             return pack.Questions.Length;
         }
 
+        /// <summary>
+        ///     Reads only the current members of the selected pack; saved display positions are restored separately.
+        /// </summary>
+        /// <param name="db">The open database connection.</param>
+        /// <param name="packId">The pack identifier.</param>
+        /// <returns>The current question definitions.</returns>
         private static List<QuestionData> ReadQuestions(SqliteConnection db, string packId)
         {
             var list = new List<QuestionData>();
@@ -257,6 +271,10 @@ namespace Musicmania.Sqlite
             return list;
         }
 
+        /// <summary>
+        ///     Validates pack identity, revisions, difficulty and uniqueness before writing any definitions.
+        /// </summary>
+        /// <param name="pack">The pack to validate.</param>
         private static void ValidatePack(QuestionPack pack)
         {
             RequireId(pack.Id);
@@ -282,6 +300,10 @@ namespace Musicmania.Sqlite
             }
         }
 
+        /// <summary>
+        ///     Rejects missing or oversized persisted identifiers.
+        /// </summary>
+        /// <param name="value">The identifier to validate.</param>
         private static void RequireId(string value)
         {
             if (string.IsNullOrWhiteSpace(value) || value.Length > 128)
@@ -290,11 +312,25 @@ namespace Musicmania.Sqlite
             }
         }
 
+        /// <summary>
+        ///     Inserts the first durable position and state for a question within a package session.
+        /// </summary>
+        /// <param name="db">The connection with an active transaction.</param>
+        /// <param name="profileId">The owning player profile.</param>
+        /// <param name="packId">The selected pack.</param>
+        /// <param name="item">The immutable progress snapshot.</param>
         private static void InsertProgress(SqliteConnection db, string profileId, string packId, QuestionProgress item) =>
             Execute(db, @"INSERT INTO progress(profile_id,pack_id,question_id,position,revision,answer,result,solved,hints)
                 VALUES(?,?,?,?,?,COALESCE(?,''),?,?,?)", profileId, packId, item.QuestionId, item.Position, item.Revision,
                 item.Answer, (int)item.Result, item.Solved ? 1 : 0, item.Hints);
 
+        /// <summary>
+        ///     Serializes database access per store, performs blocking I/O off the calling thread, and initializes the schema before executing an operation.
+        /// </summary>
+        /// <typeparam name="T">The result type.</typeparam>
+        /// <param name="operation">The operation that receives the open connection.</param>
+        /// <param name="token">The cancellation token for waiting or starting the operation.</param>
+        /// <returns>The result of the database operation.</returns>
         private async Task<T> Run<T>(Func<SqliteConnection, T> operation, CancellationToken token)
         {
             await access.WaitAsync(token).ConfigureAwait(false);
@@ -323,6 +359,14 @@ namespace Musicmania.Sqlite
             }
         }
 
+        /// <summary>
+        ///     Commits the database operation as a unit or rolls it back; compensates newly published files if the operation fails.
+        /// </summary>
+        /// <typeparam name="T">The result type.</typeparam>
+        /// <param name="db">The open database connection.</param>
+        /// <param name="operation">The work to perform in the transaction.</param>
+        /// <param name="compensate">Optional cleanup for external file changes.</param>
+        /// <returns>The result after a successful commit.</returns>
         private static T Transaction<T>(SqliteConnection db, Func<T> operation, Action? compensate = null)
         {
             db.ExecuteNonQuery("BEGIN IMMEDIATE");
@@ -347,6 +391,10 @@ namespace Musicmania.Sqlite
             }
         }
 
+        /// <summary>
+        ///     Creates the initial schema transactionally and rejects databases created by unsupported newer versions.
+        /// </summary>
+        /// <param name="db">The open database connection.</param>
         private static void Migrate(SqliteConnection db) => Transaction(db, () =>
         {
             var version = Scalar(db, "PRAGMA user_version");
@@ -370,6 +418,13 @@ namespace Musicmania.Sqlite
             return true;
         });
 
+        /// <summary>
+        ///     Creates a parameterized SQLite command. The caller owns its disposal.
+        /// </summary>
+        /// <param name="db">The open database connection.</param>
+        /// <param name="sql">The SQL statement with positional placeholders.</param>
+        /// <param name="arguments">The bound integer and string values.</param>
+        /// <returns>The configured command.</returns>
         private static SqliteCommand Command(SqliteConnection db, string sql, params object[] arguments)
         {
             var command = db.CreateCommand(sql);
@@ -388,12 +443,26 @@ namespace Musicmania.Sqlite
             return command;
         }
 
+        /// <summary>
+        ///     Executes and disposes a parameterized command that does not return rows.
+        /// </summary>
+        /// <param name="db">The open database connection.</param>
+        /// <param name="sql">The SQL statement.</param>
+        /// <param name="arguments">The values for positional placeholders.</param>
+        /// <returns>The result returned by SQLite's non-query execution.</returns>
         private static int Execute(SqliteConnection db, string sql, params object[] arguments)
         {
             using var command = Command(db, sql, arguments);
             return command.ExecuteNonQuery();
         }
 
+        /// <summary>
+        ///     Reads the first integer value from a parameterized query.
+        /// </summary>
+        /// <param name="db">The open database connection.</param>
+        /// <param name="sql">The SQL query.</param>
+        /// <param name="arguments">The values for positional placeholders.</param>
+        /// <returns>The first integer, or zero when no row exists.</returns>
         private static int Scalar(SqliteConnection db, string sql, params object[] arguments)
         {
             using var command = Command(db, sql, arguments);

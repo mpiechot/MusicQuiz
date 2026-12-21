@@ -21,6 +21,11 @@ namespace Musicmania.Ui.Presenter
         private readonly ListView list;
         private QuizQuestion? selected;
 
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="QuestionListPresenter"/> class.
+        /// </summary>
+        /// <param name="themeProvider">The source of the current UI theme.</param>
+        /// <param name="questions">The questions in their persistent session order.</param>
         public QuestionListPresenter(IThemeProvider themeProvider, IEnumerable<QuizQuestion> questions)
         {
             this.themeProvider = themeProvider;
@@ -42,20 +47,33 @@ namespace Musicmania.Ui.Presenter
             themeProvider.ThemeChanged += OnThemeChanged;
         }
 
+        /// <summary>
+        ///     Raised when the player selects a bound question row.
+        /// </summary>
         public event Action<QuizQuestion>? Selected;
 
+        /// <summary>
+        ///     Finds a candidate for optional prefetch without changing the selected question.
+        /// </summary>
+        /// <param name="question">The currently selected question.</param>
+        /// <returns>The next question in session order, or null if none exists.</returns>
         public QuizQuestion? FindNext(QuizQuestion question)
         {
             var next = questions.IndexOf(question) + 1;
             return next > 0 && next < questions.Count ? questions[next] : null;
         }
 
+        /// <summary>
+        ///     Rebinds the visible rows to reflect the selected question and latest domain state.
+        /// </summary>
+        /// <param name="active">The current question, or null before a selection.</param>
         public void Refresh(QuizQuestion? active)
         {
             selected = active;
             list.RefreshItems();
         }
 
+        /// <inheritdoc />
         public void Dispose()
         {
             themeProvider.ThemeChanged -= OnThemeChanged;
@@ -64,6 +82,10 @@ namespace Musicmania.Ui.Presenter
             RemoveFromHierarchy();
         }
 
+        /// <summary>
+        ///     Creates a reusable virtualized row and subscribes once to its click event.
+        /// </summary>
+        /// <returns>The reusable row element.</returns>
         private VisualElement MakeButton()
         {
             var button = new ButtonControl(themeProvider.CurrentTheme.ButtonStyle);
@@ -72,6 +94,11 @@ namespace Musicmania.Ui.Presenter
             return button;
         }
 
+        /// <summary>
+        ///     Rebinds a recycled row to a question and restores all selection and result styling.
+        /// </summary>
+        /// <param name="element">The recycled button.</param>
+        /// <param name="index">The index in the ordered session questions.</param>
         private void BindButton(VisualElement element, int index)
         {
             var button = (ButtonControl)element;
@@ -85,6 +112,10 @@ namespace Musicmania.Ui.Presenter
             button.EnableInClassList("answer--incorrect", !question.IsSolved && question.Result == AnswerResult.Incorrect);
         }
 
+        /// <summary>
+        ///     Releases a row that virtualization no longer needs.
+        /// </summary>
+        /// <param name="element">The row to destroy.</param>
         private void DestroyButton(VisualElement element)
         {
             var button = (ButtonControl)element;

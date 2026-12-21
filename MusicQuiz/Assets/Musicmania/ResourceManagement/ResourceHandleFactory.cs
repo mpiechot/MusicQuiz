@@ -12,6 +12,10 @@ namespace Musicmania.ResourceManagement
     {
         private readonly Dictionary<string, Func<IResourceProvider>> providers;
 
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="ResourceHandleFactory"/> class.
+        /// </summary>
+        /// <param name="mediaCatalog">The optional catalog used to enable local and authorized web providers.</param>
         public ResourceHandleFactory(IQuizMediaCatalog? mediaCatalog)
         {
             providers = new Dictionary<string, Func<IResourceProvider>>(StringComparer.Ordinal)
@@ -30,6 +34,11 @@ namespace Musicmania.ResourceManagement
             }
         }
 
+        /// <summary>
+        ///     Resolves a provider for the prefix; stateful Addressables providers are created for each new handle.
+        /// </summary>
+        /// <param name="prefix">The registered provider prefix.</param>
+        /// <returns>The provider for the requested resource kind.</returns>
         public IResourceProvider CreateProvider(string prefix)
         {
             if (!providers.TryGetValue(prefix, out var factory))

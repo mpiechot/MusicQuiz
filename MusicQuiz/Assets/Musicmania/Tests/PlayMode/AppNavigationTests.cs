@@ -28,6 +28,9 @@ using Object = UnityEngine.Object;
 
 namespace Musicmania.Tests
 {
+    /// <summary>
+    ///     Exercises the Unity navigation, durable progress and resource ownership through Play Mode.
+    /// </summary>
     public sealed class AppNavigationTests
     {
         private const string FirstKey = "test/musicmania/first";
@@ -37,6 +40,10 @@ namespace Musicmania.Tests
         private ClipProvider? clips;
         private string? storageRoot;
 
+        /// <summary>
+        ///     Verifies normal startup installs the bundled question pack.
+        /// </summary>
+        /// <returns>The Unity test coroutine.</returns>
         [UnityTest]
         public IEnumerator AppLoadInstallsTheBundledGamesPack()
         {
@@ -57,6 +64,10 @@ namespace Musicmania.Tests
             Assert.That(Object.FindAnyObjectByType<AudioPlayer>().GetComponent<AudioSource>().clip, Is.Null);
         }
 
+        /// <summary>
+        ///     Verifies the restored answer and hint through the actual app entry scene.
+        /// </summary>
+        /// <returns>The Unity test coroutine.</returns>
         [UnityTest]
         public IEnumerator AppLoadRestoresSavedAnswerAndHintAfterSceneRestart()
         {
@@ -107,6 +118,10 @@ namespace Musicmania.Tests
             Assert.That(quiz.Q<Label>("currentHint").text, Is.EqualTo("A saved hint"));
         }
 
+        /// <summary>
+        ///     Verifies navigation and actual clip playback preserve session numbering.
+        /// </summary>
+        /// <returns>The Unity test coroutine.</returns>
         [UnityTest]
         public IEnumerator OpensAQuizPlaysTwoClipsAndKeepsTheSameNumberingOnReturn()
         {
@@ -166,6 +181,10 @@ namespace Musicmania.Tests
             Assert.That(quiz.Q<Label>("answerResult").text, Is.EqualTo("Richtig"));
         }
 
+        /// <summary>
+        ///     Verifies an imported clip remains playable after the original is removed and leases share ownership.
+        /// </summary>
+        /// <returns>The Unity test coroutine.</returns>
         [UnityTest]
         public IEnumerator LoadsAnImportedClipThroughSharedLeasesAfterRemovingTheSource()
         {
@@ -228,6 +247,10 @@ namespace Musicmania.Tests
             });
         }
 
+        /// <summary>
+        ///     Verifies typed resource handles share identical keys while different addresses release independently.
+        /// </summary>
+        /// <returns>The Unity test coroutine.</returns>
         [UnityTest]
         public IEnumerator ReleasesTwoAddressesIndependentlyAndSharesTheSameHandle()
         {
@@ -257,6 +280,10 @@ namespace Musicmania.Tests
             });
         }
 
+        /// <summary>
+        ///     Verifies cancellation of one consumer does not cancel a shared pending load needed by another.
+        /// </summary>
+        /// <returns>The Unity test coroutine.</returns>
         [UnityTest]
         public IEnumerator CancellingOneWaiterKeepsTheSharedLoadAvailable()
         {
@@ -297,6 +324,10 @@ namespace Musicmania.Tests
             });
         }
 
+        /// <summary>
+        ///     Unloads scenes and test assets after each Play Mode test.
+        /// </summary>
+        /// <returns>The Unity test coroutine.</returns>
         [UnityTearDown]
         public IEnumerator UnloadTestScenes()
         {
@@ -386,14 +417,27 @@ namespace Musicmania.Tests
                 builder.RegisterInstance<IQuizCatalog>(database);
             });
 
+        /// <summary>
+        ///     Provides a controllable pending audio load for the shared-waiter test.
+        /// </summary>
         private sealed class PendingClipProvider : Musicmania.ResourceManagement.Providers.IResourceProvider
         {
+            /// <summary>
+            ///     Gets the number of provider load calls.
+            /// </summary>
             public int LoadCount { get; private set; }
 
+            /// <summary>
+            ///     Gets the number of provider release calls.
+            /// </summary>
             public int ReleaseCount { get; private set; }
 
+            /// <summary>
+            ///     Gets the completion source used to finish the test load.
+            /// </summary>
             public UniTaskCompletionSource<AudioClip> Completion { get; } = new();
 
+            /// <inheritdoc />
             public async UniTask<T> LoadAsync<T>(string key, CancellationToken cancellationToken)
                 where T : Object
             {
@@ -402,30 +446,52 @@ namespace Musicmania.Tests
                 return (T)(Object)clip;
             }
 
+            /// <inheritdoc />
             public void Unload(Object? asset) => ReleaseCount++;
 
+            /// <inheritdoc />
             public void Save()
             {
             }
         }
 
+        /// <summary>
+        ///     Provides synthetic Addressable audio clips and records provider calls.
+        /// </summary>
         private sealed class ClipProvider : ResourceProviderBase
         {
+            /// <summary>
+            ///     Initializes a new instance of the <see cref="ClipProvider"/> class.
+            /// </summary>
             public ClipProvider()
             {
                 m_ProviderId = $"{nameof(ClipProvider)}-{Guid.NewGuid():N}";
             }
 
+            /// <summary>
+            ///     Gets the first generated test clip.
+            /// </summary>
             public AudioClip First { get; } = AudioClip.Create("Quiz test first", 22050, 1, 22050, false);
 
+            /// <summary>
+            ///     Gets the second generated test clip.
+            /// </summary>
             public AudioClip Second { get; } = AudioClip.Create("Quiz test second", 22050, 1, 22050, false);
 
+            /// <summary>
+            ///     Gets the keys recorded by provide calls.
+            /// </summary>
             public List<string> Provided { get; } = new();
 
+            /// <summary>
+            ///     Gets the keys recorded by release calls.
+            /// </summary>
             public List<string> Released { get; } = new();
 
+            /// <inheritdoc />
             public override Type GetDefaultType(IResourceLocation location) => typeof(AudioClip);
 
+            /// <inheritdoc />
             public override void Provide(ProvideHandle handle)
             {
                 var key = handle.Location.PrimaryKey;
@@ -433,6 +499,7 @@ namespace Musicmania.Tests
                 handle.Complete(key == FirstKey ? First : Second, true, null);
             }
 
+            /// <inheritdoc />
             public override void Release(IResourceLocation location, object obj) => Released.Add(location.PrimaryKey);
         }
     }

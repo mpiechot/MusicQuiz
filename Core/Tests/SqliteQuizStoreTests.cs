@@ -12,6 +12,9 @@ using NUnit.Framework;
 
 namespace Musicmania.Core.Tests
 {
+    /// <summary>
+    ///     Exercises the real SQLite adapter using isolated temporary files and synthetic media.
+    /// </summary>
     [TestFixture]
     public sealed class SqliteQuizStoreTests
     {
@@ -20,6 +23,9 @@ namespace Musicmania.Core.Tests
         private string directory = null!;
         private string database = null!;
 
+        /// <summary>
+        ///     Creates an isolated store directory for the next test.
+        /// </summary>
         [SetUp]
         public void SetUp()
         {
@@ -28,9 +34,16 @@ namespace Musicmania.Core.Tests
             database = Path.Combine(directory, "musicmania.db");
         }
 
+        /// <summary>
+        ///     Removes the test directory and its generated files.
+        /// </summary>
         [TearDown]
         public void TearDown() => Directory.Delete(directory, recursive: true);
 
+        /// <summary>
+        ///     Verifies exact order, latest answer, sticky solved state and hints across store instances, independently for each profile and pack.
+        /// </summary>
+        /// <returns>The asynchronous test operation.</returns>
         [Test]
         public async Task ReopenRestoresOrderAndSolvedStateAndSeparatesProfilesAndPacks()
         {
@@ -61,6 +74,10 @@ namespace Musicmania.Core.Tests
             Assert.That((await Open(reopened, "player", "favorites")).Questions[0].IsSolved, Is.False);
         }
 
+        /// <summary>
+        ///     Verifies version updates append only new positions and reset removes the stored session.
+        /// </summary>
+        /// <returns>The asynchronous test operation.</returns>
         [Test]
         public async Task UpdatesPreserveNumbersAndAppendNewQuestionsThenResetRemovesProgress()
         {
@@ -82,6 +99,10 @@ namespace Musicmania.Core.Tests
             Assert.That(reset.Questions.Select(item => item.Number), Is.EqualTo(new[] { 1, 2 }));
         }
 
+        /// <summary>
+        ///     Verifies the backup and one-time legacy migration marker.
+        /// </summary>
+        /// <returns>The asynchronous test operation.</returns>
         [Test]
         public async Task LegacyImportPreservesBackupAndOnlyImportsOnce()
         {
@@ -108,6 +129,10 @@ namespace Musicmania.Core.Tests
             Assert.That((await Open(store, "local", "games")).Questions[0].Answer, Is.Empty);
         }
 
+        /// <summary>
+        ///     Verifies a newer built-in catalog preserves the migrated progress while adding questions.
+        /// </summary>
+        /// <returns>The asynchronous test operation.</returns>
         [Test]
         public async Task NewBundledVersionKeepsLegacyProgressAndInstallsNewQuestions()
         {
@@ -135,6 +160,10 @@ namespace Musicmania.Core.Tests
             Assert.That(await store.IsBuiltInCurrentAsync("games", 1, token), Is.True);
         }
 
+        /// <summary>
+        ///     Verifies metadata-only portable updates retain already installed media.
+        /// </summary>
+        /// <returns>The asynchronous test operation.</returns>
         [Test]
         public async Task MetadataOnlyRevisionPreservesExistingMediaReferences()
         {
@@ -158,6 +187,10 @@ namespace Musicmania.Core.Tests
             Assert.That(installed.ImageResourceKey, Is.EqualTo(original.ImageResourceKey));
         }
 
+        /// <summary>
+        ///     Verifies an identity/revision conflict leaves the previous catalog intact.
+        /// </summary>
+        /// <returns>The asynchronous test operation.</returns>
         [Test]
         public async Task ConflictingDefinitionRollsBackTheEntireInstallation()
         {
@@ -169,6 +202,10 @@ namespace Musicmania.Core.Tests
             Assert.That((await store.LoadQuestionsAsync("games", CancellationToken.None))[0].Solution, Is.EqualTo("Alpha"));
         }
 
+        /// <summary>
+        ///     Verifies authorized media export, standalone imported clips and exclusion of personal progress.
+        /// </summary>
+        /// <returns>The asynchronous test operation.</returns>
         [Test]
         public async Task ExportsOnlyReleasedClipsAndRoundTripsDefinitionsWithoutProgress()
         {
@@ -225,6 +262,10 @@ namespace Musicmania.Core.Tests
             Assert.That((await Open(target, LocalProfileId, "games")).Questions.All(item => !item.IsSolved));
         }
 
+        /// <summary>
+        ///     Verifies validation rejects untrusted or conflicting archives without altering installed definitions.
+        /// </summary>
+        /// <returns>The asynchronous test operation.</returns>
         [Test]
         public async Task RejectsInvalidPackageAndConflictingMembershipWithoutChangingCatalog()
         {
@@ -244,6 +285,10 @@ namespace Musicmania.Core.Tests
             Assert.That((await store.LoadQuestionsAsync("games", CancellationToken.None)).Single().Id, Is.EqualTo("one"));
         }
 
+        /// <summary>
+        ///     Verifies approved web clip metadata is resolved using stable identifiers and versioned updates.
+        /// </summary>
+        /// <returns>The asynchronous test operation.</returns>
         [Test]
         public async Task StoresAuthorizedWebClipsByStableIdentifierAndVersion()
         {
@@ -258,6 +303,10 @@ namespace Musicmania.Core.Tests
                 1, locator, string.Empty, string.Empty, true, token));
         }
 
+        /// <summary>
+        ///     Measures query and write operations for a synthetic thousand-question catalog; does not assert hardware-specific latency.
+        /// </summary>
+        /// <returns>The asynchronous test operation.</returns>
         [Test]
         public async Task MeasuresCatalogOpenAndSingleProgressWriteWithOneThousandQuestions()
         {
@@ -289,6 +338,10 @@ namespace Musicmania.Core.Tests
             Assert.That(reopened.Questions[0].IsSolved, Is.True);
         }
 
+        /// <summary>
+        ///     Verifies failed writes remain retryable and coalescing preserves the newest snapshot.
+        /// </summary>
+        /// <returns>The asynchronous test operation.</returns>
         [Test]
         public async Task ProgressQueueRetainsFailedWritesAndRetriesTheLatestState()
         {
@@ -305,15 +358,26 @@ namespace Musicmania.Core.Tests
             Assert.That(store.Attempts, Is.EqualTo(2));
         }
 
+        /// <summary>
+        ///     Simulates an initial persistence failure to exercise the retry queue.
+        /// </summary>
         private sealed class RetryStore : IQuizProgressStore
         {
+            /// <summary>
+            ///     Gets the number of attempted writes.
+            /// </summary>
             public int Attempts { get; private set; }
 
+            /// <summary>
+            ///     Gets the last successfully saved snapshot, if any.
+            /// </summary>
             public QuestionProgress? Saved { get; private set; }
 
+            /// <inheritdoc />
             public Task<QuizSession> OpenAsync(string profileId, string packId, CancellationToken cancellationToken) =>
                 throw new NotSupportedException();
 
+            /// <inheritdoc />
             public Task SaveAsync(string profileId, string packId, QuestionProgress progress)
             {
                 if (++Attempts == 1)
@@ -325,10 +389,15 @@ namespace Musicmania.Core.Tests
                 return Task.CompletedTask;
             }
 
+            /// <inheritdoc />
             public Task ResetAsync(string profileId, string packId, CancellationToken cancellationToken) =>
                 throw new NotSupportedException();
         }
 
+        /// <summary>
+        ///     Writes a short deterministic PCM tone used for media round-trip tests.
+        /// </summary>
+        /// <param name="path">The generated WAV file path.</param>
         private static void WriteTone(string path)
         {
             const int sampleRate = 16000;
