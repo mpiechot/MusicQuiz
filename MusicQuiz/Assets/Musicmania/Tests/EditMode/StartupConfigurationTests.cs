@@ -16,8 +16,8 @@ namespace Musicmania.Tests
             var scenes = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path).ToArray();
             Assert.That(scenes, Is.EqualTo(new[]
             {
-                "Assets/Scenes/AppLoad.unity",
-                "Assets/Scenes/CategorieScene.unity",
+                "Assets/Musicmania/Scenes/AppLoad.unity",
+                "Assets/Musicmania/Scenes/CategorieScene.unity",
             }));
         }
 

@@ -11,7 +11,7 @@ MusicQuiz is a Unity music quiz for small gatherings. Players listen to a clip a
 ## Getting Started
 
 1. Open `MusicQuiz/` with Unity 6000.7.1f1.
-2. Open `Assets/Scenes/AppLoad.unity` and enter Play Mode. AppLoad owns the VContainer scope and loads `CategorieScene` as the presentation scene.
+2. Open `Assets/Musicmania/Scenes/AppLoad.unity` and enter Play Mode. AppLoad owns the VContainer scope and loads `CategorieScene` as the presentation scene.
 3. Run **AppNavigationTests** in the Unity Test Runner to exercise the quiz with a sample catalog and two generated clips. The normal AppLoad scene shows an empty catalog state until a production `IQuizCatalog` is registered.
 
 The legacy data and scenes are documented in [the archive](Archive/LegacyUnity/README.md). Local music lives in `MusicQuiz/Assets/Musicmania/Music/` and local quiz artwork in `MusicQuiz/Assets/Musicmania/Artwork/`. Git ignores both directories. Keep each artwork file with its Unity `.meta` file so its asset reference stays valid.
@@ -29,8 +29,10 @@ Both solutions compile the same Core files from the local package at `Core/Packa
 - `Core/` – standalone solution, .NET project, and the shared source package
 - `MusicQuiz/` – Unity project root
   - `Assets/`
-    - `Musicmania/` – Unity startup, screens, and assets
-      - `ResourceManagement/` – asset loading abstractions
+    - `Musicmania/` – app code, scenes, UI Toolkit assets, and Unity tests
+    - `Settings/` – Unity rendering settings and player branding
+    - `Third-Party/` – external assets imported directly under Assets
+    - `AddressableAssetsData/` – Addressables configuration
     - `StreamingAssets/` – existing `Games.json` reference data
   - `Packages/` and `ProjectSettings/` – Unity configuration files
 - `MusicQuiz-Architecture.drawio` – diagram outlining the high‑level architecture

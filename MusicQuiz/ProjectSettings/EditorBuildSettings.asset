@@ -6,10 +6,10 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/AppLoad.unity
+    path: Assets/Musicmania/Scenes/AppLoad.unity
     guid: f861e6266cbd4ce7981e196bf01c737c
   - enabled: 1
-    path: Assets/Scenes/CategorieScene.unity
+    path: Assets/Musicmania/Scenes/CategorieScene.unity
     guid: 50094ae473c362540b7068cac5313d98
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: b4400938ee9852c42bbede61e20754d9, type: 2}
