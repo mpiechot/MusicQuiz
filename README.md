@@ -14,7 +14,7 @@ MusicQuiz is a Unity music quiz for small gatherings. Players listen to a clip a
 2. Open `Assets/Scenes/AppLoad.unity` and enter Play Mode. AppLoad owns the VContainer scope and loads `CategorieScene` as the presentation scene.
 3. Run **AppNavigationTests** in the Unity Test Runner to exercise the quiz with a sample catalog and two generated clips. The normal AppLoad scene shows an empty catalog state until a production `IQuizCatalog` is registered.
 
-The imported legacy content and its original files are documented in [the archive](Archive/LegacyUnity/README.md). Local music lives under the ignored `MusicQuiz/Assets/Musicmania/Music/` directory.
+The legacy data and scenes are documented in [the archive](Archive/LegacyUnity/README.md). Local music lives in `MusicQuiz/Assets/Musicmania/Music/` and local quiz artwork in `MusicQuiz/Assets/Musicmania/Artwork/`. Git ignores both directories. Keep each artwork file with its Unity `.meta` file so its asset reference stays valid.
 
 See [AGENTS.md](AGENTS.md) for development rules and conventions.
 

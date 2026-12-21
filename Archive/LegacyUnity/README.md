@@ -2,8 +2,9 @@
 
 The files under `Assets/` in this archive retain their original hierarchy, content and Unity metadata. The archive is outside the Unity project.
 
-- `Assets/Musicmania/_CreatedScriptableObjects/QuestionDisks/` contains all 78 question assets and their artwork.
+- `Assets/Musicmania/_CreatedScriptableObjects/QuestionDisks/` contains all 78 question assets.
 - `Assets/Musicmania/_CreatedScriptableObjects/CategoryDisks/` contains the original category asset.
+- Quiz covers and category images are kept locally in the Unity project's ignored `Assets/Musicmania/Artwork/` folder. Their Unity `.meta` files travel with the images so the archived references retain their original GUIDs.
 - The original Canvas and disk prefabs, scenes and former screen collection are retained alongside those assets.
 - The 47-question [Games.json](../../MusicQuiz/Assets/StreamingAssets/Games.json) and the separate [difficulty workbook](../../GamesMusicDifficulty.ods) remain at their original paths.
 
