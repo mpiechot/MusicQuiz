@@ -60,13 +60,13 @@ namespace Musicmania.Sqlite
             }, cancellationToken);
 
         /// <summary>
-        ///     Checks whether a question pack is already in the installed catalog.
+        ///     Gets the version of a question pack in the installed catalog.
         /// </summary>
         /// <param name="packId">The stable identifier of the pack.</param>
         /// <param name="cancellationToken">The token that cancels the lookup.</param>
-        /// <returns>Whether the pack is installed.</returns>
-        public Task<bool> IsPackInstalledAsync(Guid packId, CancellationToken cancellationToken) =>
-            Run(db => ReadPackVersion(db, packId) != 0, cancellationToken);
+        /// <returns>The installed pack version, or 0 when the pack is not installed.</returns>
+        public Task<int> GetInstalledPackVersionAsync(Guid packId, CancellationToken cancellationToken) =>
+            Run(db => ReadPackVersion(db, packId), cancellationToken);
 
         /// <inheritdoc />
         public Task<IReadOnlyList<QuestionData>> LoadQuestionsAsync(Guid packId, CancellationToken cancellationToken) =>

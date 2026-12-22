@@ -1,6 +1,7 @@
 #nullable enable
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Musicmania.Extensions;
 
@@ -69,9 +70,9 @@ namespace Musicmania.Questions
         public bool HasNextHint => revealedHintCount < hints.Length;
 
         /// <summary>
-        ///     Gets the most recently revealed hint.
+        ///     Gets the revealed hints in the order of the definition, from the weakest to the strongest.
         /// </summary>
-        public string? CurrentHint => revealedHintCount == 0 ? null : hints[revealedHintCount - 1];
+        public IReadOnlyList<string> RevealedHints => new ArraySegment<string>(hints, 0, revealedHintCount);
 
         /// <summary>
         ///     Evaluates and remembers a nonempty answer.

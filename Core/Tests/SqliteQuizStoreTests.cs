@@ -77,7 +77,7 @@ namespace Musicmania.Core.Tests
             Assert.That(question.Answer, Is.EqualTo("Another answer"));
             Assert.That(question.Result, Is.EqualTo(AnswerResult.Incorrect));
             Assert.That(question.IsSolved, Is.True);
-            Assert.That(question.CurrentHint, Is.EqualTo("First hint"));
+            Assert.That(question.RevealedHints, Is.EqualTo(new[] { "First hint" }));
             Assert.That((await Open(new SqliteQuizStore(database, Guid.NewGuid()), GamesPackId)).Questions.All(item => !item.IsSolved), Is.True);
             Assert.That((await Open(reopened, FavoritesPackId)).Questions[0].IsSolved, Is.False);
         }
@@ -105,6 +105,34 @@ namespace Musicmania.Core.Tests
             await store.ResetAsync(GamesPackId, CancellationToken.None);
             var reset = await Open(store, GamesPackId);
             Assert.That(reset.Questions.Select(item => item.Number), Is.EqualTo(new[] { 1, 2 }));
+        }
+
+        /// <summary>
+        ///     Verifies a newer pack version replaces revised hints and keeps the revealed hint count.
+        /// </summary>
+        /// <returns>The asynchronous test operation.</returns>
+        [Test]
+        public async Task NewerPackVersionUpdatesHintsAndKeepsRevealedCount()
+        {
+            var original = Question(AlphaId, "Alpha");
+            original.Tipps.AddRange(new[] { "Old weak", "Old strong" });
+            var store = new SqliteQuizStore(database);
+            Assert.That(await store.GetInstalledPackVersionAsync(GamesPackId, CancellationToken.None), Is.EqualTo(0));
+            await store.InstallAsync(Pack(GamesPackId, original));
+            var session = await Open(store, GamesPackId);
+            session.Questions[0].RevealHint();
+            await store.SaveAsync(GamesPackId, session.Questions[0].CaptureProgress());
+
+            var revised = new QuestionData("Alpha", string.Empty, QuestionDifficulty.Easy, true, AlphaId, 2);
+            revised.Tipps.AddRange(new[] { "Weak", "Medium", "Strong" });
+            var update = Pack(GamesPackId, revised);
+            update.Version = 2;
+            await store.InstallAsync(update);
+
+            Assert.That(await store.GetInstalledPackVersionAsync(GamesPackId, CancellationToken.None), Is.EqualTo(2));
+            var question = (await Open(new SqliteQuizStore(database), GamesPackId)).Questions[0];
+            Assert.That(question.RevealedHints, Is.EqualTo(new[] { "Weak" }));
+            Assert.That(question.HasNextHint, Is.True);
         }
 
         /// <summary>
