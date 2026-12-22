@@ -7,7 +7,6 @@ using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
 using CsSqlite;
-using Musicmania.Media;
 using Musicmania.ResourceManagement;
 using Newtonsoft.Json;
 
@@ -72,77 +71,6 @@ namespace Musicmania.Sqlite
                 using var reader = command.ExecuteReader();
                 return reader.Read() ? (new Uri(reader.GetString(0)), reader.GetInt(1), reader.GetInt(2) != 0) : null;
             }, cancellationToken);
-
-        /// <summary>
-        ///     Imports an independent MP3 excerpt using an installed FFmpeg executable.
-        /// </summary>
-        /// <param name="audioPath">The source audio file.</param>
-        /// <param name="start">The start of the excerpt within the source audio.</param>
-        /// <param name="duration">The maximum length of the excerpt.</param>
-        /// <param name="ffmpegExecutable">The path to the desktop FFmpeg executable.</param>
-        /// <param name="attribution">The credit for the source audio.</param>
-        /// <param name="license">The license under which it can be used.</param>
-        /// <param name="allowExport">Whether the license permits this clip to be embedded in exports.</param>
-        /// <param name="token">The token that cancels encoding or installation.</param>
-        /// <returns>The resource key for the imported clip.</returns>
-        public async Task<string> ImportClipAsync(string audioPath, TimeSpan start, TimeSpan duration, string ffmpegExecutable,
-            string attribution, string license, bool allowExport, CancellationToken token)
-        {
-            if (string.IsNullOrWhiteSpace(ffmpegExecutable))
-            {
-                throw new ArgumentException("An installed FFmpeg executable is required.", nameof(ffmpegExecutable));
-            }
-
-            if (start < TimeSpan.Zero)
-            {
-                throw new ArgumentOutOfRangeException(nameof(start));
-            }
-
-            if (duration <= TimeSpan.Zero || duration > TimeSpan.FromMinutes(2))
-            {
-                throw new ArgumentOutOfRangeException(nameof(duration));
-            }
-
-            var scratch = Path.Combine(MediaRoot, Guid.NewGuid().ToString("N") + ".tmp");
-            try
-            {
-                var media = await Task.Run(() =>
-                {
-                    Directory.CreateDirectory(MediaRoot);
-                    FfmpegClipEncoder.Encode(ffmpegExecutable, audioPath, start, duration, scratch, token);
-                    var length = new FileInfo(scratch).Length;
-                    if (length == 0 || length > MaxMediaBytes)
-                    {
-                        throw new InvalidDataException("The generated excerpt has an invalid size.");
-                    }
-
-                    return new PortableMedia
-                    {
-                        Id = Hash(scratch),
-                        Extension = ".mp3",
-                        Bytes = length,
-                        Attribution = attribution,
-                        License = license,
-                        ExportAllowed = allowExport && !string.IsNullOrWhiteSpace(license),
-                    };
-                }, token).ConfigureAwait(false);
-
-                return await Run(db =>
-                {
-                    var published = new List<string>();
-                    return Transaction(db, () =>
-                    {
-                        StoreMedia(db, media, scratch, published);
-                        token.ThrowIfCancellationRequested();
-                        return LocalPrefix + media.Id;
-                    }, () => DeleteFiles(published));
-                }, token).ConfigureAwait(false);
-            }
-            finally
-            {
-                File.Delete(scratch);
-            }
-        }
 
         /// <summary>
         ///     Validates a lowercase SHA-256 identifier before using it as a file reference.

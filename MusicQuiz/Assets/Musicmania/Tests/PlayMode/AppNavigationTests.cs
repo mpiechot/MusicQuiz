@@ -6,7 +6,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading;
-using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using Musicmania.Questions;
 using Musicmania.ResourceManagement;
@@ -174,72 +173,6 @@ namespace Musicmania.Tests
             yield return WaitFor(() => source.clip == testClips.Second);
 
             Assert.That(quiz.Q<Label>("answerResult").text, Is.EqualTo("Richtig"));
-        }
-
-        /// <summary>
-        ///     Verifies an imported clip remains playable after the original is removed and leases share ownership.
-        /// </summary>
-        /// <returns>The Unity test coroutine.</returns>
-        [UnityTest]
-        public IEnumerator LoadsAnImportedClipThroughSharedLeasesAfterRemovingTheSource()
-        {
-            var executable = Environment.GetEnvironmentVariable("MUSICMANIA_FFMPEG");
-            if (string.IsNullOrWhiteSpace(executable))
-            {
-                Assert.Ignore("Set MUSICMANIA_FFMPEG to run the local MP3 playback test.");
-            }
-
-            return UniTask.ToCoroutine(async () =>
-            {
-                var files = Path.Combine(Path.GetTempPath(), "musicmania-unity-" + Guid.NewGuid().ToString("N"));
-                storageRoot = files;
-                Directory.CreateDirectory(files);
-                var source = Path.Combine(files, "tone.wav");
-                var db = new SqliteQuizStore(Path.Combine(files, "musicmania.db"));
-                await Task.Run(() =>
-                {
-                    var configuration = new System.Diagnostics.ProcessStartInfo(executable!)
-                    {
-                        UseShellExecute = false,
-                        CreateNoWindow = true,
-                    };
-                    foreach (var argument in new[] { "-v", "error", "-f", "lavfi", "-i", "sine=frequency=440:duration=1", source })
-                    {
-                        configuration.ArgumentList.Add(argument);
-                    }
-
-                    using var generator = System.Diagnostics.Process.Start(configuration)!;
-                    generator.WaitForExit();
-                    Assert.That(generator.ExitCode, Is.Zero);
-                });
-
-                var key = await db.ImportClipAsync(source, TimeSpan.FromSeconds(.25), TimeSpan.FromSeconds(.5),
-                    executable!, string.Empty, string.Empty, false, CancellationToken.None);
-                File.Delete(source);
-
-                using var manager = new ResourceManager(db);
-                var handle = manager.GetResource<AudioClip>(key);
-                var elapsed = System.Diagnostics.Stopwatch.StartNew();
-                using var first = await handle.AcquireAsync(CancellationToken.None);
-                TestContext.Out.WriteLine($"First local clip acquire: {elapsed.Elapsed.TotalMilliseconds:F1} ms.");
-                using var second = await handle.AcquireAsync(CancellationToken.None);
-                Assert.That(first.Asset.length, Is.InRange(.4f, .65f));
-                Assert.That(second.Asset, Is.SameAs(first.Asset));
-                first.Dispose();
-                var player = new GameObject("Local clip smoke test", typeof(AudioSource));
-                try
-                {
-                    var audio = player.GetComponent<AudioSource>();
-                    audio.clip = second.Asset;
-                    audio.Play();
-                    Assert.That(audio.isPlaying, Is.True);
-                    audio.Stop();
-                }
-                finally
-                {
-                    Object.Destroy(player);
-                }
-            });
         }
 
         /// <summary>

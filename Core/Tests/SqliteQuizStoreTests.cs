@@ -3,12 +3,13 @@ using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
-using System.Text;
+using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
 using Musicmania.Questions;
 using Musicmania.ResourceManagement;
 using Musicmania.Sqlite;
+using Newtonsoft.Json;
 using NUnit.Framework;
 
 namespace Musicmania.Core.Tests
@@ -149,40 +150,43 @@ namespace Musicmania.Core.Tests
         }
 
         /// <summary>
-        ///     Verifies authorized media export, standalone imported clips and exclusion of personal progress.
+        ///     Verifies the portable media round-trip, without exposing local resource keys or personal progress.
         /// </summary>
         /// <returns>The asynchronous test operation.</returns>
         [Test]
-        public async Task ExportsOnlyReleasedClipsAndRoundTripsDefinitionsWithoutProgress()
+        public async Task RoundTripsReleasedMediaWithoutLocalResourceKeysOrProgress()
         {
-            var ffmpeg = Environment.GetEnvironmentVariable("MUSICMANIA_FFMPEG");
-            if (string.IsNullOrWhiteSpace(ffmpeg))
-            {
-                Assert.Ignore("Set MUSICMANIA_FFMPEG to run the local clip integration test.");
-            }
-
-            var source = Path.Combine(directory, "tone.wav");
-            WriteTone(source);
-            var original = await File.ReadAllBytesAsync(source);
             var store = new SqliteQuizStore(database);
             var token = CancellationToken.None;
-            var duration = TimeSpan.FromMilliseconds(250);
-            var permitted = await store.ImportClipAsync(source, TimeSpan.FromMilliseconds(400), duration, ffmpeg!,
-                "Synthetic test tone", "CC0-1.0", true, token);
-            var duplicate = await store.ImportClipAsync(source, TimeSpan.FromMilliseconds(400), duration, ffmpeg!,
-                "Synthetic test tone", "CC0-1.0", true, token);
-            var privateClip = await store.ImportClipAsync(source, TimeSpan.Zero, duration, ffmpeg!,
-                "Synthetic test tone", string.Empty, true, token);
-            Assert.That(await File.ReadAllBytesAsync(source), Is.EqualTo(original));
-            Assert.That(duplicate, Is.EqualTo(permitted));
-            Assert.That(Directory.GetFiles(Path.Combine(directory, "Media")), Has.Length.EqualTo(2));
-            File.Delete(source);
-            Assert.That(MediaContentHash.TryParse(permitted["media://".Length..], out var hash), Is.True);
+            var pixel = Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZsAAAAASUVORK5CYII=");
+            var assetId = Convert.ToHexString(SHA256.HashData(pixel)).ToLowerInvariant();
+            var permitted = $"media://{assetId}";
+            var released = new QuestionData("Alpha", string.Empty, QuestionDifficulty.Easy, true, AlphaId, imageResourceKey: permitted);
+            var input = Path.Combine(directory, "input.musicquiz");
+            using (var zip = ZipFile.Open(input, ZipArchiveMode.Create))
+            {
+                using (var writer = new StreamWriter(zip.CreateEntry("manifest.json").Open()))
+                {
+                    writer.Write(JsonConvert.SerializeObject(new
+                    {
+                        Format = 1,
+                        Pack = Pack(GamesPackId, released),
+                        Media = new[] { new { Id = assetId, Extension = ".png", Bytes = pixel.Length, License = "CC0-1.0", ExportAllowed = true } },
+                    }));
+                }
+
+                using var media = zip.CreateEntry($"media/{assetId}.png").Open();
+                media.Write(pixel);
+            }
+
+            await store.ImportPackageAsync(input, token);
+            var restricted = new QuestionData("Beta", "resources://private-clip", QuestionDifficulty.Easy, true, BetaId);
+            var update = Pack(GamesPackId, released, restricted);
+            update.Version = 2;
+            await store.InstallAsync(update, token);
+            Assert.That(MediaContentHash.TryParse(assetId, out var hash), Is.True);
             Assert.That(File.Exists(await store.ResolveLocalPathAsync(hash, token)), Is.True);
 
-            var released = new QuestionData("Alpha", permitted, QuestionDifficulty.Easy, true, AlphaId);
-            var restricted = new QuestionData("Beta", privateClip, QuestionDifficulty.Easy, true, BetaId);
-            await store.InstallAsync(Pack(GamesPackId, released, restricted));
             var state = (await Open(store, GamesPackId)).Questions.Single(item => item.Definition.Id == AlphaId);
             state.SubmitAnswer("Alpha");
             await store.SaveAsync(GamesPackId, state.CaptureProgress());
@@ -192,20 +196,21 @@ namespace Musicmania.Core.Tests
             using (var zip = ZipFile.OpenRead(export))
             {
                 Assert.That(zip.Entries.Count, Is.EqualTo(2));
-                Assert.That(zip.Entries.Any(entry => entry.Name == permitted["media://".Length..] + ".mp3"), Is.True);
+                Assert.That(zip.Entries.Any(entry => entry.Name == assetId + ".png"), Is.True);
             }
 
             var target = new SqliteQuizStore(Path.Combine(directory, "fresh", "musicmania.db"));
             var metadataOnly = Path.Combine(directory, "metadata.musicquiz");
             await store.ExportPackageAsync(GamesPackId, metadataOnly, false, token);
             await target.ImportPackageAsync(metadataOnly, token);
-            Assert.That((await target.LoadQuestionsAsync(GamesPackId, token)).All(item => item.AudioResourceKey == string.Empty));
+            Assert.That((await target.LoadQuestionsAsync(GamesPackId, token)).All(item => item.ImageResourceKey == string.Empty));
             await target.ImportPackageAsync(export, token);
             await target.ImportPackageAsync(export, token);
             var definitions = await target.LoadQuestionsAsync(GamesPackId, token);
-            Assert.That(definitions.Single(item => item.Id == AlphaId).AudioResourceKey, Is.EqualTo(permitted));
+            Assert.That(definitions.Single(item => item.Id == AlphaId).ImageResourceKey, Is.EqualTo(permitted));
             Assert.That(definitions.Single(item => item.Id == BetaId).AudioResourceKey, Is.Empty);
-            Assert.That(File.Exists(await target.ResolveLocalPathAsync(hash, token)), Is.True);
+            Assert.That(await File.ReadAllBytesAsync((await target.ResolveLocalPathAsync(hash, token))!), Is.EqualTo(pixel));
+            Assert.That(Directory.GetFiles(Path.Combine(directory, "fresh", "Media")), Has.Length.EqualTo(1));
             Assert.That((await Open(target, GamesPackId)).Questions.All(item => !item.IsSolved));
         }
 
@@ -341,34 +346,6 @@ namespace Musicmania.Core.Tests
             /// <inheritdoc />
             public Task ResetAsync(Guid packId, CancellationToken cancellationToken) =>
                 throw new NotSupportedException();
-        }
-
-        /// <summary>
-        ///     Writes a short deterministic PCM tone used for media round-trip tests.
-        /// </summary>
-        /// <param name="path">The generated WAV file path.</param>
-        private static void WriteTone(string path)
-        {
-            const int sampleRate = 16000;
-            const int dataBytes = sampleRate * sizeof(short);
-            using var writer = new BinaryWriter(File.Create(path));
-            writer.Write(Encoding.ASCII.GetBytes("RIFF"));
-            writer.Write(36 + dataBytes);
-            writer.Write(Encoding.ASCII.GetBytes("WAVEfmt "));
-            writer.Write(16);
-            writer.Write((short)1);
-            writer.Write((short)1);
-            writer.Write(sampleRate);
-            writer.Write(sampleRate * sizeof(short));
-            writer.Write((short)sizeof(short));
-            writer.Write((short)16);
-            writer.Write(Encoding.ASCII.GetBytes("data"));
-            writer.Write(dataBytes);
-            for (var index = 0; index < sampleRate; index++)
-            {
-                var frequency = index < sampleRate / 3 ? 440 : 880;
-                writer.Write((short)(Math.Sin(index * 2 * Math.PI * frequency / sampleRate) * 8192));
-            }
         }
 
         private static QuestionData Question(Guid id, string solution) =>
