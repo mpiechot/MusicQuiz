@@ -1,0 +1,799 @@
+/* Styles for the main menu and quiz screens, translated from Documentations/Musicmania-UI.html. */
+
+:root {
+    --mm-bg: #101018;
+    --mm-panel: #191923;
+    --mm-text: #f9f7fc;
+    --mm-muted: #a2a1b3;
+    --mm-accent: #f9c97b;
+    --mm-good: #79d7aa;
+    --mm-error: #f38e9b;
+}
+
+.shell {
+    flex-grow: 1;
+    background-color: var(--mm-bg);
+    background-image: radial-gradient(ellipse at 82% 0%, #242037 0%, rgba(16, 16, 24, 0) 42%);
+    color: var(--mm-text);
+    font-size: 14px;
+    -unity-font-definition: url("project://database/Assets/Musicmania/Ui/Fonts/Inter-Regular.ttf");
+}
+
+/* Type selector on purpose: lower specificity than the classes below, which set their own margins. */
+Label {
+    margin: 0;
+    padding: 0;
+}
+
+.icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+/* Top bar */
+
+.topbar {
+    height: 68px;
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 31px;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+.brand {
+    flex-direction: row;
+    align-items: center;
+}
+
+.brand-record {
+    width: 29px;
+    height: 29px;
+    border-width: 2px;
+    border-color: var(--mm-accent);
+    border-radius: 50%;
+    background-color: rgba(249, 201, 123, 0.18);
+    background-image: radial-gradient(circle, #f9c97b 0%, #f9c97b 26%, rgba(249, 201, 123, 0.12) 28%, rgba(249, 201, 123, 0.12) 100%);
+}
+
+.brand-name {
+    margin-left: 10px;
+    font-size: 20px;
+    -unity-font-definition: url("project://database/Assets/Musicmania/Ui/Fonts/Inter-Bold.ttf");
+    letter-spacing: -0.7px;
+}
+
+.brand-small {
+    margin-left: 4px;
+    margin-top: 4px;
+    font-size: 10px;
+    letter-spacing: 1.7px;
+    color: var(--mm-accent);
+}
+
+.top-label {
+    color: var(--mm-muted);
+    font-size: 13px;
+}
+
+.section-scroll {
+    flex-grow: 1;
+}
+
+.section {
+    padding: 32px 32px 40px 32px;
+}
+
+.headline {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 28px;
+}
+
+.h1 {
+    font-size: 31px;
+    -unity-font-definition: url("project://database/Assets/Musicmania/Ui/Fonts/Inter-Bold.ttf");
+    letter-spacing: -1px;
+}
+
+.h2 {
+    font-size: 15px;
+    -unity-font-definition: url("project://database/Assets/Musicmania/Ui/Fonts/Inter-Bold.ttf");
+}
+
+.sub {
+    margin-top: 7px;
+    color: var(--mm-muted);
+    font-size: 13px;
+}
+
+/* Buttons */
+
+.btn-dark,
+.btn-primary,
+.btn-quiet {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    margin: 0;
+    padding: 10px 15px;
+    border-radius: 9px;
+    border-width: 0;
+    -unity-font-definition: url("project://database/Assets/Musicmania/Ui/Fonts/Inter-Bold.ttf");
+    transition-property: background-color, color;
+    transition-duration: 0.15s;
+}
+
+.btn-dark > .icon,
+.btn-primary > .icon,
+.btn-quiet > .icon,
+.quiz-back > .icon {
+    margin-right: 7px;
+}
+
+.btn-dark {
+    border-width: 1px;
+    border-color: #383746;
+    background-color: #222230;
+    color: var(--mm-text);
+}
+
+.btn-dark:hover {
+    background-color: #2c2a3c;
+}
+
+.btn-primary {
+    background-color: var(--mm-accent);
+    color: #281c13;
+}
+
+.btn-primary:hover {
+    background-color: #ffdaa4;
+}
+
+.btn-quiet {
+    padding: 8px 10px;
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--mm-muted);
+}
+
+.btn-quiet:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+    color: var(--mm-text);
+}
+
+.shell Button:disabled {
+    opacity: 0.42;
+}
+
+/* Main menu */
+
+.pack-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.pack-card {
+    width: 31%;
+    margin-bottom: 26px;
+}
+
+.pack-open {
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.pack-open:hover {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.pack-art {
+    aspect-ratio: 1.13;
+    margin: 3px 4px 16px 0;
+}
+
+.cover-vinyl {
+    position: absolute;
+    right: 0;
+    top: 7%;
+    width: 79%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border-width: 1px;
+    border-color: #4b4b55;
+    box-shadow: 6px 6px 16px rgba(0, 0, 0, 0.56);
+    transition-property: translate, rotate;
+    transition-duration: 0.25s;
+}
+
+.sleeve {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 85%;
+    height: 100%;
+    overflow: hidden;
+    justify-content: space-between;
+    padding: 13px 15px;
+    border-radius: 6px;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.44);
+    transition-property: translate;
+    transition-duration: 0.22s;
+}
+
+.pack-open:hover .sleeve {
+    translate: -4px 0;
+}
+
+.pack-open:hover .cover-vinyl {
+    translate: 7px 0;
+    rotate: 25deg;
+}
+
+.sleeve--games {
+    background-color: #3a2f78;
+    background-image: linear-gradient(160deg, #2b255f 0%, #5843a3 47%, #16132a 75%);
+}
+
+.sleeve--films {
+    background-color: #6a2a2c;
+    background-image: linear-gradient(145deg, #2b1017 0%, #8f3b35 46%, #ee975c 100%);
+}
+
+.sleeve--disney {
+    background-color: #1c3765;
+    background-image: radial-gradient(ellipse at 73% 18%, #818fe5 0%, #3c579d 26%, #1c3765 50%, #101630 92%);
+}
+
+.sleeve--custom {
+    background-color: #22303c;
+    background-image: linear-gradient(145deg, #253f4c 0%, #1e202c 75%);
+}
+
+.sleeve-image {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.sleeve Label {
+    -unity-text-align: upper-left;
+}
+
+.cover-type {
+    font-size: 9px;
+    letter-spacing: 2px;
+    -unity-font-definition: url("project://database/Assets/Musicmania/Ui/Fonts/Inter-Bold.ttf");
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.cover-title {
+    font-size: 32px;
+    -unity-font-definition: url("project://database/Assets/Musicmania/Ui/Fonts/Inter-Bold.ttf");
+    letter-spacing: -1.6px;
+    color: #ffffff;
+    white-space: normal;
+    text-shadow: 0 3px 16px rgba(0, 0, 0, 0.4);
+}
+
+.cover-detail {
+    margin-top: 8px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.71);
+}
+
+.pack-name-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.pack-texts {
+    flex-shrink: 1;
+}
+
+.pack-name {
+    font-size: 17px;
+    -unity-font-definition: url("project://database/Assets/Musicmania/Ui/Fonts/Inter-Bold.ttf");
+}
+
+.pack-desc {
+    margin-top: 3px;
+    color: var(--mm-muted);
+    font-size: 13px;
+}
+
+.remove {
+    min-width: 36px;
+    min-height: 36px;
+    margin: 0;
+    padding: 8px;
+    border-width: 0;
+    border-radius: 7px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--mm-muted);
+}
+
+.remove:hover {
+    background-color: rgba(243, 142, 155, 0.08);
+    color: var(--mm-error);
+}
+
+.footer-strip {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top-width: 1px;
+    border-top-color: rgba(255, 255, 255, 0.055);
+    color: var(--mm-muted);
+    font-size: 12px;
+}
+
+.toast {
+    min-height: 18px;
+    margin-top: 10px;
+    color: var(--mm-muted);
+    font-size: 12px;
+    white-space: normal;
+}
+
+/* Quiz */
+
+.quiz-back {
+    flex-direction: row;
+    align-self: flex-start;
+    align-items: center;
+    margin: 0;
+    padding: 5px 0 12px 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--mm-muted);
+    font-size: 13px;
+}
+
+.quiz-back:hover {
+    background-color: rgba(0, 0, 0, 0);
+    color: #ffffff;
+}
+
+.quiz-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.progress-box {
+    min-width: 150px;
+    align-items: flex-end;
+}
+
+.progress-info {
+    margin-bottom: 7px;
+    font-size: 13px;
+    -unity-font-definition: url("project://database/Assets/Musicmania/Ui/Fonts/Inter-Bold.ttf");
+}
+
+.progress-track {
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+.progress-step {
+    width: 40px;
+    height: 5px;
+    margin-left: 5px;
+    border-radius: 4px;
+    background-color: #3a3647;
+}
+
+.progress-step.filled {
+    background-color: var(--mm-good);
+}
+
+.stage {
+    overflow: hidden;
+    padding: 18px 22px 15px 22px;
+    border-width: 1px;
+    border-color: #302d40;
+    border-radius: 13px;
+    background-color: #15151f;
+    background-image: radial-gradient(ellipse at 50% 40%, #28233b 0%, rgba(21, 21, 31, 0) 70%);
+}
+
+.stage-top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    color: #a6a4b9;
+    font-size: 12px;
+}
+
+.stage-title {
+    color: #e5e0ed;
+    -unity-font-definition: url("project://database/Assets/Musicmania/Ui/Fonts/Inter-Bold.ttf");
+}
+
+.stage-nav {
+    flex-direction: row;
+}
+
+.nav-mini {
+    min-width: 32px;
+    min-height: 29px;
+    margin: 0 0 0 7px;
+    padding: 4px 8px;
+    border-width: 1px;
+    border-color: #484254;
+    border-radius: 7px;
+    background-color: #242231;
+    color: var(--mm-text);
+    font-size: 15px;
+    -unity-font-definition: url("project://database/Assets/Musicmania/Ui/Fonts/Inter-Bold.ttf");
+}
+
+.nav-mini:hover {
+    background-color: #353044;
+}
+
+.staff-area {
+    min-height: 235px;
+    justify-content: center;
+    align-items: center;
+    padding: 0 0 10px 6.9%;
+}
+
+.staff-lines {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 26%;
+    height: 114px;
+    justify-content: space-between;
+}
+
+.staff-line {
+    height: 1.5px;
+    background-color: rgba(121, 113, 142, 0.38);
+}
+
+.records-host {
+    width: 100%;
+}
+
+.records {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.question {
+    flex-grow: 1;
+    flex-basis: 0;
+    align-items: center;
+    margin: 0 6px;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--mm-text);
+}
+
+.question:hover {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.vinyl-wrap {
+    width: 110px;
+    height: 110px;
+}
+
+.vinyl {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border-width: 1px;
+    border-color: #545361;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+    transition-property: border-color;
+    transition-duration: 0.25s;
+}
+
+.question.selected .vinyl {
+    border-width: 2px;
+    border-color: var(--mm-accent);
+    box-shadow: 0 0 30px rgba(249, 201, 123, 0.27);
+}
+
+.question.correct .vinyl {
+    border-width: 2px;
+    border-color: var(--mm-good);
+}
+
+.play-mark {
+    position: absolute;
+    left: 36.5%;
+    top: 36.5%;
+    width: 27%;
+    height: 27%;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: rgba(24, 24, 36, 0.8);
+    color: #e5e1ed;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.15s;
+}
+
+.play-mark > .icon {
+    width: 14px;
+    height: 14px;
+}
+
+.question:hover .play-mark {
+    opacity: 1;
+}
+
+.question.playing .play-mark {
+    opacity: 1;
+    background-color: rgba(26, 25, 32, 0.87);
+    color: var(--mm-accent);
+}
+
+.question.correct .play-mark {
+    opacity: 1;
+    background-color: #172b22;
+    color: #a8efc9;
+}
+
+.notes {
+    position: absolute;
+    left: -11%;
+    right: -11%;
+    top: -11%;
+    bottom: -11%;
+    opacity: 0;
+}
+
+.question.playing .notes {
+    opacity: 1;
+}
+
+.note {
+    position: absolute;
+    width: 16px;
+    height: 20px;
+    background-image: url("project://database/Assets/Musicmania/Ui/Images/note1.png");
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: var(--mm-accent);
+}
+
+.note--0 {
+    left: -3%;
+    top: 5%;
+}
+
+.note--1 {
+    right: -1%;
+    top: -2%;
+}
+
+.note--2 {
+    right: -3%;
+    bottom: 4%;
+}
+
+.q-label {
+    margin-top: 12px;
+    font-size: 13px;
+    -unity-font-definition: url("project://database/Assets/Musicmania/Ui/Fonts/Inter-Bold.ttf");
+}
+
+.q-status {
+    min-height: 16px;
+    color: #9290a6;
+    font-size: 11px;
+}
+
+.question.selected .q-label,
+.question.playing .q-status {
+    color: var(--mm-accent);
+}
+
+.question.correct .q-status {
+    color: var(--mm-good);
+}
+
+.stage-footer {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 30px;
+    color: #a5a2b5;
+    font-size: 12px;
+}
+
+.next-action {
+    min-height: 30px;
+    padding: 6px 11px;
+    font-size: 12px;
+}
+
+.next-action > .icon {
+    margin-left: 4px;
+    margin-right: 0;
+}
+
+.answer-box {
+    flex-direction: row;
+    margin-top: 18px;
+    padding: 19px;
+    border-width: 1px;
+    border-color: #353344;
+    border-radius: 13px;
+    background-color: #1b1b26;
+}
+
+.answer-side {
+    flex-grow: 1.12;
+    flex-basis: 0;
+}
+
+.hint-side {
+    flex-grow: 0.88;
+    flex-basis: 0;
+    margin-left: 20px;
+    padding-left: 19px;
+    border-left-width: 1px;
+    border-left-color: #393746;
+}
+
+.answer-top {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.answer-current {
+    color: var(--mm-accent);
+    font-size: 12px;
+}
+
+.input-row {
+    flex-direction: row;
+    margin-bottom: 10px;
+}
+
+.answer-input {
+    flex-grow: 1;
+    margin: 0;
+}
+
+.answer-input .unity-text-field__input {
+    min-height: 42px;
+    padding: 12px 14px;
+    border-width: 1px;
+    border-color: #434050;
+    border-radius: 9px;
+    background-color: #101018;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.answer-input:disabled .unity-text-field__input {
+    opacity: 0.55;
+}
+
+.mic {
+    min-width: 46px;
+    margin-left: 8px;
+    padding: 0;
+}
+
+.answer-actions {
+    flex-direction: row;
+    margin-bottom: 10px;
+}
+
+.answer-actions > Button {
+    flex-grow: 1;
+    flex-basis: 0;
+}
+
+.answer-actions > Button.btn-primary {
+    margin-right: 9px;
+}
+
+.feedback {
+    min-height: 19px;
+    color: var(--mm-muted);
+    font-size: 13px;
+    white-space: normal;
+}
+
+.feedback.good {
+    color: var(--mm-good);
+}
+
+.feedback.bad {
+    color: var(--mm-error);
+}
+
+.feedback.near {
+    color: var(--mm-accent);
+}
+
+.hint-head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 11px;
+}
+
+.hint-count {
+    color: var(--mm-muted);
+    font-size: 12px;
+}
+
+.hint-list {
+    margin-bottom: 4px;
+}
+
+.hint {
+    flex-direction: row;
+    align-items: flex-start;
+    margin-bottom: 7px;
+    padding: 9px 10px;
+    border-radius: 7px;
+    background-color: #242332;
+    color: #e3dfec;
+    font-size: 13px;
+}
+
+.hint .num {
+    margin-right: 8px;
+    color: var(--mm-accent);
+    -unity-font-definition: url("project://database/Assets/Musicmania/Ui/Fonts/Inter-Bold.ttf");
+}
+
+.hint-text {
+    flex-shrink: 1;
+    white-space: normal;
+}
+
+.hint-side .btn-dark {
+    min-height: 34px;
+    padding: 7px 10px;
+    font-size: 12px;
+}
+
+.save-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.save-row .toast {
+    margin-top: 0;
+    margin-right: 10px;
+}

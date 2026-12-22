@@ -19,8 +19,10 @@ namespace Musicmania.Questions
         /// <param name="version">The installed version of the pack.</param>
         /// <param name="questionCount">The number of questions currently in the pack.</param>
         /// <param name="solvedCount">The number of those questions the current profile has solved.</param>
-        public QuestionPackSummary(Guid id, string name, string thumbnailResourceKey, int version, int questionCount, int solvedCount)
+        /// <param name="description">The short description shown below the name, or an empty string.</param>
+        public QuestionPackSummary(Guid id, string name, string thumbnailResourceKey, int version, int questionCount, int solvedCount, string description = "")
         {
+            Description = description;
             Id = id;
             Name = name;
             ThumbnailResourceKey = thumbnailResourceKey;
@@ -58,5 +60,10 @@ namespace Musicmania.Questions
         ///     Gets the number of current pack questions solved by the active profile.
         /// </summary>
         public int SolvedCount { get; }
+
+        /// <summary>
+        ///     Gets the short description shown below the name, or an empty string.
+        /// </summary>
+        public string Description { get; }
     }
 }

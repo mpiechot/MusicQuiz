@@ -27,7 +27,7 @@ Weil die Tabellen über direkte Referenzen mit den Einstellungen geladen werden,
 - Schlüssel stehen als Konstanten in `UiTextKeys` (Schema `bereich.name`, z. B. `quiz.load-failed`). Im UI-Code gibt es keine Schlüssel als String-Literale.
 - Platzhalter verwenden die Smart-String-Syntax `{0}`. Die Einträge mit Platzhaltern sind in der Tabelle als Smart String markiert (derzeit nur `quiz.question-number`).
 - Fehlt ein Eintrag, gibt `LocalizationUiText` den Schlüssel zurück und schreibt eine Warnung ins Log.
-- UXML-Dateien enthalten keine sichtbaren Texte. Die Screens setzen Beschriftungen in `Initialize()`.
+- UXML-Dateien enthalten keine übersetzbaren Texte; nur das Logo „MUSICMANIA QUIZ“ und die Pfeile ‹ › stehen fest im UXML. Die Screens setzen Beschriftungen in `Initialize()`, die Presenter beim Aufbau.
 - Technische Logs und Exception-Meldungen bleiben englisch und werden nicht lokalisiert.
 - Inhalte von Fragen-Paketen (Paketnamen, Tipps) stammen aus den Paketdaten und werden nicht über die UI-Tabellen übersetzt.
 

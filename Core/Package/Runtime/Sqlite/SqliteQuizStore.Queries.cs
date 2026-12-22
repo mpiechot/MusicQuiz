@@ -9,7 +9,7 @@ namespace Musicmania.Sqlite
     {
         private const string SelectPackSummaries = @"
             SELECT p.id,p.name,p.cover,p.version,COUNT(m.question_id),
-            COALESCE(SUM(q.solved),0)
+            COALESCE(SUM(q.solved),0),p.description
             FROM pack p LEFT JOIN member m ON m.pack_id=p.id
             LEFT JOIN progress q ON q.pack_id=p.id AND q.question_id=m.question_id AND q.profile_id=?
             GROUP BY p.id ORDER BY p.name,p.id";

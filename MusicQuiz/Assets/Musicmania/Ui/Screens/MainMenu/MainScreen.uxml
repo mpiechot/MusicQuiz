@@ -1,11 +1,30 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
-  <Style src="../QuizScreens.uss" />
-  <ui:VisualElement class="screen">
-    <ui:Label name="menuTitle" class="title" />
-    <ui:Label name="menuStatus" class="status" />
-    <ui:ScrollView name="packList" class="list" />
-    <ui:VisualElement class="actions">
-      <ui:Button name="quit" />
+  <Style src="../Musicmania.uss" />
+  <ui:VisualElement class="shell">
+    <ui:VisualElement class="topbar">
+      <ui:VisualElement class="brand">
+        <ui:VisualElement class="brand-record" />
+        <ui:Label text="MUSICMANIA" class="brand-name" />
+        <ui:Label text="QUIZ" class="brand-small" />
+      </ui:VisualElement>
+      <ui:Label name="location" class="top-label" />
     </ui:VisualElement>
+    <ui:ScrollView name="menuScroll" class="section-scroll" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden">
+      <ui:VisualElement class="section">
+        <ui:VisualElement class="headline">
+          <ui:VisualElement>
+            <ui:Label name="menuTitle" class="h1" />
+            <ui:Label name="menuSubtitle" class="sub" />
+          </ui:VisualElement>
+          <ui:Button name="addPack" class="btn-dark" />
+        </ui:VisualElement>
+        <ui:VisualElement name="packList" />
+        <ui:VisualElement class="footer-strip">
+          <ui:Label name="packCount" />
+          <ui:Button name="quit" class="btn-quiet" />
+        </ui:VisualElement>
+        <ui:Label name="menuStatus" class="toast" />
+      </ui:VisualElement>
+    </ui:ScrollView>
   </ui:VisualElement>
 </ui:UXML>
