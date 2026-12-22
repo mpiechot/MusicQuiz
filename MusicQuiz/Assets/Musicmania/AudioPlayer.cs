@@ -24,6 +24,11 @@ namespace Musicmania
         /// </summary>
         public bool IsPaused { get; private set; }
 
+        /// <summary>
+        ///     Gets a value indicating whether the loaded clip is audible right now; false after it played to the end.
+        /// </summary>
+        public bool IsPlaying => clip != null && audioSource != null && audioSource.isPlaying;
+
         private AudioSource Source => SerializeFieldNotAssignedException.ThrowIfNull(audioSource);
 
         /// <summary>Loads the selected clip and replaces any previous playback.</summary>
@@ -121,6 +126,12 @@ namespace Musicmania
                 IsPaused = false;
             }
         }
+
+        /// <summary>
+        ///     Plays a short sound effect over the current clip without replacing it.
+        /// </summary>
+        /// <param name="effect">The effect clip.</param>
+        public void PlayEffect(AudioClip effect) => Source.PlayOneShot(effect);
 
         private void OnDestroy() => Stop();
     }

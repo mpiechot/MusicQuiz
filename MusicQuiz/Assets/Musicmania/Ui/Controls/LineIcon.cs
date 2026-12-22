@@ -125,6 +125,28 @@ namespace Musicmania.Ui.Controls
                     Line(P(9, 6), P(9, 18));
                     Line(P(15, 6), P(15, 18));
                     break;
+                case LineIconKind.Settings:
+                    painter.BeginPath();
+                    painter.Arc(P(12, 12), 3f * scale, Angle.Degrees(0f), Angle.Degrees(360f));
+                    painter.Stroke();
+                    painter.BeginPath();
+                    painter.Arc(P(12, 12), 7f * scale, Angle.Degrees(0f), Angle.Degrees(360f));
+                    painter.Stroke();
+                    for (var tooth = 0; tooth < 8; tooth++)
+                    {
+                        var direction = new Vector2(Mathf.Cos(tooth * Mathf.PI / 4f), Mathf.Sin(tooth * Mathf.PI / 4f));
+                        Line(P(12, 12) + (direction * 7f * scale), P(12, 12) + (direction * 10f * scale));
+                    }
+
+                    break;
+                case LineIconKind.Edit:
+                    Line(P(12, 20), P(21, 20));
+                    Line(P(16.5f, 3.5f), P(20.5f, 7.5f), P(8, 20), P(4, 21), P(5, 17), P(16.5f, 3.5f));
+                    break;
+                case LineIconKind.Close:
+                    Line(P(18, 6), P(6, 18));
+                    Line(P(6, 6), P(18, 18));
+                    break;
             }
         }
     }

@@ -11,44 +11,59 @@ namespace Musicmania.Ui.Localization
     public static class UiTextKeys
     {
         /// <summary>
-        ///     The location label in the top bar of the main menu.
+        ///     The label of the settings button in the top bar.
         /// </summary>
-        public const string MenuLocation = "menu.location";
+        public const string NavSettings = "nav.settings";
 
         /// <summary>
-        ///     The headline of the main menu.
+        ///     The label of the pack creator button in the top bar.
         /// </summary>
-        public const string MenuTitle = "menu.title";
+        public const string NavCreator = "nav.creator";
 
         /// <summary>
-        ///     The line below the main menu headline.
+        ///     The message shown while the pack creator is not available.
         /// </summary>
-        public const string MenuSubtitle = "menu.subtitle";
+        public const string CreatorUnavailable = "nav.creator-unavailable";
 
         /// <summary>
-        ///     The label of the add pack button.
+        ///     The title of the settings panel.
         /// </summary>
-        public const string MenuAddPack = "menu.add-pack";
+        public const string SettingsTitle = "settings.title";
 
         /// <summary>
-        ///     The message shown while custom packs are not available.
+        ///     The tooltip of the button that closes the settings.
         /// </summary>
-        public const string MenuAddPackUnavailable = "menu.add-pack-unavailable";
+        public const string SettingsClose = "settings.close";
 
         /// <summary>
-        ///     The tooltip of a pack card; placeholder <c>{0}</c> is the pack name.
+        ///     The heading of the language choice.
         /// </summary>
-        public const string MenuOpenPack = "menu.open-pack";
+        public const string SettingsLanguage = "settings.language";
 
         /// <summary>
-        ///     The tooltip of the remove button; placeholder <c>{0}</c> is the pack name.
+        ///     The heading of the settings of the open pack; placeholder <c>{0}</c> is the pack name.
         /// </summary>
-        public const string MenuRemovePack = "menu.remove-pack";
+        public const string SettingsPack = "settings.pack";
 
         /// <summary>
-        ///     The message shown while packs cannot be removed; placeholder <c>{0}</c> is the pack name.
+        ///     The heading of the pack management.
         /// </summary>
-        public const string MenuRemovePackUnavailable = "menu.remove-pack-unavailable";
+        public const string SettingsPacks = "settings.packs";
+
+        /// <summary>
+        ///     The label of the button that brings back removed packs.
+        /// </summary>
+        public const string SettingsRestorePacks = "settings.restore-packs";
+
+        /// <summary>
+        ///     The confirming button of a dialog.
+        /// </summary>
+        public const string DialogYes = "dialog.yes";
+
+        /// <summary>
+        ///     The cancelling button of a dialog.
+        /// </summary>
+        public const string DialogNo = "dialog.no";
 
         /// <summary>
         ///     The progress of a pack; placeholders <c>{0}</c> and <c>{1}</c> are the solved and total questions.
@@ -86,6 +101,31 @@ namespace Musicmania.Ui.Localization
         public const string MenuSubtitleCustom = "menu.subtitle-custom";
 
         /// <summary>
+        ///     The remove button of the selection mode; placeholder <c>{0}</c> is the number of selected packs.
+        /// </summary>
+        public const string MenuRemoveSelected = "menu.remove-selected";
+
+        /// <summary>
+        ///     The question before removing packs; placeholder <c>{0}</c> lists the pack names.
+        /// </summary>
+        public const string MenuRemoveConfirm = "menu.remove-confirm";
+
+        /// <summary>
+        ///     The status when removing packs fails.
+        /// </summary>
+        public const string MenuRemoveFailed = "menu.remove-failed";
+
+        /// <summary>
+        ///     The status after restoring packs; placeholder <c>{0}</c> is their number.
+        /// </summary>
+        public const string MenuRestored = "menu.restored";
+
+        /// <summary>
+        ///     The status when no pack was removed.
+        /// </summary>
+        public const string MenuNothingToRestore = "menu.nothing-to-restore";
+
+        /// <summary>
         ///     The label of the quit button.
         /// </summary>
         public const string MenuQuit = "menu.quit";
@@ -106,12 +146,7 @@ namespace Musicmania.Ui.Localization
         public const string MenuLoadFailed = "menu.load-failed";
 
         /// <summary>
-        ///     The location label in the top bar of the quiz screen.
-        /// </summary>
-        public const string QuizLocation = "quiz.location";
-
-        /// <summary>
-        ///     The label of the link back to the main menu.
+        ///     The tooltip of the logo, which leads back to the main menu.
         /// </summary>
         public const string QuizBack = "quiz.back";
 
@@ -131,39 +166,9 @@ namespace Musicmania.Ui.Localization
         public const string QuizLoadFailed = "quiz.load-failed";
 
         /// <summary>
-        ///     The range of the shown round; placeholders <c>{0}</c> and <c>{1}</c> are the first and last question number.
-        /// </summary>
-        public const string QuizRound = "quiz.round";
-
-        /// <summary>
         ///     The progress of the shown round; placeholders <c>{0}</c> and <c>{1}</c> are the solved and required questions.
         /// </summary>
         public const string QuizRoundProgress = "quiz.round-progress";
-
-        /// <summary>
-        ///     The title of the record stage.
-        /// </summary>
-        public const string QuizPickMelody = "quiz.pick-melody";
-
-        /// <summary>
-        ///     The unlock rule; placeholder <c>{0}</c> is the number of required answers.
-        /// </summary>
-        public const string QuizRequirement = "quiz.requirement";
-
-        /// <summary>
-        ///     The message when the next round is unlocked.
-        /// </summary>
-        public const string QuizNextUnlocked = "quiz.next-unlocked";
-
-        /// <summary>
-        ///     The message when the last round meets its requirement.
-        /// </summary>
-        public const string QuizPackComplete = "quiz.pack-complete";
-
-        /// <summary>
-        ///     The message in the last round; placeholder <c>{0}</c> is the number of missing answers.
-        /// </summary>
-        public const string QuizRemaining = "quiz.remaining";
 
         /// <summary>
         ///     The label of the button that opens the next round.
@@ -171,17 +176,7 @@ namespace Musicmania.Ui.Localization
         public const string QuizNextRound = "quiz.next-round";
 
         /// <summary>
-        ///     The title of the answer box.
-        /// </summary>
-        public const string QuizAnswerTitle = "quiz.answer-title";
-
-        /// <summary>
-        ///     The answer box label before a question is selected.
-        /// </summary>
-        public const string QuizNoSelection = "quiz.no-selection";
-
-        /// <summary>
-        ///     The label of a question; placeholder <c>{0}</c> is the question number.
+        ///     The tooltip of a record; placeholder <c>{0}</c> is the question number.
         /// </summary>
         public const string QuizQuestionNumber = "quiz.question-number";
 
@@ -206,41 +201,6 @@ namespace Musicmania.Ui.Localization
         public const string QuizHint = "quiz.hint";
 
         /// <summary>
-        ///     The feedback before a question is selected.
-        /// </summary>
-        public const string QuizStart = "quiz.start";
-
-        /// <summary>
-        ///     The feedback after selecting an unsolved question.
-        /// </summary>
-        public const string QuizSelected = "quiz.selected";
-
-        /// <summary>
-        ///     The feedback after selecting a solved question.
-        /// </summary>
-        public const string QuizAlreadySolved = "quiz.already-solved";
-
-        /// <summary>
-        ///     The feedback when an empty answer is submitted.
-        /// </summary>
-        public const string QuizEnterAnswer = "quiz.enter-answer";
-
-        /// <summary>
-        ///     The feedback for a correct answer; placeholder <c>{0}</c> is the solution.
-        /// </summary>
-        public const string QuizCorrect = "quiz.correct";
-
-        /// <summary>
-        ///     The feedback for an almost correct answer.
-        /// </summary>
-        public const string QuizClose = "quiz.close";
-
-        /// <summary>
-        ///     The feedback for an incorrect answer.
-        /// </summary>
-        public const string QuizIncorrect = "quiz.incorrect";
-
-        /// <summary>
         ///     The title of the hint column.
         /// </summary>
         public const string QuizHintsTitle = "quiz.hints-title";
@@ -254,21 +214,6 @@ namespace Musicmania.Ui.Localization
         ///     The label of the button that reveals the next hint.
         /// </summary>
         public const string QuizNextHint = "quiz.next-hint";
-
-        /// <summary>
-        ///     The status below a solved record.
-        /// </summary>
-        public const string QuizStatusCorrect = "quiz.status-correct";
-
-        /// <summary>
-        ///     The status below the playing record.
-        /// </summary>
-        public const string QuizStatusPlaying = "quiz.status-playing";
-
-        /// <summary>
-        ///     The status below the selected, paused record.
-        /// </summary>
-        public const string QuizStatusPaused = "quiz.status-paused";
 
         /// <summary>
         ///     The tooltip of the disabled microphone button.
@@ -301,38 +246,18 @@ namespace Musicmania.Ui.Localization
         public const string ProgressUnavailable = "progress.unavailable";
 
         /// <summary>
-        ///     The label of the reset button.
+        ///     The label of the reset button in the pack settings.
         /// </summary>
         public const string ProgressReset = "progress.reset";
 
         /// <summary>
-        ///     The label of the reset button while it waits for confirmation.
+        ///     The question before resetting a pack; placeholder <c>{0}</c> is the pack name.
         /// </summary>
-        public const string ProgressConfirmReset = "progress.confirm-reset";
-
-        /// <summary>
-        ///     The label of the reset button while the reset is being saved.
-        /// </summary>
-        public const string ProgressResetting = "progress.resetting";
+        public const string ProgressResetQuestion = "progress.reset-question";
 
         /// <summary>
         ///     The status when progress cannot be reset.
         /// </summary>
         public const string ProgressResetFailed = "progress.reset-failed";
-
-        /// <summary>
-        ///     The status below a record whose question has no clip.
-        /// </summary>
-        public const string AudioUnavailable = "audio.unavailable";
-
-        /// <summary>
-        ///     The status below a record while its clip loads.
-        /// </summary>
-        public const string AudioLoading = "audio.loading";
-
-        /// <summary>
-        ///     The status below a record whose clip cannot be loaded.
-        /// </summary>
-        public const string AudioLoadFailed = "audio.load-failed";
     }
 }

@@ -1,29 +1,27 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <Style src="../Musicmania.uss" />
-  <ui:VisualElement class="shell">
+  <ui:VisualElement name="shell" class="shell">
     <ui:VisualElement class="topbar">
-      <ui:VisualElement class="brand">
+      <ui:VisualElement name="brand" class="brand">
         <ui:VisualElement class="brand-record" />
         <ui:Label text="MUSICMANIA" class="brand-name" />
         <ui:Label text="QUIZ" class="brand-small" />
       </ui:VisualElement>
-      <ui:Label name="location" class="top-label" />
+      <ui:VisualElement class="top-nav">
+        <ui:Button name="creator" class="nav-button" />
+        <ui:Button name="settings" class="nav-button" />
+      </ui:VisualElement>
     </ui:VisualElement>
     <ui:ScrollView name="menuScroll" class="section-scroll" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden">
-      <ui:VisualElement class="section">
-        <ui:VisualElement class="headline">
-          <ui:VisualElement>
-            <ui:Label name="menuTitle" class="h1" />
-            <ui:Label name="menuSubtitle" class="sub" />
-          </ui:VisualElement>
-          <ui:Button name="addPack" class="btn-dark" />
-        </ui:VisualElement>
+      <ui:VisualElement name="menuSection" class="section menu-section">
         <ui:VisualElement name="packList" />
+        <ui:VisualElement name="selectionBar" class="selection-bar">
+          <ui:Button name="removeSelected" class="btn-danger" />
+        </ui:VisualElement>
         <ui:VisualElement class="footer-strip">
           <ui:Label name="packCount" />
-          <ui:Button name="quit" class="btn-quiet" />
+          <ui:Label name="menuStatus" class="toast" />
         </ui:VisualElement>
-        <ui:Label name="menuStatus" class="toast" />
       </ui:VisualElement>
     </ui:ScrollView>
   </ui:VisualElement>

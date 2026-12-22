@@ -17,7 +17,6 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_Entries:
-  - rid: 8124822990978285579
   - rid: 8124822990978285581
   - rid: 8124822990978285583
   - rid: 8124822990978285585
@@ -25,9 +24,6 @@ MonoBehaviour:
   - rid: 8124822990978285589
   - rid: 8124822990978285591
   - rid: 8124822990978285593
-  - rid: 8124822990978285601
-  - rid: 8124822990978285603
-  - rid: 8124822990978285605
   - rid: 8124822990978285609
   - rid: 8124822990978285613
   - rid: 8124822990978285617
@@ -37,19 +33,7 @@ MonoBehaviour:
   - rid: 8124822990978285625
   - rid: 8124822990978285627
   - rid: 8124822990978285629
-  - rid: 8124822990978285631
-  - rid: 8124822990978285633
   - rid: 8124822990978285635
-  - rid: 8124822990978285637
-  - rid: 8124822990978285639
-  - rid: 8124822990978285641
-  - rid: 8124822996723695617
-  - rid: 8124822996723695619
-  - rid: 8124822996723695621
-  - rid: 8124822996723695623
-  - rid: 8124822996723695625
-  - rid: 8124822996723695627
-  - rid: 8124822996723695629
   - rid: 8124822996723695631
   - rid: 8124822996723695633
   - rid: 8124822996723695635
@@ -57,41 +41,35 @@ MonoBehaviour:
   - rid: 8124822996723695639
   - rid: 8124822996723695641
   - rid: 8124822996723695643
-  - rid: 8124822996723695645
   - rid: 8124822996723695647
-  - rid: 8124822996723695649
   - rid: 8124822996723695651
-  - rid: 8124822996723695653
-  - rid: 8124822996723695655
-  - rid: 8124822996723695657
-  - rid: 8124822996723695659
-  - rid: 8124822996723695661
   - rid: 8124822996723695663
-  - rid: 8124822996723695665
-  - rid: 8124822996723695667
   - rid: 8124822996723695669
   - rid: 8124822996723695671
-  - rid: 8124822996723695673
-  - rid: 8124822996723695675
-  - rid: 8124822996723695677
-  - rid: 8124822996723695679
   - rid: 8124822996723695681
   - rid: 8124822996723695683
   - rid: 8124822996723695685
-  - rid: 8124822996723695687
-  - rid: 8124822996723695689
-  - rid: 8124822996723695691
   - rid: 8124822996723695693
+  - rid: 8124822998164963329
+  - rid: 8124822998164963331
+  - rid: 8124822998164963333
+  - rid: 8124822998164963335
+  - rid: 8124822998164963337
+  - rid: 8124822998164963339
+  - rid: 8124822998164963341
+  - rid: 8124822998164963343
+  - rid: 8124822998164963345
+  - rid: 8124822998164963347
+  - rid: 8124822998164963349
+  - rid: 8124822998164963351
+  - rid: 8124822998164963353
+  - rid: 8124822998164963355
+  - rid: 8124822998164963357
+  - rid: 8124822998164963359
+  - rid: 8124822998164963361
   references:
     version: 2
     RefIds:
-    - rid: 8124822990978285579
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 1490378752
-        m_Metadata:
-          m_Items: []
-        m_Value: Your question packs
     - rid: 8124822990978285581
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
@@ -141,27 +119,6 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: Could not load the questions.
-    - rid: 8124822990978285601
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 10264862720
-        m_Metadata:
-          m_Items: []
-        m_Value: Correct! {0}
-    - rid: 8124822990978285603
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 11103723520
-        m_Metadata:
-          m_Items: []
-        m_Value: "Almost \u2013 try again."
-    - rid: 8124822990978285605
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 11854503936
-        m_Metadata:
-          m_Items: []
-        m_Value: "Not quite \u2013 try again."
     - rid: 8124822990978285609
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
@@ -225,20 +182,6 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: Reset progress
-    - rid: 8124822990978285631
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 21853724672
-        m_Metadata:
-          m_Items: []
-        m_Value: Confirm reset
-    - rid: 8124822990978285633
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 22596116480
-        m_Metadata:
-          m_Items: []
-        m_Value: "Resetting \u2026"
     - rid: 8124822990978285635
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
@@ -246,76 +189,6 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: Could not reset your progress.
-    - rid: 8124822990978285637
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 24093483008
-        m_Metadata:
-          m_Items: []
-        m_Value: No clip
-    - rid: 8124822990978285639
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 24907177984
-        m_Metadata:
-          m_Items: []
-        m_Value: "Loading \u2026"
-    - rid: 8124822990978285641
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 25670541312
-        m_Metadata:
-          m_Items: []
-        m_Value: Clip missing
-    - rid: 8124822996723695617
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91926587334656
-        m_Metadata:
-          m_Items: []
-        m_Value: Main menu
-    - rid: 8124822996723695619
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91927732379648
-        m_Metadata:
-          m_Items: []
-        m_Value: Pick an album to start the quiz.
-    - rid: 8124822996723695621
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91928541880320
-        m_Metadata:
-          m_Items: []
-        m_Value: Add pack
-    - rid: 8124822996723695623
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91929389129728
-        m_Metadata:
-          m_Items: []
-        m_Value: Custom packs arrive with the question editor.
-    - rid: 8124822996723695625
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91930303488000
-        m_Metadata:
-          m_Items: []
-        m_Value: Start {0}
-    - rid: 8124822996723695627
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91931201069056
-        m_Metadata:
-          m_Items: []
-        m_Value: Remove {0}
-    - rid: 8124822996723695629
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91932052512768
-        m_Metadata:
-          m_Items: []
-        m_Value: '{0} cannot be removed yet.'
     - rid: 8124822996723695631
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
@@ -365,27 +238,13 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: Custom collection
-    - rid: 8124822996723695645
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91938964725760
-        m_Metadata:
-          m_Items: []
-        m_Value: Quiz
     - rid: 8124822996723695647
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
         m_KeyId: 91939765837824
         m_Metadata:
           m_Items: []
-        m_Value: Question packs
-    - rid: 8124822996723695649
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91940554366976
-        m_Metadata:
-          m_Items: []
-        m_Value: "Questions {0}\u2013{1}"
+        m_Value: Back to the question packs
     - rid: 8124822996723695651
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
@@ -393,41 +252,6 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: '{0} / {1} correct'
-    - rid: 8124822996723695653
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91942185951232
-        m_Metadata:
-          m_Items: []
-        m_Value: Choose a melody
-    - rid: 8124822996723695655
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91943003840512
-        m_Metadata:
-          m_Items: []
-        m_Value: '{0} correct answers unlock the next 5.'
-    - rid: 8124822996723695657
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91943830118400
-        m_Metadata:
-          m_Items: []
-        m_Value: The next 5 questions are unlocked.
-    - rid: 8124822996723695659
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91944635424768
-        m_Metadata:
-          m_Items: []
-        m_Value: Pack complete.
-    - rid: 8124822996723695661
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91945440731136
-        m_Metadata:
-          m_Items: []
-        m_Value: Answer {0} more correctly.
     - rid: 8124822996723695663
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
@@ -435,20 +259,6 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: Next 5
-    - rid: 8124822996723695665
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91947131035648
-        m_Metadata:
-          m_Items: []
-        m_Value: Your answer
-    - rid: 8124822996723695667
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91947953119232
-        m_Metadata:
-          m_Items: []
-        m_Value: No melody selected
     - rid: 8124822996723695669
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
@@ -463,34 +273,6 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: What is the series called?
-    - rid: 8124822996723695673
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91950314512384
-        m_Metadata:
-          m_Items: []
-        m_Value: Pick a record to begin.
-    - rid: 8124822996723695675
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91951153373184
-        m_Metadata:
-          m_Items: []
-        m_Value: Melody selected.
-    - rid: 8124822996723695677
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91951967068160
-        m_Metadata:
-          m_Items: []
-        m_Value: This question is already answered correctly.
-    - rid: 8124822996723695679
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91952772374528
-        m_Metadata:
-          m_Items: []
-        m_Value: Enter your answer.
     - rid: 8124822996723695681
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
@@ -512,27 +294,6 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: Next hint
-    - rid: 8124822996723695687
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91955955851264
-        m_Metadata:
-          m_Items: []
-        m_Value: Correct
-    - rid: 8124822996723695689
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91956811489280
-        m_Metadata:
-          m_Items: []
-        m_Value: Playing
-    - rid: 8124822996723695691
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91957612601344
-        m_Metadata:
-          m_Items: []
-        m_Value: Paused
     - rid: 8124822996723695693
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
@@ -540,3 +301,124 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: Voice input arrives with party mode.
+    - rid: 8124822998164963329
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 114985956368384
+        m_Metadata:
+          m_Items: []
+        m_Value: Settings
+    - rid: 8124822998164963331
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 114987164327936
+        m_Metadata:
+          m_Items: []
+        m_Value: Pack creator
+    - rid: 8124822998164963333
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 114988095463424
+        m_Metadata:
+          m_Items: []
+        m_Value: The pack creator arrives in a later version.
+    - rid: 8124822998164963335
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 114989030793216
+        m_Metadata:
+          m_Items: []
+        m_Value: Settings
+    - rid: 8124822998164963337
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 114989869654016
+        m_Metadata:
+          m_Items: []
+        m_Value: Close
+    - rid: 8124822998164963339
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 114990800789504
+        m_Metadata:
+          m_Items: []
+        m_Value: Language
+    - rid: 8124822998164963341
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 114991660621824
+        m_Metadata:
+          m_Items: []
+        m_Value: "Pack \u201C{0}\u201D"
+    - rid: 8124822998164963343
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 114992545619968
+        m_Metadata:
+          m_Items: []
+        m_Value: Question packs
+    - rid: 8124822998164963345
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 114993422229504
+        m_Metadata:
+          m_Items: []
+        m_Value: Restore removed packs
+    - rid: 8124822998164963347
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 114994315616256
+        m_Metadata:
+          m_Items: []
+        m_Value: Yes
+    - rid: 8124822998164963349
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 114995200614400
+        m_Metadata:
+          m_Items: []
+        m_Value: No
+    - rid: 8124822998164963351
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 114996089806848
+        m_Metadata:
+          m_Items: []
+        m_Value: Remove ({0})
+    - rid: 8124822998164963353
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 114996953833472
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Really remove? {0}
+
+          The progress of these packs will be lost.'
+    - rid: 8124822998164963355
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 114997822054400
+        m_Metadata:
+          m_Items: []
+        m_Value: Could not remove the packs.
+    - rid: 8124822998164963357
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 114998690275328
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Restored packs: {0}'
+    - rid: 8124822998164963359
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 114999541719040
+        m_Metadata:
+          m_Items: []
+        m_Value: There are no removed packs.
+    - rid: 8124822998164963361
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 115000456077312
+        m_Metadata:
+          m_Items: []
+        m_Value: "Really reset the progress of \u201C{0}\u201D?"

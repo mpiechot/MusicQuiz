@@ -21,6 +21,10 @@ namespace Musicmania.Ui.Screens
     ///     Displays the active quiz session as rounds of five records and forwards player actions, following the UI
     ///     prototype in Documentations/Musicmania-UI.html.
     /// </summary>
+    /// <remarks>
+    ///     Answers give visual and sound feedback instead of text. The screen polls the audio player to notice when a
+    ///     clip played to the end and then stops the record.
+    /// </remarks>
     public sealed class QuizScreen : ScreenBase
     {
         private ResourceManager? resources;
@@ -28,28 +32,29 @@ namespace Musicmania.Ui.Screens
         private AudioPlayer? player;
         private QuestionRoundPresenter? records;
         private QuizSession? session;
+        private QuestionPackSummary? pack;
         private QuizQuestion? selected;
+        private IVisualElementScheduledItem? playbackWatch;
         private TextField answer = null!;
         private Button submit = null!;
         private Button hint = null!;
         private Button nextHint = null!;
         private Button exit = null!;
+        private Button settings = null!;
         private Button retrySave = null!;
-        private Button resetProgress = null!;
         private Button previousRound = null!;
         private Button nextRound = null!;
         private Button nextAction = null!;
         private Button mic = null!;
-        private Label feedback = null!;
         private CancellationTokenSource? prefetch;
         private ResourceLease<AudioClip>? prefetched;
         private string? prefetchedKey;
-        private string playbackStatus = string.Empty;
         private int audioRequest;
         private int round;
         private bool playing;
+        private bool loadingClip;
+        private bool clipUnavailable;
         private bool hintsOpen;
-        private bool resetConfirmationPending;
         private bool initialized;
 
         /// <summary>
@@ -74,6 +79,8 @@ namespace Musicmania.Ui.Screens
 
         private IUiText UiText => NotInitializedException.ThrowIfNull(uiText);
 
+        private AudioPlayer Player => NotInitializedException.ThrowIfNull(player);
+
         private IReadOnlyList<QuizQuestion> Questions => session?.Questions ?? Array.Empty<QuizQuestion>();
 
         /// <inheritdoc />
@@ -96,58 +103,48 @@ namespace Musicmania.Ui.Screens
             hint = Root.Q<Button>("hint");
             nextHint = Root.Q<Button>("nextHint");
             exit = Root.Q<Button>("exit");
+            settings = Root.Q<Button>("settings");
             retrySave = Root.Q<Button>("retrySave");
-            resetProgress = Root.Q<Button>("resetProgress");
             previousRound = Root.Q<Button>("previousRound");
             nextRound = Root.Q<Button>("nextRound");
             nextAction = Root.Q<Button>("nextAction");
             mic = Root.Q<Button>("mic");
-            feedback = Root.Q<Label>("answerResult");
-
-            Root.Q<Label>("location").text = UiText.Get(UiTextKeys.QuizLocation);
-            Root.Q<Label>("stageTitle").text = UiText.Get(UiTextKeys.QuizPickMelody);
-            Root.Q<Label>("answerTitle").text = UiText.Get(UiTextKeys.QuizAnswerTitle);
-            Root.Q<Label>("hintTitle").text = UiText.Get(UiTextKeys.QuizHintsTitle);
-            WithIcon(exit, LineIconKind.ArrowLeft, UiText.Get(UiTextKeys.QuizBack));
-            WithIcon(submit, LineIconKind.Check, UiText.Get(UiTextKeys.QuizSubmit));
-            WithIcon(hint, LineIconKind.Lightbulb, UiText.Get(UiTextKeys.QuizHint));
-            WithIcon(nextHint, LineIconKind.Plus, UiText.Get(UiTextKeys.QuizNextHint));
-            nextAction.Add(new Label(UiText.Get(UiTextKeys.QuizNextRound)));
-            nextAction.Add(new LineIcon(LineIconKind.ChevronRight));
             mic.Add(new LineIcon(LineIconKind.Microphone));
-            mic.tooltip = UiText.Get(UiTextKeys.QuizMicUnavailable);
             mic.SetEnabled(false);
-            retrySave.text = UiText.Get(UiTextKeys.ProgressRetrySave);
-            resetProgress.text = UiText.Get(UiTextKeys.ProgressReset);
 
             submit.clicked += Submit;
             hint.clicked += ToggleHints;
             nextHint.clicked += RevealNextHint;
             exit.clicked += Exit;
+            settings.clicked += OpenSettings;
             retrySave.clicked += RetrySave;
-            resetProgress.clicked += ConfirmReset;
             previousRound.clicked += ShowPreviousRound;
             nextRound.clicked += ShowNextRound;
             nextAction.clicked += ShowNextRound;
             answer.RegisterCallback<KeyDownEvent>(SubmitOnEnter, TrickleDown.TrickleDown);
+            UiText.LanguageChanged += ApplyTexts;
+            EnableResponsiveLayout();
+            playbackWatch = Root.schedule.Execute(WatchPlayback).Every(100);
             initialized = true;
+            ApplyTexts();
         }
 
         /// <summary>
         ///     Binds a restored session and opens the highest unlocked round without opening a new progress session.
         /// </summary>
-        /// <param name="pack">The selected pack summary.</param>
+        /// <param name="summary">The selected pack summary.</param>
         /// <param name="quizSession">The existing or restored quiz session.</param>
-        public void Bind(QuestionPackSummary pack, QuizSession quizSession)
+        public void Bind(QuestionPackSummary summary, QuizSession quizSession)
         {
             ReleaseRecords();
+            pack = summary;
             session = quizSession;
             selected = null;
             playing = false;
             hintsOpen = false;
-            Root.Q<Label>("packTitle").text = pack.Name;
+            Root.Q<Label>("packTitle").text = summary.Name;
 
-            records = new QuestionRoundPresenter(UiText);
+            records = new QuestionRoundPresenter(UiText, NotInitializedException.ThrowIfNull(resources));
             records.Selected += SelectQuestion;
             Root.Q("questionList").Add(records);
             SetResetPending(false);
@@ -156,7 +153,7 @@ namespace Musicmania.Ui.Screens
         }
 
         /// <summary>
-        ///     Shows the current persistence status independently of the answer result.
+        ///     Shows the current persistence status independently of the answer feedback.
         /// </summary>
         /// <param name="message">The status text; an empty string clears it.</param>
         /// <param name="retry">Whether the retry action should be shown.</param>
@@ -167,21 +164,42 @@ namespace Musicmania.Ui.Screens
         }
 
         /// <summary>
-        ///     Disables interaction while a confirmed reset is being saved and clears the confirmation state.
+        ///     Disables interaction while a confirmed reset is being saved.
         /// </summary>
         /// <param name="value">Whether the reset operation is active.</param>
-        public void SetResetPending(bool value)
-        {
-            resetConfirmationPending = false;
-            Root.SetEnabled(!value);
-            resetProgress.text = value ? UiText.Get(UiTextKeys.ProgressResetting) : UiText.Get(UiTextKeys.ProgressReset);
-        }
+        public void SetResetPending(bool value) => Root.SetEnabled(!value);
 
         private static void WithIcon(Button button, LineIconKind icon, string text)
         {
             button.Clear();
             button.Add(new LineIcon(icon));
             button.Add(new Label(text));
+        }
+
+        private static void Flash(VisualElement element, string className, int milliseconds)
+        {
+            element.RemoveFromClassList(className);
+            element.AddToClassList(className);
+            element.schedule.Execute(() => element.RemoveFromClassList(className)).StartingIn(milliseconds);
+        }
+
+        private static void Shake(VisualElement element)
+        {
+            // USS has no keyframes; a short damped sine on the translation reads as a head shake.
+            var started = Time.realtimeSinceStartup;
+            IVisualElementScheduledItem? shake = null;
+            shake = element.schedule.Execute(() =>
+            {
+                var age = Time.realtimeSinceStartup - started;
+                if (age >= 0.4f)
+                {
+                    element.style.translate = new Translate(0f, 0f);
+                    shake?.Pause();
+                    return;
+                }
+
+                element.style.translate = new Translate(Mathf.Sin(age * 55f) * 8f * (1f - (age / 0.4f)), 0f);
+            }).Every(16);
         }
 
         [Inject]
@@ -192,6 +210,27 @@ namespace Musicmania.Ui.Screens
             player = audioPlayer;
         }
 
+        private void ApplyTexts()
+        {
+            Root.Q<Label>("hintTitle").text = UiText.Get(UiTextKeys.QuizHintsTitle);
+            WithIcon(submit, LineIconKind.Check, UiText.Get(UiTextKeys.QuizSubmit));
+            WithIcon(hint, LineIconKind.Lightbulb, UiText.Get(UiTextKeys.QuizHint));
+            WithIcon(nextHint, LineIconKind.Plus, UiText.Get(UiTextKeys.QuizNextHint));
+            nextAction.Clear();
+            nextAction.Add(new Label(UiText.Get(UiTextKeys.QuizNextRound)));
+            nextAction.Add(new LineIcon(LineIconKind.ChevronRight));
+            settings.Clear();
+            settings.Add(new LineIcon(LineIconKind.Settings));
+            settings.tooltip = UiText.Get(UiTextKeys.NavSettings);
+            exit.tooltip = UiText.Get(UiTextKeys.QuizBack);
+            mic.tooltip = UiText.Get(UiTextKeys.QuizMicUnavailable);
+            retrySave.text = UiText.Get(UiTextKeys.ProgressRetrySave);
+            if (session != null)
+            {
+                Refresh();
+            }
+        }
+
         private void ShowRound(int value)
         {
             round = Mathf.Clamp(value, 0, Mathf.Max(QuizRounds.Count(Questions.Count) - 1, 0));
@@ -199,7 +238,6 @@ namespace Musicmania.Ui.Screens
             hintsOpen = false;
             InvalidatePlayback();
             answer.SetValueWithoutNotify(string.Empty);
-            SetFeedback(UiText.Get(UiTextKeys.QuizStart), string.Empty);
             records?.Show(round, QuizRounds.Questions(Questions, round));
             Refresh();
         }
@@ -216,22 +254,22 @@ namespace Musicmania.Ui.Screens
 
         private void SelectQuestion(QuizQuestion question)
         {
-            var audio = NotInitializedException.ThrowIfNull(player);
             if (selected == question && !question.IsSolved)
             {
                 // A second click on the selected record toggles playback, as in the prototype.
                 if (playing)
                 {
-                    audio.Pause();
+                    Player.Pause();
                     playing = false;
                 }
-                else if (audio.IsPaused)
+                else if (Player.IsPaused)
                 {
-                    audio.Resume();
+                    Player.Resume();
                     playing = true;
                 }
                 else
                 {
+                    records?.ResetRotation(question);
                     PlayAsync(question).Forget();
                 }
 
@@ -242,12 +280,8 @@ namespace Musicmania.Ui.Screens
             selected = question;
             hintsOpen = question.RevealedHints.Count > 0;
             answer.SetValueWithoutNotify(question.Answer);
-            SetFeedback(UiText.Get(question.IsSolved ? UiTextKeys.QuizAlreadySolved : UiTextKeys.QuizSelected), question.IsSolved ? "good" : string.Empty);
-            if (question.IsSolved)
-            {
-                InvalidatePlayback();
-            }
-            else
+            InvalidatePlayback();
+            if (!question.IsSolved)
             {
                 PlayAsync(question).Forget();
             }
@@ -264,7 +298,7 @@ namespace Musicmania.Ui.Screens
 
             if (string.IsNullOrWhiteSpace(answer.value))
             {
-                SetFeedback(UiText.Get(UiTextKeys.QuizEnterAnswer), "near");
+                Shake(answer);
                 return;
             }
 
@@ -273,20 +307,26 @@ namespace Musicmania.Ui.Screens
                 ProgressChanged?.Invoke(selected.CaptureProgress());
             }
 
-            switch (selected.Result)
+            var result = selected.Result;
+            if (result == AnswerResult.Correct)
             {
-                case AnswerResult.Correct:
-                    SetFeedback(UiText.Get(UiTextKeys.QuizCorrect, selected.Definition.Solution), "good");
-                    InvalidatePlayback();
-                    break;
-                case AnswerResult.Close:
-                    SetFeedback(UiText.Get(UiTextKeys.QuizClose), "near");
-                    break;
-                default:
-                    SetFeedback(UiText.Get(UiTextKeys.QuizIncorrect), "bad");
-                    break;
+                InvalidatePlayback();
+                Player.PlayEffect(FeedbackTones.Correct);
+                Flash(answer, "input-good", 900);
+            }
+            else if (result == AnswerResult.Close)
+            {
+                Player.PlayEffect(FeedbackTones.Close);
+                Flash(answer, "input-near", 900);
+            }
+            else
+            {
+                Player.PlayEffect(FeedbackTones.Wrong);
+                Flash(answer, "input-bad", 900);
+                Shake(answer);
             }
 
+            records?.Celebrate(selected, result);
             Refresh();
         }
 
@@ -330,39 +370,41 @@ namespace Musicmania.Ui.Screens
 
         private void RetrySave() => RetrySaveRequested?.Invoke();
 
-        private void ConfirmReset()
+        private void OpenSettings()
         {
-            if (resetConfirmationPending)
+            var panel = new SettingsPresenter(UiText, pack?.Name, false);
+            panel.ResetPackRequested += () =>
             {
-                ResetRequested?.Invoke();
-            }
-            else
-            {
-                resetConfirmationPending = true;
-                resetProgress.text = UiText.Get(UiTextKeys.ProgressConfirmReset);
-            }
+                panel.Close();
+                ConfirmDialog.Show(
+                    Root,
+                    UiText.Get(UiTextKeys.ProgressResetQuestion, pack?.Name ?? string.Empty),
+                    UiText.Get(UiTextKeys.DialogYes),
+                    UiText.Get(UiTextKeys.DialogNo),
+                    () => ResetRequested?.Invoke());
+            };
+            panel.QuitRequested += Application.Quit;
+            Root.Add(panel);
         }
 
-        private void SetFeedback(string message, string state)
+        private void WatchPlayback()
         {
-            feedback.text = message;
-            feedback.EnableInClassList("good", state == "good");
-            feedback.EnableInClassList("near", state == "near");
-            feedback.EnableInClassList("bad", state == "bad");
+            // A clip that played to the end stops the record and resets its rotation; it stays selected.
+            if (playing && !loadingClip && player != null && !player.IsPlaying && !player.IsPaused && selected != null)
+            {
+                playing = false;
+                records?.ResetRotation(selected);
+                Refresh();
+            }
         }
 
         private void Refresh()
         {
             var questions = Questions;
-            var roundCount = QuizRounds.Count(questions.Count);
             var unlocked = QuizRounds.HighestUnlocked(questions);
-            var roundQuestions = QuizRounds.Questions(questions, round);
             var required = QuizRounds.Required(questions, round);
             var solved = QuizRounds.Solved(questions, round);
 
-            Root.Q<Label>("roundLabel").text = roundQuestions.Count == 0
-                ? string.Empty
-                : UiText.Get(UiTextKeys.QuizRound, roundQuestions[0].Number, roundQuestions[roundQuestions.Count - 1].Number);
             Root.Q<Label>("progressInfo").text = UiText.Get(UiTextKeys.QuizRoundProgress, Mathf.Min(solved, required), required);
             var track = Root.Q("progressTrack");
             track.Clear();
@@ -377,13 +419,7 @@ namespace Musicmania.Ui.Screens
             previousRound.SetEnabled(round > 0);
             nextRound.SetEnabled(round < unlocked);
             nextAction.style.display = round < unlocked ? DisplayStyle.Flex : DisplayStyle.None;
-            Root.Q<Label>("requirement").text = round < unlocked
-                ? UiText.Get(UiTextKeys.QuizNextUnlocked)
-                : round == roundCount - 1
-                    ? solved >= required ? UiText.Get(UiTextKeys.QuizPackComplete) : UiText.Get(UiTextKeys.QuizRemaining, required - solved)
-                    : UiText.Get(UiTextKeys.QuizRequirement, required);
-
-            records?.Refresh(selected, playing, playbackStatus);
+            records?.Refresh(selected, playing, clipUnavailable);
 
             var locked = selected == null || selected.IsSolved;
             answer.SetEnabled(!locked);
@@ -392,9 +428,7 @@ namespace Musicmania.Ui.Screens
             answer.textEdition.placeholder = selected?.Definition.AskForExactName == false
                 ? UiText.Get(UiTextKeys.QuizPlaceholderSeries)
                 : UiText.Get(UiTextKeys.QuizPlaceholderTitle);
-            Root.Q<Label>("answerCurrent").text = selected == null
-                ? UiText.Get(UiTextKeys.QuizNoSelection)
-                : UiText.Get(UiTextKeys.QuizQuestionNumber, selected.Number);
+            answer.EnableInClassList("solved", selected?.IsSolved == true);
 
             var open = hintsOpen && selected != null;
             Root.Q("hintSide").style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
@@ -424,32 +458,35 @@ namespace Musicmania.Ui.Screens
         private async UniTask PlayAsync(QuizQuestion question)
         {
             var version = ++audioRequest;
-            var audio = NotInitializedException.ThrowIfNull(player);
             var key = question.Definition.AudioResourceKey;
             if (key != prefetchedKey)
             {
                 ReleasePrefetch();
             }
 
+            clipUnavailable = false;
             if (string.IsNullOrWhiteSpace(key))
             {
-                audio.Stop();
+                Player.Stop();
                 playing = false;
-                SetPlaybackStatus(UiText.Get(UiTextKeys.AudioUnavailable));
+                clipUnavailable = true;
+                Refresh();
                 return;
             }
 
             playing = true;
-            SetPlaybackStatus(UiText.Get(UiTextKeys.AudioLoading));
+            loadingClip = true;
+            Refresh();
             try
             {
                 var handle = NotInitializedException.ThrowIfNull(resources).GetResource<AudioClip>(key);
-                var started = await audio.LoadAndPlayAsync(handle);
+                var started = await Player.LoadAndPlayAsync(handle);
                 if (version == audioRequest)
                 {
+                    loadingClip = false;
                     ReleasePrefetch();
                     playing = started;
-                    SetPlaybackStatus(string.Empty);
+                    Refresh();
                     if (started)
                     {
                         PrefetchNext(question).Forget();
@@ -460,19 +497,15 @@ namespace Musicmania.Ui.Screens
             {
                 if (version == audioRequest)
                 {
+                    loadingClip = false;
                     ReleasePrefetch();
-                    audio.Stop();
+                    Player.Stop();
                     playing = false;
-                    SetPlaybackStatus(UiText.Get(UiTextKeys.AudioLoadFailed));
+                    clipUnavailable = true;
+                    Refresh();
                     Debug.LogWarning(exception.Message);
                 }
             }
-        }
-
-        private void SetPlaybackStatus(string status)
-        {
-            playbackStatus = status;
-            Refresh();
         }
 
         private async UniTask PrefetchNext(QuizQuestion current)
@@ -540,7 +573,8 @@ namespace Musicmania.Ui.Screens
         {
             audioRequest++;
             playing = false;
-            playbackStatus = string.Empty;
+            loadingClip = false;
+            clipUnavailable = false;
             ReleasePrefetch();
             if (player != null)
             {
@@ -564,16 +598,18 @@ namespace Musicmania.Ui.Screens
             ReleaseRecords();
             if (initialized)
             {
+                playbackWatch?.Pause();
                 submit.clicked -= Submit;
                 hint.clicked -= ToggleHints;
                 nextHint.clicked -= RevealNextHint;
                 exit.clicked -= Exit;
+                settings.clicked -= OpenSettings;
                 retrySave.clicked -= RetrySave;
-                resetProgress.clicked -= ConfirmReset;
                 previousRound.clicked -= ShowPreviousRound;
                 nextRound.clicked -= ShowNextRound;
                 nextAction.clicked -= ShowNextRound;
                 answer.UnregisterCallback<KeyDownEvent>(SubmitOnEnter, TrickleDown.TrickleDown);
+                UiText.LanguageChanged -= ApplyTexts;
             }
         }
     }

@@ -14,20 +14,22 @@ Musicmania nutzt die in Unity 6.7 eingebaute Lokalisierung (Modul `com.unity.mod
 Startsprache: Die Selektoren werden in dieser Reihenfolge ausgewertet:
 
 1. Kommandozeile (`-language=en`)
-2. Systemsprache des Geräts
-3. Englisch
+2. Gespeicherte Wahl aus den Einstellungen (`PlayerPrefLocaleSelector`, PlayerPrefs-Schlüssel `selected-locale`)
+3. Systemsprache des Geräts
+4. Englisch
 
-Ist das Gerät weder auf Deutsch noch auf Englisch eingestellt, startet die App also auf Englisch. Für die Sprachen ist keine Fallback-Kette gesetzt, weil jeder Schlüssel in beiden Tabellen vorhanden sein muss.
+Ohne gespeicherte Wahl und ohne deutsches oder englisches Gerät startet die App also auf Englisch. Für die Sprachen ist keine Fallback-Kette gesetzt, weil jeder Schlüssel in beiden Tabellen vorhanden sein muss.
 
 Weil die Tabellen über direkte Referenzen mit den Einstellungen geladen werden, sind Abfragen nach `LocalizationSettings.InitializeAsync()` synchron möglich. `AppStart` wartet diese Initialisierung ab, bevor das Menü geöffnet wird.
 
 ### Verwendung im Code
 
-- `IUiText` (`Musicmania.Ui.Localization`) ist der Vertrag für Texte, die der Spieler sieht. `LocalizationUiText` implementiert ihn für die Tabelle `UI`. `AppInitializer` registriert ihn in VContainer. `ScreenManager`, die Screens und `QuestionListPresenter` erhalten ihn per Injection.
+- `IUiText` (`Musicmania.Ui.Localization`) ist der Vertrag für Texte, die der Spieler sieht. `LocalizationUiText` implementiert ihn für die Tabelle `UI`. `AppInitializer` registriert ihn in VContainer. `ScreenManager`, die Screens und die Presenter erhalten ihn per Injection bzw. im Konstruktor.
+- `IUiText` bietet außerdem die verfügbaren Sprachen (`Languages`), die aktuelle Sprache und `SetLanguage(code)`. `LanguageChanged` meldet einen Wechsel (auch über `LocalizationSettings.SelectedLocaleChanged`); die Screens setzen dann ihre Texte neu und bauen die Paketkarten neu auf.
 - Schlüssel stehen als Konstanten in `UiTextKeys` (Schema `bereich.name`, z. B. `quiz.load-failed`). Im UI-Code gibt es keine Schlüssel als String-Literale.
-- Platzhalter verwenden die Smart-String-Syntax `{0}`. Die Einträge mit Platzhaltern sind in der Tabelle als Smart String markiert (derzeit nur `quiz.question-number`).
+- Platzhalter verwenden die Smart-String-Syntax `{0}`. Die Einträge mit Platzhaltern sind in der Tabelle als Smart String markiert.
 - Fehlt ein Eintrag, gibt `LocalizationUiText` den Schlüssel zurück und schreibt eine Warnung ins Log.
-- UXML-Dateien enthalten keine übersetzbaren Texte; nur das Logo „MUSICMANIA QUIZ“ und die Pfeile ‹ › stehen fest im UXML. Die Screens setzen Beschriftungen in `Initialize()`, die Presenter beim Aufbau.
+- UXML-Dateien enthalten keine übersetzbaren Texte; nur das Logo „MUSICMANIA QUIZ“, der Schrägstrich der Kopfleiste, der Violinschlüssel und die Pfeile ‹ › stehen fest im UXML. Die Screens setzen Beschriftungen in `Initialize()` und nach jedem Sprachwechsel, die Presenter beim Aufbau.
 - Technische Logs und Exception-Meldungen bleiben englisch und werden nicht lokalisiert.
 - Inhalte von Fragen-Paketen (Paketnamen, Tipps) stammen aus den Paketdaten und werden nicht über die UI-Tabellen übersetzt.
 
@@ -41,7 +43,8 @@ Weil die Tabellen über direkte Referenzen mit den Einstellungen geladen werden,
 
 ### Einschränkungen
 
-- Es gibt noch keine Sprachauswahl in der App. Ein Sprachwechsel zur Laufzeit aktualisiert bereits angezeigte Texte nicht. Dafür müssten die Screens auf `LocalizationSettings.SelectedLocaleChanged` reagieren.
+- Die Sprachauswahl steht in den Einstellungen (Deutsch / English). Ein offener Bestätigungsdialog wird bei einem Sprachwechsel nicht neu beschriftet; er ist aber nur aus den geschlossenen Einstellungen erreichbar.
+- Statusmeldungen, die bereits angezeigt werden, bleiben bis zur nächsten Meldung in der alten Sprache.
 - Schlüssel, die in der Tabelle stehen, aber in `UiTextKeys` fehlen, erkennt der Test nicht.
 
 ## Input System
@@ -50,6 +53,7 @@ Das Paket `com.unity.inputsystem` 6.7.0 ist installiert. **Active Input Handling
 
 ## Verifikation
 
-- Unity EditMode: 8/8 bestanden, darunter `LocalizationConfigurationTests` und die erweiterte Prüfung der Screen-Elemente.
+- Unity EditMode: 12/12 bestanden, darunter `LocalizationConfigurationTests` und die Prüfung der Screen-Elemente.
 - Unity PlayMode: 5/5 bestanden. `AppNavigationTests` wählt im `SetUp` Deutsch, damit die Textprüfungen nicht von der Sprache des Testrechners abhängen.
-- Core: `dotnet build` ohne Warnungen, `dotnet test` 16/16 bestanden.
+- Core: `dotnet build` ohne Warnungen, `dotnet test` 22/22 bestanden.
+- Der Sprachwechsel in den Einstellungen wurde in einem gerenderten Screenshot des Dialogs geprüft, nicht in einem automatischen Test.

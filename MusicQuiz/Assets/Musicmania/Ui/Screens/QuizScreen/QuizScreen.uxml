@@ -1,31 +1,29 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <Style src="../Musicmania.uss" />
-  <ui:VisualElement class="shell">
+  <ui:VisualElement name="shell" class="shell">
     <ui:VisualElement class="topbar">
-      <ui:VisualElement class="brand">
-        <ui:VisualElement class="brand-record" />
-        <ui:Label text="MUSICMANIA" class="brand-name" />
-        <ui:Label text="QUIZ" class="brand-small" />
+      <ui:VisualElement class="breadcrumb">
+        <ui:Button name="exit" class="brand brand-link">
+          <ui:VisualElement class="brand-record" />
+          <ui:Label text="MUSICMANIA" class="brand-name" />
+        </ui:Button>
+        <ui:Label text="/" class="crumb-separator" />
+        <ui:Label name="packTitle" class="crumb-title" />
       </ui:VisualElement>
-      <ui:Label name="location" class="top-label" />
+      <ui:VisualElement class="top-nav">
+        <ui:Button name="settings" class="nav-button" />
+      </ui:VisualElement>
     </ui:VisualElement>
-    <ui:ScrollView class="section-scroll" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden">
-      <ui:VisualElement class="section">
-        <ui:Button name="exit" class="quiz-back" />
-        <ui:VisualElement class="quiz-header">
-          <ui:VisualElement>
-            <ui:Label name="packTitle" class="h1" />
-            <ui:Label name="roundLabel" class="sub" />
-          </ui:VisualElement>
-          <ui:VisualElement class="progress-box">
-            <ui:Label name="progressInfo" class="progress-info" />
-            <ui:VisualElement name="progressTrack" class="progress-track" />
-          </ui:VisualElement>
-        </ui:VisualElement>
+    <ui:VisualElement class="quiz-body">
+      <ui:VisualElement class="section quiz-section">
         <ui:VisualElement class="stage">
           <ui:VisualElement class="stage-top">
-            <ui:Label name="stageTitle" class="stage-title" />
+            <ui:VisualElement class="progress-box">
+              <ui:Label name="progressInfo" class="progress-info" />
+              <ui:VisualElement name="progressTrack" class="progress-track" />
+            </ui:VisualElement>
             <ui:VisualElement class="stage-nav">
+              <ui:Button name="nextAction" class="btn-primary next-action" />
               <ui:Button name="previousRound" text="‹" class="nav-mini" />
               <ui:Button name="nextRound" text="›" class="nav-mini" />
             </ui:VisualElement>
@@ -38,28 +36,22 @@
               <ui:VisualElement class="staff-line" />
               <ui:VisualElement class="staff-line" />
             </ui:VisualElement>
+            <ui:Label text="𝄞" class="clef" />
             <ui:VisualElement name="questionList" class="records-host" />
-          </ui:VisualElement>
-          <ui:VisualElement class="stage-footer">
-            <ui:Label name="requirement" class="requirement" />
-            <ui:Button name="nextAction" class="btn-primary next-action" />
           </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="answerBox" class="answer-box">
           <ui:VisualElement class="answer-side">
-            <ui:VisualElement class="answer-top">
-              <ui:Label name="answerTitle" class="h2" />
-              <ui:Label name="answerCurrent" class="answer-current" />
-            </ui:VisualElement>
             <ui:VisualElement class="input-row">
               <ui:TextField name="answer" class="answer-input" />
               <ui:Button name="mic" class="btn-dark mic" />
-            </ui:VisualElement>
-            <ui:VisualElement class="answer-actions">
               <ui:Button name="submit" class="btn-primary" />
               <ui:Button name="hint" class="btn-dark" />
             </ui:VisualElement>
-            <ui:Label name="answerResult" class="feedback" />
+            <ui:VisualElement class="save-row">
+              <ui:Label name="saveStatus" class="toast" />
+              <ui:Button name="retrySave" class="btn-quiet" />
+            </ui:VisualElement>
           </ui:VisualElement>
           <ui:VisualElement name="hintSide" class="hint-side">
             <ui:VisualElement class="hint-head">
@@ -70,12 +62,7 @@
             <ui:Button name="nextHint" class="btn-dark" />
           </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement class="save-row">
-          <ui:Label name="saveStatus" class="toast" />
-          <ui:Button name="retrySave" class="btn-quiet" />
-          <ui:Button name="resetProgress" class="btn-quiet" />
-        </ui:VisualElement>
       </ui:VisualElement>
-    </ui:ScrollView>
+    </ui:VisualElement>
   </ui:VisualElement>
 </ui:UXML>

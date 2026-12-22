@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Musicmania.Questions;
 using Musicmania.ResourceManagement;
 using Musicmania.Ui.Localization;
@@ -10,8 +11,12 @@ using UnityEngine.UIElements;
 namespace Musicmania.Ui.Presenter
 {
     /// <summary>
-    ///     Arranges the pack cards in the grid of the main menu.
+    ///     Arranges the pack cards and runs the selection mode for removing packs.
     /// </summary>
+    /// <remarks>
+    ///     A long press on a card starts the selection mode with that card selected. While it is active, a click
+    ///     toggles a card instead of opening it, and <see cref="EndSelection"/> or an empty selection leaves the mode.
+    /// </remarks>
     public sealed class QuestionPackListPresenter : VisualElement, IDisposable
     {
         private readonly List<QuestionPackPresenter> presenters = new();
@@ -28,8 +33,8 @@ namespace Musicmania.Ui.Presenter
             foreach (var pack in packs)
             {
                 var presenter = new QuestionPackPresenter(pack, resources, uiText);
-                presenter.Selected += SelectPack;
-                presenter.RemoveRequested += RequestRemove;
+                presenter.Clicked += OnClicked;
+                presenter.LongPressed += OnLongPressed;
                 presenters.Add(presenter);
                 Add(presenter);
             }
@@ -41,17 +46,47 @@ namespace Musicmania.Ui.Presenter
         public event Action<QuestionPackSummary>? Selected;
 
         /// <summary>
-        ///     Raised when the player asks to remove a pack.
+        ///     Raised when the selection for removal changes; the list holds the selected packs.
         /// </summary>
-        public event Action<QuestionPackSummary>? RemoveRequested;
+        public event Action<IReadOnlyList<QuestionPackSummary>>? SelectionChanged;
+
+        /// <summary>
+        ///     Gets a value indicating whether the selection mode is active.
+        /// </summary>
+        public bool Selecting { get; private set; }
+
+        /// <summary>
+        ///     Gets the packs selected for removal.
+        /// </summary>
+        public IReadOnlyList<QuestionPackSummary> SelectedPacks => presenters.Where(card => card.Selected).Select(card => card.Pack).ToList();
+
+        /// <summary>
+        ///     Leaves the selection mode and clears the selection.
+        /// </summary>
+        public void EndSelection()
+        {
+            if (!Selecting)
+            {
+                return;
+            }
+
+            Selecting = false;
+            foreach (var card in presenters)
+            {
+                card.Selected = false;
+                card.SetWiggling(false);
+            }
+
+            SelectionChanged?.Invoke(SelectedPacks);
+        }
 
         /// <inheritdoc />
         public void Dispose()
         {
             foreach (var presenter in presenters)
             {
-                presenter.Selected -= SelectPack;
-                presenter.RemoveRequested -= RequestRemove;
+                presenter.Clicked -= OnClicked;
+                presenter.LongPressed -= OnLongPressed;
                 presenter.Dispose();
             }
 
@@ -59,8 +94,31 @@ namespace Musicmania.Ui.Presenter
             RemoveFromHierarchy();
         }
 
-        private void SelectPack(QuestionPackSummary pack) => Selected?.Invoke(pack);
+        private void OnClicked(QuestionPackPresenter card)
+        {
+            if (!Selecting)
+            {
+                Selected?.Invoke(card.Pack);
+                return;
+            }
 
-        private void RequestRemove(QuestionPackSummary pack) => RemoveRequested?.Invoke(pack);
+            card.Selected = !card.Selected;
+            card.SetWiggling(card.Selected);
+            if (presenters.All(other => !other.Selected))
+            {
+                EndSelection();
+                return;
+            }
+
+            SelectionChanged?.Invoke(SelectedPacks);
+        }
+
+        private void OnLongPressed(QuestionPackPresenter card)
+        {
+            Selecting = true;
+            card.Selected = true;
+            card.SetWiggling(true);
+            SelectionChanged?.Invoke(SelectedPacks);
+        }
     }
 }

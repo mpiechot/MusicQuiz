@@ -51,5 +51,20 @@ namespace Musicmania.Ui.Controls
         ///     Two pause bars.
         /// </summary>
         Pause,
+
+        /// <summary>
+        ///     A gear for the settings.
+        /// </summary>
+        Settings,
+
+        /// <summary>
+        ///     A pencil for editing.
+        /// </summary>
+        Edit,
+
+        /// <summary>
+        ///     A cross for closing.
+        /// </summary>
+        Close,
     }
 }

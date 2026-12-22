@@ -20,6 +20,7 @@ MonoBehaviour:
     rid: 8124822990978285568
   m_StartupSelectors:
   - rid: 8124822990978285573
+  - rid: 8124822998164963362
   - rid: 8124822990978285574
   - rid: 8124822990978285575
   m_PreferredLoading: 0
@@ -81,3 +82,7 @@ MonoBehaviour:
         - 7eb8a88d764e09e49b360cfd065f123b_en
         - UI_de
         - UI_en
+    - rid: 8124822998164963362
+      type: {class: PlayerPrefLocaleSelector, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_PlayerPreferenceKey: selected-locale

@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Musicmania.Exceptions;
 using Musicmania.Questions;
 using Musicmania.ResourceManagement;
@@ -22,33 +23,46 @@ namespace Musicmania.Ui.Screens.MainMenu
         private ResourceManager? resources;
         private IUiText? uiText;
         private QuestionPackListPresenter? packList;
-        private Button? quit;
-        private Button? addPack;
+        private IReadOnlyList<QuestionPackSummary> packs = Array.Empty<QuestionPackSummary>();
+        private Button creator = null!;
+        private Button settings = null!;
+        private Button removeSelected = null!;
+        private bool initialized;
 
         /// <summary>
         ///     Raised when the player chooses a pack.
         /// </summary>
         public event Action<QuestionPackSummary>? PackSelected;
 
+        /// <summary>
+        ///     Raised after the player confirmed removing packs.
+        /// </summary>
+        public event Action<IReadOnlyList<Guid>>? RemovePacksRequested;
+
+        /// <summary>
+        ///     Raised when the player asks to bring back removed packs.
+        /// </summary>
+        public event Action? RestorePacksRequested;
+
         private IUiText UiText => NotInitializedException.ThrowIfNull(uiText);
 
         /// <summary>
-        ///     Sets the localized menu labels and wires the menu actions.
+        ///     Sets the localized labels and wires the menu actions.
         /// </summary>
         public void Initialize()
         {
-            Root.Q<Label>("location").text = UiText.Get(UiTextKeys.MenuLocation);
-            Root.Q<Label>("menuTitle").text = UiText.Get(UiTextKeys.MenuTitle);
-            Root.Q<Label>("menuSubtitle").text = UiText.Get(UiTextKeys.MenuSubtitle);
-
-            addPack = Root.Q<Button>("addPack");
-            addPack.Add(new LineIcon(LineIconKind.Plus));
-            addPack.Add(new Label(UiText.Get(UiTextKeys.MenuAddPack)));
-            addPack.clicked += ShowAddUnavailable;
-
-            quit = Root.Q<Button>("quit");
-            quit.text = UiText.Get(UiTextKeys.MenuQuit);
-            quit.clicked += Application.Quit;
+            creator = Root.Q<Button>("creator");
+            settings = Root.Q<Button>("settings");
+            removeSelected = Root.Q<Button>("removeSelected");
+            creator.clicked += ShowCreatorUnavailable;
+            settings.clicked += OpenSettings;
+            removeSelected.clicked += ConfirmRemove;
+            Root.Q("menuSection").RegisterCallback<PointerDownEvent>(OnBackgroundPointerDown);
+            UiText.LanguageChanged += ApplyTexts;
+            EnableResponsiveLayout();
+            initialized = true;
+            ApplyTexts();
+            UpdateSelectionBar(Array.Empty<QuestionPackSummary>());
         }
 
         /// <summary>
@@ -60,17 +74,17 @@ namespace Musicmania.Ui.Screens.MainMenu
         /// <summary>
         ///     Replaces the pack cards and unsubscribes the previous cards from their events.
         /// </summary>
-        /// <param name="packs">The current catalog summaries and progress totals.</param>
-        public void ShowPacks(IReadOnlyList<QuestionPackSummary> packs)
+        /// <param name="summaries">The current catalog summaries and progress totals.</param>
+        public void ShowPacks(IReadOnlyList<QuestionPackSummary> summaries)
         {
+            packs = summaries;
             ReleasePacks();
-            packList = new QuestionPackListPresenter(NotInitializedException.ThrowIfNull(resources), UiText, packs);
+            packList = new QuestionPackListPresenter(NotInitializedException.ThrowIfNull(resources), UiText, summaries);
             packList.Selected += SelectPack;
-            packList.RemoveRequested += ShowRemoveUnavailable;
+            packList.SelectionChanged += UpdateSelectionBar;
             Root.Q("packList").Add(packList);
-            Root.Q<Label>("packCount").text = packs.Count == 1
-                ? UiText.Get(UiTextKeys.MenuPackCountOne)
-                : UiText.Get(UiTextKeys.MenuPackCount, packs.Count);
+            UpdateSelectionBar(Array.Empty<QuestionPackSummary>());
+            UpdatePackCount();
         }
 
         [Inject]
@@ -80,19 +94,100 @@ namespace Musicmania.Ui.Screens.MainMenu
             resources = resourceManager;
         }
 
+        private void ApplyTexts()
+        {
+            SetNavButton(creator, LineIconKind.Edit, UiText.Get(UiTextKeys.NavCreator));
+            SetNavButton(settings, LineIconKind.Settings, UiText.Get(UiTextKeys.NavSettings));
+            UpdatePackCount();
+            if (packList != null)
+            {
+                ShowPacks(packs);
+            }
+        }
+
+        private void SetNavButton(Button button, LineIconKind icon, string text)
+        {
+            button.Clear();
+            button.Add(new LineIcon(icon));
+            var label = new Label(text);
+            label.AddToClassList("nav-label");
+            button.Add(label);
+            button.tooltip = text;
+        }
+
+        private void UpdatePackCount() => Root.Q<Label>("packCount").text = packs.Count == 1
+            ? UiText.Get(UiTextKeys.MenuPackCountOne)
+            : UiText.Get(UiTextKeys.MenuPackCount, packs.Count);
+
         private void SelectPack(QuestionPackSummary pack) => PackSelected?.Invoke(pack);
 
-        // Custom packs and removing packs need the question editor (#27); the prototype's buttons explain that for now.
-        private void ShowAddUnavailable() => SetStatus(UiText.Get(UiTextKeys.MenuAddPackUnavailable));
+        private void UpdateSelectionBar(IReadOnlyList<QuestionPackSummary> selected)
+        {
+            Root.Q("selectionBar").EnableInClassList("visible", selected.Count > 0);
+            removeSelected.text = UiText.Get(UiTextKeys.MenuRemoveSelected, selected.Count);
+        }
 
-        private void ShowRemoveUnavailable(QuestionPackSummary pack) => SetStatus(UiText.Get(UiTextKeys.MenuRemovePackUnavailable, pack.Name));
+        private void OnBackgroundPointerDown(PointerDownEvent evt)
+        {
+            // A click outside the cards and the remove button cancels the selection, as on a phone home screen.
+            if (packList == null || !packList.Selecting || evt.target is not VisualElement target)
+            {
+                return;
+            }
+
+            for (var element = target; element != null; element = element.parent)
+            {
+                if (element.ClassListContains("pack-card") || element == removeSelected)
+                {
+                    return;
+                }
+            }
+
+            packList.EndSelection();
+        }
+
+        private void ConfirmRemove()
+        {
+            var selected = packList?.SelectedPacks ?? Array.Empty<QuestionPackSummary>();
+            if (selected.Count == 0)
+            {
+                return;
+            }
+
+            var ids = selected.Select(pack => pack.Id).ToList();
+            ConfirmDialog.Show(
+                Root,
+                UiText.Get(UiTextKeys.MenuRemoveConfirm, string.Join(", ", selected.Select(pack => pack.Name))),
+                UiText.Get(UiTextKeys.DialogYes),
+                UiText.Get(UiTextKeys.DialogNo),
+                () =>
+                {
+                    packList?.EndSelection();
+                    RemovePacksRequested?.Invoke(ids);
+                });
+        }
+
+        private void OpenSettings()
+        {
+            packList?.EndSelection();
+            var panel = new SettingsPresenter(UiText, null, true);
+            panel.RestorePacksRequested += () =>
+            {
+                panel.Close();
+                RestorePacksRequested?.Invoke();
+            };
+            panel.QuitRequested += Application.Quit;
+            Root.Add(panel);
+        }
+
+        private void ShowCreatorUnavailable() => SetStatus(UiText.Get(UiTextKeys.CreatorUnavailable));
 
         private void ReleasePacks()
         {
             if (packList != null)
             {
                 packList.Selected -= SelectPack;
-                packList.RemoveRequested -= ShowRemoveUnavailable;
+                packList.SelectionChanged -= UpdateSelectionBar;
                 packList.Dispose();
                 packList = null;
             }
@@ -100,14 +195,12 @@ namespace Musicmania.Ui.Screens.MainMenu
 
         private void OnDestroy()
         {
-            if (quit != null)
+            if (initialized)
             {
-                quit.clicked -= Application.Quit;
-            }
-
-            if (addPack != null)
-            {
-                addPack.clicked -= ShowAddUnavailable;
+                creator.clicked -= ShowCreatorUnavailable;
+                settings.clicked -= OpenSettings;
+                removeSelected.clicked -= ConfirmRemove;
+                UiText.LanguageChanged -= ApplyTexts;
             }
 
             ReleasePacks();

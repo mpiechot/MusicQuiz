@@ -17,11 +17,6 @@ MonoBehaviour:
   m_KeyGenerator:
     rid: 8124822990978285577
   m_Entries:
-  - m_Id: 1490378752
-    m_Key: menu.title
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
   - m_Id: 2262130688
     m_Key: menu.quit
     m_Flags: 0
@@ -54,21 +49,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 7081385984
     m_Key: quiz.load-failed
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10264862720
-    m_Key: quiz.correct
-    m_Flags: 1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11103723520
-    m_Key: quiz.close
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 11854503936
-    m_Key: quiz.incorrect
     m_Flags: 0
     m_Metadata:
       m_Items: []
@@ -117,69 +97,9 @@ MonoBehaviour:
     m_Flags: 0
     m_Metadata:
       m_Items: []
-  - m_Id: 21853724672
-    m_Key: progress.confirm-reset
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 22596116480
-    m_Key: progress.resetting
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
   - m_Id: 23351091200
     m_Key: progress.reset-failed
     m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24093483008
-    m_Key: audio.unavailable
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 24907177984
-    m_Key: audio.loading
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 25670541312
-    m_Key: audio.load-failed
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91926587334656
-    m_Key: menu.location
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91927732379648
-    m_Key: menu.subtitle
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91928541880320
-    m_Key: menu.add-pack
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91929389129728
-    m_Key: menu.add-pack-unavailable
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91930303488000
-    m_Key: menu.open-pack
-    m_Flags: 1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91931201069056
-    m_Key: menu.remove-pack
-    m_Flags: 1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91932052512768
-    m_Key: menu.remove-pack-unavailable
-    m_Flags: 1
     m_Metadata:
       m_Items: []
   - m_Id: 91932882984960
@@ -217,19 +137,9 @@ MonoBehaviour:
     m_Flags: 0
     m_Metadata:
       m_Items: []
-  - m_Id: 91938964725760
-    m_Key: quiz.location
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
   - m_Id: 91939765837824
     m_Key: quiz.back
     m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91940554366976
-    m_Key: quiz.round
-    m_Flags: 1
     m_Metadata:
       m_Items: []
   - m_Id: 91941401616384
@@ -237,43 +147,8 @@ MonoBehaviour:
     m_Flags: 1
     m_Metadata:
       m_Items: []
-  - m_Id: 91942185951232
-    m_Key: quiz.pick-melody
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91943003840512
-    m_Key: quiz.requirement
-    m_Flags: 1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91943830118400
-    m_Key: quiz.next-unlocked
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91944635424768
-    m_Key: quiz.pack-complete
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91945440731136
-    m_Key: quiz.remaining
-    m_Flags: 1
-    m_Metadata:
-      m_Items: []
   - m_Id: 91946329923584
     m_Key: quiz.next-round
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91947131035648
-    m_Key: quiz.answer-title
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91947953119232
-    m_Key: quiz.no-selection
     m_Flags: 0
     m_Metadata:
       m_Items: []
@@ -284,26 +159,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 91949521788928
     m_Key: quiz.placeholder-series
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91950314512384
-    m_Key: quiz.start
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91951153373184
-    m_Key: quiz.selected
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91951967068160
-    m_Key: quiz.already-solved
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91952772374528
-    m_Key: quiz.enter-answer
     m_Flags: 0
     m_Metadata:
       m_Items: []
@@ -322,24 +177,94 @@ MonoBehaviour:
     m_Flags: 0
     m_Metadata:
       m_Items: []
-  - m_Id: 91955955851264
-    m_Key: quiz.status-correct
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91956811489280
-    m_Key: quiz.status-playing
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91957612601344
-    m_Key: quiz.status-paused
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
   - m_Id: 91958417907712
     m_Key: quiz.mic-unavailable
     m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114985956368384
+    m_Key: nav.settings
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114987164327936
+    m_Key: nav.creator
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114988095463424
+    m_Key: nav.creator-unavailable
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114989030793216
+    m_Key: settings.title
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114989869654016
+    m_Key: settings.close
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114990800789504
+    m_Key: settings.language
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114991660621824
+    m_Key: settings.pack
+    m_Flags: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114992545619968
+    m_Key: settings.packs
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114993422229504
+    m_Key: settings.restore-packs
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114994315616256
+    m_Key: dialog.yes
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114995200614400
+    m_Key: dialog.no
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114996089806848
+    m_Key: menu.remove-selected
+    m_Flags: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114996953833472
+    m_Key: menu.remove-confirm
+    m_Flags: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114997822054400
+    m_Key: menu.remove-failed
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114998690275328
+    m_Key: menu.restored
+    m_Flags: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114999541719040
+    m_Key: menu.nothing-to-restore
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115000456077312
+    m_Key: progress.reset-question
+    m_Flags: 1
     m_Metadata:
       m_Items: []
   m_Metadata:

@@ -2,53 +2,87 @@
 
 Vorlage: [`Musicmania-UI.html`](Musicmania-UI.html) (HTML-Prototyp). Umgesetzt mit UI Toolkit, für beide Screens gilt `Assets/Musicmania/Ui/Screens/Musicmania.uss`.
 
+## Layout und Bildschirmgrößen
+
+- `PanelSettings` skaliert auf eine Referenzhöhe von 720 (1280 × 720, *Match* = Höhe). Die Höhe ist damit auf jedem Gerät gleich; breitere Bildschirme bekommen mehr Breite.
+- USS kennt keine Media Queries. `ScreenBase.EnableResponsiveLayout()` setzt deshalb die Klasse `narrow`, wenn das Panel schmaler als 1150 ist (unter etwa 16:10, z. B. ein 4:3-Fenster). Dann werden die Beschriftungen der Kopfleisten-Buttons und der Antwort-Buttons ausgeblendet und die Platten etwas kleiner.
+- Der Inhalt ist höchstens 1480 breit und zentriert, damit 20:9-Smartphones im Querformat keine überlangen Zeilen bekommen.
+- Der Quiz-Screen scrollt nicht. Die Bühne mit den Notenlinien nimmt die Höhe ein, die der Antwortbereich übrig lässt; Notenlinien, Schlüssel und Platten sind auf die Mitte ausgerichtet.
+- Geprüft wurden 1280 × 720 (Desktop, 16:9), 1600 × 720 (Smartphone 20:9 quer) und 960 × 720 (4:3), jeweils mit aufgeklappten drei Tipps.
+
 ## Hauptmenü (`MainScreen`)
 
-- **Kopfleiste:** Logo „MUSICMANIA QUIZ“ und Ortsangabe („Hauptmenü“).
-- **Paketkarten** (`QuestionPackPresenter`): ein Plattencover (`PackSleeve`), hinter dem eine Schallplatte (`VinylRecord`) hervorschaut. Bei Hover rutscht das Cover nach links und die Platte dreht sich heraus.
+- **Kopfleiste:** Logo „MUSICMANIA QUIZ“, rechts „Paket-Creator“ und „Einstellungen“. Der Paket-Creator zeigt bis zum Frage-Editor ([#27](https://github.com/mpiechot/MusicQuiz/issues/27)) nur einen Hinweis.
+- **Paketkarten** (`QuestionPackPresenter`): das Paketbild als Plattencover (`PackSleeve`), hinter dem eine Schallplatte (`VinylRecord`) hervorschaut. Bei Hover rutscht das Cover nach links und die Platte dreht sich heraus.
+  - Die Bilder kommen aus `Artwork/Categories` (Feld `cover` im Paket). Ein Verlauf oben und unten hält Paketname und Untertitel lesbar.
+  - Fehlt das Bild, bleibt das mit `Painter2D` gezeichnete Motiv (Games, Filme, Disney oder neutral) sichtbar.
   - Unter dem Cover stehen Name, Beschreibung (`description` im Paket) und der Fortschritt („0 / 103 gelöst“).
-  - Die Grafiken der drei Motive Games, Filme und Disney werden mit `Painter2D` gezeichnet. Pakete mit anderem Namen bekommen ein neutrales Motiv.
-  - Gibt es ein Paketbild (`cover`, siehe [#34](https://github.com/mpiechot/MusicQuiz/issues/34)), liegt es über der Zeichnung.
-- **„Paket hinzufügen“ und der Papierkorb** sind sichtbar, zeigen aber nur einen Hinweis an: Eigene Pakete kommen mit dem Frage-Editor ([#27](https://github.com/mpiechot/MusicQuiz/issues/27)).
-- In der Fußzeile stehen die Anzahl der Pakete und „Beenden“.
+- **Pakete entfernen** wie auf einem Smartphone-Homescreen:
+  - Langes Drücken (550 ms) auf eine Karte startet die Auswahl. Ausgewählte Karten wackeln und tragen oben rechts einen Haken.
+  - Weitere einfache Klicks wählen Karten an oder ab. Ist keine Karte mehr gewählt, endet die Auswahl.
+  - Unter den Karten erscheint „Entfernen (n)“. Danach fragt ein Dialog „Wirklich entfernen?“ mit „Ja“ / „Nein“.
+  - Ein Klick auf eine freie Stelle bricht die Auswahl ab.
+  - Entfernte Pakete verschwinden mit ihrem Spielstand. Mitgelieferte Pakete werden beim nächsten Start nicht wieder installiert, bis man sie in den Einstellungen mit „Entfernte Pakete wiederherstellen“ zurückholt.
+- In der Fußzeile steht die Anzahl der Pakete; rechts erscheinen Statusmeldungen.
+
+## Einstellungen (`SettingsPresenter`)
+
+Ein Dialog über dem aktuellen Screen:
+
+- **Sprache:** Deutsch / English. Die Wahl gilt sofort; alle sichtbaren Texte werden neu gesetzt. Die Sprache wird gespeichert (siehe [Lokalisierung](localization.md)).
+- **Im Hauptmenü:** „Entfernte Pakete wiederherstellen“.
+- **Im Quiz:** Abschnitt „Paket „Name““ mit „Fortschritt zurücksetzen“, danach ein Bestätigungsdialog.
+- **Beenden** beendet die App.
 
 ## Quiz (`QuizScreen`)
 
-- **Runden:** Die Fragen werden in Runden zu je 5 aufgeteilt, in der Reihenfolge der Session, also nach Schwierigkeit. **3 richtige Antworten schalten die nächste Runde frei.** Eine kürzere letzte Runde braucht nur so viele, wie sie Fragen hat.
+- **Kopfleiste:** „MUSICMANIA / Paketname“. Ein Klick auf das Logo führt zurück zu den Paketen. Rechts öffnet das Zahnrad die Einstellungen.
+- **Runden:** Die Fragen werden in Runden zu je 5 aufgeteilt, in der Reihenfolge der Session, also nach Schwierigkeit. 3 richtige Antworten schalten die nächste Runde frei. Eine kürzere letzte Runde braucht nur so viele, wie sie Fragen hat.
   - Die Regel liegt im Core (`QuizRounds`) und ist dort getestet.
   - Beim Öffnen zeigt der Screen die höchste freigeschaltete Runde. Mit ‹ › oder „Nächste 5“ wechselt man zwischen freigeschalteten Runden.
-- **Bühne:** fünf Schallplatten (`QuestionRoundPresenter`) auf Notenlinien, mit zufälligem Höhenversatz pro Runde.
-  - Ein Klick wählt die Frage und spielt den Clip, ein zweiter Klick pausiert bzw. setzt fort. Die spielende Platte dreht sich, und Noten schweben um sie.
-  - Gold markiert die gewählte Platte, Grün eine richtig beantwortete. Gelöste Fragen spielen nicht erneut.
-  - Unter der Platte erscheinen Status wie „Spielt“, „Pausiert“, „Lädt …“ oder „Clip fehlt“.
-- **Antwort:** Das Eingabefeld zeigt als Platzhalter „Wie lautet der Titel?“ bzw. „Wie heißt die Reihe?“. Darunter liegen „Check“ und „Tipp“ und eine farbige Rückmeldung: richtig (grün), fast richtig (gold), falsch (rot).
-- **Tipps:** „Tipp“ öffnet die Spalte „Aufgedeckte Tipps“ und deckt beim ersten Mal den ersten Tipp auf. „Nächster Tipp“ deckt den nächsten auf. Alle aufgedeckten Tipps stehen untereinander, mit Zähler („2 / 3“).
-- **Fortschritt:** oben rechts „n / 3 richtig“ mit drei Balken für die aktuelle Runde.
-- Speicherstatus, „Speichern wiederholen“ und „Fortschritt zurücksetzen“ stehen unter dem Antwortbereich. Diese Elemente hat der Prototyp nicht.
+  - Oben links steht „n / 3 richtig“ mit drei Balken für die aktuelle Runde.
+- **Bühne:** Violinschlüssel und fünf Schallplatten (`QuestionRoundPresenter`) auf Notenlinien, mit zufälligem Höhenversatz pro Runde. Die Fragennummer steht auf dem Label in der Mitte der Platte und dreht sich mit.
+  - Ein Klick wählt die Frage und spielt den Clip, ein zweiter Klick pausiert bzw. setzt fort.
+  - Die gewählte Platte hat einen Regenbogenrand. Während der Clip läuft, dreht sie sich und vier wechselnde Noten (♩ ♪ ♫ ♬ 𝅗𝅥 𝅘𝅥𝅯) schweben in Regenbogenfarben um sie.
+  - Ist der Clip zu Ende, steht die Platte wieder in der Ausgangslage. Sie bleibt gewählt (Regenbogenrand), ohne Noten. Ein weiterer Klick spielt den Clip erneut.
+  - Eine richtig beantwortete Platte hat ein grünes Label und zeigt das Bild der Frage (`imageResourceKey`, falls vorhanden) über den Rillen. Gelöste Fragen spielen nicht erneut.
+  - Fehlt der Clip, wird die Platte blass dargestellt.
+- **Antwort:** Eingabefeld (Platzhalter „Wie lautet der Titel?“ bzw. „Wie heißt die Reihe?“), Mikrofon, „Check“ und „Tipp“ in einer Zeile. Statt Text gibt es Rückmeldung über Effekte und kurze Töne (`FeedbackTones`, zur Laufzeit erzeugt):
+  - richtig: Platte leuchtet grün auf, Noten sprühen heraus, aufsteigender Dur-Akkord; der Clip stoppt.
+  - fast richtig: goldenes Leuchten, zwei gleiche Töne.
+  - falsch: rotes Leuchten, Platte und Eingabefeld schütteln sich, absteigender Ton.
+  - leere Eingabe: das Eingabefeld schüttelt sich.
+- **Tipps:** „Tipp“ öffnet rechts neben der Eingabe die Spalte „Aufgedeckte Tipps“ und deckt beim ersten Mal den ersten Tipp auf. „Nächster Tipp“ deckt den nächsten auf. Alle aufgedeckten Tipps stehen untereinander, mit Zähler („2 / 3“).
+- Speicherstatus und „Speichern wiederholen“ erscheinen nur bei Bedarf unter der Eingabe.
 
 ## Bausteine
 
 | Klasse | Aufgabe |
 | --- | --- |
-| `VinylRecord` | Zeichnet eine Schallplatte mit Rillen und farbigem Label (neutral, gewählt, richtig, Paket) und dreht sie, solange `Spinning` gesetzt ist. |
+| `VinylRecord` | Zeichnet eine Schallplatte mit Rillen und farbigem Label (neutral, gewählt, richtig, Paket), optional mit Nummer, Fragebild und animiertem Regenbogenrand. Dreht sich, solange `Spinning` gesetzt ist; `ResetRotation()` stellt die Ausgangslage her. |
 | `PackSleeve` | Zeichnet das Plattencover-Motiv, beschriftet es und legt ein vorhandenes Paketbild darüber. |
-| `LineIcon` | Zeichnet die Lucide-Icons des Prototyps (Plus, Haken, Pfeil, Chevron, Papierkorb, Mikrofon, Glühbirne, Play, Pause). |
-| `QuestionRoundPresenter` | Zeigt die Fragen einer Runde als Schallplatten und meldet Klicks. |
-| `QuestionPackPresenter`, `QuestionPackListPresenter` | Paketkarten und deren Anordnung im Hauptmenü. |
+| `LineIcon` | Zeichnet die Lucide-Icons des Prototyps und zusätzlich Zahnrad, Stift und Schließen. |
+| `ConfirmDialog` | Ja/Nein-Dialog über dem Screen; ein Klick daneben zählt als „Nein“. |
+| `FeedbackTones` | Erzeugt die kurzen Antwort-Töne als `AudioClip`. `AudioPlayer.PlayEffect` spielt sie neben dem Clip ab. |
+| `SettingsPresenter` | Einstellungsdialog (Sprache, Paket, Beenden). |
+| `QuestionRoundPresenter` | Zeigt die Fragen einer Runde als Schallplatten, animiert Noten und Antwort-Effekte und lädt die Bilder gelöster Fragen (eigene Leases, beim Rundenwechsel freigegeben). |
+| `QuestionPackPresenter`, `QuestionPackListPresenter` | Paketkarten, langes Drücken, Auswahlmodus und Anordnung im Hauptmenü. |
 
-**Schrift:** Inter 4.1 Regular und Bold (`Ui/Fonts/`, SIL Open Font License 1.1, siehe `Inter-LICENSE.txt`). Das Projekt hatte vorher keine Schrift für UI Toolkit, Texte wurden deshalb nicht gezeichnet. Fetter Text verwendet direkt `Inter-Bold.ttf`.
+**Schriften** (`Ui/Fonts/`, beide SIL Open Font License 1.1):
+
+- Inter 4.1 Regular und Bold für alle Texte (`Inter-LICENSE.txt`). Fetter Text verwendet direkt `Inter-Bold.ttf`.
+- Noto Music für den Violinschlüssel und die Noten (`NotoMusic-LICENSE.txt`), weil Inter diese Zeichen nicht enthält.
 
 ## Abweichungen vom Prototyp
 
-- Der Violinschlüssel links auf den Notenlinien fehlt, weil Inter das Zeichen 𝄞 nicht enthält.
 - Das Mikrofon ist deaktiviert. Der Tooltip verweist auf den Party-Modus ([#18](https://github.com/mpiechot/MusicQuiz/issues/18)).
 - Die Antwortprüfung ist die des Core: exakt oder „fast richtig“ bis 3 Zeichen Abstand. Die Normalisierung aus dem Prototyp gehört zu [#17](https://github.com/mpiechot/MusicQuiz/issues/17).
 - Die Pakete erscheinen alphabetisch (Disney, Filme, Games).
-- Das Layout für schmale Bildschirme aus dem Prototyp (2 Spalten, kleinere Platten) ist noch nicht umgesetzt. Die Referenzauflösung ist 1200 × 800.
+- Die Antwort-Rückmeldung (Effekte und Töne) ist ein erster Stand und wird noch verfeinert.
 
 ## Verifikation
 
-- Core-Tests für `QuizRounds`.
-- EditMode prüft die benannten Elemente beider Screens.
-- PlayMode prüft Navigation, Wiedergabe, Antworten und Tipps über die echte UI.
-- Zusätzlich wurden beide Screens einmalig in eine RenderTexture gerendert und mit dem Prototyp verglichen. Der Test dafür wurde danach entfernt.
+- Core-Tests für `QuizRounds` und für das Entfernen und Wiederherstellen von Paketen.
+- EditMode prüft die benannten Elemente beider Screens und dass Cover und Fragebilder der mitgelieferten Pakete existieren.
+- PlayMode prüft Navigation, Wiedergabe, Antworten (über die Klasse `correct` der Platte) und Tipps über die echte UI.
+- Zusätzlich wurden beide Screens in den drei Formaten oben, im Auswahlmodus, mit Dialogen, beim Abspielen und nach Clip-Ende in eine RenderTexture gerendert und angesehen. Der Test dafür wurde danach entfernt. Langes Drücken mit echter Maus oder Touch wurde dabei nicht ausgelöst (Batchmode), sondern über die Presenter-Methoden.

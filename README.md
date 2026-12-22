@@ -4,10 +4,10 @@ MusicQuiz is a Unity music quiz for small gatherings. Players listen to a clip a
 
 ## Quiz
 
-- The UI follows the prototype in `Documentations/Musicmania-UI.html`: the main menu shows the installed packs as album sleeves with their progress. A quiz shows five questions per round as records on a staff; three correct answers unlock the next five. Selecting a record plays its clip. See [user interface](Documentations/ui.md).
+- The UI follows the prototype in `Documentations/Musicmania-UI.html` and scales to a reference height of 720, so it fits phones in landscape and desktop windows. The main menu shows the installed packs as album sleeves with their progress; a long press selects packs for removal. A quiz shows five questions per round as numbered records on a staff; three correct answers unlock the next five. Selecting a record plays its clip, and answers get visual and sound feedback. Settings hold the language choice, the progress reset of a pack and the restore of removed packs. See [user interface](Documentations/ui.md).
 - On the first visit to a pack, questions are grouped by difficulty and shuffled within each group. Each profile saves its question numbers, latest answers, solved status and revealed hints in local SQLite.
 - AppLoad installs the bundled packs Games, Disney and Filme through ResourceManager when they are missing from the local catalog or a newer version is bundled. Pre-release builds use the current development database schema. See [quiz storage and packages](Documentations/quiz-storage.md) for the data format, media handling and test results.
-- The interface is available in German and English. It uses Unity's built-in localization and follows the device language, falling back to English. Input runs through the Input System package. See [localization and input](Documentations/localization.md).
+- The interface is available in German and English. It uses Unity's built-in localization, follows the device language until the player picks one in the settings, and falls back to English. Input runs through the Input System package. See [localization and input](Documentations/localization.md).
 
 ## Getting Started
 

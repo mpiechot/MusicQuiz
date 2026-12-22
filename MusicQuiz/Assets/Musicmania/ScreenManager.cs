@@ -58,6 +58,8 @@ namespace Musicmania
             var screen = screenCreator.CreateMainScreen();
             menu = screen;
             menu.PackSelected += OpenPack;
+            menu.RemovePacksRequested += RemovePacks;
+            menu.RestorePacksRequested += RestorePacks;
             ChangeScreen(screen);
             screen.SetStatus(uiText.Get(UiTextKeys.MenuLoading));
             try
@@ -86,6 +88,8 @@ namespace Musicmania
             if (menu != null)
             {
                 menu.PackSelected -= OpenPack;
+                menu.RemovePacksRequested -= RemovePacks;
+                menu.RestorePacksRequested -= RestorePacks;
             }
 
             if (quiz != null)
@@ -291,6 +295,66 @@ namespace Musicmania
         /// <summary>
         ///     Returns to the menu and refreshes saved progress without blocking navigation.
         /// </summary>
+        private void RemovePacks(IReadOnlyList<Guid> packIds) => RemovePacksAsync(packIds).Forget();
+
+        private void RestorePacks() => RestorePacksAsync().Forget();
+
+        /// <summary>
+        ///     Removes packs after saving pending progress, forgets their open sessions and reloads the menu.
+        /// </summary>
+        /// <param name="packIds">The packs the player confirmed to remove.</param>
+        /// <returns>The removal operation.</returns>
+        private async UniTask RemovePacksAsync(IReadOnlyList<Guid> packIds)
+        {
+            try
+            {
+                await FlushPendingProgressAsync();
+                await catalog.RemovePacksAsync(packIds, lifetime.Token);
+                foreach (var packId in packIds)
+                {
+                    sessions.Remove(packId);
+                }
+
+                if (menu != null)
+                {
+                    await RefreshMenuProgress(menu, lifetime.Token);
+                }
+            }
+            catch (OperationCanceledException) when (lifetime.IsCancellationRequested)
+            {
+            }
+            catch (Exception exception)
+            {
+                menu?.SetStatus(uiText.Get(UiTextKeys.MenuRemoveFailed));
+                Debug.LogWarning(exception.Message);
+            }
+        }
+
+        /// <summary>
+        ///     Brings back removed packs and reloads the menu with a short status.
+        /// </summary>
+        /// <returns>The restore operation.</returns>
+        private async UniTask RestorePacksAsync()
+        {
+            try
+            {
+                var restored = await catalog.RestoreRemovedPacksAsync(lifetime.Token);
+                if (menu != null)
+                {
+                    await RefreshMenuProgress(menu, lifetime.Token);
+                    menu.SetStatus(restored > 0 ? uiText.Get(UiTextKeys.MenuRestored, restored) : uiText.Get(UiTextKeys.MenuNothingToRestore));
+                }
+            }
+            catch (OperationCanceledException) when (lifetime.IsCancellationRequested)
+            {
+            }
+            catch (Exception exception)
+            {
+                menu?.SetStatus(uiText.Get(UiTextKeys.MenuLoadFailed));
+                Debug.LogWarning(exception.Message);
+            }
+        }
+
         private void ReturnToMenu()
         {
             CancelPackLoad();

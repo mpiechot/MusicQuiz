@@ -98,8 +98,8 @@ namespace Musicmania.Tests
             yield return WaitFor(() => FindPack("Games", 0, 1) != null);
             Assert.That(SceneManager.GetSceneByName("CategorieScene").isLoaded, Is.True);
             Click(FindPack("Games", 0, 1)!);
-            yield return WaitFor(() => FindButton<QuizScreen>("Frage 1") != null);
-            Click(FindButton<QuizScreen>("Frage 1")!);
+            yield return WaitFor(() => FindRecord(1) != null);
+            Click(FindRecord(1)!);
             var quiz = FindRoot<QuizScreen>()!;
             quiz.Q<TextField>("answer").value = "Song One";
             Click(quiz.Q<Button>("submit"));
@@ -116,11 +116,12 @@ namespace Musicmania.Tests
 
             yield return WaitFor(() => FindPack("Games", 1, 1) != null);
             Click(FindPack("Games", 1, 1)!);
-            yield return WaitFor(() => FindButton<QuizScreen>("Frage 1") != null);
-            Click(FindButton<QuizScreen>("Frage 1")!);
+            yield return WaitFor(() => FindRecord(1) != null);
+            Click(FindRecord(1)!);
             quiz = FindRoot<QuizScreen>()!;
             Assert.That(quiz.Q<TextField>("answer").value, Is.EqualTo("Song One"));
-            Assert.That(quiz.Q<Label>("answerResult").text, Is.EqualTo("Diese Frage ist bereits richtig beantwortet."));
+            Assert.That(FindRecord(1)!.ClassListContains("correct"), Is.True);
+            Assert.That(quiz.Q<TextField>("answer").enabledSelf, Is.False);
             Assert.That(HintTexts(quiz), Is.EqualTo(new[] { "A saved hint" }));
         }
 
@@ -155,21 +156,22 @@ namespace Musicmania.Tests
             Assert.That(menu.Q(className: "sleeve"), Is.Not.Null);
 
             Click(FindPack("Games", 0, 2)!);
-            yield return WaitFor(() => FindButton<QuizScreen>("Frage 1") != null);
+            yield return WaitFor(() => FindRecord(1) != null);
             var quiz = FindRoot<QuizScreen>()!;
             Assert.That(menu.style.display.value, Is.EqualTo(DisplayStyle.None));
             var source = Object.FindAnyObjectByType<AudioPlayer>().GetComponent<AudioSource>();
             var testClips = clips!;
 
-            Click(FindButton<QuizScreen>("Frage 1")!);
+            Click(FindRecord(1)!);
             yield return WaitFor(() => source.clip == testClips.First);
-            Click(FindButton<QuizScreen>("Frage 2")!);
+            Click(FindRecord(2)!);
             yield return WaitFor(() => source.clip == testClips.Second);
             Assert.That(testClips.Released, Does.Contain(FirstKey));
 
             quiz.Q<TextField>("answer").value = "Song Two";
             Click(quiz.Q<Button>("submit"));
-            Assert.That(quiz.Q<Label>("answerResult").text, Is.EqualTo("Richtig! Song Two"));
+            Assert.That(FindRecord(2)!.ClassListContains("correct"), Is.True);
+            Assert.That(source.clip, Is.Null, "A correct answer stops the clip.");
             Click(quiz.Q<Button>("hint"));
             Assert.That(HintTexts(quiz), Is.EqualTo(new[] { "Second hint" }));
 
@@ -189,11 +191,12 @@ namespace Musicmania.Tests
 
             yield return WaitFor(() => FindPack("Games", 1, 2) != null);
             Click(FindPack("Games", 1, 2)!);
-            yield return WaitFor(() => FindButton<QuizScreen>("Frage 2") != null);
-            Click(FindButton<QuizScreen>("Frage 2")!);
+            yield return WaitFor(() => FindRecord(2) != null);
+            Click(FindRecord(2)!);
 
             // A solved record does not play again; the quiz shows the saved state and the updated hint.
-            Assert.That(quiz.Q<Label>("answerResult").text, Is.EqualTo("Diese Frage ist bereits richtig beantwortet."));
+            Assert.That(FindRecord(2)!.ClassListContains("correct"), Is.True);
+            Assert.That(source.clip, Is.Null);
             Assert.That(HintTexts(quiz), Is.EqualTo(new[] { "Updated second hint" }));
         }
 
@@ -327,11 +330,10 @@ namespace Musicmania.Tests
             return screen == null ? null : screen.GetComponent<UIDocument>().rootVisualElement;
         }
 
-        private static Button? FindButton<T>(string text)
-            where T : ScreenBase
+        private static Button? FindRecord(int number)
         {
-            return FindRoot<T>()?.Query<Button>().ToList().FirstOrDefault(
-                button => button.text == text || button.Query<Label>().ToList().Any(label => label.text == text));
+            return FindRoot<QuizScreen>()?.Query<Button>(className: "question").ToList().FirstOrDefault(
+                button => button.Q<Label>(className: "vinyl-number")?.text == number.ToString());
         }
 
         private static Button? FindPack(string name, int solved, int total)

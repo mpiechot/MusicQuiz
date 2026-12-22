@@ -42,6 +42,9 @@ namespace Musicmania.Ui.Controls
             cover.AddToClassList("sleeve-image");
             cover.style.display = DisplayStyle.None;
             Add(cover);
+            var shade = new VisualElement { pickingMode = PickingMode.Ignore };
+            shade.AddToClassList("sleeve-shade");
+            Add(shade);
 
             Add(Text(brand.ToUpperInvariant(), "cover-type"));
             var bottom = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -284,6 +287,7 @@ namespace Musicmania.Ui.Controls
                 lease = acquired;
                 cover.sprite = acquired.Asset;
                 cover.style.display = DisplayStyle.Flex;
+                AddToClassList("has-cover");
             }
             catch (OperationCanceledException) when (request.IsCancellationRequested)
             {
@@ -311,6 +315,7 @@ namespace Musicmania.Ui.Controls
             lease = null;
             cover.sprite = null;
             cover.style.display = DisplayStyle.None;
+            RemoveFromClassList("has-cover");
         }
     }
 }

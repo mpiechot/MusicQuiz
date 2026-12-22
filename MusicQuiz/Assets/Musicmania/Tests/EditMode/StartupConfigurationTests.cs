@@ -34,8 +34,8 @@ namespace Musicmania.Tests
             Assert.That(main.panelSettings, Is.Not.Null);
             Assert.That(quiz.panelSettings, Is.SameAs(main.panelSettings));
 
-            AssertControls(main, "location", "menuTitle", "menuSubtitle", "addPack", "packList", "packCount", "menuStatus", "quit");
-            AssertControls(quiz, "location", "exit", "packTitle", "roundLabel", "progressInfo", "progressTrack", "stageTitle", "previousRound", "nextRound", "questionList", "requirement", "nextAction", "answerBox", "answer", "mic", "submit", "hint", "answerResult", "hintSide", "revealedHints", "nextHint", "saveStatus", "retrySave", "resetProgress");
+            AssertControls(main, "creator", "settings", "packList", "selectionBar", "removeSelected", "packCount", "menuStatus");
+            AssertControls(quiz, "exit", "packTitle", "settings", "progressInfo", "progressTrack", "previousRound", "nextRound", "nextAction", "questionList", "answerBox", "answer", "mic", "submit", "hint", "hintSide", "hintTitle", "hintCount", "revealedHints", "nextHint", "saveStatus", "retrySave");
         }
 
         private static void AssertControls(UIDocument document, params string[] requiredNames)
