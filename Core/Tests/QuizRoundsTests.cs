@@ -38,6 +38,24 @@ namespace Musicmania.Core.Tests
         }
 
         [Test]
+        public void ShownNumbersCountTheRoundsEvenWhenPositionsHaveGaps()
+        {
+            // Saved positions 1-6 with question 2 moved to a harder difficulty by a pack update.
+            var definitions = Enumerable.Range(1, 6)
+                .Select(index => new QuestionData($"Song {index}", string.Empty, QuestionDifficulty.Easy, true, Guid.NewGuid()))
+                .ToList();
+            var first = new QuizSession(definitions, new Random(1));
+            var saved = first.Questions.Select(question => question.CaptureProgress()).ToList();
+            var moved = first.Questions.Single(question => question.Number == 2).Definition;
+            definitions[definitions.IndexOf(moved)] = new QuestionData(moved.Solution, string.Empty, QuestionDifficulty.Hard, true, moved.Id, revision: 2);
+            var session = new QuizSession(definitions, new Random(1), saved);
+
+            Assert.That(QuizRounds.Questions(session.Questions, 0).Select(question => question.Number), Is.EqualTo(new[] { 1, 3, 4, 5, 6 }));
+            Assert.That(QuizRounds.FirstNumber(session.Questions, 0), Is.EqualTo(1));
+            Assert.That(QuizRounds.FirstNumber(session.Questions, 1), Is.EqualTo(6));
+        }
+
+        [Test]
         public void ThreeSolvedQuestionsUnlockTheNextRound()
         {
             var session = Session((QuestionDifficulty.Easy, 12));

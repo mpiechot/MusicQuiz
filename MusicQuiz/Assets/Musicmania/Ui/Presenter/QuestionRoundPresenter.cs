@@ -47,7 +47,7 @@ namespace Musicmania.Ui.Presenter
         private readonly List<ResourceLease<Sprite>> pictures = new();
         private readonly IVisualElementScheduledItem animation;
         private CancellationTokenSource? loading;
-        private (int Round, IReadOnlyList<QuizQuestion> Questions)? pendingRound;
+        private (int Round, IReadOnlyList<QuizQuestion> Questions, int FirstNumber)? pendingRound;
         private (QuizQuestion? Selected, bool Playing, bool Unavailable) state;
         private float swipeStart = -1f;
         private int swipeDirection;
@@ -76,21 +76,22 @@ namespace Musicmania.Ui.Presenter
         /// </summary>
         /// <param name="round">The zero-based round index.</param>
         /// <param name="questions">The up to five questions of the round.</param>
+        /// <param name="firstNumber">The number the first record shows; the others count up from it.</param>
         /// <param name="direction">
         ///     1 when moving forward, -1 when moving back, 0 to replace the records without a swipe.
         /// </param>
-        public void Show(int round, IReadOnlyList<QuizQuestion> questions, int direction)
+        public void Show(int round, IReadOnlyList<QuizQuestion> questions, int firstNumber, int direction)
         {
             if (direction == 0 || records.Count == 0)
             {
                 pendingRound = null;
                 swipeStart = -1f;
-                Build(round, questions);
+                Build(round, questions, firstNumber);
                 return;
             }
 
             // A second change during the swipe only replaces the round that comes in afterwards.
-            pendingRound = (round, questions);
+            pendingRound = (round, questions, firstNumber);
             if (swipeStart < 0f)
             {
                 swipeStart = time;
@@ -162,7 +163,7 @@ namespace Musicmania.Ui.Presenter
             RemoveFromHierarchy();
         }
 
-        private void Build(int round, IReadOnlyList<QuizQuestion> questions)
+        private void Build(int round, IReadOnlyList<QuizQuestion> questions, int firstNumber)
         {
             ReleasePictures();
             style.translate = new Translate(0f, 0f);
@@ -183,8 +184,9 @@ namespace Musicmania.Ui.Presenter
 
             for (var index = 0; index < questions.Count; index++)
             {
-                var record = new Record(questions[index], rises[index % rises.Length], random, time + EmptyStaffSeconds + (index * AppearStagger));
-                record.Button.tooltip = uiText.Get(UiTextKeys.QuizQuestionNumber, questions[index].Number);
+                var number = firstNumber + index;
+                var record = new Record(questions[index], number, rises[index % rises.Length], random, time + EmptyStaffSeconds + (index * AppearStagger));
+                record.Button.tooltip = uiText.Get(UiTextKeys.QuizQuestionNumber, number);
                 record.Button.clicked += () =>
                 {
                     if (pendingRound == null)
@@ -213,7 +215,7 @@ namespace Musicmania.Ui.Presenter
                 {
                     swipeStart = -1f;
                     pendingRound = null;
-                    Build(next.Round, next.Questions);
+                    Build(next.Round, next.Questions, next.FirstNumber);
                 }
             }
 
@@ -307,7 +309,7 @@ namespace Musicmania.Ui.Presenter
             private float shakeStart = -1f;
             private float appearStart = -1f;
 
-            public Record(QuizQuestion question, float rise, System.Random random, float earliestAppear)
+            public Record(QuizQuestion question, int number, float rise, System.Random random, float earliestAppear)
             {
                 Question = question;
                 EarliestAppear = earliestAppear;
@@ -319,7 +321,7 @@ namespace Musicmania.Ui.Presenter
 
                 var wrap = new VisualElement { pickingMode = PickingMode.Ignore };
                 wrap.AddToClassList("vinyl-wrap");
-                Vinyl = new VinylRecord { Number = question.Number.ToString() };
+                Vinyl = new VinylRecord { Number = number.ToString() };
                 wrap.Add(Vinyl);
                 noteLayer = new VisualElement { pickingMode = PickingMode.Ignore };
                 noteLayer.AddToClassList("notes");

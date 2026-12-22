@@ -251,7 +251,7 @@ namespace Musicmania.Ui.Screens
             hintsOpen = false;
             InvalidatePlayback();
             answer.SetValueWithoutNotify(string.Empty);
-            records?.Show(round, QuizRounds.Questions(Questions, round), Math.Sign(round - previous));
+            records?.Show(round, QuizRounds.Questions(Questions, round), QuizRounds.FirstNumber(Questions, round), Math.Sign(round - previous));
             Refresh();
         }
 

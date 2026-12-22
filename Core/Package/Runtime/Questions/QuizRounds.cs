@@ -63,6 +63,29 @@ namespace Musicmania.Questions
         }
 
         /// <summary>
+        ///     Gets the number the first question of a round shows; the questions are numbered in round order.
+        /// </summary>
+        /// <param name="questions">The questions of the session.</param>
+        /// <param name="round">The zero-based round index.</param>
+        /// <returns>One more than the number of questions in all earlier rounds.</returns>
+        /// <remarks>
+        ///     The saved positions of a session can have gaps within a difficulty, for example after a pack update
+        ///     moved a question to another difficulty or appended new questions. The shown numbers therefore count
+        ///     the rounds instead of using <see cref="QuizQuestion.Number"/>.
+        /// </remarks>
+        public static int FirstNumber(IReadOnlyList<QuizQuestion> questions, int round)
+        {
+            var rounds = Split(questions);
+            var number = 1;
+            for (var index = 0; index < round && index < rounds.Count; index++)
+            {
+                number += rounds[index].Count;
+            }
+
+            return number;
+        }
+
+        /// <summary>
         ///     Gets the difficulty of a round.
         /// </summary>
         /// <param name="questions">The questions of the session.</param>
