@@ -3,12 +3,15 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using Unity.Localization;
 using UnityEngine.SceneManagement;
 using VContainer.Unity;
 
 namespace Musicmania
 {
-    /// <summary>Loads the presentation scene and opens the main menu.</summary>
+    /// <summary>
+    ///     Initializes localization, loads the presentation scene and opens the main menu.
+    /// </summary>
     internal sealed class AppStart : IAsyncStartable
     {
         private const string PresentationScene = "CategorieScene";
@@ -19,8 +22,12 @@ namespace Musicmania
             this.screens = screens;
         }
 
+        /// <inheritdoc />
         public async UniTask StartAsync(CancellationToken cancellation = default)
         {
+            await LocalizationSettings.InitializeAsync();
+            cancellation.ThrowIfCancellationRequested();
+
             var scene = SceneManager.GetSceneByName(PresentationScene);
             if (!scene.isLoaded)
             {

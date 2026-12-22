@@ -5,20 +5,20 @@
     <ui:VisualElement name="artwork" />
     <ui:Label name="answerPrompt" class="status" />
     <ui:Label name="playbackStatus" class="status" />
-    <ui:TextField name="answer" label="Antwort" />
+    <ui:TextField name="answer" />
     <ui:VisualElement class="actions">
-      <ui:Button name="submit" text="Prüfen" />
-      <ui:Button name="repeat" text="Noch einmal hören" />
-      <ui:Button name="hint" text="Tipp" />
+      <ui:Button name="submit" />
+      <ui:Button name="repeat" />
+      <ui:Button name="hint" />
     </ui:VisualElement>
     <ui:Label name="answerResult" class="status" />
     <ui:Label name="currentHint" class="status" />
     <ui:Label name="saveStatus" class="status" />
-    <ui:Button name="retrySave" text="Speichern wiederholen" style="display: none;" />
+    <ui:Button name="retrySave" style="display: none;" />
     <ui:VisualElement name="questionList" class="list" />
     <ui:VisualElement class="actions">
-      <ui:Button name="exit" text="Zurück" />
-      <ui:Button name="resetProgress" text="Fortschritt zurücksetzen" style="display: none;" />
+      <ui:Button name="exit" />
+      <ui:Button name="resetProgress" style="display: none;" />
     </ui:VisualElement>
   </ui:VisualElement>
 </ui:UXML>

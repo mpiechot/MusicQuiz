@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using Musicmania.Exceptions;
 using Musicmania.Questions;
 using Musicmania.ResourceManagement;
+using Musicmania.Ui.Localization;
 using Musicmania.Ui.Presenter;
 using Musicmania.Ui.Theming;
 using UnityEngine;
@@ -20,6 +21,7 @@ namespace Musicmania.Ui.Screens.MainMenu
     {
         private ResourceManager? resources;
         private IThemeProvider? theme;
+        private IUiText? uiText;
         private QuestionPackListPresenter? packList;
         private Button? quit;
 
@@ -28,9 +30,16 @@ namespace Musicmania.Ui.Screens.MainMenu
         /// </summary>
         public event Action<QuestionPackSummary>? PackSelected;
 
+        private IUiText UiText => NotInitializedException.ThrowIfNull(uiText);
+
+        /// <summary>
+        ///     Sets the localized menu labels and wires the quit action.
+        /// </summary>
         internal void Initialize()
         {
+            Root.Q<Label>("menuTitle").text = UiText.Get(UiTextKeys.MenuTitle);
             quit = Root.Q<Button>("quit");
+            quit.text = UiText.Get(UiTextKeys.MenuQuit);
             quit.clicked += Application.Quit;
         }
 
@@ -51,8 +60,9 @@ namespace Musicmania.Ui.Screens.MainMenu
         }
 
         [Inject]
-        private void Construct(ResourceManager resourceManager, IThemeProvider themeProvider)
+        private void Construct(ResourceManager resourceManager, IThemeProvider themeProvider, IUiText text)
         {
+            uiText = text;
             resources = resourceManager;
             theme = themeProvider;
         }

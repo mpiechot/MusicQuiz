@@ -13,6 +13,7 @@ using Musicmania.Sqlite;
 using Musicmania.Ui.Screens;
 using Musicmania.Ui.Screens.MainMenu;
 using NUnit.Framework;
+using Unity.Localization;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.AddressableAssets.ResourceLocators;
@@ -38,6 +39,17 @@ namespace Musicmania.Tests
         private ResourceLocationMap? locator;
         private ClipProvider? clips;
         private string? storageRoot;
+
+        /// <summary>
+        ///     Selects German so that the text assertions do not depend on the language of the test machine.
+        /// </summary>
+        [SetUp]
+        public void SelectGerman()
+        {
+            var settings = LocalizationSettings.Instance;
+            Assert.That(settings, Is.Not.Null);
+            LocalizationSettings.SelectedLocale = settings!.GetLocale(new LocaleIdentifier("de"));
+        }
 
         /// <summary>
         ///     Verifies normal startup installs the bundled question pack.

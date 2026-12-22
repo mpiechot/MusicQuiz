@@ -7,6 +7,7 @@ using Musicmania.Exceptions;
 using Musicmania.Questions;
 using Musicmania.ResourceManagement;
 using Musicmania.Ui.Controls;
+using Musicmania.Ui.Localization;
 using Musicmania.Ui.Presenter;
 using Musicmania.Ui.Theming;
 using UnityEngine;
@@ -22,6 +23,7 @@ namespace Musicmania.Ui.Screens
     {
         private ResourceManager? resources;
         private IThemeProvider? theme;
+        private IUiText? uiText;
         private AudioPlayer? player;
         private QuestionListPresenter? questionList;
         private ResourceImage? artwork;
@@ -60,6 +62,8 @@ namespace Musicmania.Ui.Screens
         /// </summary>
         internal event Action? ResetRequested;
 
+        private IUiText UiText => NotInitializedException.ThrowIfNull(uiText);
+
         /// <inheritdoc />
         public override void Hide()
         {
@@ -82,6 +86,14 @@ namespace Musicmania.Ui.Screens
             exit = Root.Q<Button>("exit");
             retrySave = Root.Q<Button>("retrySave");
             resetProgress = Root.Q<Button>("resetProgress");
+
+            answer.label = UiText.Get(UiTextKeys.QuizAnswer);
+            submit.text = UiText.Get(UiTextKeys.QuizSubmit);
+            repeat.text = UiText.Get(UiTextKeys.QuizRepeat);
+            hint.text = UiText.Get(UiTextKeys.QuizHint);
+            exit.text = UiText.Get(UiTextKeys.QuizExit);
+            retrySave.text = UiText.Get(UiTextKeys.ProgressRetrySave);
+            resetProgress.text = UiText.Get(UiTextKeys.ProgressReset);
 
             submit.clicked += Submit;
             repeat.clicked += Repeat;
@@ -111,7 +123,7 @@ namespace Musicmania.Ui.Screens
             Root.Q<Label>("packTitle").text = pack.Name;
             Root.Q<Label>("playbackStatus").text = string.Empty;
 
-            questionList = new QuestionListPresenter(NotInitializedException.ThrowIfNull(theme), session.Questions);
+            questionList = new QuestionListPresenter(NotInitializedException.ThrowIfNull(theme), UiText, session.Questions);
             questionList.Selected += SelectQuestion;
             Root.Q("questionList").Add(questionList);
             SetResetPending(false);
@@ -138,12 +150,13 @@ namespace Musicmania.Ui.Screens
         {
             resetConfirmationPending = false;
             Root.SetEnabled(!value);
-            resetProgress.text = value ? "Wird zurückgesetzt …" : "Fortschritt zurücksetzen";
+            resetProgress.text = value ? UiText.Get(UiTextKeys.ProgressResetting) : UiText.Get(UiTextKeys.ProgressReset);
         }
 
         [Inject]
-        private void Construct(ResourceManager resourceManager, IThemeProvider themeProvider, AudioPlayer audioPlayer)
+        private void Construct(ResourceManager resourceManager, IThemeProvider themeProvider, AudioPlayer audioPlayer, IUiText text)
         {
+            uiText = text;
             resources = resourceManager;
             theme = themeProvider;
             player = audioPlayer;
@@ -218,7 +231,7 @@ namespace Musicmania.Ui.Screens
             else
             {
                 resetConfirmationPending = true;
-                resetProgress.text = "Zurücksetzen bestätigen";
+                resetProgress.text = UiText.Get(UiTextKeys.ProgressConfirmReset);
             }
         }
 
@@ -241,11 +254,11 @@ namespace Musicmania.Ui.Screens
             if (string.IsNullOrWhiteSpace(key))
             {
                 audio.Stop();
-                status.text = "Für diese Frage ist kein Clip verfügbar.";
+                status.text = UiText.Get(UiTextKeys.AudioUnavailable);
                 return;
             }
 
-            status.text = "Clip wird geladen …";
+            status.text = UiText.Get(UiTextKeys.AudioLoading);
             try
             {
                 var handle = NotInitializedException.ThrowIfNull(resources).GetResource<AudioClip>(key);
@@ -266,7 +279,7 @@ namespace Musicmania.Ui.Screens
                 {
                     ReleasePrefetch();
                     audio.Stop();
-                    status.text = "Der Clip konnte nicht geladen werden.";
+                    status.text = UiText.Get(UiTextKeys.AudioLoadFailed);
                     Debug.LogWarning(exception.Message);
                 }
             }
@@ -349,13 +362,13 @@ namespace Musicmania.Ui.Screens
             repeat.SetEnabled(selected != null);
             hint.SetEnabled(selected?.HasNextHint == true);
             Root.Q<Label>("answerPrompt").text = selected == null
-                ? "Frage auswählen"
-                : selected.Definition.AskForExactName ? "Gesucht ist der Titel." : "Gesucht ist die Reihe.";
+                ? UiText.Get(UiTextKeys.QuizSelectQuestion)
+                : selected.Definition.AskForExactName ? UiText.Get(UiTextKeys.QuizAskTitle) : UiText.Get(UiTextKeys.QuizAskSeries);
             Root.Q<Label>("answerResult").text = selected?.Result switch
             {
-                AnswerResult.Correct => "Richtig",
-                AnswerResult.Close => "Fast richtig",
-                AnswerResult.Incorrect => "Falsch",
+                AnswerResult.Correct => UiText.Get(UiTextKeys.QuizCorrect),
+                AnswerResult.Close => UiText.Get(UiTextKeys.QuizClose),
+                AnswerResult.Incorrect => UiText.Get(UiTextKeys.QuizIncorrect),
                 _ => string.Empty,
             };
             Root.Q<Label>("currentHint").text = selected?.CurrentHint ?? string.Empty;

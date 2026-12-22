@@ -25,6 +25,8 @@
 - Unity 6000.1.3f1
 - com.unity.render-pipelines.universal 17.1.0 (URP)
 - com.unity.postprocessing 3.4.0
+- com.unity.inputsystem 6.7.0 (Input System; the legacy Input Manager is disabled)
+- com.unity.modules.localizationruntime 1.0.0 (built-in localization, see `Documentations/localization.md`)
 - com.unity.modules.uielements 1.0.0 (UI Toolkit, used for all UI elements except worldspace UI)
 - com.unity.ugui 2.0.0 (used only for worldspace UI)
 - com.cysharp.unitask (UniTask)
