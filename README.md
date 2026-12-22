@@ -17,7 +17,7 @@ MusicQuiz is a Unity music quiz for small gatherings. Players listen to a clip a
 
 The legacy data and scenes are documented in [the archive](Archive/LegacyUnity/README.md). Local music lives in `MusicQuiz/Assets/Musicmania/Music/` and local quiz artwork in `MusicQuiz/Assets/Musicmania/Artwork/`. Git ignores both directories. Keep each artwork file with its Unity `.meta` file so its asset reference stays valid.
 
-See [AGENTS.md](AGENTS.md) for development rules and conventions.
+See [AGENTS.md](AGENTS.md) for development rules and [C# coding rules](Documentations/csharp-coding-rules.md) for the code style. StyleCop.Analyzers checks the style in the Core build and in Unity.
 
 ## Solutions
 
