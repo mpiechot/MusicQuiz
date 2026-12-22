@@ -146,9 +146,9 @@ namespace Musicmania.Ui.Localization
         public const string QuizRoundProgress = "quiz.round-progress";
 
         /// <summary>
-        ///     The label of the button that opens the next round.
+        ///     The label of the button that jumps to the furthest unlocked round.
         /// </summary>
-        public const string QuizNextRound = "quiz.next-round";
+        public const string QuizLatestRound = "quiz.latest-round";
 
         /// <summary>
         ///     The name of the very easy difficulty.

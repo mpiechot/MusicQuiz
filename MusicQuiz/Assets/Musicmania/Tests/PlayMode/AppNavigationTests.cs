@@ -257,6 +257,67 @@ namespace Musicmania.Tests
         }
 
         /// <summary>
+        ///     Verifies that the arrow moves exactly one round and the latest-round button jumps to the furthest round.
+        /// </summary>
+        /// <returns>The Unity test coroutine.</returns>
+        [UnityTest]
+        public IEnumerator ArrowStepsOneRoundAndLatestRoundJumpsAhead()
+        {
+            var root = Path.Combine(Path.GetTempPath(), "musicmania-unity-" + Guid.NewGuid().ToString("N"));
+            storageRoot = root;
+            var db = new SqliteQuizStore(Path.Combine(root, "musicmania.db"));
+            var questions = Enumerable.Range(0, 15)
+                .Select(_ => new QuestionData("Song", string.Empty, QuestionDifficulty.Easy, true, Guid.NewGuid()))
+                .ToArray();
+            yield return db.InstallAsync(new QuestionPack
+            {
+                Id = Guid.NewGuid(),
+                Name = "Games",
+                Questions = questions,
+            }).AsUniTask().ToCoroutine();
+            using (UseTestPack(db))
+            {
+                yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Additive);
+            }
+
+            yield return WaitFor(() => FindPack("Games", 0, 15) != null);
+            Click(FindPack("Games", 0, 15)!);
+            yield return WaitFor(() => FindRecord(1) != null);
+            var quiz = FindRoot<QuizScreen>()!;
+            var latest = quiz.Q<Button>("nextAction");
+            foreach (var first in new[] { 1, 6 })
+            {
+                for (var number = first; number < first + 3; number++)
+                {
+                    Click(FindRecord(number)!);
+                    quiz.Q<TextField>("answer").value = "Song";
+                    Click(quiz.Q<Button>("submit"));
+                }
+
+                Click(quiz.Q<Button>("nextRound"));
+                yield return WaitFor(() => FindRecord(first + 5) != null);
+            }
+
+            // Rounds one to three are open; go back to the first and step forward once.
+            Click(quiz.Q<Button>("previousRound"));
+            yield return WaitFor(() => FindRecord(6) != null);
+            Click(quiz.Q<Button>("previousRound"));
+            yield return WaitFor(() => FindRecord(1) != null);
+            Assert.That(latest.style.display.value, Is.EqualTo(DisplayStyle.Flex));
+
+            Click(quiz.Q<Button>("nextRound"));
+            yield return WaitFor(() => FindRecord(6) != null);
+            Assert.That(FindRecord(11), Is.Null, "The arrow moves one round, not to the end.");
+
+            Click(quiz.Q<Button>("previousRound"));
+            yield return WaitFor(() => FindRecord(1) != null);
+            Click(latest);
+            yield return WaitFor(() => FindRecord(11) != null);
+            Assert.That(quiz.Q<Button>("nextRound").enabledSelf, Is.False);
+            Assert.That(latest.style.display.value, Is.EqualTo(DisplayStyle.None));
+        }
+
+        /// <summary>
         ///     Verifies typed resource handles share identical keys while different addresses release independently.
         /// </summary>
         /// <returns>The Unity test coroutine.</returns>

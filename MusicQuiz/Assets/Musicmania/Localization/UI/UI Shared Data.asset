@@ -122,11 +122,6 @@ MonoBehaviour:
     m_Flags: 1
     m_Metadata:
       m_Items: []
-  - m_Id: 91946329923584
-    m_Key: quiz.next-round
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
   - m_Id: 91948733259776
     m_Key: quiz.placeholder-title
     m_Flags: 0
@@ -295,6 +290,11 @@ MonoBehaviour:
   - m_Id: 128288241836032
     m_Key: quiz.difficulty-banner
     m_Flags: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130985217056768
+    m_Key: quiz.latest-round
+    m_Flags: 0
     m_Metadata:
       m_Items: []
   m_Metadata:

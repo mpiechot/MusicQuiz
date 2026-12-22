@@ -126,7 +126,7 @@ namespace Musicmania.Ui.Screens
             retrySave.clicked += RetrySave;
             previousRound.clicked += ShowPreviousRound;
             nextRound.clicked += ShowNextRound;
-            nextAction.clicked += ShowNextRound;
+            nextAction.clicked += ShowLatestRound;
             skipDifficulty.clicked += ShowNextDifficulty;
             answer.RegisterCallback<KeyDownEvent>(SubmitOnEnter, TrickleDown.TrickleDown);
             UiText.LanguageChanged += ApplyTexts;
@@ -229,7 +229,7 @@ namespace Musicmania.Ui.Screens
             WithIcon(hint, LineIconKind.Lightbulb, UiText.Get(UiTextKeys.QuizHint));
             WithIcon(nextHint, LineIconKind.Plus, UiText.Get(UiTextKeys.QuizNextHint));
             nextAction.Clear();
-            nextAction.Add(new Label(UiText.Get(UiTextKeys.QuizNextRound)));
+            nextAction.Add(new Label(UiText.Get(UiTextKeys.QuizLatestRound)));
             nextAction.Add(new LineIcon(LineIconKind.ChevronRight));
             settings.Clear();
             settings.Add(new LineIcon(LineIconKind.Settings));
@@ -266,12 +266,14 @@ namespace Musicmania.Ui.Screens
 
         private void ShowNextRound()
         {
-            var next = QuizRounds.NearestUnlocked(Questions, round, 1);
-            if (next >= 0)
+            // The arrow moves exactly one round (five questions) on; it is disabled while that round is locked.
+            if (QuizRounds.IsUnlocked(Questions, round + 1))
             {
-                ShowRound(next);
+                ShowRound(round + 1);
             }
         }
+
+        private void ShowLatestRound() => ShowRound(QuizRounds.HighestUnlocked(Questions));
 
         private void ShowNextDifficulty()
         {
@@ -543,11 +545,8 @@ namespace Musicmania.Ui.Screens
 
             RefreshDifficulty();
             previousRound.SetEnabled(QuizRounds.NearestUnlocked(questions, round, -1) >= 0);
-            nextRound.SetEnabled(QuizRounds.NearestUnlocked(questions, round, 1) >= 0);
-
-            // "Next 5" stays within the difficulty; the skip button covers the step to the next difficulty.
-            var nextInDifficulty = QuizRounds.IsUnlocked(questions, round + 1) && QuizRounds.Difficulty(questions, round + 1) == QuizRounds.Difficulty(questions, round);
-            nextAction.style.display = nextInDifficulty ? DisplayStyle.Flex : DisplayStyle.None;
+            nextRound.SetEnabled(QuizRounds.IsUnlocked(questions, round + 1));
+            nextAction.style.display = QuizRounds.HighestUnlocked(questions) > round ? DisplayStyle.Flex : DisplayStyle.None;
             records?.Refresh(selected, playing, clipUnavailable);
             backdrop.Active = playing && !clipUnavailable;
 
@@ -737,7 +736,7 @@ namespace Musicmania.Ui.Screens
                 retrySave.clicked -= RetrySave;
                 previousRound.clicked -= ShowPreviousRound;
                 nextRound.clicked -= ShowNextRound;
-                nextAction.clicked -= ShowNextRound;
+                nextAction.clicked -= ShowLatestRound;
                 skipDifficulty.clicked -= ShowNextDifficulty;
                 answer.UnregisterCallback<KeyDownEvent>(SubmitOnEnter, TrickleDown.TrickleDown);
                 UiText.LanguageChanged -= ApplyTexts;

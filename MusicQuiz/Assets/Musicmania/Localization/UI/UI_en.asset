@@ -38,7 +38,6 @@ MonoBehaviour:
   - rid: 8124822996723695635
   - rid: 8124822996723695647
   - rid: 8124822996723695651
-  - rid: 8124822996723695663
   - rid: 8124822996723695669
   - rid: 8124822996723695671
   - rid: 8124822996723695681
@@ -73,6 +72,7 @@ MonoBehaviour:
   - rid: 8124822998995697677
   - rid: 8124822998995697679
   - rid: 8124822998995697681
+  - rid: 8124822999164780545
   references:
     version: 2
     RefIds:
@@ -223,13 +223,6 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: '{0} / {1} correct'
-    - rid: 8124822996723695663
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91946329923584
-        m_Metadata:
-          m_Items: []
-        m_Value: Next 5
     - rid: 8124822996723695669
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
@@ -470,3 +463,10 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: '{0} unlocked!'
+    - rid: 8124822999164780545
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 130985217056768
+        m_Metadata:
+          m_Items: []
+        m_Value: Latest round
