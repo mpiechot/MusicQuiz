@@ -1,244 +1,498 @@
 {
   "id": "d3cbf99a-c421-4840-9d6d-25e5f218667a",
   "name": "Games",
-  "version": 1,
+  "version": 2,
   "questions": [
+    {
+      "id": "6faf78bf-4131-4078-b974-67b4261e0e1c",
+      "name": "among us",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/among us.mp3",
+      "tipps": [
+        "Ein Mehrspieler-Partyspiel, das 2020 durch Streamer berühmt wurde",
+        "In Diskussionsrunden wird abgestimmt, wer verdächtig ist",
+        "Bunte Crewmitglieder auf einem Raumschiff suchen den Hochstapler unter sich"
+      ]
+    },
+    {
+      "id": "0710f504-d3b9-4718-81c6-6e01f713cead",
+      "name": "angry birds",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/angry birds.mp3",
+      "tipps": [
+        "Ein Handyspiel aus Finnland von 2009",
+        "Man schießt mit einer Schleuder auf wackelige Bauwerke",
+        "Wütende Vögel greifen grüne Schweine an, die ihre Eier gestohlen haben"
+      ]
+    },
+    {
+      "id": "b3c7b471-11c4-48e9-8fd3-88797317e480",
+      "name": "animal crossing",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/animal crossing.mp3",
+      "tipps": [
+        "Eine gemütliche Lebenssimulation von Nintendo",
+        "Man richtet sein Haus ein, fängt Insekten und Fische und zahlt Kredite ab",
+        "Man lebt in einem Dorf voller Tiere, der Waschbär Tom Nook verkauft einem das Haus"
+      ]
+    },
     {
       "id": "ba07f0f9-ce77-47e9-9f5f-befbb9cf8444",
       "name": "anno 2070",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Games/anno 2070.mp3",
       "tipps": [
-        "Wurde in Deutschland entwickelt",
-        "Genre: Aufbausimulation / Strategiespiel"
+        "Genre: Aufbausimulation / Strategiespiel",
+        "Spielt in der Zukunft bei gestiegenem Meeresspiegel, entwickelt in Deutschland",
+        "Die Fraktionen heißen Ecos und Tycoons"
       ]
     },
     {
       "id": "786d0cd9-ff5f-4b28-ba0f-da0b18a385b6",
       "name": "anthem",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Games/anthem.mp3",
       "tipps": [
         "Genre: Action-Rollenspiel, Shooter",
-        "Kam Anfang 2019 von BioWare und EA als Publisher"
+        "Kam Anfang 2019 von BioWare und EA als Publisher",
+        "Man fliegt in anpassbaren Exo-Anzügen, den Javelins"
       ]
     },
     {
       "id": "c069e1b5-f95b-4a31-834a-72af5dd61a30",
       "name": "ark survival evolved",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
-      "difficulty": 1,
+      "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Games/ark survival evolved.mp3",
       "tipps": [
         "Genre: Action-Survival-Adventure",
+        "Man strandet nackt auf einer Insel und muss überleben",
         "Hier müssen Dinosaurier gezähmt werden"
       ]
     },
     {
       "id": "7de4cc8f-59bb-4c23-b198-688f8c3d9788",
       "name": "army of two",
-      "revision": 1,
-      "exact": true,
+      "revision": 2,
+      "exact": false,
       "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Games/army of two.mp3",
       "tipps": [
         "Genre: Third-Person Shooter",
-        "Zeichnet sich dadurch aus, dass dieses Spiel im Co-op Modus gespielt wird"
+        "Zeichnet sich dadurch aus, dass dieses Spiel im Co-op Modus gespielt wird",
+        "Man spielt die beiden Söldner Salem und Rios"
       ]
     },
     {
       "id": "db09c30b-6803-4404-bba6-8dded2af5220",
       "name": "assassins creed 2",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Games/assassins creed 2.mp3",
       "tipps": [
         "Genre: Action-Adventure, Open World, Stealth",
-        "Desmond Miles"
+        "Desmond Miles",
+        "Spielt im Italien der Renaissance mit Ezio Auditore"
+      ]
+    },
+    {
+      "id": "68200dd2-ddb3-4364-af94-7e34dde3f5c6",
+      "name": "bad north",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Games/bad north.mp3",
+      "tipps": [
+        "Ein Echtzeit-Taktikspiel im minimalistischen Look",
+        "Man verteidigt kleine, zufällig erzeugte Inseln gegen Überfälle von Wikingern",
+        "Ein skandinavisches Indie-Spiel, dessen Titel eine Himmelsrichtung enthält"
       ]
     },
     {
       "id": "adc1e7a9-11e2-42d1-bfea-33ee4b01da05",
       "name": "banjo kazooie",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Games/banjo kazooie.mp3",
       "tipps": [
         "Ein Klassiker auf dem Nintendo 64",
-        "Man spielt das Duo bestehend aus Bären und Vogel"
+        "Entwickelt von Rare, die Bösewichtin ist die Hexe Gruntilda",
+        "Man spielt ein Duo aus einem Bären und einem Vogel"
       ]
     },
     {
       "id": "a142b028-523f-472f-9fe9-bfb63b49076e",
       "name": "battlefield",
-      "revision": 1,
-      "exact": true,
+      "revision": 2,
+      "exact": false,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Games/battlefield.mp3",
       "tipps": [
         "Genre: Ego-Shooter, Kriegssimulation",
-        "Ein Spiel entwickelt von DICE und von EA gepublisht"
+        "Ein Spiel entwickelt von DICE und von EA veröffentlicht",
+        "Bekannt für große Schlachten mit Fahrzeugen und zerstörbarer Umgebung, ein Ableger heißt „Bad Company“"
+      ]
+    },
+    {
+      "id": "af02353f-869b-4660-b047-f2bc29bb2bf8",
+      "name": "beyond two souls",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/beyond two souls.mp3",
+      "tipps": [
+        "Ein interaktives Drama, in dem Entscheidungen den Verlauf bestimmen",
+        "Die Hauptrollen spielen Elliot Page und Willem Dafoe",
+        "Man spielt Jodie, die mit dem unsichtbaren Wesen Aiden verbunden ist"
+      ]
+    },
+    {
+      "id": "1e7064b0-e922-48d6-b996-bd62f74e3fc0",
+      "name": "bioshock",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Games/bioshock.mp3",
+      "tipps": [
+        "Ein Ego-Shooter mit starker Story und Art-déco-Stil",
+        "Man erhält Fähigkeiten durch genetische Plasmide",
+        "Spielt in der Unterwasserstadt Rapture mit Big Daddys und Little Sisters"
       ]
     },
     {
       "id": "7b5cc3bb-675b-4514-8ae3-904cb00d9929",
       "name": "borderlands",
-      "revision": 1,
-      "exact": true,
+      "revision": 2,
+      "exact": false,
       "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Games/borderlands.mp3",
       "tipps": [
-        "Spiel in einer Apokalyptischen frei-erkundbaren Welt.",
-        "Man hat die Auswahl zwischen mehreren Klassen mit unterschiedlichen Fähigkeiten"
+        "Spielt in einer apokalyptischen, frei erkundbaren Welt.",
+        "Man hat die Auswahl zwischen mehreren Klassen mit unterschiedlichen Fähigkeiten",
+        "Ein Shooter im Comic-Look mit unzähligen Waffen, ein bekannter Roboter heißt Claptrap"
+      ]
+    },
+    {
+      "id": "9d2ad45f-0b83-4ebb-bb40-06e24927b09c",
+      "name": "castle crashers",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Games/castle crashers.mp3",
+      "tipps": [
+        "Ein 2D-Beat-'em-up im Comic-Stil für bis zu vier Spieler",
+        "Man spielt kleine bunte Ritter, die gemeinsam Prinzessinnen retten",
+        "Die Ritter stürmen eine Burg nach der anderen"
+      ]
+    },
+    {
+      "id": "1abb4762-f102-4b75-947a-b896790f3350",
+      "name": "chrono cross",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/chrono cross.mp3",
+      "tipps": [
+        "Ein Rollenspiel von Square für die PlayStation",
+        "Der Held Serge reist zwischen zwei Parallelwelten",
+        "Der Nachfolger von Chrono Trigger"
       ]
     },
     {
       "id": "b3302449-1432-4b8d-ba0d-4fdf357b115a",
       "name": "chrono trigger",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Games/chrono trigger.mp3",
       "tipps": [
-        "Ein Klassiker von Square Enix auf dem Super Nintendo",
-        "Im Spiel reist man durch die Zeit"
+        "Ein Klassiker von Square (heute Square Enix) auf dem Super Nintendo",
+        "Im Spiel reist man durch die Zeit",
+        "Die Figuren zeichnete der Dragon-Ball-Zeichner Akira Toriyama, der Held heißt Crono"
+      ]
+    },
+    {
+      "id": "eb58c470-aa69-4037-a8cf-822a8d08210f",
+      "name": "crash bandicoot",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/crash bandicoot.mp3",
+      "tipps": [
+        "Ein Jump'n'Run-Klassiker für die erste PlayStation",
+        "Man zerschlägt Kisten und sammelt Wumpa-Früchte",
+        "Ein orangefarbener Beuteldachs kämpft gegen Dr. Neo Cortex"
       ]
     },
     {
       "id": "db5119f2-820d-4870-8ae4-5e08d415d9f4",
       "name": "crysis",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
-      "difficulty": 2,
+      "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Games/crysis.mp3",
       "tipps": [
         "Genre: Ego-Shooter",
+        "Man trägt einen Nanosuit, der Tarnung und Stärke verleiht",
         "Wurde mit der CryEngine entwickelt"
+      ]
+    },
+    {
+      "id": "d73168b9-e2a5-4886-872e-d11a30c8699a",
+      "name": "desperados",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Games/desperados.mp3",
+      "tipps": [
+        "Ein Echtzeit-Taktikspiel mit Schleichelementen",
+        "Spielt im Wilden Westen",
+        "Man führt eine kleine Bande um den Revolverhelden John Cooper"
       ]
     },
     {
       "id": "28821edc-0504-44f7-a44a-446521b8c39b",
       "name": "destiny",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Games/destiny.mp3",
       "tipps": [
-        "Der erste Teil der Reihe erschien im August 2017",
-        "Der Spieler spielt einen Hüter, der einen Reisenden vor Außerirdischen verteidigt"
+        "Der erste Teil der Reihe erschien im September 2014",
+        "Der Spieler spielt einen Hüter, der einen Reisenden vor Außerirdischen verteidigt",
+        "Entwickelt von Bungie, den ursprünglichen Machern von Halo"
       ]
     },
     {
       "id": "62512339-a27c-4220-9f4a-8bce063a9069",
       "name": "diablo",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Games/diablo.mp3",
       "tipps": [
         "Genre: Action-Rollenspiel, Hack and Slay",
-        "Ein Spiel über Dämonen und Engel von Blizzard Entertainment"
+        "Ein Spiel über Dämonen und Engel von Blizzard Entertainment",
+        "Der namensgebende Herr des Schreckens ist der Endgegner"
+      ]
+    },
+    {
+      "id": "e92d70e6-5466-4643-b4c9-e62781ce20f9",
+      "name": "diddy kong racing",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/diddy kong racing.mp3",
+      "tipps": [
+        "Ein Rennspiel für den Nintendo 64",
+        "Neben Autos fährt man auch mit Luftkissenbooten und Flugzeugen",
+        "Der Hauptcharakter ist ein kleiner Affe mit roter Mütze aus der Donkey-Kong-Familie"
+      ]
+    },
+    {
+      "id": "430cde2e-2ffe-4af1-a7cf-3e1f667bd3f4",
+      "name": "donkey kong country",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/donkey kong country.mp3",
+      "tipps": [
+        "Ein Jump'n'Run für das Super Nintendo",
+        "Entwickelt von Rare, bekannt für die damals beeindruckende vorgerenderte 3D-Grafik",
+        "Ein großer Affe mit roter Krawatte holt sich seine gestohlenen Bananen zurück"
+      ]
+    },
+    {
+      "id": "59705065-0059-4d7e-a5db-0ca0392819ac",
+      "name": "doom",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/doom.mp3",
+      "tipps": [
+        "Ein Ego-Shooter-Klassiker von id Software",
+        "Ein Space Marine kämpft auf dem Mars gegen Horden aus der Hölle",
+        "Die stärkste Waffe heißt BFG, man zerlegt Dämonen mit Kettensäge und Schrotflinte"
       ]
     },
     {
       "id": "abfd7d87-d797-48c9-84aa-04ec751896d8",
       "name": "dungeon defenders",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
-      "difficulty": 3,
+      "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Games/dungeon defenders.mp3",
       "tipps": [
         "Genre: Tower Defense",
-        "Ein 3D Tower Defense Spiel in dem der Spieler selbst auch zur Waffe greift"
+        "Bis zu vier Spieler verteidigen gemeinsam Kristalle und kämpfen selbst mit",
+        "Die Heldenklassen heißen Squire, Apprentice, Huntress und Monk"
+      ]
+    },
+    {
+      "id": "62eb29a5-097f-4f3d-9a30-a77bb4c6d739",
+      "name": "f-zero",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Games/f-zero.mp3",
+      "tipps": [
+        "Ein futuristisches Rennspiel von Nintendo",
+        "Gefahren wird mit schwebenden Gleitern in extrem hoher Geschwindigkeit",
+        "Der bekannteste Fahrer ist Captain Falcon"
       ]
     },
     {
       "id": "b3d7d4a3-7ec7-4f0d-ab37-cddb25c5cfe4",
       "name": "fall guys",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Games/fall guys.mp3",
       "tipps": [
         "Genre: Battle Royale",
-        "Ein 'Takeshis Castle' mal mit Kapselförmigen Spielfiguren"
+        "Bis zu 60 Spieler treten in Minispielen gegeneinander an, bis einer die Krone holt",
+        "Ein 'Takeshis Castle' mal mit kapselförmigen Spielfiguren"
       ]
     },
     {
       "id": "370473b0-746c-41bd-8d81-a15b98325cd3",
       "name": "fat princess",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Games/fat princess.mp3",
       "tipps": [
         "Eine Prinzessin, die auch mal mit dem Nachbarn einen Krieg beginnt um weiteren Kuchen zu bekommen",
-        "Im Spiel selbst müssen wir unsere Prinzessin aus der Feindlichen Burg befreien und zurück bringen"
+        "Im Spiel selbst müssen wir unsere Prinzessin aus der feindlichen Burg befreien und zurück bringen",
+        "Je mehr Kuchen die Prinzessin isst, desto schwerer lässt sie sich tragen"
+      ]
+    },
+    {
+      "id": "3f592a0c-a2cd-4fe0-a696-d6c2b9482188",
+      "name": "final fantasy",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/final fantasy crystal chronicles.mp3",
+      "tipps": [
+        "Eine japanische Rollenspiel-Reihe, deren Teile meist in eigenen Welten spielen",
+        "Typische Wesen der Reihe sind Chocobos und Moogles",
+        "Bekannte Figuren der Reihe sind Cloud, Sephiroth und Squall"
+      ]
+    },
+    {
+      "id": "0a0d7e89-19f7-4337-aeef-844b4f6765b6",
+      "name": "fortnite",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/fortnite.mp3",
+      "tipps": [
+        "Ein kostenloser Mehrspieler-Shooter mit Comic-Grafik",
+        "Im Kampf baut man blitzschnell Wände und Rampen",
+        "100 Spieler springen aus einem Battle Bus auf eine Insel"
       ]
     },
     {
       "id": "025c4a6b-1732-4a90-b9d2-1026a41ed060",
       "name": "genesis",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
-      "difficulty": 3,
+      "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Games/genesis.mp3",
       "tipps": [
         "Genre: Free2Play-MOBA",
-        "Wurde von Rampage Games entwickelt"
+        "Wurde von Rampage Games entwickelt",
+        "Ein MOBA nur mit Controller-Steuerung, das 2019 für die PlayStation 4 erschien, Götter kämpfen in einer Sci-Fi-Welt gegen Menschen"
       ]
     },
     {
       "id": "cde1780a-6740-44b9-9726-e619fe1c3de8",
       "name": "genshin impact",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Games/genshin impact.mp3",
       "tipps": [
         "Sieht aus wie The Legend of Zelda Breath of the wild",
-        "Der Spieler kann mit einer Gruppe aus bis zu 4 Kämpfern die Welt erkunden"
+        "Der Spieler kann mit einer Gruppe aus bis zu 4 Kämpfern die Welt erkunden",
+        "Man spielt den Reisenden, begleitet von Paimon"
+      ]
+    },
+    {
+      "id": "91d5cfc6-68f0-4e08-8ee2-d4be031bd074",
+      "name": "gran turismo",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/gran turismo.mp3",
+      "tipps": [
+        "Eine Rennspiel-Reihe für die PlayStation",
+        "Bekannt für realistisches Fahrverhalten und Hunderte echte Autos",
+        "Bevor man Rennen fahren darf, muss man Führerscheinprüfungen bestehen"
+      ]
+    },
+    {
+      "id": "3ae1be54-a54d-426c-8b2a-eb1c0d88519a",
+      "name": "grand theft auto",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/grand theft auto.mp3",
+      "tipps": [
+        "Eine Open-World-Reihe von Rockstar Games",
+        "Man stiehlt Autos und begeht Verbrechen in Großstädten",
+        "Schauplätze sind unter anderem Liberty City, Vice City und Los Santos"
       ]
     },
     {
       "id": "dce71670-b4f1-45c2-bd1a-c61ebd63eb69",
       "name": "halo",
-      "revision": 1,
-      "exact": true,
+      "revision": 2,
+      "exact": false,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Games/halo.mp3",
       "tipps": [
-        "Ein Ego-Shooter auf einem riesigem Ring im Weltall",
+        "Ein Ego-Shooter auf einem riesigen Ring im Weltall",
+        "Erschien 2001 als Starttitel der ersten Xbox",
         "Master Chief"
       ]
     },
     {
       "id": "f5bfb99a-64cb-4bd7-bece-ed818eb22b7b",
       "name": "hearthstone",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Games/hearthstone.mp3",
       "tipps": [
         "Online Kartenspiel",
-        "Von Blizzard Entertainment entwickelt"
+        "Von Blizzard Entertainment entwickelt",
+        "Die Karten und Helden stammen aus dem Warcraft-Universum"
       ]
     },
     {
       "id": "252360fd-e2ca-4ce0-b825-76450592ce21",
       "name": "heavy rain",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
-      "difficulty": 2,
+      "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Games/heavy rain.mp3",
       "tipps": [
+        "Ein interaktiver Film-Thriller, in dem ein Serienmörder gesucht wird",
         "Das Cover des Spiels zeigt eine Origami Figur",
         "Die spielbaren Charaktere sind: Ethan Mars, Madison Paige, Norman Jayden und Scott Shelby"
       ]
@@ -246,71 +500,90 @@
     {
       "id": "2671873d-c02a-421e-af9d-99e4945f28d2",
       "name": "heroes of might and magic",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Games/heroes of might and magic.mp3",
       "tipps": [
         "Ein rundenbasiertes Strategiespiel",
-        "Die wählbaren Völker tragen Namen wie: Schloss, Schutzwall, Turm oder Inferno"
+        "Die wählbaren Völker tragen Namen wie: Schloss, Schutzwall, Turm oder Inferno",
+        "Ein Strategie-Ableger der Rollenspielreihe „Might and Magic“"
       ]
     },
     {
       "id": "58e839c1-3e0c-49b0-839a-2a59422e4230",
       "name": "hollow knight",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
-      "difficulty": 1,
+      "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Games/hollow knight.mp3",
       "tipps": [
-        "Die spielwelt wird hauptsächlich von aufrecht gehenden Insekten bevölkert",
+        "Ein 2D-Metroidvania eines kleinen australischen Studios",
+        "Die Spielwelt wird hauptsächlich von aufrecht gehenden Insekten bevölkert",
         "Die Handlung spielt im gefallenen Königreich Heilandsnest"
       ]
     },
     {
       "id": "4a269f06-e7ed-4eb7-a366-374a97746867",
       "name": "horizon zero dawn",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Games/horizon zero dawn.mp3",
       "tipps": [
         "Ein open-world Spiel in einer postapokalyptischen Zukunft",
+        "Die Welt wird von riesigen Maschinen in Tiergestalt bevölkert",
         "Man spielt die Jägerin Aloy vom Stamm der Nora"
       ]
     },
     {
       "id": "152d003c-66a7-41ea-ab56-e544ad11e71a",
       "name": "i am setsuna",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Games/i am setsuna.mp3",
       "tipps": [
-        "ein klassisches Rollenspiel, welches im anfang 2016 erschien",
-        "Die Geschichte handelt um die Reise eines Opfers in einer zum größten Teil Schneelandschaft"
+        "Ein klassisches Rollenspiel, welches Anfang 2016 erschien",
+        "Die Geschichte handelt von der Reise eines Opfers durch eine größtenteils verschneite Landschaft",
+        "Das Mädchen, das geopfert werden soll, gibt dem Spiel seinen Namen"
       ]
     },
     {
       "id": "401acd57-e586-4a35-8966-785a25a91005",
       "name": "kingdom hearts",
-      "revision": 1,
-      "exact": true,
+      "revision": 2,
+      "exact": false,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Games/kingdom hearts.mp3",
       "tipps": [
         "Ein Spiel mit Disney Charakteren",
+        "Neben Disney-Figuren treten auch Charaktere aus Final Fantasy auf",
         "Der Hauptcharakter kämpft mit einem großen Schlüssel als Waffe"
+      ]
+    },
+    {
+      "id": "0f2091b0-2f7e-4325-8ccd-e33f52e2e3a8",
+      "name": "kirby",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/kirby.mp3",
+      "tipps": [
+        "Eine Nintendo-Reihe mit einem sehr niedlichen Helden",
+        "Der Held saugt Gegner ein und übernimmt ihre Fähigkeiten",
+        "Ein rosa Knödel aus dem Traumland, sein Gegenspieler ist König Dedede"
       ]
     },
     {
       "id": "c2a12265-456c-4772-b979-cfe82fb8c9f5",
       "name": "life is strange",
-      "revision": 1,
-      "exact": true,
+      "revision": 2,
+      "exact": false,
       "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Games/life is strange.mp3",
       "tipps": [
+        "Ein episodisches Story-Adventure über eine Schülerin an einer Kunstschule",
         "Man spielt aus der Sicht von Maxine Caulfield",
         "Die Handlung spielt in der Stadt Arcadia Bay"
       ]
@@ -318,47 +591,155 @@
     {
       "id": "1548e6b7-dd3f-42c6-995e-17c4e62f0ba8",
       "name": "little big planet",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Games/little big planet.mp3",
       "tipps": [
         "Ein buntes Adventure aus der Sicht einer Stoffpuppe",
+        "Spieler können eigene Level bauen und mit anderen teilen",
         "Der Hauptcharakter wird auch Sackboy genannt"
       ]
     },
     {
       "id": "b81c1ab3-2ebd-4f7b-95f4-e596b55c2ed5",
       "name": "mario kart 64",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Games/mario kart 64.mp3",
       "tipps": [
-        "Hier sind Charaktere wie Mario, Bowser oder Todd zu finden",
-        "Ein Rennspiel für den Nintendo 64"
+        "Hier sind Charaktere wie Mario, Bowser oder Toad zu finden",
+        "Ein Rennspiel für den Nintendo 64",
+        "Ein Fun-Racer mit Items wie Bananenschalen und Panzern"
+      ]
+    },
+    {
+      "id": "ab78b0d4-34cd-476b-b202-87146dcd31a0",
+      "name": "mario party",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/mario party.mp3",
+      "tipps": [
+        "Ein digitales Brettspiel für mehrere Spieler",
+        "Zwischen den Würfelrunden werden kurze Minispiele gespielt",
+        "Mario und seine Freunde sammeln Sterne auf einem Spielbrett"
+      ]
+    },
+    {
+      "id": "e85a3a2a-7b96-4cee-9e71-5cb90febd103",
+      "name": "mega man",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/megaman.mp3",
+      "tipps": [
+        "Ein 2D-Action-Plattformer von Capcom aus den 80ern",
+        "Besiegte Bosse geben dem Helden ihre Waffe",
+        "Der blaue Roboter-Held kämpft gegen Dr. Wily"
+      ]
+    },
+    {
+      "id": "594b0ba8-2bb1-4a35-954b-0873644da1ce",
+      "name": "metal gear solid",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/metal gear solid.mp3",
+      "tipps": [
+        "Eine Stealth-Action-Reihe von Hideo Kojima",
+        "Man versteckt sich gern unter einem Pappkarton",
+        "Der Held trägt den Codenamen Solid Snake"
       ]
     },
     {
       "id": "ba80ec77-c0fa-469e-b30e-bce8f332d27d",
       "name": "might and magic",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Games/might and magic.mp3",
       "tipps": [
         "Ein Puzzle-Rollenspiel-Adventure",
-        "3 gleiche Figuren hintereinander bilden einen stärkeren Angriff, 3 gleiche Figuren nebeneinander eine Mauer"
+        "3 gleiche Figuren hintereinander bilden einen stärkeren Angriff, 3 gleiche Figuren nebeneinander eine Mauer",
+        "Der vollständige Titel endet auf „Clash of Heroes“"
+      ]
+    },
+    {
+      "id": "84e1e1aa-1a73-45c8-a632-4b8922575c61",
+      "name": "minecraft",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/minecraft.mp3",
+      "tipps": [
+        "Eines der meistverkauften Spiele aller Zeiten",
+        "Man baut und gräbt in einer zufällig erzeugten Welt",
+        "Alles besteht aus Blöcken, ein bekannter Gegner ist der Creeper"
+      ]
+    },
+    {
+      "id": "e2c8633f-43fb-422e-8bc2-2a1665915573",
+      "name": "mortal kombat",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/mortal kombat.mp3",
+      "tipps": [
+        "Eine Prügelspiel-Reihe aus den USA",
+        "Bekannt für besonders brutale Finishing Moves",
+        "Bekannte Kämpfer sind Scorpion und Sub-Zero, der Ansager ruft „Fatality!“"
+      ]
+    },
+    {
+      "id": "9fa57785-4a03-45f2-93c3-299f7dc2b6e3",
+      "name": "motorstorm",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Games/motorstorm.mp3",
+      "tipps": [
+        "Ein Rennspiel für die PlayStation 3",
+        "Offroad-Rennen durch Schlamm und Wüste mit Motorrädern, Buggys und Trucks",
+        "Der erste Teil spielt im Monument Valley"
+      ]
+    },
+    {
+      "id": "0588e5cc-5cd5-4fdb-ab36-06802374bbb2",
+      "name": "neverwinter",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Games/neverwinter.mp3",
+      "tipps": [
+        "Ein kostenloses Online-Rollenspiel (MMORPG)",
+        "Basiert auf dem Regelwerk von Dungeons & Dragons",
+        "Spielt in der gleichnamigen Stadt in den Vergessenen Reichen"
+      ]
+    },
+    {
+      "id": "8fc9bd73-6876-4af3-b125-b329ad3b3b7d",
+      "name": "nintendo world cup",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Games/nintendo world cup.mp3",
+      "tipps": [
+        "Ein Sportspiel für das NES",
+        "Ein Fußballspiel, in dem Fouls erlaubt sind und Spezialschüsse eingesetzt werden",
+        "Der Titel enthält den Namen der Konsolenfirma und eines großen Fußballturniers"
       ]
     },
     {
       "id": "ecad541c-9e4a-4bf2-90a0-977b2ac87598",
       "name": "okami",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Games/okami.mp3",
       "tipps": [
+        "Ein Action-Adventure, das auf der japanischen Mythologie basiert",
         "Man spielt als Sonnengöttin Amaterasu",
         "Das Ziel ist die Welt vom finsteren Dämon Orochi zu befreien"
       ]
@@ -366,191 +747,584 @@
     {
       "id": "c85cdd73-380b-4e42-9d18-06c1a073b0ff",
       "name": "orcs must die",
-      "revision": 1,
-      "exact": true,
+      "revision": 2,
+      "exact": false,
       "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Games/orcs must die.mp3",
       "tipps": [
-        "Hier müssen Fallen aufgestellt werden um Orcs zu vernichten",
-        "Der Hauptcharakter heißt Maximilian im Nachfolger können aber auch andere Charaktere gespielt werden"
+        "Eine Mischung aus Tower Defense und Action",
+        "Der Hauptcharakter heißt Maximilian im Nachfolger können aber auch andere Charaktere gespielt werden",
+        "Hier müssen Fallen aufgestellt werden um Orcs zu vernichten"
       ]
     },
     {
       "id": "56f6d32e-e860-421e-8fed-b0e1dbd56168",
       "name": "overwatch",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
-      "difficulty": 0,
+      "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Games/overwatch.mp3",
       "tipps": [
         "Ein Mehrspieler Ego-Shooter mit Fähigkeiten",
+        "Entwickelt von Blizzard Entertainment",
         "Wählbare Helden sind beispielsweise Mercy, Reinhardt oder Roadhog"
+      ]
+    },
+    {
+      "id": "c2f16311-381b-4c50-af4f-367e4932684f",
+      "name": "pac-man",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/pac-man.mp3",
+      "tipps": [
+        "Ein Arcade-Klassiker aus Japan von 1980",
+        "Man frisst Punkte in einem Labyrinth und weicht vier Geistern aus",
+        "Die gelbe, runde Spielfigur sieht aus wie eine Pizza mit fehlendem Stück"
+      ]
+    },
+    {
+      "id": "4173c129-68fa-438a-a0e7-ab772e54928b",
+      "name": "payday",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/payday.mp3",
+      "tipps": [
+        "Ein kooperativer Ego-Shooter für vier Spieler",
+        "Man plant und begeht Banküberfälle",
+        "Die Bankräuber tragen Clownsmasken, zwei von ihnen heißen Dallas und Hoxton"
+      ]
+    },
+    {
+      "id": "741c291e-84bf-4d85-a4c1-b62c19b08872",
+      "name": "perfect dark",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/perfect dark.mp3",
+      "tipps": [
+        "Ein Ego-Shooter für den Nintendo 64",
+        "Vom Studio Rare, als geistiger Nachfolger von GoldenEye 007",
+        "Man spielt die Agentin Joanna Dark"
+      ]
+    },
+    {
+      "id": "b744430d-202f-46ab-bbe3-a1b86c39769b",
+      "name": "persona 5",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/persona 5.mp3",
+      "tipps": [
+        "Ein japanisches Rollenspiel von Atlus",
+        "Schüler führen tagsüber ein normales Leben und dringen nachts als Meisterdiebe in die Herzen von Menschen ein",
+        "Die Diebesbande nennt sich Phantom Thieves, ihr Maskottchen ist die Katze Morgana"
       ]
     },
     {
       "id": "24c449bb-f4a1-46c7-b926-973a99604013",
       "name": "pixeljunk monsters",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Games/pixeljunk monsters.mp3",
       "tipps": [
         "Ein Tower Defense Spiel",
-        "Türme werden hier aus Bäumen gebaut"
+        "Türme werden hier aus Bäumen gebaut",
+        "Man beschützt als Tikiman seine Kinder vor anrückenden Monstern"
+      ]
+    },
+    {
+      "id": "7f176071-ad8c-4286-a073-de71032b47b5",
+      "name": "plants vs. zombies",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/plants vs. zombies.mp3",
+      "tipps": [
+        "Ein Tower-Defense-Spiel von PopCap",
+        "Man verteidigt seinen Garten vor dem eigenen Haus",
+        "Erbsen schießende Pflanzen halten Untote auf"
+      ]
+    },
+    {
+      "id": "a9861125-3c16-4bc1-92e9-124733026108",
+      "name": "pokemon",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/pokemon.mp3",
+      "tipps": [
+        "Eine Rollenspiel-Reihe von Nintendo und Game Freak",
+        "Man fängt Monster und lässt sie gegeneinander kämpfen",
+        "Das bekannteste Wesen ist ein gelbes Elektro-Tier namens Pikachu"
+      ]
+    },
+    {
+      "id": "6f43ee4e-42e0-4dcb-ba0b-681cbb917021",
+      "name": "portal",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/portal.mp3",
+      "tipps": [
+        "Ein Rätselspiel aus der Ego-Perspektive von Valve",
+        "Eine KI namens GLaDOS führt einen durch Testkammern und verspricht Kuchen",
+        "Mit einer Waffe erzeugt man zwei verbundene Öffnungen in Wänden"
+      ]
+    },
+    {
+      "id": "dd7b8396-f685-4779-8fa1-3829f48762fe",
+      "name": "rayman",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/rayman.mp3",
+      "tipps": [
+        "Eine Jump'n'Run-Reihe von Ubisoft",
+        "Bekannte Gegner sind die verrückten Hasen, die Rabbids",
+        "Der Held hat keine Arme und Beine, Hände und Füße schweben frei"
+      ]
+    },
+    {
+      "id": "753e08d0-b033-485a-9e8d-7d35054de243",
+      "name": "red dead redemption",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/red dead redemption.mp3",
+      "tipps": [
+        "Ein Open-World-Spiel von Rockstar Games",
+        "Spielt im Wilden Westen um 1900",
+        "Die Hauptfiguren sind John Marston und Arthur Morgan"
       ]
     },
     {
       "id": "e2d2ae56-779e-48df-a941-eff210afc169",
       "name": "rocket league",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
-      "difficulty": 0,
+      "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Games/rocket league.mp3",
       "tipps": [
-        "2 Teams versuchen einen riesigen Ball ins gegnerische Tor zu befördern",
-        "Das Spielprinzip ähnelt am ehesten einem Autoballspiel"
+        "Ein Mix aus Fußball und Autorennen",
+        "Autos schießen einen riesigen Ball ins gegnerische Tor, entwickelt von Psyonix",
+        "Mit Raketenantrieb fliegen die Autos durch die Luft und treffen den Ball im Flug"
       ]
     },
     {
-      "id": "08cdb3a6-bdbc-4167-8910-9397e0bf9c7e",
-      "name": "socom ii",
+      "id": "81e43566-fedb-4727-a02e-5cac4434c187",
+      "name": "secret of mana",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/secret of mana.mp3",
+      "tipps": [
+        "Ein Action-Rollenspiel von Square für das Super Nintendo",
+        "Bis zu drei Spieler können gleichzeitig spielen, Aktionen wählt man über ein Ringmenü",
+        "Der Held zieht ein Schwert, das den Mana-Baum schützt"
+      ]
+    },
+    {
+      "id": "9afa02d0-4c94-4c84-85ea-18c8feb83942",
+      "name": "shadow of the colossus",
       "revision": 1,
       "exact": true,
       "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/shadow of the colossus.mp3",
+      "tipps": [
+        "Ein Action-Adventure von Team Ico für die PlayStation 2",
+        "Es gibt keine normalen Gegner, nur 16 Bosse",
+        "Man reitet auf dem Pferd Agro und erklimmt riesige Kolosse"
+      ]
+    },
+    {
+      "id": "47e4b3bb-727c-4be1-9cc4-b1662f5b8f7d",
+      "name": "skyrim",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/skyrim.mp3",
+      "tipps": [
+        "Ein Open-World-Rollenspiel von Bethesda",
+        "Spielt in einer nordischen, verschneiten Provinz",
+        "Man ist das Drachenblut und lernt Drachenschreie wie „Fus Ro Dah“"
+      ]
+    },
+    {
+      "id": "e6916fab-da2e-4b6f-8569-3f649fbe68dc",
+      "name": "snowboard kids",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Games/snowboard kids.mp3",
+      "tipps": [
+        "Ein Sport-Rennspiel für den Nintendo 64",
+        "Mit Items wie Fallen und Geschossen behindert man die Gegner auf der Piste",
+        "Die Fahrer sind Kinder auf Snowboards"
+      ]
+    },
+    {
+      "id": "41f71eca-ab0b-47ee-9304-5a38a208c6cd",
+      "name": "socom",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Games/socom ii.mp3",
       "tipps": [
-        "Der genaue Titel wird mit einer römischen zwei geschrieben: II",
-        "Ein Online-Taktik-Shooter für die Playstation 2"
+        "Ein Taktik-Shooter für die PlayStation 2",
+        "Man führt ein Team aus Navy SEALs per Sprachbefehl über ein Headset",
+        "Der Reihenname ist eine Abkürzung für „Special Operations Command“"
+      ]
+    },
+    {
+      "id": "36115c45-4529-4080-9501-b6f1858545dc",
+      "name": "sonic the hedgehog",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/sonic the hedgehog.mp3",
+      "tipps": [
+        "Das Maskottchen eines japanischen Konsolenherstellers",
+        "Ein Jump'n'Run, bei dem es vor allem um Geschwindigkeit und das Sammeln goldener Ringe geht",
+        "Ein blauer Igel mit roten Schuhen kämpft gegen Dr. Eggman"
+      ]
+    },
+    {
+      "id": "f5c5e83d-f5bc-4e43-af51-8eb885b69044",
+      "name": "space invaders",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/space invaders.mp3",
+      "tipps": [
+        "Ein Arcade-Klassiker aus Japan von 1978",
+        "Man steuert eine Kanone am unteren Bildschirmrand und schießt nach oben",
+        "Reihen von Außerirdischen rücken langsam von oben nach unten vor"
+      ]
+    },
+    {
+      "id": "ba5af7a1-b935-496c-9cb7-6f259886fe93",
+      "name": "splatoon",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/splatoon.mp3",
+      "tipps": [
+        "Ein Third-Person-Shooter von Nintendo",
+        "Statt Gegner zu treffen, zählt vor allem, möglichst viel Fläche einzufärben",
+        "Die Spielfiguren können sich in Tintenfische verwandeln"
+      ]
+    },
+    {
+      "id": "793f0aab-da38-41fe-a1b8-88b72b2c9fe1",
+      "name": "spyro",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/spyro.mp3",
+      "tipps": [
+        "Ein 3D-Jump'n'Run für die erste PlayStation",
+        "Man sammelt Edelsteine und befreit versteinerte Artgenossen",
+        "Ein kleiner lila Drache speit Feuer und gleitet durch die Luft"
       ]
     },
     {
       "id": "5a8ac97c-1bfe-42e3-b666-99e62732bab2",
       "name": "star fox 64",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Games/star fox 64.mp3",
       "tipps": [
-        "Hier spielt man einen Fuchs",
-        "Das Spiel ist ein Klassiker auf dem Nintendo 64"
+        "Ein Weltraum-Shooter aus dem Jahr 1997",
+        "Das Team besteht aus Tieren, angeführt von einem Fuchs",
+        "Erschien für den Nintendo 64"
       ]
     },
     {
       "id": "81cecd4b-3e32-48d9-90d1-bc1dd526ab46",
       "name": "star wars battlefront",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Games/star wars battlefront.mp3",
       "tipps": [
         "Ein Ego-Shooter von EA mit Weltraumschlachten",
+        "Große Mehrspielerschlachten auf Planeten wie Hoth und Endor",
         "Spielbare Helden sind unter anderem Luke Skywalker oder Darth Vader"
+      ]
+    },
+    {
+      "id": "919ae685-6cf6-4de9-bb71-d366e9d12c65",
+      "name": "starcraft",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/starcraft.mp3",
+      "tipps": [
+        "Ein Echtzeit-Strategiespiel von Blizzard",
+        "Spielt im Weltraum mit drei sehr unterschiedlichen Völkern",
+        "Die Völker heißen Terraner, Protoss und Zerg"
+      ]
+    },
+    {
+      "id": "3615124f-0354-4447-b5d2-2a412894468c",
+      "name": "street fighter",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/street fighter.mp3",
+      "tipps": [
+        "Eine Prügelspiel-Reihe von Capcom",
+        "Kämpfer aus aller Welt treten in Eins-gegen-eins-Duellen an",
+        "Bekannte Kämpfer sind Ryu, Ken und Chun-Li, ein berühmter Angriff heißt Hadouken"
       ]
     },
     {
       "id": "ae939da2-d421-42b6-a976-50a815bb409d",
       "name": "super mario 64",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Games/super mario 64.mp3",
       "tipps": [
-        "Ein Klassiker auf dem Nintendo 64",
-        "Der Hauptcharakter ist ein dicker Klempner"
+        "Eines der ersten 3D-Jump'n'Runs (1996)",
+        "Der Held ist ein Klempner, der Power-Sterne sammelt",
+        "Man betritt die Level, indem man in Gemälde in einem Schloss springt"
+      ]
+    },
+    {
+      "id": "02d793d1-8b74-47d4-97a9-288ff4c0360f",
+      "name": "super mario bros.",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/super mario bros..mp3",
+      "tipps": [
+        "Ein Jump'n'Run-Klassiker für das NES von 1985",
+        "Man rettet eine Prinzessin vor einem feuerspeienden Schildkrötenkönig",
+        "Zwei Klempner-Brüder hüpfen auf Pilze und rutschen durch grüne Röhren"
       ]
     },
     {
       "id": "47b0e347-116d-4987-81cf-86a1d40680ad",
       "name": "super smash bros.",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Games/super smash bros..mp3",
       "tipps": [
         "Hier sind die bekanntesten Spielfiguren von Nintendo vertreten",
-        "Ein Nintendo Prügel-Spiel"
+        "Ein Nintendo Prügel-Spiel",
+        "Gegner werden nicht über Lebensbalken, sondern über eine Prozentanzeige aus der Arena geschlagen"
       ]
     },
     {
       "id": "7ca46410-35f3-4931-a5da-04d2feaaa053",
       "name": "supreme commander",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
-      "difficulty": 2,
+      "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Games/supreme commander.mp3",
       "tipps": [
         "Ein Echtzeit-Strategiespiel",
+        "Riesige Schlachten mit Hunderten Einheiten auf großen Karten in ferner Zukunft",
         "Wählbare Völker sind Cybran, UEF und Aeon"
       ]
     },
     {
       "id": "778b6e1d-2303-4219-a938-16fe645c11bf",
       "name": "swords of ditto",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Games/swords of ditto.mp3",
       "tipps": [
         "Ein Action-RPG",
+        "Stirbt der Held, tritt 100 Jahre später ein neuer Held an",
         "Man kämpft mit Spielzeugwaffen gegen den Bösewicht Mormo"
+      ]
+    },
+    {
+      "id": "e77a9370-a322-4468-9172-20c3d07ea6b0",
+      "name": "tetris",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/tetris.mp3",
+      "tipps": [
+        "Ein Puzzlespiel aus der Sowjetunion von 1984",
+        "Fallende Blöcke müssen zu vollständigen Reihen gestapelt werden",
+        "Die Blöcke bestehen aus je vier Quadraten"
       ]
     },
     {
       "id": "6159653f-9b9b-4d22-9f11-dfa04a03505b",
       "name": "the division",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Games/the division.mp3",
       "tipps": [
         "Ein Third-Person Loot-Shooter von Ubisoft",
-        "Ein Virus namens Dollar-Grippe bricht in New York City aus"
+        "Ein Virus namens Dollar-Grippe bricht in New York City aus",
+        "Man spielt einen Agenten der „Strategic Homeland Division“"
       ]
     },
     {
       "id": "71028f4f-da67-459f-b4cb-dd860c141d06",
       "name": "the last of us",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Games/the last of us.mp3",
       "tipps": [
-        "Rund 60 Prozent der Weltbefölkerung sind mit einem mutierten Cordyceps-Pilz infiziert",
+        "Ein Action-Adventure von Naughty Dog in einer postapokalyptischen Welt",
+        "Rund 60 Prozent der Weltbevölkerung sind mit einem mutierten Cordyceps-Pilz infiziert",
         "Der Spieler erlebt die Geschichte aus den Perspektiven von Joel und Ellie"
       ]
     },
     {
       "id": "e019fd06-742a-4f59-ada8-c7d2e49258d5",
       "name": "the legend of zelda",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Games/the legend of zelda.mp3",
       "tipps": [
-        "Man spielt einen kleinen Waisenjunge, der im Wald lebt.",
-        "Die Fee in diesem Teil des Spiels heißt Navi"
+        "Man spielt einen kleinen Waisenjungen, der im Wald lebt.",
+        "Die Fee in diesem Teil des Spiels heißt Navi",
+        "Der Held heißt Link und hilft der namensgebenden Prinzessin"
+      ]
+    },
+    {
+      "id": "2993b2be-53b6-45e1-a819-fa91633575a5",
+      "name": "the sims",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/the sims.mp3",
+      "tipps": [
+        "Eine Lebenssimulation von Maxis und EA",
+        "Man baut Häuser und steuert den Alltag virtueller Menschen",
+        "Die Figuren sprechen Simlisch und tragen einen grünen Kristall über dem Kopf"
+      ]
+    },
+    {
+      "id": "4388653e-3659-448d-a46c-5453ffe8c25b",
+      "name": "the witcher",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/the witcher.mp3",
+      "tipps": [
+        "Eine Rollenspiel-Reihe aus Polen",
+        "Basiert auf Büchern von Andrzej Sapkowski und wurde als Netflix-Serie verfilmt",
+        "Man spielt den Monsterjäger Geralt von Riva"
+      ]
+    },
+    {
+      "id": "5c37c20e-1267-4acb-b6e3-ba9d99135d58",
+      "name": "titan souls",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Games/titan souls.mp3",
+      "tipps": [
+        "Ein Indie-Spiel im Pixel-Look",
+        "Man hat nur einen einzigen Pfeil, den man nach jedem Schuss wieder einsammeln muss",
+        "Das Spiel besteht fast nur aus Bosskämpfen gegen riesige Titanen, die schon ein Treffer besiegt"
+      ]
+    },
+    {
+      "id": "717ab045-fed3-42f0-bf9b-bca06cf8a0bf",
+      "name": "tomb raider",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/tomb raider.mp3",
+      "tipps": [
+        "Eine Action-Adventure-Reihe mit Erkundung antiker Ruinen",
+        "Die Heldin ist eine britische Archäologin",
+        "Lara Croft"
+      ]
+    },
+    {
+      "id": "88c5c6c5-90ea-4c54-80b3-41a1a85fda17",
+      "name": "uncharted",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/uncharted.mp3",
+      "tipps": [
+        "Eine Action-Adventure-Reihe von Naughty Dog für die PlayStation",
+        "Ein Schatzsucher jagt verlorenen Schätzen nach, ähnlich wie Indiana Jones",
+        "Der Held heißt Nathan Drake"
       ]
     },
     {
       "id": "4f5c0ffb-c454-43b0-90ce-3e31d7b22eb4",
       "name": "undertale",
-      "revision": 1,
-      "exact": true,
+      "revision": 2,
+      "exact": false,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Games/undertale.mp3",
       "tipps": [
+        "Ein Indie-Rollenspiel, in dem man Kämpfe auch ganz ohne Töten beenden kann",
         "Über das Reich der Unterwelt regieren König Asgore und Königin Toriel",
         "Während dieser Melodie bekämpft man den Boss Sans"
       ]
     },
     {
+      "id": "dbb4068b-0a6d-45af-aa3b-3a10fb240e20",
+      "name": "wave race",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Games/wave race.mp3",
+      "tipps": [
+        "Ein Rennspiel für den Nintendo 64",
+        "Gefahren wird auf dem Wasser",
+        "Man fährt Jetski und muss Bojen auf der richtigen Seite umfahren"
+      ]
+    },
+    {
+      "id": "ac00328a-3d70-4e88-8617-b11b56b48fb9",
+      "name": "wii sports",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/wii sports.mp3",
+      "tipps": [
+        "Lag einer Nintendo-Konsole bei",
+        "Enthält Tennis, Bowling, Golf, Baseball und Boxen",
+        "Man spielt mit seinem Mii und schwingt die Fernbedienung wie einen Schläger"
+      ]
+    },
+    {
+      "id": "fdfc911b-7f78-4712-bd55-1eccda87ea4b",
+      "name": "world of warcraft",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/world of warcraft.mp3",
+      "tipps": [
+        "Ein Online-Rollenspiel (MMORPG) von Blizzard",
+        "Spielt in der Welt Azeroth",
+        "Die Fraktionen Allianz und Horde kämpfen gegeneinander"
+      ]
+    },
+    {
       "id": "3ac7553c-d8b7-4e0a-9306-82ee0e123091",
       "name": "xenoblade chronicles",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Games/xenoblade chronicles.mp3",
       "tipps": [
+        "Ein Open-World-Rollenspiel, das zuerst für die Wii erschien",
         "Die Story spielt auf zwei riesigen Kriegern mit dem Namen Bionis und Mechonis",
         "Der Hauptcharakter trägt den Namen Shulk"
       ]
@@ -558,12 +1332,13 @@
     {
       "id": "7203b6fb-0bec-4882-9e05-90e7f1fb760f",
       "name": "yoshis story",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Games/yoshis story.mp3",
       "tipps": [
         "Der Spieler spielt einen kleinen Dinosaurier, der mit Eiern werfen kann",
+        "Ein Jump'n'Run im Bilderbuch-Stil für das Nintendo 64",
         "Der Nachfolger von Super Mario World 2: Yoshis Island"
       ]
     }

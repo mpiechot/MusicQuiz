@@ -12,7 +12,7 @@
       <ui:Button name="hint" />
     </ui:VisualElement>
     <ui:Label name="answerResult" class="status" />
-    <ui:Label name="currentHint" class="status" />
+    <ui:Label name="revealedHints" class="status" />
     <ui:Label name="saveStatus" class="status" />
     <ui:Button name="retrySave" style="display: none;" />
     <ui:VisualElement name="questionList" class="list" />

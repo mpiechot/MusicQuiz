@@ -14,7 +14,7 @@ using UnityEngine;
 namespace Musicmania
 {
     /// <summary>
-    ///     Seeds the bundled question pack when missing and serves the installed catalog.
+    ///     Installs or updates the bundled question pack and serves the installed catalog.
     /// </summary>
     public sealed class InstalledQuizCatalog : IQuizCatalog
     {
@@ -56,16 +56,21 @@ namespace Musicmania
                 return;
             }
 
-            if (!await database.IsPackInstalledAsync(BundledPackId, cancellationToken))
+            QuestionPack pack;
+            var handle = resources.GetResource<TextAsset>(BundledPackResource);
+            using (var lease = await handle.AcquireAsync(cancellationToken))
             {
-                var handle = resources.GetResource<TextAsset>(BundledPackResource);
-                using var lease = await handle.AcquireAsync(cancellationToken);
-                var pack = QuizJson.Deserialize<QuestionPack>(lease.Asset.text);
-                if (pack.Id != BundledPackId)
-                {
-                    throw new InvalidDataException("The bundled Games pack has the wrong identifier.");
-                }
+                pack = QuizJson.Deserialize<QuestionPack>(lease.Asset.text);
+            }
 
+            if (pack.Id != BundledPackId)
+            {
+                throw new InvalidDataException("The bundled Games pack has the wrong identifier.");
+            }
+
+            // A newer bundled version updates hints and definitions; saved positions and progress stay.
+            if (await database.GetInstalledPackVersionAsync(BundledPackId, cancellationToken) < pack.Version)
+            {
                 await database.InstallAsync(pack, cancellationToken);
             }
 

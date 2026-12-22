@@ -66,7 +66,7 @@ namespace Musicmania.Tests
                 yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Additive);
             }
 
-            yield return WaitFor(() => FindButton<MainScreen>("Games · 0/47") != null);
+            yield return WaitFor(() => FindButton<MainScreen>("Games · 0/103") != null);
             Assert.That(Object.FindAnyObjectByType<AudioPlayer>().GetComponent<AudioSource>().clip, Is.Null);
         }
 
@@ -121,7 +121,7 @@ namespace Musicmania.Tests
             quiz = FindRoot<QuizScreen>()!;
             Assert.That(quiz.Q<TextField>("answer").value, Is.EqualTo("Song One"));
             Assert.That(quiz.Q<Label>("answerResult").text, Is.EqualTo("Richtig"));
-            Assert.That(quiz.Q<Label>("currentHint").text, Is.EqualTo("A saved hint"));
+            Assert.That(quiz.Q<Label>("revealedHints").text, Is.EqualTo("Tipp 1: A saved hint"));
         }
 
         /// <summary>
@@ -171,7 +171,7 @@ namespace Musicmania.Tests
             Click(quiz.Q<Button>("submit"));
             Assert.That(quiz.Q<Label>("answerResult").text, Is.EqualTo("Richtig"));
             Click(quiz.Q<Button>("hint"));
-            Assert.That(quiz.Q<Label>("currentHint").text, Is.EqualTo("Second hint"));
+            Assert.That(quiz.Q<Label>("revealedHints").text, Is.EqualTo("Tipp 1: Second hint"));
 
             Click(quiz.Q<Button>("exit"));
             Assert.That(menu.style.display.value, Is.EqualTo(DisplayStyle.Flex));
@@ -194,7 +194,7 @@ namespace Musicmania.Tests
             yield return WaitFor(() => source.clip == testClips.Second);
 
             Assert.That(quiz.Q<Label>("answerResult").text, Is.EqualTo("Richtig"));
-            Assert.That(quiz.Q<Label>("currentHint").text, Is.EqualTo("Updated second hint"));
+            Assert.That(quiz.Q<Label>("revealedHints").text, Is.EqualTo("Tipp 1: Updated second hint"));
         }
 
         /// <summary>

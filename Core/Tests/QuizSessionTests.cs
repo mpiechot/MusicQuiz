@@ -69,13 +69,13 @@ namespace Musicmania.Core.Tests
             Assert.That(definition.Solution, Is.EqualTo("Song One"));
             Assert.That(definition.AudioResourceKey, Is.EqualTo("resources://song"));
             Assert.That(definition.AskForExactName, Is.True);
-            Assert.That(question.CurrentHint, Is.Null);
+            Assert.That(question.RevealedHints, Is.Empty);
 
             Assert.That(question.RevealHint(), Is.True);
-            Assert.That(question.CurrentHint, Is.EqualTo("First hint"));
+            Assert.That(question.RevealedHints, Is.EqualTo(new[] { "First hint" }));
 
             Assert.That(question.RevealHint(), Is.True);
-            Assert.That(question.CurrentHint, Is.EqualTo("Second hint"));
+            Assert.That(question.RevealedHints, Is.EqualTo(new[] { "First hint", "Second hint" }));
             Assert.That(question.HasNextHint, Is.False);
             Assert.That(question.RevealHint(), Is.False);
         }

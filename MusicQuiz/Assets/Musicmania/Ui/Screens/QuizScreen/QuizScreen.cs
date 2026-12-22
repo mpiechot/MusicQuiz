@@ -1,6 +1,7 @@
 #nullable enable
 
 using System;
+using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Musicmania.Exceptions;
@@ -373,7 +374,9 @@ namespace Musicmania.Ui.Screens
                 AnswerResult.Incorrect => UiText.Get(UiTextKeys.QuizIncorrect),
                 _ => string.Empty,
             };
-            Root.Q<Label>("currentHint").text = selected?.CurrentHint ?? string.Empty;
+            Root.Q<Label>("revealedHints").text = selected == null
+                ? string.Empty
+                : string.Join("\n", selected.RevealedHints.Select((hint, index) => UiText.Get(UiTextKeys.QuizHintLine, index + 1, hint)));
             artwork?.ShowImage(selected?.IsSolved == true ? selected.Definition.ImageResourceKey : null);
             questionList?.Refresh(selected);
         }

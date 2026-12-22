@@ -49,6 +49,7 @@ MonoBehaviour:
   - rid: 8124822990978285637
   - rid: 8124822990978285639
   - rid: 8124822990978285641
+  - rid: 8124822994176442369
   references:
     version: 2
     RefIds:
@@ -276,3 +277,10 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: Could not load the clip.
+    - rid: 8124822994176442369
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 51169692311552
+        m_Metadata:
+          m_Items: []
+        m_Value: 'Hint {0}: {1}'

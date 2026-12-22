@@ -4,7 +4,7 @@
 
 ## Start und Spielstand
 
-AppLoad lädt `Games.pack.json` über den ResourceManager und installiert das Games-Paket mit 47 festen Frage-IDs, wenn es im lokalen Katalog fehlt. Bei späteren Starts liest die UI die Paketübersicht und die Anzahl gelöster Fragen aus SQLite. Die Fragenliste in der Paketansicht ist virtualisiert. Audio wird bei Auswahl einer Frage geladen. Danach kann genau ein kurzer, lokal verfügbarer Folgeclip vorgeladen werden.
+AppLoad lädt `Games.pack.json` über den ResourceManager und installiert das Games-Paket mit 103 festen Frage-IDs, wenn es im lokalen Katalog fehlt oder die mitgelieferte Paketversion höher ist als die installierte. Ein solches Update ersetzt die Fragedefinitionen und Tipps; Positionen und Spielstände bleiben erhalten. Bei späteren Starts liest die UI die Paketübersicht und die Anzahl gelöster Fragen aus SQLite. Die Fragenliste in der Paketansicht ist virtualisiert. Audio wird bei Auswahl einer Frage geladen. Danach kann genau ein kurzer, lokal verfügbarer Folgeclip vorgeladen werden.
 
 `musicmania.db` liegt in `Application.persistentDataPath`. Der separate SQLite-Adapter nutzt CsSqlite 1.2.0. Unity und das .NET-Testprojekt verwenden dieselben Adapter-Quellen. Der ScreenManager erhält Katalog und Fortschrittsspeicher getrennt per VContainer. `QuestionPackSummary` ist die unveränderliche Paketübersicht für das Menü. Der Adapter bildet die Datenbankergebnisse darauf ab. Das Setup erstellt das aktuelle Schema in einer neuen Datenbank. Bei einer inkompatiblen Entwicklungsdatenbank meldet die App den Konflikt. Für einen frischen Teststand kann die geschlossene Entwicklungsdatenbank manuell beiseitegelegt werden. SQLite-Journaldateien gehören zu ihrer Datenbank und dürfen bei laufenden Schreibvorgängen nicht getrennt werden.
 
@@ -39,6 +39,8 @@ Die zuletzt eingegebene Antwort und ihre Bewertung werden getrennt vom gelösten
 ## Gebündelte Fragen
 
 `Games.pack.json` enthält den installierbaren Startkatalog. Die referenzierten Audio-Dateien kommen aus dem lokalen, ignorierten Addressables-Ordner. Fehlende Clips werden in der Frage gemeldet. Die übrigen Fragen bleiben benutzbar. Die historische Katalogquelle `Games.json` ist im Repository abgelegt.
+
+Jede Frage hat drei Tipps, vom schwächsten zum stärksten. 47 Fragen stammen aus der historischen `Games.json`, 31 aus den alten Disk-Assets (`Archive/LegacyUnity/.../QuestionDisks`, Schwierigkeit und Titel/Reihe von dort übernommen) 5 aus dem Abschnitt „To Add“ von `GamesMusicDifficulty.ods` und 20 wurden in Issue #20 ergänzt, damit jede Schwierigkeitsstufe etwa 20 Fragen hat (21 / 22 / 19 / 20 / 21). Für die 25 zuletzt genannten Fragen gibt es noch keine Audiodatei unter `Assets/Musicmania/Music/Games/<name>.mp3`; die App meldet den fehlenden Clip bei der Frage. Die Quiz-Ansicht zeigt alle bereits aufgedeckten Tipps untereinander („Tipp 1: …“). Der Spielstand speichert nur die Anzahl der aufgedeckten Tipps. Ändert ein Paket-Update Reihenfolge oder Inhalt der Tipps, zeigt ein wiederhergestellter Spielstand die ersten Tipps der neuen Definition. Im alten Format stand an erster Stelle ein `?`, aus dem das alte Spiel einen Buchstaben-Tipp erzeugt hat. Dieser Tipp-Typ wird derzeit nicht verwendet (siehe [Issue #20](https://github.com/mpiechot/MusicQuiz/issues/20)).
 
 ## Medien und Paketaustausch
 

@@ -101,6 +101,11 @@ namespace Musicmania.Ui.Localization
         public const string QuizHint = "quiz.hint";
 
         /// <summary>
+        ///     One line in the list of revealed hints; placeholder <c>{0}</c> is the hint number and <c>{1}</c> the hint text.
+        /// </summary>
+        public const string QuizHintLine = "quiz.hint-line";
+
+        /// <summary>
         ///     The label of the back button.
         /// </summary>
         public const string QuizExit = "quiz.exit";
