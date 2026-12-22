@@ -3,31 +3,44 @@
 using System;
 using System.Collections.Generic;
 using Musicmania.ResourceManagement.Providers;
-using Musicmania.Settings;
 
 namespace Musicmania.ResourceManagement
 {
-    /// <summary>Creates providers for resource keys and owns shared provider services.</summary>
-    internal sealed class ResourceHandleFactory : IDisposable
+    /// <summary>
+    ///     Creates providers for resource keys and owns shared provider services.
+    /// </summary>
+    internal sealed class ResourceHandleFactory
     {
-        private readonly SpotifyResourceProvider spotify;
         private readonly Dictionary<string, Func<IResourceProvider>> providers;
 
-        public ResourceHandleFactory(ResourceSettings settings)
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="ResourceHandleFactory"/> class.
+        /// </summary>
+        /// <param name="sourceRegistry">The optional catalog used to enable local and authorized web providers.</param>
+        public ResourceHandleFactory(IResourceSourceRegistry? sourceRegistry)
         {
-            spotify = new SpotifyResourceProvider(settings);
-            var web = new WebResourceProvider();
             providers = new Dictionary<string, Func<IResourceProvider>>(StringComparer.Ordinal)
             {
                 [AddressablesProvider.Prefix] = () => new AddressablesProvider(),
                 [ResourcesFolderProvider.Prefix] = () => new ResourcesFolderProvider(),
                 [JsonResourceProvider.Prefix] = () => new JsonResourceProvider(),
-                [SpotifyResourceProvider.Prefix] = () => spotify,
-                [WebResourceProvider.Prefix] = () => web,
-                ["https"] = () => web,
+                [StreamingTextProvider.Prefix] = () => new StreamingTextProvider(),
             };
+
+            if (sourceRegistry != null)
+            {
+                var local = new LocalMediaProvider(sourceRegistry);
+                providers[LocalMediaProvider.Prefix] = () => local;
+                var web = new WebResourceProvider(sourceRegistry);
+                providers[WebResourceProvider.Prefix] = () => web;
+            }
         }
 
+        /// <summary>
+        ///     Resolves a provider for the prefix; stateful Addressables providers are created for each new handle.
+        /// </summary>
+        /// <param name="prefix">The registered provider prefix.</param>
+        /// <returns>The provider for the requested resource kind.</returns>
         public IResourceProvider CreateProvider(string prefix)
         {
             if (!providers.TryGetValue(prefix, out var factory))
@@ -37,7 +50,5 @@ namespace Musicmania.ResourceManagement
 
             return factory();
         }
-
-        public void Dispose() => spotify.Dispose();
     }
 }

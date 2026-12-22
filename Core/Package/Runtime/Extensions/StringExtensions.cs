@@ -4,8 +4,17 @@ using System;
 
 namespace Musicmania.Extensions
 {
+    /// <summary>
+    ///     Provides extension methods for strings.
+    /// </summary>
     public static class StringExtensions
     {
+        /// <summary>
+        ///     Computes the case-insensitive edit distance between two non-null strings.
+        /// </summary>
+        /// <param name="source">The first string.</param>
+        /// <param name="target">The string to compare against.</param>
+        /// <returns>The minimum number of insertions, deletions and substitutions.</returns>
         public static int LevenshteinDistance(this string source, string target)
         {
             source = source.ToLowerInvariant();

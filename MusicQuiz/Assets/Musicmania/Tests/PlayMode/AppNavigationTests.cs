@@ -3,14 +3,13 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading;
-using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
-using Musicmania.Data.Categories;
 using Musicmania.Questions;
 using Musicmania.ResourceManagement;
-using Musicmania.Settings;
+using Musicmania.Sqlite;
 using Musicmania.Ui.Screens;
 using Musicmania.Ui.Screens.MainMenu;
 using NUnit.Framework;
@@ -28,6 +27,9 @@ using Object = UnityEngine.Object;
 
 namespace Musicmania.Tests
 {
+    /// <summary>
+    ///     Exercises the Unity navigation, durable progress and resource ownership through Play Mode.
+    /// </summary>
     public sealed class AppNavigationTests
     {
         private const string FirstKey = "test/musicmania/first";
@@ -35,41 +37,123 @@ namespace Musicmania.Tests
 
         private ResourceLocationMap? locator;
         private ClipProvider? clips;
+        private string? storageRoot;
 
+        /// <summary>
+        ///     Verifies normal startup installs the bundled question pack.
+        /// </summary>
+        /// <returns>The Unity test coroutine.</returns>
         [UnityTest]
-        public IEnumerator AppLoadStartsTheMenuWithoutACatalog()
+        public IEnumerator AppLoadInstallsTheBundledGamesPack()
         {
-            yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Additive);
-            yield return WaitFor(() => FindRoot<MainScreen>()?.Q<Label>("menuStatus").text == "Kein Fragenkatalog konfiguriert.");
-            Assert.That(SceneManager.GetSceneByName("CategorieScene").isLoaded, Is.True);
-        }
-
-        [UnityTest]
-        public IEnumerator OpensAQuizPlaysTwoClipsAndKeepsTheSameNumberingOnReturn()
-        {
-            yield return RegisterTestClips();
-
-            var catalog = new TestCatalog();
-            using (LifetimeScope.Enqueue(builder => builder.RegisterInstance<IQuizCatalog>(catalog)))
+            var root = Path.Combine(Path.GetTempPath(), "musicmania-unity-" + Guid.NewGuid().ToString("N"));
+            storageRoot = root;
+            var db = new SqliteQuizStore(Path.Combine(root, "musicmania.db"));
+            using (LifetimeScope.Enqueue(builder => builder.RegisterInstance(db)))
             {
                 yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Additive);
             }
 
-            yield return WaitFor(() => FindButton<MainScreen>("Games") != null);
-            var menu = FindRoot<MainScreen>()!;
-            Assert.That(menu.Q<Image>(className: "category-image").sprite, Is.Not.Null);
+            yield return WaitFor(() => FindButton<MainScreen>("Games · 0/47") != null);
+            Assert.That(Object.FindAnyObjectByType<AudioPlayer>().GetComponent<AudioSource>().clip, Is.Null);
+        }
 
-            Click(FindButton<MainScreen>("Games")!);
+        /// <summary>
+        ///     Verifies the restored answer and hint through the actual app entry scene.
+        /// </summary>
+        /// <returns>The Unity test coroutine.</returns>
+        [UnityTest]
+        public IEnumerator AppLoadRestoresSavedAnswerAndHintAfterSceneRestart()
+        {
+            var root = Path.Combine(Path.GetTempPath(), "musicmania-unity-" + Guid.NewGuid().ToString("N"));
+            storageRoot = root;
+            var path = Path.Combine(root, "musicmania.db");
+            var db = new SqliteQuizStore(path);
+            var question = new QuestionData("Song One", string.Empty, QuestionDifficulty.Easy, true, Guid.NewGuid());
+            question.Tipps.Add("A saved hint");
+            var install = db.InstallAsync(new QuestionPack
+            {
+                Id = Guid.NewGuid(),
+                Name = "Games",
+                Questions = new[] { question },
+            });
+            yield return install.AsUniTask().ToCoroutine();
+            using (UseTestPack(db))
+            {
+                yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Additive);
+            }
+
+            yield return WaitFor(() => FindButton<MainScreen>("Games · 0/1") != null);
+            Assert.That(SceneManager.GetSceneByName("CategorieScene").isLoaded, Is.True);
+            Click(FindButton<MainScreen>("Games · 0/1")!);
+            yield return WaitFor(() => FindButton<QuizScreen>("Frage 1") != null);
+            Click(FindButton<QuizScreen>("Frage 1")!);
+            var quiz = FindRoot<QuizScreen>()!;
+            quiz.Q<TextField>("answer").value = "Song One";
+            Click(quiz.Q<Button>("submit"));
+            Click(quiz.Q<Button>("hint"));
+            Click(quiz.Q<Button>("exit"));
+            yield return WaitFor(() => FindButton<MainScreen>("Games · 1/1") != null);
+
+            yield return SceneManager.UnloadSceneAsync("CategorieScene");
+            yield return SceneManager.UnloadSceneAsync("AppLoad");
+            using (UseTestPack(new SqliteQuizStore(path)))
+            {
+                yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Additive);
+            }
+
+            yield return WaitFor(() => FindButton<MainScreen>("Games · 1/1") != null);
+            Click(FindButton<MainScreen>("Games · 1/1")!);
+            yield return WaitFor(() => FindButton<QuizScreen>("Frage 1") != null);
+            Click(FindButton<QuizScreen>("Frage 1")!);
+            quiz = FindRoot<QuizScreen>()!;
+            Assert.That(quiz.Q<TextField>("answer").value, Is.EqualTo("Song One"));
+            Assert.That(quiz.Q<Label>("answerResult").text, Is.EqualTo("Richtig"));
+            Assert.That(quiz.Q<Label>("currentHint").text, Is.EqualTo("A saved hint"));
+        }
+
+        /// <summary>
+        ///     Verifies a reopened pack sees shared question updates while keeping answers, numbering and audio.
+        /// </summary>
+        /// <returns>The Unity test coroutine.</returns>
+        [UnityTest]
+        public IEnumerator ReopensTheQuizWithUpdatedSharedQuestionsAndSavedProgress()
+        {
+            yield return RegisterTestClips();
+
+            var root = Path.Combine(Path.GetTempPath(), "musicmania-unity-" + Guid.NewGuid().ToString("N"));
+            storageRoot = root;
+            var db = new SqliteQuizStore(Path.Combine(root, "musicmania.db"));
+            var first = new QuestionData("Song One", $"addressables://{FirstKey}", QuestionDifficulty.Easy, true, Guid.NewGuid());
+            var second = new QuestionData("Song Two", $"addressables://{SecondKey}", QuestionDifficulty.Medium, true, Guid.NewGuid());
+            second.Tipps.Add("Second hint");
+            yield return db.InstallAsync(new QuestionPack
+            {
+                Id = Guid.NewGuid(),
+                Name = "Games",
+                Questions = new[] { first, second },
+            }).AsUniTask().ToCoroutine();
+            using (UseTestPack(db))
+            {
+                yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Additive);
+            }
+
+            yield return WaitFor(() => FindButton<MainScreen>("Games · 0/2") != null);
+            var menu = FindRoot<MainScreen>()!;
+            Assert.That(menu.Q<Image>(className: "pack-image").sprite, Is.Not.Null);
+
+            Click(FindButton<MainScreen>("Games · 0/2")!);
             yield return WaitFor(() => FindButton<QuizScreen>("Frage 1") != null);
             var quiz = FindRoot<QuizScreen>()!;
             Assert.That(menu.style.display.value, Is.EqualTo(DisplayStyle.None));
-            var source = Object.FindFirstObjectByType<AudioPlayer>().GetComponent<AudioSource>();
+            var source = Object.FindAnyObjectByType<AudioPlayer>().GetComponent<AudioSource>();
+            var testClips = clips!;
 
             Click(FindButton<QuizScreen>("Frage 1")!);
-            yield return WaitFor(() => source.clip == clips.First);
+            yield return WaitFor(() => source.clip == testClips.First);
             Click(FindButton<QuizScreen>("Frage 2")!);
-            yield return WaitFor(() => source.clip == clips.Second);
-            Assert.That(clips.Released, Does.Contain(FirstKey));
+            yield return WaitFor(() => source.clip == testClips.Second);
+            Assert.That(testClips.Released, Does.Contain(FirstKey));
 
             quiz.Q<TextField>("answer").value = "Song Two";
             Click(quiz.Q<Button>("submit"));
@@ -80,54 +164,64 @@ namespace Musicmania.Tests
             Click(quiz.Q<Button>("exit"));
             Assert.That(menu.style.display.value, Is.EqualTo(DisplayStyle.Flex));
             Assert.That(source.clip, Is.Null);
-            Assert.That(clips.Released, Does.Contain(SecondKey));
+            Assert.That(testClips.Released, Does.Contain(SecondKey));
 
-            Click(FindButton<MainScreen>("Games")!);
+            var updated = new QuestionData("Song Two", $"addressables://{SecondKey}", QuestionDifficulty.Medium, true, second.Id, revision: 2);
+            updated.Tipps.Add("Updated second hint");
+            yield return db.InstallAsync(new QuestionPack
+            {
+                Id = Guid.NewGuid(),
+                Name = "Shared questions",
+                Questions = new[] { updated },
+            }).AsUniTask().ToCoroutine();
+
+            yield return WaitFor(() => FindButton<MainScreen>("Games · 1/2") != null);
+            Click(FindButton<MainScreen>("Games · 1/2")!);
             yield return WaitFor(() => FindButton<QuizScreen>("Frage 2") != null);
             Click(FindButton<QuizScreen>("Frage 2")!);
-            yield return WaitFor(() => source.clip == clips.Second);
+            yield return WaitFor(() => source.clip == testClips.Second);
 
             Assert.That(quiz.Q<Label>("answerResult").text, Is.EqualTo("Richtig"));
-            Assert.That(catalog.QuestionLoads, Is.EqualTo(1));
+            Assert.That(quiz.Q<Label>("currentHint").text, Is.EqualTo("Updated second hint"));
         }
 
+        /// <summary>
+        ///     Verifies typed resource handles share identical keys while different addresses release independently.
+        /// </summary>
+        /// <returns>The Unity test coroutine.</returns>
         [UnityTest]
         public IEnumerator ReleasesTwoAddressesIndependentlyAndSharesTheSameHandle()
         {
             yield return RegisterTestClips();
             yield return UniTask.ToCoroutine(async () =>
             {
-                var settings = ScriptableObject.CreateInstance<ResourceSettings>();
-                try
-                {
-                    using var resources = new ResourceManager(settings);
-                    var handleA = resources.GetResource<AudioClip>($"addressables://{FirstKey}");
-                    var handleB = resources.GetResource<AudioClip>($"addressables://{SecondKey}");
-                    using var first = await handleA.AcquireAsync(CancellationToken.None);
-                    using var second = await handleB.AcquireAsync(CancellationToken.None);
-                    using var shared = await handleA.AcquireAsync(CancellationToken.None);
+                using var resources = new ResourceManager();
+                var handleA = resources.GetResource<AudioClip>($"addressables://{FirstKey}");
+                var handleB = resources.GetResource<AudioClip>($"addressables://{SecondKey}");
+                using var first = await handleA.AcquireAsync(CancellationToken.None);
+                using var second = await handleB.AcquireAsync(CancellationToken.None);
+                using var shared = await handleA.AcquireAsync(CancellationToken.None);
 
-                    Assert.That(first.Asset, Is.SameAs(shared.Asset));
-                    Assert.That(clips!.Provided.Count(key => key == FirstKey), Is.EqualTo(1));
-                    first.Dispose();
-                    Assert.That(clips.Released, Is.Empty);
+                Assert.That(first.Asset, Is.SameAs(shared.Asset));
+                Assert.That(clips!.Provided.Count(key => key == FirstKey), Is.EqualTo(1));
+                first.Dispose();
+                Assert.That(clips.Released, Is.Empty);
 
-                    shared.Dispose();
-                    await UniTask.WaitUntil(() => clips.Released.Count > 0).Timeout(TimeSpan.FromSeconds(5));
-                    Assert.That(clips.Released, Is.EqualTo(new[] { FirstKey }));
-                    Assert.That(second.Asset, Is.SameAs(clips.Second));
+                shared.Dispose();
+                await UniTask.WaitUntil(() => clips.Released.Count > 0).Timeout(TimeSpan.FromSeconds(5));
+                Assert.That(clips.Released, Is.EqualTo(new[] { FirstKey }));
+                Assert.That(second.Asset, Is.SameAs(clips.Second));
 
-                    second.Dispose();
-                    await UniTask.WaitUntil(() => clips.Released.Count > 1).Timeout(TimeSpan.FromSeconds(5));
-                    Assert.That(clips.Released, Is.EqualTo(new[] { FirstKey, SecondKey }));
-                }
-                finally
-                {
-                    Object.Destroy(settings);
-                }
+                second.Dispose();
+                await UniTask.WaitUntil(() => clips.Released.Count > 1).Timeout(TimeSpan.FromSeconds(5));
+                Assert.That(clips.Released, Is.EqualTo(new[] { FirstKey, SecondKey }));
             });
         }
 
+        /// <summary>
+        ///     Verifies cancellation of one consumer does not cancel a shared pending load needed by another.
+        /// </summary>
+        /// <returns>The Unity test coroutine.</returns>
         [UnityTest]
         public IEnumerator CancellingOneWaiterKeepsTheSharedLoadAvailable()
         {
@@ -168,6 +262,10 @@ namespace Musicmania.Tests
             });
         }
 
+        /// <summary>
+        ///     Unloads scenes and test assets after each Play Mode test.
+        /// </summary>
+        /// <returns>The Unity test coroutine.</returns>
         [UnityTearDown]
         public IEnumerator UnloadTestScenes()
         {
@@ -178,6 +276,12 @@ namespace Musicmania.Tests
                 {
                     yield return SceneManager.UnloadSceneAsync(scene);
                 }
+            }
+
+            if (storageRoot != null)
+            {
+                Directory.Delete(storageRoot, true);
+                storageRoot = null;
             }
 
             if (locator != null)
@@ -227,7 +331,7 @@ namespace Musicmania.Tests
         private static VisualElement? FindRoot<T>()
             where T : ScreenBase
         {
-            var screen = Object.FindFirstObjectByType<T>();
+            var screen = Object.FindAnyObjectByType<T>();
             return screen == null ? null : screen.GetComponent<UIDocument>().rootVisualElement;
         }
 
@@ -244,36 +348,34 @@ namespace Musicmania.Tests
             button.SendEvent(evt);
         }
 
-        private sealed class TestCatalog : IQuizCatalog
-        {
-            public int QuestionLoads { get; private set; }
-
-            public Task<IReadOnlyList<CategoryData>> LoadCategoriesAsync(CancellationToken cancellationToken)
+        private static IDisposable UseTestPack(SqliteQuizStore database) =>
+            LifetimeScope.Enqueue(builder =>
             {
-                return Task.FromResult<IReadOnlyList<CategoryData>>(new[]
-                {
-                    new CategoryData { Id = "games", Name = "Games" },
-                });
-            }
+                builder.RegisterInstance(database);
+                builder.RegisterInstance<IQuizCatalog>(database);
+            });
 
-            public Task<IReadOnlyList<QuestionData>> LoadQuestionsAsync(string categoryId, CancellationToken cancellationToken)
-            {
-                QuestionLoads++;
-                var first = new QuestionData("Song One", $"addressables://{FirstKey}", QuestionDifficulty.Easy, true);
-                var second = new QuestionData("Song Two", $"addressables://{SecondKey}", QuestionDifficulty.Medium, true);
-                second.Tipps.Add("Second hint");
-                return Task.FromResult<IReadOnlyList<QuestionData>>(new[] { first, second });
-            }
-        }
-
+        /// <summary>
+        ///     Provides a controllable pending audio load for the shared-waiter test.
+        /// </summary>
         private sealed class PendingClipProvider : Musicmania.ResourceManagement.Providers.IResourceProvider
         {
+            /// <summary>
+            ///     Gets the number of provider load calls.
+            /// </summary>
             public int LoadCount { get; private set; }
 
+            /// <summary>
+            ///     Gets the number of provider release calls.
+            /// </summary>
             public int ReleaseCount { get; private set; }
 
+            /// <summary>
+            ///     Gets the completion source used to finish the test load.
+            /// </summary>
             public UniTaskCompletionSource<AudioClip> Completion { get; } = new();
 
+            /// <inheritdoc />
             public async UniTask<T> LoadAsync<T>(string key, CancellationToken cancellationToken)
                 where T : Object
             {
@@ -282,30 +384,52 @@ namespace Musicmania.Tests
                 return (T)(Object)clip;
             }
 
+            /// <inheritdoc />
             public void Unload(Object? asset) => ReleaseCount++;
 
+            /// <inheritdoc />
             public void Save()
             {
             }
         }
 
+        /// <summary>
+        ///     Provides synthetic Addressable audio clips and records provider calls.
+        /// </summary>
         private sealed class ClipProvider : ResourceProviderBase
         {
+            /// <summary>
+            ///     Initializes a new instance of the <see cref="ClipProvider"/> class.
+            /// </summary>
             public ClipProvider()
             {
                 m_ProviderId = $"{nameof(ClipProvider)}-{Guid.NewGuid():N}";
             }
 
+            /// <summary>
+            ///     Gets the first generated test clip.
+            /// </summary>
             public AudioClip First { get; } = AudioClip.Create("Quiz test first", 22050, 1, 22050, false);
 
+            /// <summary>
+            ///     Gets the second generated test clip.
+            /// </summary>
             public AudioClip Second { get; } = AudioClip.Create("Quiz test second", 22050, 1, 22050, false);
 
+            /// <summary>
+            ///     Gets the keys recorded by provide calls.
+            /// </summary>
             public List<string> Provided { get; } = new();
 
+            /// <summary>
+            ///     Gets the keys recorded by release calls.
+            /// </summary>
             public List<string> Released { get; } = new();
 
+            /// <inheritdoc />
             public override Type GetDefaultType(IResourceLocation location) => typeof(AudioClip);
 
+            /// <inheritdoc />
             public override void Provide(ProvideHandle handle)
             {
                 var key = handle.Location.PrimaryKey;
@@ -313,6 +437,7 @@ namespace Musicmania.Tests
                 handle.Complete(key == FirstKey ? First : Second, true, null);
             }
 
+            /// <inheritdoc />
             public override void Release(IResourceLocation location, object obj) => Released.Add(location.PrimaryKey);
         }
     }

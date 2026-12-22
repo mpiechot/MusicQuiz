@@ -2,22 +2,34 @@
 
 using System;
 using System.Collections.Generic;
-using Musicmania.Settings;
 
 namespace Musicmania.ResourceManagement
 {
-    /// <summary>Caches one handle per resource key and requested asset type.</summary>
+    /// <summary>
+    ///     Caches one handle per resource key and requested asset type.
+    /// </summary>
     internal sealed class ResourceCache : IDisposable
     {
         private readonly Dictionary<(string Prefix, string Path, Type Type), IResourceHandle> cache = new();
         private readonly ResourceHandleFactory factory;
         private bool disposed;
 
-        public ResourceCache(ResourceSettings settings)
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="ResourceCache"/> class.
+        /// </summary>
+        /// <param name="sourceRegistry">The optional registry of authorized media.</param>
+        public ResourceCache(IResourceSourceRegistry? sourceRegistry)
         {
-            factory = new ResourceHandleFactory(settings);
+            factory = new ResourceHandleFactory(sourceRegistry);
         }
 
+        /// <summary>
+        ///     Reuses one typed handle per provider and path; acquiring and releasing assets is the handle's responsibility.
+        /// </summary>
+        /// <typeparam name="T">The requested Unity asset type.</typeparam>
+        /// <param name="prefix">The registered provider prefix.</param>
+        /// <param name="path">The provider-specific resource key.</param>
+        /// <returns>The shared typed resource handle.</returns>
         public ResourceHandle<T> GetResourceHandle<T>(string prefix, string path)
             where T : UnityEngine.Object
         {
@@ -37,6 +49,7 @@ namespace Musicmania.ResourceManagement
             return handle;
         }
 
+        /// <inheritdoc />
         public void Dispose()
         {
             if (disposed)
@@ -51,7 +64,6 @@ namespace Musicmania.ResourceManagement
             }
 
             cache.Clear();
-            factory.Dispose();
         }
     }
 }

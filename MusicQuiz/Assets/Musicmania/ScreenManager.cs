@@ -2,10 +2,9 @@
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
-using Musicmania.Data.Categories;
 using Musicmania.Questions;
 using Musicmania.Screens;
 using Musicmania.Ui.Screens;
@@ -14,56 +13,62 @@ using UnityEngine;
 
 namespace Musicmania
 {
-    /// <summary>Coordinates category loading and the app's active screen.</summary>
+    /// <summary>
+    ///     Coordinates question pack navigation and displays the status of progress saves.
+    /// </summary>
     public sealed class ScreenManager : IDisposable
     {
         private readonly ScreenCreator screenCreator;
-        private readonly IQuizCatalog? catalog;
-        private readonly Dictionary<string, QuizSession> sessions = new(StringComparer.Ordinal);
-        private readonly System.Random random = new();
-        private CancellationTokenSource? loadingCategory;
+        private readonly IQuizCatalog catalog;
+        private readonly IQuizProgressStore progressStore;
+        private readonly ProgressWriteQueue saves;
+        private readonly Dictionary<Guid, QuizSession> sessions = new();
+        private readonly CancellationTokenSource lifetime = new();
+        private Guid? activePackId;
+        private CancellationTokenSource? loadingPack;
         private MainScreen? menu;
         private QuizScreen? quiz;
         private ScreenBase? current;
 
-        /// <summary>Initializes a new instance of the <see cref="ScreenManager"/> class.</summary>
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="ScreenManager"/> class.
+        /// </summary>
         /// <param name="screenCreator">The factory for the UI Toolkit screens.</param>
-        /// <param name="catalogs">The catalog supplied by the app configuration, if available.</param>
-        public ScreenManager(ScreenCreator screenCreator, IEnumerable<IQuizCatalog> catalogs)
+        /// <param name="catalog">The source of the pack summaries displayed in the menu.</param>
+        /// <param name="progressStore">The store for sessions and progress snapshots.</param>
+        public ScreenManager(ScreenCreator screenCreator, IQuizCatalog catalog, IQuizProgressStore progressStore)
         {
             this.screenCreator = screenCreator;
-            catalog = catalogs.SingleOrDefault();
+            this.catalog = catalog;
+            this.progressStore = progressStore;
+            saves = new ProgressWriteQueue(progressStore);
         }
 
-        /// <summary>Shows the menu and loads category summaries.</summary>
+        /// <summary>
+        ///     Shows the menu and loads pack summaries.
+        /// </summary>
         /// <param name="cancellationToken">The app start token.</param>
         /// <returns>The menu loading operation.</returns>
         public async UniTask StartAsync(CancellationToken cancellationToken)
         {
             var screen = screenCreator.CreateMainScreen();
             menu = screen;
-            menu.CategorySelected += OpenCategory;
+            menu.PackSelected += OpenPack;
             ChangeScreen(screen);
-            if (catalog == null)
-            {
-                screen.SetStatus("Kein Fragenkatalog konfiguriert.");
-                return;
-            }
-
-            screen.SetStatus("Kategorien werden geladen …");
+            screen.SetStatus("Fragen-Pakete werden geladen …");
             try
             {
-                var categories = await catalog.LoadCategoriesAsync(cancellationToken);
+                var packs = await catalog.LoadPacksAsync(cancellationToken);
                 cancellationToken.ThrowIfCancellationRequested();
-                screen.ShowCategories(categories);
-                screen.SetStatus(categories.Count == 0 ? "Keine Kategorien verfügbar." : string.Empty);
+                screen.ShowPacks(packs);
+                screen.SetStatus(packs.Count == 0 ? "Keine Fragen-Pakete verfügbar." : string.Empty);
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
             {
             }
             catch (Exception exception)
             {
-                screen.SetStatus("Die Kategorien konnten nicht geladen werden.");
+                screen.SetStatus("Die Fragen-Pakete konnten nicht geladen werden.");
                 Debug.LogWarning(exception.Message);
             }
         }
@@ -71,60 +76,90 @@ namespace Musicmania
         /// <inheritdoc />
         public void Dispose()
         {
-            CancelCategoryLoad();
+            lifetime.Cancel();
+            lifetime.Dispose();
+            CancelPackLoad();
             if (menu != null)
             {
-                menu.CategorySelected -= OpenCategory;
+                menu.PackSelected -= OpenPack;
             }
 
             if (quiz != null)
             {
                 quiz.ExitRequested -= ReturnToMenu;
+                quiz.ProgressChanged -= QueueProgress;
+                quiz.RetrySaveRequested -= RetrySave;
+                quiz.ResetRequested -= ResetProgress;
             }
         }
 
-        private void OpenCategory(CategoryData category) => LoadCategoryAsync(category).Forget();
+        private void OpenPack(QuestionPackSummary pack) => LoadPackAsync(pack).Forget();
 
-        private async UniTask LoadCategoryAsync(CategoryData category)
+        /// <summary>
+        ///     Reloads the pack and falls back to the last session if its pending progress could not be saved.
+        /// </summary>
+        /// <param name="pack">The selected question pack summary.</param>
+        /// <returns>The pack loading operation.</returns>
+        private async UniTask LoadPackAsync(QuestionPackSummary pack)
         {
-            if (catalog == null || menu == null)
+            if (menu == null)
             {
                 return;
             }
 
             var mainScreen = menu;
-            CancelCategoryLoad();
+            CancelPackLoad();
             using var request = new CancellationTokenSource();
-            loadingCategory = request;
+            loadingPack = request;
             try
             {
-                if (string.IsNullOrWhiteSpace(category.Id))
+                if (pack.Id == Guid.Empty)
                 {
-                    throw new InvalidOperationException("The selected category has no stable identifier.");
+                    throw new InvalidOperationException("The selected pack has no stable identifier.");
                 }
 
-                if (!sessions.TryGetValue(category.Id, out var session))
+                mainScreen.SetStatus("Fragen werden geladen …");
+                try
                 {
-                    mainScreen.SetStatus("Fragen werden geladen …");
-                    var questions = await catalog.LoadQuestionsAsync(category.Id, request.Token);
+                    await FlushPendingProgressAsync();
                     request.Token.ThrowIfCancellationRequested();
-                    if (questions.Count == 0)
-                    {
-                        mainScreen.SetStatus("Diese Kategorie enthält keine Fragen.");
-                        return;
-                    }
-
-                    session = new QuizSession(questions, random);
-                    sessions.Add(category.Id, session);
+                    sessions.Clear();
                 }
+                catch (Exception exception) when (!request.IsCancellationRequested)
+                {
+                    Debug.LogWarning(exception.Message);
+                }
+
+                request.Token.ThrowIfCancellationRequested();
+                var hasUnsavedProgress = saves.HasPending(pack.Id);
+                var session = hasUnsavedProgress
+                    ? sessions[pack.Id]
+                    : await progressStore.OpenAsync(pack.Id, request.Token);
+                request.Token.ThrowIfCancellationRequested();
+                if (session.Questions.Count == 0)
+                {
+                    mainScreen.SetStatus("Dieses Fragen-Paket enthält keine Fragen.");
+                    return;
+                }
+
+                sessions[pack.Id] = session;
 
                 if (quiz == null)
                 {
                     quiz = screenCreator.CreateQuizScreen();
                     quiz.ExitRequested += ReturnToMenu;
+                    quiz.ProgressChanged += QueueProgress;
+                    quiz.RetrySaveRequested += RetrySave;
+                    quiz.ResetRequested += ResetProgress;
                 }
 
-                quiz.Bind(category, session);
+                activePackId = pack.Id;
+                quiz.Bind(pack, session);
+                if (hasUnsavedProgress)
+                {
+                    quiz.SetSaveStatus("Der Fortschritt konnte nicht gespeichert werden.", true);
+                }
+
                 ChangeScreen(quiz);
                 mainScreen.SetStatus(string.Empty);
             }
@@ -141,29 +176,173 @@ namespace Musicmania
             }
             finally
             {
-                if (loadingCategory == request)
+                if (loadingPack == request)
                 {
-                    loadingCategory = null;
+                    loadingPack = null;
                 }
             }
         }
 
-        private void ReturnToMenu()
+        /// <summary>
+        ///     Flushes pending snapshots without updating Unity UI, including from the bounded quit handler.
+        /// </summary>
+        /// <returns>The task that completes when pending progress is committed or propagates a write error.</returns>
+        internal Task FlushPendingProgressAsync() => saves.FlushAsync();
+
+        /// <summary>
+        ///     Flushes pending progress and reports recoverable persistence failures in the visible UI.
+        /// </summary>
+        /// <returns>The asynchronous save and status operation.</returns>
+        internal async UniTask FlushProgress()
         {
-            CancelCategoryLoad();
-            if (menu != null)
+            try
             {
-                ChangeScreen(menu);
+                await FlushPendingProgressAsync();
+                if (quiz != null)
+                {
+                    quiz.SetSaveStatus(string.Empty, false);
+                }
+            }
+            catch (Exception exception)
+            {
+                if (quiz != null)
+                {
+                    quiz.SetSaveStatus("Der Fortschritt konnte nicht gespeichert werden.", true);
+                }
+
+                if (menu != null && current == menu)
+                {
+                    menu.SetStatus("Fortschritt konnte nicht gespeichert werden. Öffne das Quiz erneut, um es zu versuchen.");
+                }
+
+                Debug.LogWarning(exception.Message);
             }
         }
 
-        private void CancelCategoryLoad()
+        /// <summary>
+        ///     Queues an immutable progress snapshot against the currently active pack and starts a best-effort flush.
+        /// </summary>
+        /// <param name="progress">The changed question state.</param>
+        private void QueueProgress(QuestionProgress progress)
         {
-            var request = loadingCategory;
-            loadingCategory = null;
+            if (activePackId is Guid packId)
+            {
+                saves.Enqueue(packId, progress);
+                quiz?.SetSaveStatus("Wird gespeichert …", false);
+                FlushProgress().Forget();
+            }
+        }
+
+        private void RetrySave() => FlushProgress().Forget();
+
+        private void ResetProgress() => ResetProgressAsync().Forget();
+
+        /// <summary>
+        ///     Flushes pending writes before deleting progress, then invalidates the cached session so the next open can assign new positions.
+        /// </summary>
+        /// <returns>The asynchronous reset operation.</returns>
+        private async UniTask ResetProgressAsync()
+        {
+            if (activePackId is not Guid packId)
+            {
+                return;
+            }
+
+            var screen = quiz;
+            var token = lifetime.Token;
+            if (screen != null)
+            {
+                screen.SetResetPending(true);
+            }
+
+            try
+            {
+                await FlushPendingProgressAsync();
+                await progressStore.ResetAsync(packId, token);
+                token.ThrowIfCancellationRequested();
+                sessions.Remove(packId);
+                ReturnToMenu();
+            }
+            catch (OperationCanceledException) when (token.IsCancellationRequested)
+            {
+            }
+            catch (Exception exception)
+            {
+                if (screen != null)
+                {
+                    screen.SetSaveStatus("Der Fortschritt konnte nicht zurückgesetzt werden.", false);
+                }
+
+                Debug.LogWarning(exception.Message);
+            }
+            finally
+            {
+                if (screen != null)
+                {
+                    screen.SetResetPending(false);
+                }
+            }
+        }
+
+        /// <summary>
+        ///     Returns to the menu and refreshes saved progress without blocking navigation.
+        /// </summary>
+        private void ReturnToMenu()
+        {
+            CancelPackLoad();
+            if (menu != null)
+            {
+                ChangeScreen(menu);
+                RefreshMenuProgress(menu, lifetime.Token).Forget();
+            }
+        }
+
+        /// <summary>
+        ///     Updates pack totals after saving and ignores results that would overwrite a newer navigation state.
+        /// </summary>
+        /// <param name="screen">The menu instance to update.</param>
+        /// <param name="token">The application lifetime cancellation token.</param>
+        /// <returns>The asynchronous menu refresh operation.</returns>
+        private async UniTask RefreshMenuProgress(MainScreen screen, CancellationToken token)
+        {
+            try
+            {
+                await FlushPendingProgressAsync();
+                var packs = await catalog.LoadPacksAsync(token);
+                if (!token.IsCancellationRequested && screen != null && current == screen && loadingPack == null)
+                {
+                    screen.ShowPacks(packs);
+                    screen.SetStatus(string.Empty);
+                }
+            }
+            catch (OperationCanceledException) when (token.IsCancellationRequested)
+            {
+            }
+            catch (Exception exception)
+            {
+                if (!token.IsCancellationRequested && screen != null && current == screen)
+                {
+                    screen.SetStatus("Der Fortschritt konnte nicht geladen oder gespeichert werden.");
+                }
+
+                Debug.LogWarning(exception.Message);
+            }
+        }
+
+        /// <summary>
+        ///     Cancels an in-flight pack selection before another screen can become active.
+        /// </summary>
+        private void CancelPackLoad()
+        {
+            var request = loadingPack;
+            loadingPack = null;
             request?.Cancel();
         }
 
+        /// <summary>
+        ///     Changes visibility only when the target differs from the current screen.
+        /// </summary>
+        /// <param name="next">The screen to show.</param>
         private void ChangeScreen(ScreenBase next)
         {
             if (current == next)

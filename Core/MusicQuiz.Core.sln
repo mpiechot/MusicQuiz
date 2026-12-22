@@ -9,6 +9,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{0AB3BF05
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Musicmania.Core.Tests", "Tests\Musicmania.Core.Tests.csproj", "{4EA36BAC-E2A4-451C-97BB-9626A9B8FC69}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Sqlite", "Sqlite", "{09F5D3FC-81FA-50FC-FBE6-5FA1BB4AADEA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Musicmania.Sqlite", "Sqlite\Musicmania.Sqlite.csproj", "{9B7A58FE-2731-411A-9EDD-82A0298692D6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -43,11 +47,24 @@ Global
 		{4EA36BAC-E2A4-451C-97BB-9626A9B8FC69}.Release|x64.Build.0 = Release|Any CPU
 		{4EA36BAC-E2A4-451C-97BB-9626A9B8FC69}.Release|x86.ActiveCfg = Release|Any CPU
 		{4EA36BAC-E2A4-451C-97BB-9626A9B8FC69}.Release|x86.Build.0 = Release|Any CPU
+		{9B7A58FE-2731-411A-9EDD-82A0298692D6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9B7A58FE-2731-411A-9EDD-82A0298692D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9B7A58FE-2731-411A-9EDD-82A0298692D6}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{9B7A58FE-2731-411A-9EDD-82A0298692D6}.Debug|x64.Build.0 = Debug|Any CPU
+		{9B7A58FE-2731-411A-9EDD-82A0298692D6}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{9B7A58FE-2731-411A-9EDD-82A0298692D6}.Debug|x86.Build.0 = Debug|Any CPU
+		{9B7A58FE-2731-411A-9EDD-82A0298692D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9B7A58FE-2731-411A-9EDD-82A0298692D6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9B7A58FE-2731-411A-9EDD-82A0298692D6}.Release|x64.ActiveCfg = Release|Any CPU
+		{9B7A58FE-2731-411A-9EDD-82A0298692D6}.Release|x64.Build.0 = Release|Any CPU
+		{9B7A58FE-2731-411A-9EDD-82A0298692D6}.Release|x86.ActiveCfg = Release|Any CPU
+		{9B7A58FE-2731-411A-9EDD-82A0298692D6}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{4EA36BAC-E2A4-451C-97BB-9626A9B8FC69} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{9B7A58FE-2731-411A-9EDD-82A0298692D6} = {09F5D3FC-81FA-50FC-FBE6-5FA1BB4AADEA}
 	EndGlobalSection
 EndGlobal

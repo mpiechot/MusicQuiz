@@ -1,0 +1,571 @@
+{
+  "id": "d3cbf99a-c421-4840-9d6d-25e5f218667a",
+  "name": "Games",
+  "version": 1,
+  "questions": [
+    {
+      "id": "ba07f0f9-ce77-47e9-9f5f-befbb9cf8444",
+      "name": "anno 2070",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/anno 2070.mp3",
+      "tipps": [
+        "Wurde in Deutschland entwickelt",
+        "Genre: Aufbausimulation / Strategiespiel"
+      ]
+    },
+    {
+      "id": "786d0cd9-ff5f-4b28-ba0f-da0b18a385b6",
+      "name": "anthem",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/anthem.mp3",
+      "tipps": [
+        "Genre: Action-Rollenspiel, Shooter",
+        "Kam Anfang 2019 von BioWare und EA als Publisher"
+      ]
+    },
+    {
+      "id": "c069e1b5-f95b-4a31-834a-72af5dd61a30",
+      "name": "ark survival evolved",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/ark survival evolved.mp3",
+      "tipps": [
+        "Genre: Action-Survival-Adventure",
+        "Hier müssen Dinosaurier gezähmt werden"
+      ]
+    },
+    {
+      "id": "7de4cc8f-59bb-4c23-b198-688f8c3d9788",
+      "name": "army of two",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/army of two.mp3",
+      "tipps": [
+        "Genre: Third-Person Shooter",
+        "Zeichnet sich dadurch aus, dass dieses Spiel im Co-op Modus gespielt wird"
+      ]
+    },
+    {
+      "id": "db09c30b-6803-4404-bba6-8dded2af5220",
+      "name": "assassins creed 2",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/assassins creed 2.mp3",
+      "tipps": [
+        "Genre: Action-Adventure, Open World, Stealth",
+        "Desmond Miles"
+      ]
+    },
+    {
+      "id": "adc1e7a9-11e2-42d1-bfea-33ee4b01da05",
+      "name": "banjo kazooie",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/banjo kazooie.mp3",
+      "tipps": [
+        "Ein Klassiker auf dem Nintendo 64",
+        "Man spielt das Duo bestehend aus Bären und Vogel"
+      ]
+    },
+    {
+      "id": "a142b028-523f-472f-9fe9-bfb63b49076e",
+      "name": "battlefield",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/battlefield.mp3",
+      "tipps": [
+        "Genre: Ego-Shooter, Kriegssimulation",
+        "Ein Spiel entwickelt von DICE und von EA gepublisht"
+      ]
+    },
+    {
+      "id": "7b5cc3bb-675b-4514-8ae3-904cb00d9929",
+      "name": "borderlands",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/borderlands.mp3",
+      "tipps": [
+        "Spiel in einer Apokalyptischen frei-erkundbaren Welt.",
+        "Man hat die Auswahl zwischen mehreren Klassen mit unterschiedlichen Fähigkeiten"
+      ]
+    },
+    {
+      "id": "b3302449-1432-4b8d-ba0d-4fdf357b115a",
+      "name": "chrono trigger",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/chrono trigger.mp3",
+      "tipps": [
+        "Ein Klassiker von Square Enix auf dem Super Nintendo",
+        "Im Spiel reist man durch die Zeit"
+      ]
+    },
+    {
+      "id": "db5119f2-820d-4870-8ae4-5e08d415d9f4",
+      "name": "crysis",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/crysis.mp3",
+      "tipps": [
+        "Genre: Ego-Shooter",
+        "Wurde mit der CryEngine entwickelt"
+      ]
+    },
+    {
+      "id": "28821edc-0504-44f7-a44a-446521b8c39b",
+      "name": "destiny",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/destiny.mp3",
+      "tipps": [
+        "Der erste Teil der Reihe erschien im August 2017",
+        "Der Spieler spielt einen Hüter, der einen Reisenden vor Außerirdischen verteidigt"
+      ]
+    },
+    {
+      "id": "62512339-a27c-4220-9f4a-8bce063a9069",
+      "name": "diablo",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/diablo.mp3",
+      "tipps": [
+        "Genre: Action-Rollenspiel, Hack and Slay",
+        "Ein Spiel über Dämonen und Engel von Blizzard Entertainment"
+      ]
+    },
+    {
+      "id": "abfd7d87-d797-48c9-84aa-04ec751896d8",
+      "name": "dungeon defenders",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/dungeon defenders.mp3",
+      "tipps": [
+        "Genre: Tower Defense",
+        "Ein 3D Tower Defense Spiel in dem der Spieler selbst auch zur Waffe greift"
+      ]
+    },
+    {
+      "id": "b3d7d4a3-7ec7-4f0d-ab37-cddb25c5cfe4",
+      "name": "fall guys",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/fall guys.mp3",
+      "tipps": [
+        "Genre: Battle Royale",
+        "Ein 'Takeshis Castle' mal mit Kapselförmigen Spielfiguren"
+      ]
+    },
+    {
+      "id": "370473b0-746c-41bd-8d81-a15b98325cd3",
+      "name": "fat princess",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Games/fat princess.mp3",
+      "tipps": [
+        "Eine Prinzessin, die auch mal mit dem Nachbarn einen Krieg beginnt um weiteren Kuchen zu bekommen",
+        "Im Spiel selbst müssen wir unsere Prinzessin aus der Feindlichen Burg befreien und zurück bringen"
+      ]
+    },
+    {
+      "id": "025c4a6b-1732-4a90-b9d2-1026a41ed060",
+      "name": "genesis",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/genesis.mp3",
+      "tipps": [
+        "Genre: Free2Play-MOBA",
+        "Wurde von Rampage Games entwickelt"
+      ]
+    },
+    {
+      "id": "cde1780a-6740-44b9-9726-e619fe1c3de8",
+      "name": "genshin impact",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/genshin impact.mp3",
+      "tipps": [
+        "Sieht aus wie The Legend of Zelda Breath of the wild",
+        "Der Spieler kann mit einer Gruppe aus bis zu 4 Kämpfern die Welt erkunden"
+      ]
+    },
+    {
+      "id": "dce71670-b4f1-45c2-bd1a-c61ebd63eb69",
+      "name": "halo",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/halo.mp3",
+      "tipps": [
+        "Ein Ego-Shooter auf einem riesigem Ring im Weltall",
+        "Master Chief"
+      ]
+    },
+    {
+      "id": "f5bfb99a-64cb-4bd7-bece-ed818eb22b7b",
+      "name": "hearthstone",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/hearthstone.mp3",
+      "tipps": [
+        "Online Kartenspiel",
+        "Von Blizzard Entertainment entwickelt"
+      ]
+    },
+    {
+      "id": "252360fd-e2ca-4ce0-b825-76450592ce21",
+      "name": "heavy rain",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/heavy rain.mp3",
+      "tipps": [
+        "Das Cover des Spiels zeigt eine Origami Figur",
+        "Die spielbaren Charaktere sind: Ethan Mars, Madison Paige, Norman Jayden und Scott Shelby"
+      ]
+    },
+    {
+      "id": "2671873d-c02a-421e-af9d-99e4945f28d2",
+      "name": "heroes of might and magic",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/heroes of might and magic.mp3",
+      "tipps": [
+        "Ein rundenbasiertes Strategiespiel",
+        "Die wählbaren Völker tragen Namen wie: Schloss, Schutzwall, Turm oder Inferno"
+      ]
+    },
+    {
+      "id": "58e839c1-3e0c-49b0-839a-2a59422e4230",
+      "name": "hollow knight",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/hollow knight.mp3",
+      "tipps": [
+        "Die spielwelt wird hauptsächlich von aufrecht gehenden Insekten bevölkert",
+        "Die Handlung spielt im gefallenen Königreich Heilandsnest"
+      ]
+    },
+    {
+      "id": "4a269f06-e7ed-4eb7-a366-374a97746867",
+      "name": "horizon zero dawn",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/horizon zero dawn.mp3",
+      "tipps": [
+        "Ein open-world Spiel in einer postapokalyptischen Zukunft",
+        "Man spielt die Jägerin Aloy vom Stamm der Nora"
+      ]
+    },
+    {
+      "id": "152d003c-66a7-41ea-ab56-e544ad11e71a",
+      "name": "i am setsuna",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Games/i am setsuna.mp3",
+      "tipps": [
+        "ein klassisches Rollenspiel, welches im anfang 2016 erschien",
+        "Die Geschichte handelt um die Reise eines Opfers in einer zum größten Teil Schneelandschaft"
+      ]
+    },
+    {
+      "id": "401acd57-e586-4a35-8966-785a25a91005",
+      "name": "kingdom hearts",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/kingdom hearts.mp3",
+      "tipps": [
+        "Ein Spiel mit Disney Charakteren",
+        "Der Hauptcharakter kämpft mit einem großen Schlüssel als Waffe"
+      ]
+    },
+    {
+      "id": "c2a12265-456c-4772-b979-cfe82fb8c9f5",
+      "name": "life is strange",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/life is strange.mp3",
+      "tipps": [
+        "Man spielt aus der Sicht von Maxine Caulfield",
+        "Die Handlung spielt in der Stadt Arcadia Bay"
+      ]
+    },
+    {
+      "id": "1548e6b7-dd3f-42c6-995e-17c4e62f0ba8",
+      "name": "little big planet",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/little big planet.mp3",
+      "tipps": [
+        "Ein buntes Adventure aus der Sicht einer Stoffpuppe",
+        "Der Hauptcharakter wird auch Sackboy genannt"
+      ]
+    },
+    {
+      "id": "b81c1ab3-2ebd-4f7b-95f4-e596b55c2ed5",
+      "name": "mario kart 64",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/mario kart 64.mp3",
+      "tipps": [
+        "Hier sind Charaktere wie Mario, Bowser oder Todd zu finden",
+        "Ein Rennspiel für den Nintendo 64"
+      ]
+    },
+    {
+      "id": "ba80ec77-c0fa-469e-b30e-bce8f332d27d",
+      "name": "might and magic",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Games/might and magic.mp3",
+      "tipps": [
+        "Ein Puzzle-Rollenspiel-Adventure",
+        "3 gleiche Figuren hintereinander bilden einen stärkeren Angriff, 3 gleiche Figuren nebeneinander eine Mauer"
+      ]
+    },
+    {
+      "id": "ecad541c-9e4a-4bf2-90a0-977b2ac87598",
+      "name": "okami",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/okami.mp3",
+      "tipps": [
+        "Man spielt als Sonnengöttin Amaterasu",
+        "Das Ziel ist die Welt vom finsteren Dämon Orochi zu befreien"
+      ]
+    },
+    {
+      "id": "c85cdd73-380b-4e42-9d18-06c1a073b0ff",
+      "name": "orcs must die",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/orcs must die.mp3",
+      "tipps": [
+        "Hier müssen Fallen aufgestellt werden um Orcs zu vernichten",
+        "Der Hauptcharakter heißt Maximilian im Nachfolger können aber auch andere Charaktere gespielt werden"
+      ]
+    },
+    {
+      "id": "56f6d32e-e860-421e-8fed-b0e1dbd56168",
+      "name": "overwatch",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/overwatch.mp3",
+      "tipps": [
+        "Ein Mehrspieler Ego-Shooter mit Fähigkeiten",
+        "Wählbare Helden sind beispielsweise Mercy, Reinhardt oder Roadhog"
+      ]
+    },
+    {
+      "id": "24c449bb-f4a1-46c7-b926-973a99604013",
+      "name": "pixeljunk monsters",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Games/pixeljunk monsters.mp3",
+      "tipps": [
+        "Ein Tower Defense Spiel",
+        "Türme werden hier aus Bäumen gebaut"
+      ]
+    },
+    {
+      "id": "e2d2ae56-779e-48df-a941-eff210afc169",
+      "name": "rocket league",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/rocket league.mp3",
+      "tipps": [
+        "2 Teams versuchen einen riesigen Ball ins gegnerische Tor zu befördern",
+        "Das Spielprinzip ähnelt am ehesten einem Autoballspiel"
+      ]
+    },
+    {
+      "id": "08cdb3a6-bdbc-4167-8910-9397e0bf9c7e",
+      "name": "socom ii",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/socom ii.mp3",
+      "tipps": [
+        "Der genaue Titel wird mit einer römischen zwei geschrieben: II",
+        "Ein Online-Taktik-Shooter für die Playstation 2"
+      ]
+    },
+    {
+      "id": "5a8ac97c-1bfe-42e3-b666-99e62732bab2",
+      "name": "star fox 64",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/star fox 64.mp3",
+      "tipps": [
+        "Hier spielt man einen Fuchs",
+        "Das Spiel ist ein Klassiker auf dem Nintendo 64"
+      ]
+    },
+    {
+      "id": "81cecd4b-3e32-48d9-90d1-bc1dd526ab46",
+      "name": "star wars battlefront",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/star wars battlefront.mp3",
+      "tipps": [
+        "Ein Ego-Shooter von EA mit Weltraumschlachten",
+        "Spielbare Helden sind unter anderem Luke Skywalker oder Darth Vader"
+      ]
+    },
+    {
+      "id": "ae939da2-d421-42b6-a976-50a815bb409d",
+      "name": "super mario 64",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/super mario 64.mp3",
+      "tipps": [
+        "Ein Klassiker auf dem Nintendo 64",
+        "Der Hauptcharakter ist ein dicker Klempner"
+      ]
+    },
+    {
+      "id": "47b0e347-116d-4987-81cf-86a1d40680ad",
+      "name": "super smash bros.",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/super smash bros..mp3",
+      "tipps": [
+        "Hier sind die bekanntesten Spielfiguren von Nintendo vertreten",
+        "Ein Nintendo Prügel-Spiel"
+      ]
+    },
+    {
+      "id": "7ca46410-35f3-4931-a5da-04d2feaaa053",
+      "name": "supreme commander",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/supreme commander.mp3",
+      "tipps": [
+        "Ein Echtzeit-Strategiespiel",
+        "Wählbare Völker sind Cybran, UEF und Aeon"
+      ]
+    },
+    {
+      "id": "778b6e1d-2303-4219-a938-16fe645c11bf",
+      "name": "swords of ditto",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Games/swords of ditto.mp3",
+      "tipps": [
+        "Ein Action-RPG",
+        "Man kämpft mit Spielzeugwaffen gegen den Bösewicht Mormo"
+      ]
+    },
+    {
+      "id": "6159653f-9b9b-4d22-9f11-dfa04a03505b",
+      "name": "the division",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/the division.mp3",
+      "tipps": [
+        "Ein Third-Person Loot-Shooter von Ubisoft",
+        "Ein Virus namens Dollar-Grippe bricht in New York City aus"
+      ]
+    },
+    {
+      "id": "71028f4f-da67-459f-b4cb-dd860c141d06",
+      "name": "the last of us",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/the last of us.mp3",
+      "tipps": [
+        "Rund 60 Prozent der Weltbefölkerung sind mit einem mutierten Cordyceps-Pilz infiziert",
+        "Der Spieler erlebt die Geschichte aus den Perspektiven von Joel und Ellie"
+      ]
+    },
+    {
+      "id": "e019fd06-742a-4f59-ada8-c7d2e49258d5",
+      "name": "the legend of zelda",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/the legend of zelda.mp3",
+      "tipps": [
+        "Man spielt einen kleinen Waisenjunge, der im Wald lebt.",
+        "Die Fee in diesem Teil des Spiels heißt Navi"
+      ]
+    },
+    {
+      "id": "4f5c0ffb-c454-43b0-90ce-3e31d7b22eb4",
+      "name": "undertale",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/undertale.mp3",
+      "tipps": [
+        "Über das Reich der Unterwelt regieren König Asgore und Königin Toriel",
+        "Während dieser Melodie bekämpft man den Boss Sans"
+      ]
+    },
+    {
+      "id": "3ac7553c-d8b7-4e0a-9306-82ee0e123091",
+      "name": "xenoblade chronicles",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/xenoblade chronicles.mp3",
+      "tipps": [
+        "Die Story spielt auf zwei riesigen Kriegern mit dem Namen Bionis und Mechonis",
+        "Der Hauptcharakter trägt den Namen Shulk"
+      ]
+    },
+    {
+      "id": "7203b6fb-0bec-4882-9e05-90e7f1fb760f",
+      "name": "yoshis story",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Games/yoshis story.mp3",
+      "tipps": [
+        "Der Spieler spielt einen kleinen Dinosaurier, der mit Eiern werfen kann",
+        "Der Nachfolger von Super Mario World 2: Yoshis Island"
+      ]
+    }
+  ]
+}

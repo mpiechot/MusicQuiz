@@ -3,6 +3,7 @@
   "references": [
     "Musicmania",
     "Musicmania.Core",
+    "Musicmania.Sqlite",
     "VContainer",
     "UniTask",
     "Unity.Addressables",

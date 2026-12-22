@@ -2,8 +2,8 @@
 
 using System;
 using System.Collections.Generic;
-using Musicmania.Data.Categories;
 using Musicmania.Exceptions;
+using Musicmania.Questions;
 using Musicmania.ResourceManagement;
 using Musicmania.Ui.Presenter;
 using Musicmania.Ui.Theming;
@@ -13,16 +13,20 @@ using VContainer;
 
 namespace Musicmania.Ui.Screens.MainMenu
 {
-    /// <summary>Displays the available quiz categories.</summary>
+    /// <summary>
+    ///     Displays the available quiz packs.
+    /// </summary>
     public sealed class MainScreen : ScreenBase
     {
         private ResourceManager? resources;
         private IThemeProvider? theme;
-        private CategoryListPresenter? categoryList;
+        private QuestionPackListPresenter? packList;
         private Button? quit;
 
-        /// <summary>Raised when the player chooses a category.</summary>
-        public event Action<CategoryData>? CategorySelected;
+        /// <summary>
+        ///     Raised when the player chooses a pack.
+        /// </summary>
+        public event Action<QuestionPackSummary>? PackSelected;
 
         internal void Initialize()
         {
@@ -32,14 +36,18 @@ namespace Musicmania.Ui.Screens.MainMenu
 
         internal void SetStatus(string message) => Root.Q<Label>("menuStatus").text = message;
 
-        internal void ShowCategories(IReadOnlyList<CategoryData> categories)
+        /// <summary>
+        ///     Replaces the pack list and unsubscribes previous rows from selection events.
+        /// </summary>
+        /// <param name="packs">The current catalog summaries and progress totals.</param>
+        internal void ShowPacks(IReadOnlyList<QuestionPackSummary> packs)
         {
-            ReleaseCategories();
+            ReleasePacks();
             var provider = NotInitializedException.ThrowIfNull(theme);
             var manager = NotInitializedException.ThrowIfNull(resources);
-            categoryList = new CategoryListPresenter(provider, manager, categories);
-            categoryList.Selected += SelectCategory;
-            Root.Q<ScrollView>("categoryList").Add(categoryList);
+            packList = new QuestionPackListPresenter(provider, manager, packs);
+            packList.Selected += SelectPack;
+            Root.Q<ScrollView>("packList").Add(packList);
         }
 
         [Inject]
@@ -49,15 +57,15 @@ namespace Musicmania.Ui.Screens.MainMenu
             theme = themeProvider;
         }
 
-        private void SelectCategory(CategoryData category) => CategorySelected?.Invoke(category);
+        private void SelectPack(QuestionPackSummary pack) => PackSelected?.Invoke(pack);
 
-        private void ReleaseCategories()
+        private void ReleasePacks()
         {
-            if (categoryList != null)
+            if (packList != null)
             {
-                categoryList.Selected -= SelectCategory;
-                categoryList.Dispose();
-                categoryList = null;
+                packList.Selected -= SelectPack;
+                packList.Dispose();
+                packList = null;
             }
         }
 
@@ -68,7 +76,7 @@ namespace Musicmania.Ui.Screens.MainMenu
                 quit.clicked -= Application.Quit;
             }
 
-            ReleaseCategories();
+            ReleasePacks();
         }
     }
 }

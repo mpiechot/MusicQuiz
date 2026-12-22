@@ -1,9 +1,9 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <Style src="../QuizScreens.uss" />
   <ui:VisualElement class="screen">
-    <ui:Label text="Musicmania" class="title" />
+    <ui:Label text="Fragen-Pakete" class="title" />
     <ui:Label name="menuStatus" class="status" />
-    <ui:ScrollView name="categoryList" class="list" />
+    <ui:ScrollView name="packList" class="list" />
     <ui:VisualElement class="actions">
       <ui:Button name="quit" text="Beenden" />
     </ui:VisualElement>

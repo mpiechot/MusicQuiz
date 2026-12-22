@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <Style src="../QuizScreens.uss" />
   <ui:VisualElement class="screen">
-    <ui:Label name="categoryTitle" class="title" />
+    <ui:Label name="packTitle" class="title" />
     <ui:VisualElement name="artwork" />
     <ui:Label name="answerPrompt" class="status" />
     <ui:Label name="playbackStatus" class="status" />
@@ -13,9 +13,12 @@
     </ui:VisualElement>
     <ui:Label name="answerResult" class="status" />
     <ui:Label name="currentHint" class="status" />
-    <ui:ScrollView name="questionList" class="list" />
+    <ui:Label name="saveStatus" class="status" />
+    <ui:Button name="retrySave" text="Speichern wiederholen" style="display: none;" />
+    <ui:VisualElement name="questionList" class="list" />
     <ui:VisualElement class="actions">
       <ui:Button name="exit" text="Zurück" />
+      <ui:Button name="resetProgress" text="Fortschritt zurücksetzen" style="display: none;" />
     </ui:VisualElement>
   </ui:VisualElement>
 </ui:UXML>
