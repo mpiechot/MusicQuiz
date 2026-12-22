@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Musicmania – UI-Prototyp</title>
+  <style>
+    html { color-scheme: dark; }
+    body { margin: 0; background: #0c0c13; padding: 24px; }
+    #musicmania { max-width: 1100px; margin: 0 auto; }
+    @media (max-width: 600px) { body { padding: 8px; } }
+  </style>
+</head>
+<body>
+<!-- Lucide icon assets (included for offline use).
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+—-
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<script>
+const lucide = {
+  nodes: {
+  "arrow-left": [
+    [
+      "path",
+      {
+        "d": "m12 19-7-7 7-7"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M19 12H5"
+      }
+    ]
+  ],
+  "check": [
+    [
+      "path",
+      {
+        "d": "M20 6 9 17l-5-5"
+      }
+    ]
+  ],
+  "chevron-right": [
+    [
+      "path",
+      {
+        "d": "m9 18 6-6-6-6"
+      }
+    ]
+  ],
+  "lightbulb": [
+    [
+      "path",
+      {
+        "d": "M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M9 18h6"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M10 22h4"
+      }
+    ]
+  ],
+  "mic": [
+    [
+      "path",
+      {
+        "d": "M12 19v3"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M19 10v2a7 7 0 0 1-14 0v-2"
+      }
+    ],
+    [
+      "rect",
+      {
+        "x": "9",
+        "y": "2",
+        "width": "6",
+        "height": "13",
+        "rx": "3"
+      }
+    ]
+  ],
+  "plus": [
+    [
+      "path",
+      {
+        "d": "M5 12h14"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M12 5v14"
+      }
+    ]
+  ],
+  "trash-2": [
+    [
+      "path",
+      {
+        "d": "M10 11v6"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M14 11v6"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M3 6h18"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+      }
+    ]
+  ]
+},
+  createIcons({attrs={}}={}) {
+    document.querySelectorAll('i[data-lucide]').forEach(icon => {
+      const paths = this.nodes[icon.dataset.lucide];
+      if (!paths) return;
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns,'svg');
+      const properties = {width:16,height:16,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':2,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',...attrs};
+      for (const [k,v] of Object.entries(properties)) svg.setAttribute(k,v);
+      for (const [tag,attributes] of paths) {
+        const node = document.createElementNS(ns,tag);
+        for (const [k,v] of Object.entries(attributes)) node.setAttribute(k,v);
+        svg.appendChild(node);
+      }
+      icon.replaceWith(svg);
+    });
+  }
+};
+</script>
+<div id="musicmania">
+  <style>
+    #musicmania{--mm-bg:#101018;--mm-panel:#191923;--mm-line:#30303e;--mm-text:#f9f7fc;--mm-muted:#a2a1b3;--mm-accent:#f9c97b;--mm-violet:#ae9afc;--mm-good:#79d7aa;--mm-error:#f38e9b;color:var(--mm-text);font-family:"Inter","Segoe UI",sans-serif;font-size:14px;line-height:1.45;box-sizing:border-box}
+    #musicmania *{box-sizing:border-box}
+    #musicmania [hidden]{display:none!important}
+    #musicmania .shell{background:radial-gradient(ellipse at 82% 0%,#242037 0%,transparent 42%),var(--mm-bg);border-radius:16px;box-shadow:0 12px 40px #0002;overflow:hidden;min-height:570px}
+    #musicmania button,#musicmania input{font:inherit}
+    #musicmania button{color:inherit;border:0;background:none;cursor:inherit}
+    #musicmania button:focus-visible,#musicmania input:focus-visible{outline:2px solid var(--mm-accent);outline-offset:3px}
+    #musicmania .cursor-interaction{cursor:pointer}
+    #musicmania .topbar{height:68px;border-bottom:1px solid #ffffff0f;display:flex;align-items:center;justify-content:space-between;padding:0 31px;gap:12px}
+    #musicmania .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.7px;font-size:20px;white-space:nowrap}
+    #musicmania .brand-record{position:relative;width:29px;height:29px;display:inline-block;background:repeating-radial-gradient(circle,#f9c97b 0 1px,transparent 1px 3px);border:2px solid #f9c97b;border-radius:50%;transform:rotate(-25deg)}
+    #musicmania .brand-record:after{content:"";position:absolute;inset:9px;border-radius:50%;background:#f9c97b}
+    #musicmania .brand small{font-size:10px;letter-spacing:1.7px;color:var(--mm-accent);margin-left:3px}
+    #musicmania .top-label{color:var(--mm-muted);font-size:13px}
+    #musicmania .section{padding:32px 32px 40px}
+    #musicmania .headline{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
+    #musicmania h1,#musicmania h2,#musicmania p{margin:0}
+    #musicmania h1{font-size:clamp(23px,3.8vw,31px);letter-spacing:-1px;line-height:1.15;font-weight:700}
+    #musicmania .sub{color:var(--mm-muted);margin-top:7px;font-size:13px}
+    #musicmania .btn-dark,#musicmania .btn-primary,#musicmania .btn-quiet{border-radius:9px;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;font-weight:600;white-space:nowrap}
+    #musicmania .btn-dark{border:1px solid #383746;background:#222230;color:var(--mm-text)}
+    #musicmania .btn-dark:hover{background:#2c2a3c}
+    #musicmania .btn-primary{background:var(--mm-accent);color:#281c13}
+    #musicmania .btn-primary:hover{background:#ffdaa4}
+    #musicmania .btn-quiet{color:var(--mm-muted);padding:8px 10px}
+    #musicmania .btn-quiet:hover{background:#ffffff0b;color:var(--mm-text)}
+    #musicmania button:disabled{opacity:.42;cursor:not-allowed}
+    #musicmania .pack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 26px}
+    #musicmania .pack-card{min-width:0;position:relative}
+    #musicmania .pack-open{display:block;text-align:left;width:100%;padding:0}
+    #musicmania .pack-art{position:relative;aspect-ratio:1.13;isolation:isolate;margin:3px 4px 16px 0}
+    #musicmania .sleeve{width:85%;height:100%;border-radius:6px;position:relative;overflow:hidden;box-shadow:0 10px 28px #0007,0 1px 0 #ffffff17 inset;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:13px 15px;border:1px solid #ffffff20;transition:transform .22s}
+    #musicmania .pack-open:hover .sleeve{transform:translateX(-4px)}
+    #musicmania .cover-vinyl{position:absolute;right:0;top:7%;width:79%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle at center, #13131c 0 2px,#252531 2.5px 3px,#14141c 3.5px 5px);box-shadow:6px 6px 16px #0009;border:1px solid #4b4b55;transition:transform .25s}
+    #musicmania .pack-open:hover .cover-vinyl{transform:translateX(7px) rotate(25deg)}
+    #musicmania .cover-vinyl:after{content:"";position:absolute;inset:35%;border-radius:50%;background:radial-gradient(circle,#171722 0 9%,#b5a2f9 10% 47%,#76658e 49% 51%,#b5a2f9 52%)}
+    #musicmania .sleeve .cover-type{position:relative;z-index:2;color:#ffffffda;font-size:9px;text-transform:uppercase;letter-spacing:2px;font-weight:700}
+    #musicmania .sleeve .cover-title{position:relative;z-index:2;font-weight:900;font-size:clamp(21px,3.4vw,36px);line-height:1;letter-spacing:-1.6px;overflow-wrap:anywhere;color:#fff;text-shadow:0 3px 16px #0006}
+    #musicmania .sleeve .cover-detail{position:relative;z-index:2;font-size:9px;letter-spacing:1.5px;line-height:1.6;text-transform:uppercase;color:#ffffffb5;margin-top:8px}
+    #musicmania .games{background:linear-gradient(160deg,#2b255f,#5843a3 47%,#16132a 75%);color:#dfc7ff}
+    #musicmania .game-sun{position:absolute;width:60%;aspect-ratio:1;left:25%;top:14%;border-radius:50%;background:repeating-linear-gradient(0deg,#ffbd89 0 6px,#ffbd8900 6px 9px);box-shadow:0 0 40px #ff8f8a40;opacity:.85}
+    #musicmania .game-grid{position:absolute;left:-20%;right:-20%;top:48%;bottom:-22%;background:repeating-linear-gradient(90deg,transparent 0 13%,#a587ff77 13% 13.7%),repeating-linear-gradient(0deg,transparent 0 13%,#a587ff77 13% 13.7%);transform:perspective(100px) rotateX(42deg);transform-origin:top;opacity:.9}
+    #musicmania .game-mountains{position:absolute;inset:27% -2% 25%;background:linear-gradient(150deg,#07091b,#36214f);clip-path:polygon(0 100%,0 45%,18% 0,39% 66%,61% 15%,82% 55%,100% 10%,100% 100%);opacity:.94}
+    #musicmania .films{background:linear-gradient(145deg,#2b1017,#8f3b35 46%,#ee975c 120%);color:#ffe0b9}
+    #musicmania .film-orbit{position:absolute;inset:10% 9% 12%;border-radius:50%;background:radial-gradient(circle,#391c24 0 7%,#c77d57 7.5% 13%,#391c24 13.5% 24%,#f0ab73 24.5% 25.5%,#85402e 26% 47%,#ffc587 48% 49%,#3f2027 50%);box-shadow:10px 12px 0 #150d16aa;transform:rotate(-22deg)}
+    #musicmania .film-orbit:after{content:"";position:absolute;inset:21%;border-radius:50%;background:conic-gradient(#2c1822 0deg 32deg,transparent 33deg 72deg,#2c1822 73deg 104deg,transparent 105deg 144deg,#2c1822 145deg 176deg,transparent 177deg 216deg,#2c1822 217deg 248deg,transparent 249deg 288deg,#2c1822 289deg 320deg,transparent 321deg 360deg)}
+    #musicmania .film-beam{position:absolute;inset:0;background:linear-gradient(117deg,transparent 30%,#ffc38933 30% 46%,transparent 46% 52%,#1c102329 52%);transform:skewX(-11deg)}
+    #musicmania .disney{background:radial-gradient(ellipse at 73% 18%,#818fe5 0,#3c579d 26%,#1c3765 50%,#101630 92%);color:#d2e8ff}
+    #musicmania .moon{position:absolute;right:12%;top:13%;width:29%;aspect-ratio:1;border-radius:100%;background:#e8e4ba;box-shadow:0 0 30px #f2df9d60}
+    #musicmania .castle{position:absolute;inset:25% 7% 9%;background:linear-gradient(155deg,#718cba,#17274a 76%);clip-path:polygon(0 100%,0 71%,11% 71%,11% 46%,17% 27%,23% 46%,23% 71%,32% 71%,32% 48%,39% 48%,39% 27%,48% 0,57% 27%,57% 48%,65% 48%,65% 71%,75% 71%,75% 38%,81% 17%,87% 38%,87% 71%,100% 71%,100% 100%)}
+    #musicmania .stars{position:absolute;inset:17% 4% 12%;color:#fff2c3;font-size:22px;letter-spacing:10px;transform:rotate(-13deg);text-align:center;line-height:2;opacity:.9}
+    #musicmania .custom{background:linear-gradient(145deg,#253f4c,#1e202c 75%)}
+    #musicmania .custom .game-sun{background:repeating-radial-gradient(circle,#80c5c6 0 1px,transparent 1px 7px);opacity:.7}
+    #musicmania .pack-name-row{display:flex;align-items:center;gap:8px;justify-content:space-between}
+    #musicmania .pack-name{font-weight:700;font-size:17px}
+    #musicmania .pack-desc{color:var(--mm-muted);font-size:13px;margin-top:3px}
+    #musicmania .remove{padding:8px;min-width:36px;min-height:36px;border-radius:7px;color:var(--mm-muted);display:flex;align-items:center;justify-content:center}
+    #musicmania .remove:hover{background:#f38e9b15;color:var(--mm-error)}
+    #musicmania .add-row{margin-top:28px;display:flex;align-items:center;gap:12px}
+    #musicmania .add-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    #musicmania input{border:1px solid #434050;background:#101018;border-radius:9px;min-width:0;padding:12px 14px;color:#fff;outline:none}
+    #musicmania .add-form input{flex:1}
+    #musicmania .footer-strip{border-top:1px solid #ffffff0e;margin-top:32px;padding-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--mm-muted);font-size:12px}
+    #musicmania .quiz-header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}
+    #musicmania .quiz-back{display:flex;align-items:center;gap:7px;color:var(--mm-muted);padding:5px 0 12px;font-size:13px}
+    #musicmania .quiz-back:hover{color:white}
+    #musicmania .progress-box{min-width:150px;text-align:right}
+    #musicmania .progress-info{font-size:13px;font-weight:600;margin-bottom:7px;white-space:nowrap}
+    #musicmania .progress-track{display:flex;gap:5px;justify-content:flex-end}
+    #musicmania .progress-step{height:5px;width:40px;border-radius:4px;background:#3a3647}
+    #musicmania .progress-step.filled{background:var(--mm-good)}
+    #musicmania .stage{position:relative;background:radial-gradient(ellipse at 50% 40%,#28233b 0,transparent 70%),#15151f;border:1px solid #302d40;border-radius:13px;padding:18px 22px 15px;overflow:hidden}
+    #musicmania .stage-top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#a6a4b9;font-size:12px;position:relative;z-index:2}
+    #musicmania .stage-top b{font-weight:600;color:#e5e0ed}
+    #musicmania .stage-nav{display:flex;gap:7px}
+    #musicmania .nav-mini{border:1px solid #484254;background:#242231;border-radius:7px;min-width:32px;min-height:29px;padding:4px 8px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600}
+    #musicmania .nav-mini:not(:disabled):hover{background:#353044}
+    #musicmania .staff-area{position:relative;min-height:235px;display:flex;align-items:center;justify-content:center;padding:0 0 10px 6.9%;margin:1px 0 0;isolation:isolate}
+    #musicmania .staff-lines{position:absolute;left:0;right:0;top:26%;height:114px;background:repeating-linear-gradient(to bottom,#79718e60 0px,#79718e60 1.5px,transparent 1.5px,transparent 28px);pointer-events:none;z-index:-1}
+    #musicmania .clef{position:absolute;left:0;top:50%;font-family:"Noto Music","Segoe UI Symbol","Times New Roman",serif;font-size:110px;font-weight:400;line-height:1;transform:translateY(-56%);color:#857b9a;opacity:.62;pointer-events:none}
+    #musicmania .records{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;width:100%;align-items:center}
+    #musicmania .question{display:flex;align-items:center;flex-direction:column;padding:0;min-width:0;position:relative;transform:translateY(var(--rise));outline-offset:6px}
+    #musicmania .vinyl-wrap{width:100%;max-width:122px;aspect-ratio:1;position:relative}
+    #musicmania .vinyl{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;border:1px solid #545361;background:repeating-radial-gradient(circle at center,#17171e 0 2px,#292934 2.5px 3px,#14141d 3.5px 6px);box-shadow:0 8px 18px #0008,0 0 0 3px #ffffff04;transition:box-shadow .25s,border-color .25s}
+    #musicmania .vinyl:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 25deg,transparent 0deg,#c5c1e119 35deg,transparent 62deg,transparent 165deg,#bcb3d71a 205deg,transparent 235deg);mix-blend-mode:screen}
+    #musicmania .label-disc{position:absolute;inset:33%;border-radius:50%;background:radial-gradient(circle,#1b1b22 0 9%,#bcb7cc 10% 13%,#777383 14% 48%,#b1acbf 49% 51%,#777383 52%);border:1px solid #a4a0b7;display:grid;place-items:center}
+    #musicmania .label-disc:after{content:"";width:13%;aspect-ratio:1;border-radius:50%;background:#181820}
+    #musicmania .play-mark{position:absolute;width:27%;aspect-ratio:1;left:36.5%;top:36.5%;display:grid;place-items:center;border-radius:50%;background:#181824cc;color:#e5e1ed;font-size:16px;opacity:0;transition:opacity .15s}
+    #musicmania .question:hover .play-mark{opacity:1}
+    #musicmania .question.selected .vinyl{border:2px solid #f9c97b;box-shadow:0 0 0 4px #f9c97b28,0 0 30px #f9c97b44}
+    #musicmania .question.selected .label-disc{background:radial-gradient(circle,#16151e 0 9%,#fce5b5 10% 13%,#dfb16e 14% 48%,#ffe4b2 49% 51%,#dfb16e 52%);border-color:#f9c97b}
+    #musicmania .question.playing .vinyl{animation:mm-spin 4s linear infinite}
+    #musicmania .question.playing .play-mark{opacity:1;background:#1a1920dd;color:#f9c97b}
+    #musicmania .question.correct .vinyl{border:2px solid var(--mm-good);box-shadow:0 0 0 3px #79d7aa22,0 5px 20px #0006}
+    #musicmania .question.correct .label-disc{background:radial-gradient(circle,#19281f 0 9%,#a3ecc3 10% 48%,#69977a 49% 51%,#a3ecc3 52%);border-color:var(--mm-good)}
+    #musicmania .question.correct .play-mark{opacity:1;color:#a8efc9;background:#172b22}
+    #musicmania .q-label{margin-top:12px;font-size:13px;font-weight:600;white-space:nowrap}
+    #musicmania .q-status{font-size:11px;color:#9290a6;min-height:16px;white-space:nowrap}
+    #musicmania .question.selected .q-label,#musicmania .question.playing .q-status{color:var(--mm-accent)}
+    #musicmania .question.correct .q-status{color:var(--mm-good)}
+    #musicmania .notes{position:absolute;inset:-11%;color:var(--mm-accent);opacity:0;pointer-events:none;font-size:21px}
+    #musicmania .question.playing .notes{opacity:1}
+    #musicmania .notes span{position:absolute;animation:mm-float 1.8s ease-in-out infinite alternate}
+    #musicmania .notes span:nth-child(1){left:-3%;top:5%}
+    #musicmania .notes span:nth-child(2){right:-1%;top:-2%;animation-delay:-.8s}
+    #musicmania .notes span:nth-child(3){right:-3%;bottom:4%;animation-delay:-1.2s}
+    #musicmania .stage-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#a5a2b5;font-size:12px;min-height:30px}
+    #musicmania .next-action{font-size:12px;min-height:30px;padding:6px 11px}
+    #musicmania .answer-box{background:#1b1b26;border:1px solid #353344;border-radius:13px;margin-top:18px;padding:19px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+    #musicmania .answer-box.with-hints{grid-template-columns:minmax(0,1.12fr) minmax(0, .88fr)}
+    #musicmania .answer-side{min-width:0;display:flex;flex-direction:column;gap:10px}
+    #musicmania .answer-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    #musicmania .answer-top h2,#musicmania .hint-side h2{font-size:15px;font-weight:650}
+    #musicmania .answer-current{font-size:12px;color:var(--mm-accent)}
+    #musicmania .input-row{display:flex;gap:8px}
+    #musicmania .input-row input{width:100%;flex:1;min-width:0}
+    #musicmania .input-row input[disabled]{opacity:.55}
+    #musicmania .mic{min-width:46px;padding:0!important}
+    #musicmania .mic.listening{color:var(--mm-error);border-color:var(--mm-error)}
+    #musicmania .answer-actions{display:flex;gap:9px;align-items:center}
+    #musicmania .answer-actions .btn-primary{flex:1}
+    #musicmania .answer-actions .btn-dark{flex:1}
+    #musicmania .hint-side{min-width:0;padding-left:19px;border-left:1px solid #393746;display:flex;flex-direction:column;gap:11px}
+    #musicmania .hint-head{display:flex;justify-content:space-between;align-items:center}
+    #musicmania .hint-count{font-size:12px;color:var(--mm-muted)}
+    #musicmania .hint-list{display:flex;flex-direction:column;gap:7px}
+    #musicmania .hint{display:flex;align-items:flex-start;gap:8px;color:#e3dfec;font-size:13px;background:#242332;padding:9px 10px;border-radius:7px}
+    #musicmania .hint .num{flex-shrink:0;color:var(--mm-accent);font-weight:700}
+    #musicmania .hint-side .btn-dark{font-size:12px;padding:7px 10px;min-height:34px}
+    #musicmania .feedback{font-size:13px;min-height:19px;color:var(--mm-muted)}
+    #musicmania .feedback.good{color:var(--mm-good)}
+    #musicmania .feedback.bad{color:var(--mm-error)}
+    #musicmania .feedback.near{color:var(--mm-accent)}
+    #musicmania i[data-lucide]{display:inline-flex;width:16px;height:16px}
+    #musicmania .toast{font-size:12px;color:var(--mm-muted);min-height:18px;margin-top:10px}
+    @keyframes mm-spin{to{transform:rotate(360deg)}}
+    @keyframes mm-float{from{transform:translateY(4px) rotate(-8deg)}to{transform:translateY(-7px) rotate(8deg)}}
+    @media(prefers-reduced-motion:reduce){#musicmania .question.playing .vinyl,#musicmania .notes span{animation:none}}
+    @media(max-width:720px){#musicmania .topbar{padding:0 20px;height:60px}#musicmania .section{padding:23px 20px 30px}#musicmania .pack-grid{gap:20px 14px}#musicmania .sleeve{padding:10px}#musicmania .sleeve .cover-detail{font-size:8px;letter-spacing:.8px}#musicmania .stage{padding:15px 13px}#musicmania .staff-area{min-height:200px}#musicmania .staff-lines{top:26%;height:90px;background:repeating-linear-gradient(to bottom,#79718e60 0px,#79718e60 1px,transparent 1px,transparent 22px)}#musicmania .clef{font-size:85px}#musicmania .records{gap:10px}#musicmania .question{transform:translateY(calc(var(--rise) * .75))}#musicmania .answer-box{padding:14px;gap:14px}}
+    @media(max-width:510px){#musicmania .shell{min-height:0}#musicmania .topbar{padding:0 14px;height:54px}#musicmania .brand{font-size:18px}#musicmania .brand-record{width:25px;height:25px}#musicmania .brand small{display:none}#musicmania .top-label{font-size:11px}#musicmania .section{padding:19px 13px 24px}#musicmania .headline{align-items:flex-start;margin-bottom:19px}#musicmania .headline .btn-dark{min-height:35px;font-size:11px;padding:7px}#musicmania .pack-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}#musicmania .sleeve .cover-title{font-size:25px}#musicmania .sleeve .cover-type{font-size:8px;letter-spacing:1px}#musicmania .pack-name{font-size:15px}#musicmania .pack-desc{font-size:11px}#musicmania .quiz-header{gap:8px}#musicmania .progress-box{min-width:104px}#musicmania .progress-info{font-size:11px}#musicmania .progress-step{width:28px}#musicmania .stage{padding:11px 9px}#musicmania .staff-area{min-height:168px;padding-left:8%}#musicmania .staff-lines{top:25%;height:81px;background:repeating-linear-gradient(to bottom,#79718e60 0px,#79718e60 1px,transparent 1px,transparent 20px)}#musicmania .clef{font-size:60px;margin-left:-7px}#musicmania .records{gap:5px}#musicmania .question{transform:translateY(calc(var(--rise) * .55))}#musicmania .q-label{font-size:10px;margin-top:8px}#musicmania .q-status{font-size:9px}#musicmania .notes{font-size:13px}#musicmania .answer-box.with-hints{grid-template-columns:1fr}#musicmania .hint-side{padding:15px 0 0;border-left:0;border-top:1px solid #393746}#musicmania .footer-strip{font-size:11px}#musicmania .stage-footer{font-size:11px}}
+  </style>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-record" aria-hidden="true"></span>MUSICMANIA <small>QUIZ</small></div>
+      <span class="top-label" id="mm-location">Hauptmenü</span>
+    </header>
+    <main>
+      <section id="mm-menu" class="section">
+        <div class="headline">
+          <div><h1>Deine Fragen-Pakete</h1><p class="sub">Wähle ein Album, um das Quiz zu starten.</p></div>
+          <button type="button" class="btn-dark cursor-interaction" id="mm-add-toggle"><i data-lucide="plus" aria-hidden="true"></i> Paket hinzufügen</button>
+        </div>
+        <div id="mm-pack-grid" class="pack-grid"></div>
+        <div id="mm-add-form" class="add-form" hidden>
+          <input id="mm-new-name" placeholder="Name des neuen Pakets" aria-label="Name des neuen Pakets">
+          <button type="button" class="btn-primary cursor-interaction" id="mm-create">Hinzufügen</button>
+          <button type="button" class="btn-quiet cursor-interaction" id="mm-cancel">Abbrechen</button>
+        </div>
+        <div class="footer-strip"><span id="mm-pack-count">3 Fragen-Pakete</span></div>
+        <div id="mm-toast" class="toast" aria-live="polite"></div>
+      </section>
+      <section id="mm-quiz" class="section" hidden>
+        <button type="button" class="quiz-back cursor-interaction" id="mm-back"><i data-lucide="arrow-left" aria-hidden="true"></i> Fragen-Pakete</button>
+        <div class="quiz-header">
+          <div><h1 id="mm-quiz-title">Games</h1><p class="sub" id="mm-round-label">Fragen 1–5</p></div>
+          <div class="progress-box"><div class="progress-info" id="mm-progress-info" aria-live="polite">0 / 3 richtig</div><div class="progress-track" id="mm-progress-track" aria-hidden="true"><div class="progress-step"></div><div class="progress-step"></div><div class="progress-step"></div></div></div>
+        </div>
+        <div class="stage">
+          <div class="stage-top"><b>Melodie auswählen</b><div class="stage-nav"><button type="button" class="nav-mini cursor-interaction" id="mm-prev" aria-label="Vorherige fünf Fragen">‹</button><button type="button" class="nav-mini cursor-interaction" id="mm-next" aria-label="Nächste fünf Fragen">›</button></div></div>
+          <div class="staff-area">
+            <div class="staff-lines" aria-hidden="true"></div><span class="clef" aria-hidden="true">𝄞</span>
+            <div class="records" id="mm-records"></div>
+          </div>
+          <div class="stage-footer"><span id="mm-requirement">3 richtige Antworten schalten die nächsten 5 frei.</span><button type="button" id="mm-next-action" class="btn-primary next-action cursor-interaction" hidden>Nächste 5 <i data-lucide="chevron-right" aria-hidden="true"></i></button></div>
+        </div>
+        <div class="answer-box" id="mm-answer-box">
+          <div class="answer-side">
+            <div class="answer-top"><h2>Deine Antwort</h2><span id="mm-answer-current" class="answer-current">Keine Melodie gewählt</span></div>
+            <div class="input-row"><input id="mm-answer" placeholder="Wie lautet der Titel?" aria-label="Antwort"><button type="button" class="btn-dark mic cursor-interaction" id="mm-mic" aria-label="Mikrofon"><i data-lucide="mic" aria-hidden="true"></i></button></div>
+            <div class="answer-actions">
+              <button type="button" class="btn-primary cursor-interaction" id="mm-check"><i data-lucide="check" aria-hidden="true"></i> Check</button>
+              <button type="button" class="btn-dark cursor-interaction" id="mm-hint"><i data-lucide="lightbulb" aria-hidden="true"></i> Tipp</button>
+            </div>
+            <div id="mm-feedback" class="feedback" aria-live="polite">Wähle eine Schallplatte aus, um zu beginnen.</div>
+          </div>
+          <aside class="hint-side" id="mm-hint-side" hidden>
+            <div class="hint-head"><h2>Aufgedeckte Tipps</h2><span class="hint-count" id="mm-hint-count">1 / 3</span></div>
+            <div class="hint-list" id="mm-hint-list"></div>
+            <button type="button" class="btn-dark cursor-interaction" id="mm-next-hint"><i data-lucide="plus" aria-hidden="true"></i> Nächster Tipp</button>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    (() => {
+      const root=document.getElementById('musicmania');
+      const $=id=>root.querySelector('#mm-'+id);
+      let packs=[
+        {name:'Games',type:'games',desc:'Videospielmusik',subtitle:'Game soundtracks',count:10},
+        {name:'Filme',type:'films',desc:'Filmmusik',subtitle:'Motion picture scores',count:10},
+        {name:'Disney',type:'disney',desc:'Disney-Musik',subtitle:'Magical soundtracks',count:10}
+      ];
+      const samples={
+        games:[
+          ['The Legend of Zelda','Action-Adventure','Nintendo','Die Hauptfigur heißt Link.'],
+          ['Pokémon','Rollenspiel','Nintendo','Fangen und trainieren.'],
+          ['Minecraft','Sandbox','Blockwelt','Creeper'],
+          ['Final Fantasy','Rollenspiel','Japan','Eine langlebige Fantasy-Spielreihe.'],
+          ['Super Mario','Jump ’n’ Run','Nintendo','Ein Klempner mit roter Mütze.'],
+          ['Halo','Shooter','Science-Fiction','Master Chief'],
+          ['The Elder Scrolls V: Skyrim','Rollenspiel','Drachen','Himmelsrand'],
+          ['Sonic the Hedgehog','Jump ’n’ Run','SEGA','Ein blauer Igel'],
+          ['Kingdom Hearts','Rollenspiel','Square Enix','Sora'],
+          ['Xenoblade Chronicles','Rollenspiel','Monolith Soft','Das Monado']
+        ],
+        films:[
+          ['Star Wars','Science Fiction','Weltraum','Lichtschwerter'],
+          ['Jurassic Park','Abenteuerfilm','Dinosaurier','Ein Freizeitpark'],
+          ['Der Herr der Ringe','Fantasy','Mittelerde','Ein mächtiger Ring'],
+          ['Inception','Thriller','Träume','Christopher Nolan'],
+          ['Harry Potter','Fantasy','Zauberschule','Hogwarts'],
+          ['Interstellar','Science Fiction','Weltraum','Ein Wurmloch'],
+          ['Fluch der Karibik','Abenteuerfilm','Piraten','Jack Sparrow'],
+          ['Gladiator','Historienfilm','Antikes Rom','Maximus'],
+          ['Titanic','Drama','Schiffsunglück','Jack und Rose'],
+          ['Indiana Jones','Abenteuerfilm','Archäologie','Hut und Peitsche']
+        ],
+        disney:[
+          ['Der König der Löwen','Animationsfilm','Savanne','Simba'],
+          ['Aladdin','Animationsfilm','Wunderlampe','Ein fliegender Teppich'],
+          ['Die Eiskönigin','Animationsfilm','Schnee und Eis','Elsa'],
+          ['Arielle','Animationsfilm','Unterwasserwelt','Eine Meerjungfrau'],
+          ['Mulan','Animationsfilm','China','Eine junge Kriegerin'],
+          ['Rapunzel','Animationsfilm','Ein Turm','Langes Haar'],
+          ['Die Schöne und das Biest','Animationsfilm','Ein Schloss','Eine verzauberte Rose'],
+          ['Hercules','Animationsfilm','Griechische Mythologie','Olymp'],
+          ['Das Dschungelbuch','Animationsfilm','Dschungel','Mogli'],
+          ['Vaiana','Animationsfilm','Pazifik','Eine weite Reise über das Meer']
+        ],
+        custom:[
+          ['Beispiel 1','Erster Hinweis','Zweiter Hinweis','Dritter Hinweis'],
+          ['Beispiel 2','Erster Hinweis','Zweiter Hinweis','Dritter Hinweis'],
+          ['Beispiel 3','Erster Hinweis','Zweiter Hinweis','Dritter Hinweis'],
+          ['Beispiel 4','Erster Hinweis','Zweiter Hinweis','Dritter Hinweis'],
+          ['Beispiel 5','Erster Hinweis','Zweiter Hinweis','Dritter Hinweis'],
+          ['Beispiel 6','Erster Hinweis','Zweiter Hinweis','Dritter Hinweis'],
+          ['Beispiel 7','Erster Hinweis','Zweiter Hinweis','Dritter Hinweis'],
+          ['Beispiel 8','Erster Hinweis','Zweiter Hinweis','Dritter Hinweis'],
+          ['Beispiel 9','Erster Hinweis','Zweiter Hinweis','Dritter Hinweis'],
+          ['Beispiel 10','Erster Hinweis','Zweiter Hinweis','Dritter Hinweis']
+        ]
+      };
+      let activePack=null,round=0,selected=-1,playing=false,solved=new Set(),hints={},unlocked=0,mic=false,showTips=false,positions={};
+      const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const icons=()=>{if(typeof lucide!=='undefined')lucide.createIcons({attrs:{width:16,height:16}});};
+      const coverArt=type=>type==='games'?'<div class="game-sun"></div><div class="game-mountains"></div><div class="game-grid"></div>':type==='films'?'<div class="film-orbit"></div><div class="film-beam"></div>':type==='disney'?'<div class="stars">✦ · ✧ · ✦</div><div class="moon"></div><div class="castle"></div>':'<div class="game-sun"></div>';
+      function renderPacks(){
+        $('pack-grid').innerHTML=packs.map((p,i)=>'<article class="pack-card"><button type="button" class="pack-open cursor-interaction" data-open="'+i+'" aria-label="'+esc(p.name)+' starten"><div class="pack-art"><div class="cover-vinyl"></div><div class="sleeve '+p.type+'">'+coverArt(p.type)+'<span class="cover-type">Musicmania</span><div><div class="cover-title">'+esc(p.name)+'</div><div class="cover-detail">'+esc(p.subtitle)+'</div></div></div></div></button><div class="pack-name-row"><div><div class="pack-name">'+esc(p.name)+'</div><div class="pack-desc">'+esc(p.desc)+'</div></div><button type="button" class="remove cursor-interaction" data-remove="'+i+'" aria-label="'+esc(p.name)+' entfernen"><i data-lucide="trash-2" aria-hidden="true"></i></button></div></article>').join('');
+        $('pack-count').textContent=packs.length+' Fragen-Paket'+(packs.length===1?'':'e');
+        root.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openQuiz(+b.dataset.open));
+        root.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{const p=packs.splice(+b.dataset.remove,1)[0];renderPacks();$('toast').textContent=p.name+' wurde aus der Vorschau entfernt.';});
+        icons();
+      }
+      function openQuiz(i){
+        activePack=packs[i];round=0;selected=-1;playing=false;solved=new Set();hints={};unlocked=0;mic=false;showTips=false;positions={};
+        $('menu').hidden=true;$('quiz').hidden=false;$('location').textContent='Quiz';$('quiz-title').textContent=activePack.name;
+        $('answer').value='';feedback('Wähle eine Schallplatte aus, um zu beginnen.');renderQuiz();
+      }
+      function info(index){return samples[activePack.type][index]}
+      function countSolved(){let n=0;for(let i=round*5;i<round*5+5;i++)if(solved.has(i))n++;return n;}
+      const rises=[-19,25,-40,14,-4];
+      function renderQuiz(){
+        const n=countSolved(); if(n>=3 && round===0)unlocked=1;
+        if(!positions[round]){const heights=[...rises];for(let j=heights.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[heights[j],heights[k]]=[heights[k],heights[j]];}positions[round]=heights;}
+        $('round-label').textContent='Fragen '+(round*5+1)+'–'+(round*5+5);
+        $('progress-info').textContent=n+' / 3 richtig';
+        Array.from($('progress-track').children).forEach((el,i)=>el.classList.toggle('filled',i<n));
+        $('prev').disabled=round===0;$('next').disabled=round>=unlocked;
+        $('next-action').hidden=round>=unlocked;$('requirement').textContent=round<unlocked?'Die nächsten 5 Fragen sind freigeschaltet.':round===1?(n>=3?'Paket abgeschlossen.':'Beantworte noch '+(3-n)+' richtig.'):'3 richtige Antworten schalten die nächsten 5 frei.';
+        $('records').innerHTML=Array.from({length:5},(_,i)=>{
+          const index=round*5+i,done=solved.has(index),sel=selected===index,play=sel&&playing&&!done;
+          return '<button type="button" aria-label="Frage '+(index+1)+(done?', richtig beantwortet':'')+'" aria-pressed="'+sel+'" data-question="'+index+'" class="question cursor-interaction '+(done?'correct ':'')+(sel?'selected ':'')+(play?'playing':'')+'" style="--rise:'+positions[round][i]+'px"><div class="vinyl-wrap"><div class="vinyl"><span class="label-disc"></span></div><div class="play-mark">'+(done?'✓':play?'Ⅱ':'▶')+'</div><div class="notes" aria-hidden="true"><span>♪</span><span>♫</span><span>♪</span></div></div><div class="q-label">Frage '+(index+1)+'</div><div class="q-status">'+(done?'Richtig':play?'Spielt':sel?'Pausiert':'')+'</div></button>';
+        }).join('');
+        root.querySelectorAll('[data-question]').forEach(btn=>btn.onclick=()=>selectQuestion(+btn.dataset.question));
+        const locked=selected<0||solved.has(selected);
+        $('answer').disabled=locked;$('check').disabled=locked;$('mic').disabled=locked;$('hint').disabled=locked;
+        $('answer-current').textContent=selected<0?'Keine Melodie gewählt':'Frage '+(selected+1);
+        $('mic').classList.toggle('listening',mic);
+        const revealed=selected<0?0:(hints[selected]||0);
+        const open=showTips&&selected>=0;
+        $('hint-side').hidden=!open;$('answer-box').classList.toggle('with-hints',open);
+        if(open){
+          $('hint-count').textContent=revealed+' / 3';
+          $('hint-list').innerHTML=Array.from({length:revealed},(_,i)=>'<div class="hint"><span class="num">'+(i+1)+'</span><span>'+esc(info(selected)[i+1])+'</span></div>').join('');
+          $('next-hint').disabled=revealed>=3||solved.has(selected);
+        }
+        icons();
+      }
+      function selectQuestion(index){
+        if(selected===index&&!solved.has(index)){playing=!playing;renderQuiz();return;}
+        selected=index;playing=!solved.has(index);mic=false;showTips=(hints[index]||0)>0;$('answer').value='';
+        feedback(solved.has(index)?'Diese Frage ist bereits richtig beantwortet.': 'Melodie ausgewählt.');renderQuiz();
+      }
+      function feedback(message,state=''){$('feedback').textContent=message;$('feedback').className='feedback '+state;}
+      const normal=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+      function check(){
+        if(selected<0||solved.has(selected))return;
+        const value=normal($('answer').value),correct=normal(info(selected)[0]); if(!value){feedback('Gib deine Antwort ein.','near');return;}
+        if(value===correct||(value.length>=4&&correct.includes(value)&&value.length>=correct.length*.6)){
+          solved.add(selected);playing=false;mic=false;feedback('Richtig! '+info(selected)[0],'good');renderQuiz();
+        }else if(value.length>2&&(correct.includes(value)||value.includes(correct)||value.slice(0,4)===correct.slice(0,4))){feedback('Fast richtig – versuch es noch einmal.','near');}
+        else {feedback('Nicht ganz – versuch es noch einmal.','bad');}
+      }
+      function navigate(delta){
+        const target=round+delta;if(target<0||target>unlocked)return;
+        round=target;selected=-1;playing=false;mic=false;showTips=false;$('answer').value='';feedback('Wähle eine Schallplatte aus, um zu beginnen.');renderQuiz();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&$('records').animate)$('records').animate([{transform:'translateX('+ (delta>0?40:-40)+'px)',opacity:.65},{transform:'translateX(0)',opacity:1}],{duration:280,easing:'ease-out'});
+      }
+      $('back').onclick=()=>{$('quiz').hidden=true;$('menu').hidden=false;$('location').textContent='Hauptmenü';playing=false;};
+      $('add-toggle').onclick=()=>{$('add-form').hidden=!$('add-form').hidden;if(!$('add-form').hidden)$('new-name').focus();};
+      $('cancel').onclick=()=>{$('add-form').hidden=true;};
+      $('create').onclick=()=>{const name=$('new-name').value.trim();if(!name)return;packs.push({name,type:'custom',desc:'Eigenes Fragen-Paket',subtitle:'Custom collection'});$('new-name').value='';$('add-form').hidden=true;renderPacks();$('toast').textContent=name+' wurde hinzugefügt.';};
+      $('new-name').addEventListener('keydown',e=>{if(e.key==='Enter')$('create').click();});
+      $('check').onclick=check;$('answer').addEventListener('keydown',e=>{if(e.key==='Enter')check();});
+      $('mic').onclick=()=>{mic=!mic;feedback(mic?'Mikrofon aktiv · Demo ohne Spracherkennung':'Mikrofon beendet.');renderQuiz();};
+      $('hint').onclick=()=>{if(selected<0)return;showTips=!showTips;if(showTips&&!hints[selected])hints[selected]=1;renderQuiz();};
+      $('next-hint').onclick=()=>{if(selected<0)return;hints[selected]=Math.min(3,(hints[selected]||0)+1);renderQuiz();};
+      $('prev').onclick=()=>navigate(-1);$('next').onclick=()=>navigate(1);$('next-action').onclick=()=>navigate(1);
+      renderPacks();
+    })();
+  </script>
+</div>
+
+</body>
+</html>
