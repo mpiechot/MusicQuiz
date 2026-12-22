@@ -25,17 +25,11 @@ MonoBehaviour:
   - rid: 8124822990978285588
   - rid: 8124822990978285590
   - rid: 8124822990978285592
-  - rid: 8124822990978285594
-  - rid: 8124822990978285596
-  - rid: 8124822990978285598
   - rid: 8124822990978285600
   - rid: 8124822990978285602
   - rid: 8124822990978285604
-  - rid: 8124822990978285606
   - rid: 8124822990978285608
-  - rid: 8124822990978285610
   - rid: 8124822990978285612
-  - rid: 8124822990978285614
   - rid: 8124822990978285616
   - rid: 8124822990978285618
   - rid: 8124822990978285620
@@ -49,7 +43,45 @@ MonoBehaviour:
   - rid: 8124822990978285636
   - rid: 8124822990978285638
   - rid: 8124822990978285640
-  - rid: 8124822994176442368
+  - rid: 8124822996723695616
+  - rid: 8124822996723695618
+  - rid: 8124822996723695620
+  - rid: 8124822996723695622
+  - rid: 8124822996723695624
+  - rid: 8124822996723695626
+  - rid: 8124822996723695628
+  - rid: 8124822996723695630
+  - rid: 8124822996723695632
+  - rid: 8124822996723695634
+  - rid: 8124822996723695636
+  - rid: 8124822996723695638
+  - rid: 8124822996723695640
+  - rid: 8124822996723695642
+  - rid: 8124822996723695644
+  - rid: 8124822996723695646
+  - rid: 8124822996723695648
+  - rid: 8124822996723695650
+  - rid: 8124822996723695652
+  - rid: 8124822996723695654
+  - rid: 8124822996723695656
+  - rid: 8124822996723695658
+  - rid: 8124822996723695660
+  - rid: 8124822996723695662
+  - rid: 8124822996723695664
+  - rid: 8124822996723695666
+  - rid: 8124822996723695668
+  - rid: 8124822996723695670
+  - rid: 8124822996723695672
+  - rid: 8124822996723695674
+  - rid: 8124822996723695676
+  - rid: 8124822996723695678
+  - rid: 8124822996723695680
+  - rid: 8124822996723695682
+  - rid: 8124822996723695684
+  - rid: 8124822996723695686
+  - rid: 8124822996723695688
+  - rid: 8124822996723695690
+  - rid: 8124822996723695692
   references:
     version: 2
     RefIds:
@@ -59,7 +91,7 @@ MonoBehaviour:
         m_KeyId: 1490378752
         m_Metadata:
           m_Items: []
-        m_Value: Fragen-Pakete
+        m_Value: Deine Fragen-Pakete
     - rid: 8124822990978285580
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
@@ -109,69 +141,34 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: Die Fragen konnten nicht geladen werden.
-    - rid: 8124822990978285594
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 7890886656
-        m_Metadata:
-          m_Items: []
-        m_Value: "Frage ausw\xE4hlen"
-    - rid: 8124822990978285596
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 8658444288
-        m_Metadata:
-          m_Items: []
-        m_Value: Gesucht ist der Titel.
-    - rid: 8124822990978285598
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 9488916480
-        m_Metadata:
-          m_Items: []
-        m_Value: Gesucht ist die Reihe.
     - rid: 8124822990978285600
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
         m_KeyId: 10264862720
         m_Metadata:
           m_Items: []
-        m_Value: Richtig
+        m_Value: Richtig! {0}
     - rid: 8124822990978285602
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
         m_KeyId: 11103723520
         m_Metadata:
           m_Items: []
-        m_Value: Fast richtig
+        m_Value: "Fast richtig \u2013 versuch es noch einmal."
     - rid: 8124822990978285604
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
         m_KeyId: 11854503936
         m_Metadata:
           m_Items: []
-        m_Value: Falsch
-    - rid: 8124822990978285606
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 12622061568
-        m_Metadata:
-          m_Items: []
-        m_Value: Antwort
+        m_Value: "Nicht ganz \u2013 versuch es noch einmal."
     - rid: 8124822990978285608
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
         m_KeyId: 13360259072
         m_Metadata:
           m_Items: []
-        m_Value: "Pr\xFCfen"
-    - rid: 8124822990978285610
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 14123622400
-        m_Metadata:
-          m_Items: []
-        m_Value: "Noch einmal h\xF6ren"
+        m_Value: Check
     - rid: 8124822990978285612
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
@@ -179,13 +176,6 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: Tipp
-    - rid: 8124822990978285614
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 15679709184
-        m_Metadata:
-          m_Items: []
-        m_Value: "Zur\xFCck"
     - rid: 8124822990978285616
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
@@ -262,25 +252,291 @@ MonoBehaviour:
         m_KeyId: 24093483008
         m_Metadata:
           m_Items: []
-        m_Value: "F\xFCr diese Frage ist kein Clip verf\xFCgbar."
+        m_Value: Kein Clip
     - rid: 8124822990978285638
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
         m_KeyId: 24907177984
         m_Metadata:
           m_Items: []
-        m_Value: "Clip wird geladen \u2026"
+        m_Value: "L\xE4dt \u2026"
     - rid: 8124822990978285640
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
         m_KeyId: 25670541312
         m_Metadata:
           m_Items: []
-        m_Value: Der Clip konnte nicht geladen werden.
-    - rid: 8124822994176442368
+        m_Value: Clip fehlt
+    - rid: 8124822996723695616
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
-        m_KeyId: 51169692311552
+        m_KeyId: 91926587334656
         m_Metadata:
           m_Items: []
-        m_Value: 'Tipp {0}: {1}'
+        m_Value: "Hauptmen\xFC"
+    - rid: 8124822996723695618
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91927732379648
+        m_Metadata:
+          m_Items: []
+        m_Value: "W\xE4hle ein Album, um das Quiz zu starten."
+    - rid: 8124822996723695620
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91928541880320
+        m_Metadata:
+          m_Items: []
+        m_Value: "Paket hinzuf\xFCgen"
+    - rid: 8124822996723695622
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91929389129728
+        m_Metadata:
+          m_Items: []
+        m_Value: Eigene Pakete kommen mit dem Frage-Editor.
+    - rid: 8124822996723695624
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91930303488000
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} starten'
+    - rid: 8124822996723695626
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91931201069056
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} entfernen'
+    - rid: 8124822996723695628
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91932052512768
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} kann noch nicht entfernt werden.'
+    - rid: 8124822996723695630
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91932882984960
+        m_Metadata:
+          m_Items: []
+        m_Value: "{0} / {1} gel\xF6st"
+    - rid: 8124822996723695632
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91933759594496
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} Fragen-Pakete'
+    - rid: 8124822996723695634
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91934678147072
+        m_Metadata:
+          m_Items: []
+        m_Value: 1 Fragen-Paket
+    - rid: 8124822996723695636
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91935579922432
+        m_Metadata:
+          m_Items: []
+        m_Value: Game soundtracks
+    - rid: 8124822996723695638
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91936418783232
+        m_Metadata:
+          m_Items: []
+        m_Value: Motion picture scores
+    - rid: 8124822996723695640
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91937270226944
+        m_Metadata:
+          m_Items: []
+        m_Value: Magical soundtracks
+    - rid: 8124822996723695642
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91938151030784
+        m_Metadata:
+          m_Items: []
+        m_Value: Custom collection
+    - rid: 8124822996723695644
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91938964725760
+        m_Metadata:
+          m_Items: []
+        m_Value: Quiz
+    - rid: 8124822996723695646
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91939765837824
+        m_Metadata:
+          m_Items: []
+        m_Value: Fragen-Pakete
+    - rid: 8124822996723695648
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91940554366976
+        m_Metadata:
+          m_Items: []
+        m_Value: "Fragen {0}\u2013{1}"
+    - rid: 8124822996723695650
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91941401616384
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} / {1} richtig'
+    - rid: 8124822996723695652
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91942185951232
+        m_Metadata:
+          m_Items: []
+        m_Value: "Melodie ausw\xE4hlen"
+    - rid: 8124822996723695654
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91943003840512
+        m_Metadata:
+          m_Items: []
+        m_Value: "{0} richtige Antworten schalten die n\xE4chsten 5 frei."
+    - rid: 8124822996723695656
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91943830118400
+        m_Metadata:
+          m_Items: []
+        m_Value: "Die n\xE4chsten 5 Fragen sind freigeschaltet."
+    - rid: 8124822996723695658
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91944635424768
+        m_Metadata:
+          m_Items: []
+        m_Value: Paket abgeschlossen.
+    - rid: 8124822996723695660
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91945440731136
+        m_Metadata:
+          m_Items: []
+        m_Value: Beantworte noch {0} richtig.
+    - rid: 8124822996723695662
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91946329923584
+        m_Metadata:
+          m_Items: []
+        m_Value: "N\xE4chste 5"
+    - rid: 8124822996723695664
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91947131035648
+        m_Metadata:
+          m_Items: []
+        m_Value: Deine Antwort
+    - rid: 8124822996723695666
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91947953119232
+        m_Metadata:
+          m_Items: []
+        m_Value: "Keine Melodie gew\xE4hlt"
+    - rid: 8124822996723695668
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91948733259776
+        m_Metadata:
+          m_Items: []
+        m_Value: Wie lautet der Titel?
+    - rid: 8124822996723695670
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91949521788928
+        m_Metadata:
+          m_Items: []
+        m_Value: "Wie hei\xDFt die Reihe?"
+    - rid: 8124822996723695672
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91950314512384
+        m_Metadata:
+          m_Items: []
+        m_Value: "W\xE4hle eine Schallplatte aus, um zu beginnen."
+    - rid: 8124822996723695674
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91951153373184
+        m_Metadata:
+          m_Items: []
+        m_Value: "Melodie ausgew\xE4hlt."
+    - rid: 8124822996723695676
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91951967068160
+        m_Metadata:
+          m_Items: []
+        m_Value: Diese Frage ist bereits richtig beantwortet.
+    - rid: 8124822996723695678
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91952772374528
+        m_Metadata:
+          m_Items: []
+        m_Value: Gib deine Antwort ein.
+    - rid: 8124822996723695680
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91953607041024
+        m_Metadata:
+          m_Items: []
+        m_Value: Aufgedeckte Tipps
+    - rid: 8124822996723695682
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91954378792960
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} / {1}'
+    - rid: 8124822996723695684
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91955163127808
+        m_Metadata:
+          m_Items: []
+        m_Value: "N\xE4chster Tipp"
+    - rid: 8124822996723695686
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91955955851264
+        m_Metadata:
+          m_Items: []
+        m_Value: Richtig
+    - rid: 8124822996723695688
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91956811489280
+        m_Metadata:
+          m_Items: []
+        m_Value: Spielt
+    - rid: 8124822996723695690
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91957612601344
+        m_Metadata:
+          m_Items: []
+        m_Value: Pausiert
+    - rid: 8124822996723695692
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 91958417907712
+        m_Metadata:
+          m_Items: []
+        m_Value: Spracheingabe kommt mit dem Party-Modus.

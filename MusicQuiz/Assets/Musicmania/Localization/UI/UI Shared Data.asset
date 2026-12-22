@@ -57,24 +57,9 @@ MonoBehaviour:
     m_Flags: 0
     m_Metadata:
       m_Items: []
-  - m_Id: 7890886656
-    m_Key: quiz.select-question
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8658444288
-    m_Key: quiz.ask-title
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 9488916480
-    m_Key: quiz.ask-series
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
   - m_Id: 10264862720
     m_Key: quiz.correct
-    m_Flags: 0
+    m_Flags: 1
     m_Metadata:
       m_Items: []
   - m_Id: 11103723520
@@ -87,28 +72,13 @@ MonoBehaviour:
     m_Flags: 0
     m_Metadata:
       m_Items: []
-  - m_Id: 12622061568
-    m_Key: quiz.answer
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
   - m_Id: 13360259072
     m_Key: quiz.submit
     m_Flags: 0
     m_Metadata:
       m_Items: []
-  - m_Id: 14123622400
-    m_Key: quiz.repeat
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
   - m_Id: 14937317376
     m_Key: quiz.hint
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 15679709184
-    m_Key: quiz.exit
     m_Flags: 0
     m_Metadata:
       m_Items: []
@@ -177,9 +147,199 @@ MonoBehaviour:
     m_Flags: 0
     m_Metadata:
       m_Items: []
-  - m_Id: 51169692311552
-    m_Key: quiz.hint-line
+  - m_Id: 91926587334656
+    m_Key: menu.location
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91927732379648
+    m_Key: menu.subtitle
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91928541880320
+    m_Key: menu.add-pack
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91929389129728
+    m_Key: menu.add-pack-unavailable
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91930303488000
+    m_Key: menu.open-pack
     m_Flags: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91931201069056
+    m_Key: menu.remove-pack
+    m_Flags: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91932052512768
+    m_Key: menu.remove-pack-unavailable
+    m_Flags: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91932882984960
+    m_Key: menu.pack-progress
+    m_Flags: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91933759594496
+    m_Key: menu.pack-count
+    m_Flags: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91934678147072
+    m_Key: menu.pack-count-one
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91935579922432
+    m_Key: menu.subtitle-games
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91936418783232
+    m_Key: menu.subtitle-films
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91937270226944
+    m_Key: menu.subtitle-disney
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91938151030784
+    m_Key: menu.subtitle-custom
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91938964725760
+    m_Key: quiz.location
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91939765837824
+    m_Key: quiz.back
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91940554366976
+    m_Key: quiz.round
+    m_Flags: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91941401616384
+    m_Key: quiz.round-progress
+    m_Flags: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91942185951232
+    m_Key: quiz.pick-melody
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91943003840512
+    m_Key: quiz.requirement
+    m_Flags: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91943830118400
+    m_Key: quiz.next-unlocked
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91944635424768
+    m_Key: quiz.pack-complete
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91945440731136
+    m_Key: quiz.remaining
+    m_Flags: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91946329923584
+    m_Key: quiz.next-round
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91947131035648
+    m_Key: quiz.answer-title
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91947953119232
+    m_Key: quiz.no-selection
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91948733259776
+    m_Key: quiz.placeholder-title
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91949521788928
+    m_Key: quiz.placeholder-series
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91950314512384
+    m_Key: quiz.start
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91951153373184
+    m_Key: quiz.selected
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91951967068160
+    m_Key: quiz.already-solved
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91952772374528
+    m_Key: quiz.enter-answer
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91953607041024
+    m_Key: quiz.hints-title
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91954378792960
+    m_Key: quiz.hint-count
+    m_Flags: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91955163127808
+    m_Key: quiz.next-hint
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91955955851264
+    m_Key: quiz.status-correct
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91956811489280
+    m_Key: quiz.status-playing
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91957612601344
+    m_Key: quiz.status-paused
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 91958417907712
+    m_Key: quiz.mic-unavailable
+    m_Flags: 0
     m_Metadata:
       m_Items: []
   m_Metadata:

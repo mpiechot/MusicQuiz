@@ -4,69 +4,63 @@ using System;
 using System.Collections.Generic;
 using Musicmania.Questions;
 using Musicmania.ResourceManagement;
-using Musicmania.Settings.Ui;
-using Musicmania.Ui.Theming;
+using Musicmania.Ui.Localization;
 using UnityEngine.UIElements;
 
 namespace Musicmania.Ui.Presenter
 {
     /// <summary>
-    ///     Renders the available pack summaries.
+    ///     Arranges the pack cards in the grid of the main menu.
     /// </summary>
     public sealed class QuestionPackListPresenter : VisualElement, IDisposable
     {
-        private readonly IThemeProvider themeProvider;
         private readonly List<QuestionPackPresenter> presenters = new();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="QuestionPackListPresenter"/> class.
         /// </summary>
-        /// <param name="themeProvider">Supplies the theme for the pack rows.</param>
-        /// <param name="resources">Loads package cover images.</param>
-        /// <param name="packs">The catalog summaries to display.</param>
-        public QuestionPackListPresenter(
-            IThemeProvider themeProvider,
-            ResourceManager resources,
-            IEnumerable<QuestionPackSummary> packs)
+        /// <param name="resources">The resource manager that loads the pack covers.</param>
+        /// <param name="uiText">The source of the localized labels.</param>
+        /// <param name="packs">The installed packs in menu order.</param>
+        public QuestionPackListPresenter(ResourceManager resources, IUiText uiText, IEnumerable<QuestionPackSummary> packs)
         {
-            this.themeProvider = themeProvider;
+            AddToClassList("pack-grid");
             foreach (var pack in packs)
             {
-                var presenter = new QuestionPackPresenter(pack, themeProvider.CurrentTheme, resources);
+                var presenter = new QuestionPackPresenter(pack, resources, uiText);
                 presenter.Selected += SelectPack;
+                presenter.RemoveRequested += RequestRemove;
                 presenters.Add(presenter);
                 Add(presenter);
             }
-
-            themeProvider.ThemeChanged += OnThemeChanged;
         }
 
         /// <summary>
-        ///     Raised when the player opens a pack from the list.
+        ///     Raised when the player opens a pack.
         /// </summary>
         public event Action<QuestionPackSummary>? Selected;
+
+        /// <summary>
+        ///     Raised when the player asks to remove a pack.
+        /// </summary>
+        public event Action<QuestionPackSummary>? RemoveRequested;
 
         /// <inheritdoc />
         public void Dispose()
         {
-            themeProvider.ThemeChanged -= OnThemeChanged;
             foreach (var presenter in presenters)
             {
                 presenter.Selected -= SelectPack;
+                presenter.RemoveRequested -= RequestRemove;
                 presenter.Dispose();
             }
 
+            presenters.Clear();
             RemoveFromHierarchy();
         }
 
         private void SelectPack(QuestionPackSummary pack) => Selected?.Invoke(pack);
 
-        private void OnThemeChanged(object? sender, UITheme theme)
-        {
-            foreach (var presenter in presenters)
-            {
-                presenter.ApplyTheme(theme);
-            }
-        }
+        private void RequestRemove(QuestionPackSummary pack) => RemoveRequested?.Invoke(pack);
     }
 }

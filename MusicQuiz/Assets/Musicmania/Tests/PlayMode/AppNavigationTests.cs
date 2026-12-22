@@ -66,7 +66,7 @@ namespace Musicmania.Tests
                 yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Additive);
             }
 
-            yield return WaitFor(() => FindButton<MainScreen>("Games · 0/103") != null);
+            yield return WaitFor(() => FindPack("Games", 0, 103) != null);
             Assert.That(Object.FindAnyObjectByType<AudioPlayer>().GetComponent<AudioSource>().clip, Is.Null);
         }
 
@@ -95,9 +95,9 @@ namespace Musicmania.Tests
                 yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Additive);
             }
 
-            yield return WaitFor(() => FindButton<MainScreen>("Games · 0/1") != null);
+            yield return WaitFor(() => FindPack("Games", 0, 1) != null);
             Assert.That(SceneManager.GetSceneByName("CategorieScene").isLoaded, Is.True);
-            Click(FindButton<MainScreen>("Games · 0/1")!);
+            Click(FindPack("Games", 0, 1)!);
             yield return WaitFor(() => FindButton<QuizScreen>("Frage 1") != null);
             Click(FindButton<QuizScreen>("Frage 1")!);
             var quiz = FindRoot<QuizScreen>()!;
@@ -105,7 +105,7 @@ namespace Musicmania.Tests
             Click(quiz.Q<Button>("submit"));
             Click(quiz.Q<Button>("hint"));
             Click(quiz.Q<Button>("exit"));
-            yield return WaitFor(() => FindButton<MainScreen>("Games · 1/1") != null);
+            yield return WaitFor(() => FindPack("Games", 1, 1) != null);
 
             yield return SceneManager.UnloadSceneAsync("CategorieScene");
             yield return SceneManager.UnloadSceneAsync("AppLoad");
@@ -114,14 +114,14 @@ namespace Musicmania.Tests
                 yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Additive);
             }
 
-            yield return WaitFor(() => FindButton<MainScreen>("Games · 1/1") != null);
-            Click(FindButton<MainScreen>("Games · 1/1")!);
+            yield return WaitFor(() => FindPack("Games", 1, 1) != null);
+            Click(FindPack("Games", 1, 1)!);
             yield return WaitFor(() => FindButton<QuizScreen>("Frage 1") != null);
             Click(FindButton<QuizScreen>("Frage 1")!);
             quiz = FindRoot<QuizScreen>()!;
             Assert.That(quiz.Q<TextField>("answer").value, Is.EqualTo("Song One"));
-            Assert.That(quiz.Q<Label>("answerResult").text, Is.EqualTo("Richtig"));
-            Assert.That(quiz.Q<Label>("revealedHints").text, Is.EqualTo("Tipp 1: A saved hint"));
+            Assert.That(quiz.Q<Label>("answerResult").text, Is.EqualTo("Diese Frage ist bereits richtig beantwortet."));
+            Assert.That(HintTexts(quiz), Is.EqualTo(new[] { "A saved hint" }));
         }
 
         /// <summary>
@@ -150,11 +150,11 @@ namespace Musicmania.Tests
                 yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Additive);
             }
 
-            yield return WaitFor(() => FindButton<MainScreen>("Games · 0/2") != null);
+            yield return WaitFor(() => FindPack("Games", 0, 2) != null);
             var menu = FindRoot<MainScreen>()!;
-            Assert.That(menu.Q<Image>(className: "pack-image").sprite, Is.Not.Null);
+            Assert.That(menu.Q(className: "sleeve"), Is.Not.Null);
 
-            Click(FindButton<MainScreen>("Games · 0/2")!);
+            Click(FindPack("Games", 0, 2)!);
             yield return WaitFor(() => FindButton<QuizScreen>("Frage 1") != null);
             var quiz = FindRoot<QuizScreen>()!;
             Assert.That(menu.style.display.value, Is.EqualTo(DisplayStyle.None));
@@ -169,9 +169,9 @@ namespace Musicmania.Tests
 
             quiz.Q<TextField>("answer").value = "Song Two";
             Click(quiz.Q<Button>("submit"));
-            Assert.That(quiz.Q<Label>("answerResult").text, Is.EqualTo("Richtig"));
+            Assert.That(quiz.Q<Label>("answerResult").text, Is.EqualTo("Richtig! Song Two"));
             Click(quiz.Q<Button>("hint"));
-            Assert.That(quiz.Q<Label>("revealedHints").text, Is.EqualTo("Tipp 1: Second hint"));
+            Assert.That(HintTexts(quiz), Is.EqualTo(new[] { "Second hint" }));
 
             Click(quiz.Q<Button>("exit"));
             Assert.That(menu.style.display.value, Is.EqualTo(DisplayStyle.Flex));
@@ -187,14 +187,14 @@ namespace Musicmania.Tests
                 Questions = new[] { updated },
             }).AsUniTask().ToCoroutine();
 
-            yield return WaitFor(() => FindButton<MainScreen>("Games · 1/2") != null);
-            Click(FindButton<MainScreen>("Games · 1/2")!);
+            yield return WaitFor(() => FindPack("Games", 1, 2) != null);
+            Click(FindPack("Games", 1, 2)!);
             yield return WaitFor(() => FindButton<QuizScreen>("Frage 2") != null);
             Click(FindButton<QuizScreen>("Frage 2")!);
-            yield return WaitFor(() => source.clip == testClips.Second);
 
-            Assert.That(quiz.Q<Label>("answerResult").text, Is.EqualTo("Richtig"));
-            Assert.That(quiz.Q<Label>("revealedHints").text, Is.EqualTo("Tipp 1: Updated second hint"));
+            // A solved record does not play again; the quiz shows the saved state and the updated hint.
+            Assert.That(quiz.Q<Label>("answerResult").text, Is.EqualTo("Diese Frage ist bereits richtig beantwortet."));
+            Assert.That(HintTexts(quiz), Is.EqualTo(new[] { "Updated second hint" }));
         }
 
         /// <summary>
@@ -330,8 +330,21 @@ namespace Musicmania.Tests
         private static Button? FindButton<T>(string text)
             where T : ScreenBase
         {
-            return FindRoot<T>()?.Query<Button>().ToList().FirstOrDefault(button => button.text == text);
+            return FindRoot<T>()?.Query<Button>().ToList().FirstOrDefault(
+                button => button.text == text || button.Query<Label>().ToList().Any(label => label.text == text));
         }
+
+        private static Button? FindPack(string name, int solved, int total)
+        {
+            var progress = $"{solved} / {total} gelöst";
+            var card = FindRoot<MainScreen>()?.Query(className: "pack-card").ToList().FirstOrDefault(
+                element => element.Q<Label>(className: "pack-name")?.text == name
+                    && element.Q<Label>(className: "pack-desc")?.text.EndsWith(progress, StringComparison.Ordinal) == true);
+            return card?.Q<Button>(className: "pack-open");
+        }
+
+        private static string[] HintTexts(VisualElement quiz) =>
+            quiz.Q("revealedHints").Query<Label>(className: "hint-text").ToList().Select(label => label.text).ToArray();
 
         private static void Click(Button button)
         {

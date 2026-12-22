@@ -1,6 +1,7 @@
 #nullable enable
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
@@ -10,7 +11,6 @@ using Musicmania.ResourceManagement;
 using Musicmania.Ui.Controls;
 using Musicmania.Ui.Localization;
 using Musicmania.Ui.Presenter;
-using Musicmania.Ui.Theming;
 using UnityEngine;
 using UnityEngine.UIElements;
 using VContainer;
@@ -18,28 +18,37 @@ using VContainer;
 namespace Musicmania.Ui.Screens
 {
     /// <summary>
-    ///     Displays the active quiz session and forwards player actions.
+    ///     Displays the active quiz session as rounds of five records and forwards player actions, following the UI
+    ///     prototype in Documentations/Musicmania-UI.html.
     /// </summary>
     public sealed class QuizScreen : ScreenBase
     {
         private ResourceManager? resources;
-        private IThemeProvider? theme;
         private IUiText? uiText;
         private AudioPlayer? player;
-        private QuestionListPresenter? questionList;
-        private ResourceImage? artwork;
+        private QuestionRoundPresenter? records;
+        private QuizSession? session;
         private QuizQuestion? selected;
         private TextField answer = null!;
         private Button submit = null!;
-        private Button repeat = null!;
         private Button hint = null!;
+        private Button nextHint = null!;
         private Button exit = null!;
         private Button retrySave = null!;
         private Button resetProgress = null!;
+        private Button previousRound = null!;
+        private Button nextRound = null!;
+        private Button nextAction = null!;
+        private Button mic = null!;
+        private Label feedback = null!;
         private CancellationTokenSource? prefetch;
         private ResourceLease<AudioClip>? prefetched;
         private string? prefetchedKey;
+        private string playbackStatus = string.Empty;
         private int audioRequest;
+        private int round;
+        private bool playing;
+        private bool hintsOpen;
         private bool resetConfirmationPending;
         private bool initialized;
 
@@ -65,13 +74,15 @@ namespace Musicmania.Ui.Screens
 
         private IUiText UiText => NotInitializedException.ThrowIfNull(uiText);
 
+        private IReadOnlyList<QuizQuestion> Questions => session?.Questions ?? Array.Empty<QuizQuestion>();
+
         /// <inheritdoc />
         public override void Hide()
         {
             InvalidatePlayback();
-            ReleaseQuestions();
-            artwork?.Dispose();
+            ReleaseRecords();
             selected = null;
+            session = null;
             base.Hide();
         }
 
@@ -82,54 +93,66 @@ namespace Musicmania.Ui.Screens
         {
             answer = Root.Q<TextField>("answer");
             submit = Root.Q<Button>("submit");
-            repeat = Root.Q<Button>("repeat");
             hint = Root.Q<Button>("hint");
+            nextHint = Root.Q<Button>("nextHint");
             exit = Root.Q<Button>("exit");
             retrySave = Root.Q<Button>("retrySave");
             resetProgress = Root.Q<Button>("resetProgress");
+            previousRound = Root.Q<Button>("previousRound");
+            nextRound = Root.Q<Button>("nextRound");
+            nextAction = Root.Q<Button>("nextAction");
+            mic = Root.Q<Button>("mic");
+            feedback = Root.Q<Label>("answerResult");
 
-            answer.label = UiText.Get(UiTextKeys.QuizAnswer);
-            submit.text = UiText.Get(UiTextKeys.QuizSubmit);
-            repeat.text = UiText.Get(UiTextKeys.QuizRepeat);
-            hint.text = UiText.Get(UiTextKeys.QuizHint);
-            exit.text = UiText.Get(UiTextKeys.QuizExit);
+            Root.Q<Label>("location").text = UiText.Get(UiTextKeys.QuizLocation);
+            Root.Q<Label>("stageTitle").text = UiText.Get(UiTextKeys.QuizPickMelody);
+            Root.Q<Label>("answerTitle").text = UiText.Get(UiTextKeys.QuizAnswerTitle);
+            Root.Q<Label>("hintTitle").text = UiText.Get(UiTextKeys.QuizHintsTitle);
+            WithIcon(exit, LineIconKind.ArrowLeft, UiText.Get(UiTextKeys.QuizBack));
+            WithIcon(submit, LineIconKind.Check, UiText.Get(UiTextKeys.QuizSubmit));
+            WithIcon(hint, LineIconKind.Lightbulb, UiText.Get(UiTextKeys.QuizHint));
+            WithIcon(nextHint, LineIconKind.Plus, UiText.Get(UiTextKeys.QuizNextHint));
+            nextAction.Add(new Label(UiText.Get(UiTextKeys.QuizNextRound)));
+            nextAction.Add(new LineIcon(LineIconKind.ChevronRight));
+            mic.Add(new LineIcon(LineIconKind.Microphone));
+            mic.tooltip = UiText.Get(UiTextKeys.QuizMicUnavailable);
+            mic.SetEnabled(false);
             retrySave.text = UiText.Get(UiTextKeys.ProgressRetrySave);
             resetProgress.text = UiText.Get(UiTextKeys.ProgressReset);
 
             submit.clicked += Submit;
-            repeat.clicked += Repeat;
-            hint.clicked += RevealHint;
+            hint.clicked += ToggleHints;
+            nextHint.clicked += RevealNextHint;
             exit.clicked += Exit;
             retrySave.clicked += RetrySave;
             resetProgress.clicked += ConfirmReset;
+            previousRound.clicked += ShowPreviousRound;
+            nextRound.clicked += ShowNextRound;
+            nextAction.clicked += ShowNextRound;
             answer.RegisterCallback<KeyDownEvent>(SubmitOnEnter, TrickleDown.TrickleDown);
-
-            var provider = NotInitializedException.ThrowIfNull(theme);
-            artwork = new ResourceImage(NotInitializedException.ThrowIfNull(resources), provider.CurrentTheme.FallbackImage);
-            artwork.AddToClassList("question-artwork");
-            Root.Q("artwork").Add(artwork);
             initialized = true;
         }
 
         /// <summary>
-        ///     Binds a restored session and rebuilds the virtualized question list without opening a new progress session.
+        ///     Binds a restored session and opens the highest unlocked round without opening a new progress session.
         /// </summary>
         /// <param name="pack">The selected pack summary.</param>
-        /// <param name="session">The existing or restored quiz session.</param>
-        public void Bind(QuestionPackSummary pack, QuizSession session)
+        /// <param name="quizSession">The existing or restored quiz session.</param>
+        public void Bind(QuestionPackSummary pack, QuizSession quizSession)
         {
-            ReleaseQuestions();
+            ReleaseRecords();
+            session = quizSession;
             selected = null;
-            answer.SetValueWithoutNotify(string.Empty);
+            playing = false;
+            hintsOpen = false;
             Root.Q<Label>("packTitle").text = pack.Name;
-            Root.Q<Label>("playbackStatus").text = string.Empty;
 
-            questionList = new QuestionListPresenter(NotInitializedException.ThrowIfNull(theme), UiText, session.Questions);
-            questionList.Selected += SelectQuestion;
-            Root.Q("questionList").Add(questionList);
+            records = new QuestionRoundPresenter(UiText);
+            records.Selected += SelectQuestion;
+            Root.Q("questionList").Add(records);
             SetResetPending(false);
             SetSaveStatus(string.Empty, false);
-            RefreshQuestion();
+            ShowRound(QuizRounds.HighestUnlocked(quizSession.Questions));
         }
 
         /// <summary>
@@ -154,38 +177,117 @@ namespace Musicmania.Ui.Screens
             resetProgress.text = value ? UiText.Get(UiTextKeys.ProgressResetting) : UiText.Get(UiTextKeys.ProgressReset);
         }
 
+        private static void WithIcon(Button button, LineIconKind icon, string text)
+        {
+            button.Clear();
+            button.Add(new LineIcon(icon));
+            button.Add(new Label(text));
+        }
+
         [Inject]
-        private void Construct(ResourceManager resourceManager, IThemeProvider themeProvider, AudioPlayer audioPlayer, IUiText text)
+        private void Construct(ResourceManager resourceManager, AudioPlayer audioPlayer, IUiText text)
         {
             uiText = text;
             resources = resourceManager;
-            theme = themeProvider;
             player = audioPlayer;
         }
 
-        /// <summary>
-        ///     Shows the persisted answer for the selected question and starts its clip.
-        /// </summary>
-        /// <param name="question">The selected question in the current session.</param>
-        private void SelectQuestion(QuizQuestion question)
+        private void ShowRound(int value)
         {
-            selected = question;
-            answer.SetValueWithoutNotify(question.Answer);
-            RefreshQuestion();
-            PlayAsync(question).Forget();
+            round = Mathf.Clamp(value, 0, Mathf.Max(QuizRounds.Count(Questions.Count) - 1, 0));
+            selected = null;
+            hintsOpen = false;
+            InvalidatePlayback();
+            answer.SetValueWithoutNotify(string.Empty);
+            SetFeedback(UiText.Get(UiTextKeys.QuizStart), string.Empty);
+            records?.Show(round, QuizRounds.Questions(Questions, round));
+            Refresh();
         }
 
-        /// <summary>
-        ///     Delegates evaluation to the question domain object and emits a snapshot only for a changed nonempty answer.
-        /// </summary>
+        private void ShowPreviousRound() => ShowRound(round - 1);
+
+        private void ShowNextRound()
+        {
+            if (round < QuizRounds.HighestUnlocked(Questions))
+            {
+                ShowRound(round + 1);
+            }
+        }
+
+        private void SelectQuestion(QuizQuestion question)
+        {
+            var audio = NotInitializedException.ThrowIfNull(player);
+            if (selected == question && !question.IsSolved)
+            {
+                // A second click on the selected record toggles playback, as in the prototype.
+                if (playing)
+                {
+                    audio.Pause();
+                    playing = false;
+                }
+                else if (audio.IsPaused)
+                {
+                    audio.Resume();
+                    playing = true;
+                }
+                else
+                {
+                    PlayAsync(question).Forget();
+                }
+
+                Refresh();
+                return;
+            }
+
+            selected = question;
+            hintsOpen = question.RevealedHints.Count > 0;
+            answer.SetValueWithoutNotify(question.Answer);
+            SetFeedback(UiText.Get(question.IsSolved ? UiTextKeys.QuizAlreadySolved : UiTextKeys.QuizSelected), question.IsSolved ? "good" : string.Empty);
+            if (question.IsSolved)
+            {
+                InvalidatePlayback();
+            }
+            else
+            {
+                PlayAsync(question).Forget();
+            }
+
+            Refresh();
+        }
+
         private void Submit()
         {
-            if (selected != null && selected.SubmitAnswer(answer.value))
+            if (selected == null || selected.IsSolved)
+            {
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(answer.value))
+            {
+                SetFeedback(UiText.Get(UiTextKeys.QuizEnterAnswer), "near");
+                return;
+            }
+
+            if (selected.SubmitAnswer(answer.value))
             {
                 ProgressChanged?.Invoke(selected.CaptureProgress());
             }
 
-            RefreshQuestion();
+            switch (selected.Result)
+            {
+                case AnswerResult.Correct:
+                    SetFeedback(UiText.Get(UiTextKeys.QuizCorrect, selected.Definition.Solution), "good");
+                    InvalidatePlayback();
+                    break;
+                case AnswerResult.Close:
+                    SetFeedback(UiText.Get(UiTextKeys.QuizClose), "near");
+                    break;
+                default:
+                    SetFeedback(UiText.Get(UiTextKeys.QuizIncorrect), "bad");
+                    break;
+            }
+
+            Refresh();
         }
 
         private void SubmitOnEnter(KeyDownEvent evt)
@@ -197,34 +299,37 @@ namespace Musicmania.Ui.Screens
             }
         }
 
-        private void Repeat()
+        private void ToggleHints()
         {
-            if (selected != null)
+            if (selected == null)
             {
-                PlayAsync(selected).Forget();
+                return;
             }
+
+            hintsOpen = !hintsOpen;
+            if (hintsOpen && selected.RevealedHints.Count == 0)
+            {
+                RevealNextHint();
+                return;
+            }
+
+            Refresh();
         }
 
-        /// <summary>
-        ///     Reveals the next available domain hint and emits a progress snapshot when it changes.
-        /// </summary>
-        private void RevealHint()
+        private void RevealNextHint()
         {
             if (selected != null && selected.RevealHint())
             {
                 ProgressChanged?.Invoke(selected.CaptureProgress());
             }
 
-            RefreshQuestion();
+            Refresh();
         }
 
         private void Exit() => ExitRequested?.Invoke();
 
         private void RetrySave() => RetrySaveRequested?.Invoke();
 
-        /// <summary>
-        ///     Requires two presses before notifying the screen manager to reset durable progress.
-        /// </summary>
         private void ConfirmReset()
         {
             if (resetConfirmationPending)
@@ -238,16 +343,88 @@ namespace Musicmania.Ui.Screens
             }
         }
 
-        /// <summary>
-        ///     Plays the selected question without letting completion of an outdated request replace current status; retains a matching prefetch lease until playback acquires its own.
-        /// </summary>
-        /// <param name="question">The question whose audio should play.</param>
-        /// <returns>The asynchronous playback operation.</returns>
+        private void SetFeedback(string message, string state)
+        {
+            feedback.text = message;
+            feedback.EnableInClassList("good", state == "good");
+            feedback.EnableInClassList("near", state == "near");
+            feedback.EnableInClassList("bad", state == "bad");
+        }
+
+        private void Refresh()
+        {
+            var questions = Questions;
+            var roundCount = QuizRounds.Count(questions.Count);
+            var unlocked = QuizRounds.HighestUnlocked(questions);
+            var roundQuestions = QuizRounds.Questions(questions, round);
+            var required = QuizRounds.Required(questions, round);
+            var solved = QuizRounds.Solved(questions, round);
+
+            Root.Q<Label>("roundLabel").text = roundQuestions.Count == 0
+                ? string.Empty
+                : UiText.Get(UiTextKeys.QuizRound, roundQuestions[0].Number, roundQuestions[roundQuestions.Count - 1].Number);
+            Root.Q<Label>("progressInfo").text = UiText.Get(UiTextKeys.QuizRoundProgress, Mathf.Min(solved, required), required);
+            var track = Root.Q("progressTrack");
+            track.Clear();
+            for (var step = 0; step < required; step++)
+            {
+                var bar = new VisualElement();
+                bar.AddToClassList("progress-step");
+                bar.EnableInClassList("filled", step < solved);
+                track.Add(bar);
+            }
+
+            previousRound.SetEnabled(round > 0);
+            nextRound.SetEnabled(round < unlocked);
+            nextAction.style.display = round < unlocked ? DisplayStyle.Flex : DisplayStyle.None;
+            Root.Q<Label>("requirement").text = round < unlocked
+                ? UiText.Get(UiTextKeys.QuizNextUnlocked)
+                : round == roundCount - 1
+                    ? solved >= required ? UiText.Get(UiTextKeys.QuizPackComplete) : UiText.Get(UiTextKeys.QuizRemaining, required - solved)
+                    : UiText.Get(UiTextKeys.QuizRequirement, required);
+
+            records?.Refresh(selected, playing, playbackStatus);
+
+            var locked = selected == null || selected.IsSolved;
+            answer.SetEnabled(!locked);
+            submit.SetEnabled(!locked);
+            hint.SetEnabled(selected != null && (selected.RevealedHints.Count > 0 || selected.HasNextHint));
+            answer.textEdition.placeholder = selected?.Definition.AskForExactName == false
+                ? UiText.Get(UiTextKeys.QuizPlaceholderSeries)
+                : UiText.Get(UiTextKeys.QuizPlaceholderTitle);
+            Root.Q<Label>("answerCurrent").text = selected == null
+                ? UiText.Get(UiTextKeys.QuizNoSelection)
+                : UiText.Get(UiTextKeys.QuizQuestionNumber, selected.Number);
+
+            var open = hintsOpen && selected != null;
+            Root.Q("hintSide").style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
+            Root.Q("answerBox").EnableInClassList("with-hints", open);
+            var list = Root.Q("revealedHints");
+            list.Clear();
+            if (open && selected != null)
+            {
+                Root.Q<Label>("hintCount").text = UiText.Get(UiTextKeys.QuizHintCount, selected.RevealedHints.Count, selected.HintCount);
+                foreach (var (text, index) in selected.RevealedHints.Select((text, index) => (text, index)))
+                {
+                    var row = new VisualElement();
+                    row.AddToClassList("hint");
+                    var number = new Label((index + 1).ToString());
+                    number.AddToClassList("num");
+                    row.Add(number);
+                    var label = new Label(text);
+                    label.AddToClassList("hint-text");
+                    row.Add(label);
+                    list.Add(row);
+                }
+
+                nextHint.SetEnabled(selected.HasNextHint && !selected.IsSolved);
+            }
+        }
+
         private async UniTask PlayAsync(QuizQuestion question)
         {
             var version = ++audioRequest;
             var audio = NotInitializedException.ThrowIfNull(player);
-            var status = Root.Q<Label>("playbackStatus");
             var key = question.Definition.AudioResourceKey;
             if (key != prefetchedKey)
             {
@@ -257,21 +434,24 @@ namespace Musicmania.Ui.Screens
             if (string.IsNullOrWhiteSpace(key))
             {
                 audio.Stop();
-                status.text = UiText.Get(UiTextKeys.AudioUnavailable);
+                playing = false;
+                SetPlaybackStatus(UiText.Get(UiTextKeys.AudioUnavailable));
                 return;
             }
 
-            status.text = UiText.Get(UiTextKeys.AudioLoading);
+            playing = true;
+            SetPlaybackStatus(UiText.Get(UiTextKeys.AudioLoading));
             try
             {
                 var handle = NotInitializedException.ThrowIfNull(resources).GetResource<AudioClip>(key);
-                var playing = await audio.LoadAndPlayAsync(handle);
+                var started = await audio.LoadAndPlayAsync(handle);
                 if (version == audioRequest)
                 {
                     ReleasePrefetch();
-                    if (playing)
+                    playing = started;
+                    SetPlaybackStatus(string.Empty);
+                    if (started)
                     {
-                        status.text = string.Empty;
                         PrefetchNext(question).Forget();
                     }
                 }
@@ -282,20 +462,24 @@ namespace Musicmania.Ui.Screens
                 {
                     ReleasePrefetch();
                     audio.Stop();
-                    status.text = UiText.Get(UiTextKeys.AudioLoadFailed);
+                    playing = false;
+                    SetPlaybackStatus(UiText.Get(UiTextKeys.AudioLoadFailed));
                     Debug.LogWarning(exception.Message);
                 }
             }
         }
 
-        /// <summary>
-        ///     Attempts to retain one eligible short follow-up clip, releasing late or cancelled acquisitions without affecting playback.
-        /// </summary>
-        /// <param name="current">The question that is currently playing.</param>
-        /// <returns>The optional asynchronous prefetch operation.</returns>
+        private void SetPlaybackStatus(string status)
+        {
+            playbackStatus = status;
+            Refresh();
+        }
+
         private async UniTask PrefetchNext(QuizQuestion current)
         {
-            var next = questionList?.FindNext(current);
+            var questions = Questions;
+            var index = questions.ToList().IndexOf(current);
+            var next = index >= 0 && index + 1 < questions.Count ? questions[index + 1] : null;
             if (next == null)
             {
                 return;
@@ -342,9 +526,6 @@ namespace Musicmania.Ui.Screens
             }
         }
 
-        /// <summary>
-        ///     Cancels optional prefetch and releases its independent lease without stopping active playback.
-        /// </summary>
         private void ReleasePrefetch()
         {
             var request = prefetch;
@@ -355,38 +536,11 @@ namespace Musicmania.Ui.Screens
             prefetched = null;
         }
 
-        /// <summary>
-        ///     Refreshes controls and artwork based on the domain state; solved status is independent of the last attempt.
-        /// </summary>
-        private void RefreshQuestion()
-        {
-            answer.SetEnabled(selected != null);
-            submit.SetEnabled(selected != null);
-            repeat.SetEnabled(selected != null);
-            hint.SetEnabled(selected?.HasNextHint == true);
-            Root.Q<Label>("answerPrompt").text = selected == null
-                ? UiText.Get(UiTextKeys.QuizSelectQuestion)
-                : selected.Definition.AskForExactName ? UiText.Get(UiTextKeys.QuizAskTitle) : UiText.Get(UiTextKeys.QuizAskSeries);
-            Root.Q<Label>("answerResult").text = selected?.Result switch
-            {
-                AnswerResult.Correct => UiText.Get(UiTextKeys.QuizCorrect),
-                AnswerResult.Close => UiText.Get(UiTextKeys.QuizClose),
-                AnswerResult.Incorrect => UiText.Get(UiTextKeys.QuizIncorrect),
-                _ => string.Empty,
-            };
-            Root.Q<Label>("revealedHints").text = selected == null
-                ? string.Empty
-                : string.Join("\n", selected.RevealedHints.Select((hint, index) => UiText.Get(UiTextKeys.QuizHintLine, index + 1, hint)));
-            artwork?.ShowImage(selected?.IsSolved == true ? selected.Definition.ImageResourceKey : null);
-            questionList?.Refresh(selected);
-        }
-
-        /// <summary>
-        ///     Invalidates in-flight playback results and releases playback and prefetch resources.
-        /// </summary>
         private void InvalidatePlayback()
         {
             audioRequest++;
+            playing = false;
+            playbackStatus = string.Empty;
             ReleasePrefetch();
             if (player != null)
             {
@@ -394,35 +548,31 @@ namespace Musicmania.Ui.Screens
             }
         }
 
-        /// <summary>
-        ///     Detaches the virtualized presenter and its event subscription.
-        /// </summary>
-        private void ReleaseQuestions()
+        private void ReleaseRecords()
         {
-            if (questionList != null)
+            if (records != null)
             {
-                questionList.Selected -= SelectQuestion;
-                questionList.Dispose();
-                questionList = null;
+                records.Selected -= SelectQuestion;
+                records.Dispose();
+                records = null;
             }
         }
 
-        /// <summary>
-        ///     Releases playback, artwork and UI callbacks owned by the screen.
-        /// </summary>
         private void OnDestroy()
         {
             InvalidatePlayback();
-            ReleaseQuestions();
-            artwork?.Dispose();
+            ReleaseRecords();
             if (initialized)
             {
                 submit.clicked -= Submit;
-                repeat.clicked -= Repeat;
-                hint.clicked -= RevealHint;
+                hint.clicked -= ToggleHints;
+                nextHint.clicked -= RevealNextHint;
                 exit.clicked -= Exit;
                 retrySave.clicked -= RetrySave;
                 resetProgress.clicked -= ConfirmReset;
+                previousRound.clicked -= ShowPreviousRound;
+                nextRound.clicked -= ShowNextRound;
+                nextAction.clicked -= ShowNextRound;
                 answer.UnregisterCallback<KeyDownEvent>(SubmitOnEnter, TrickleDown.TrickleDown);
             }
         }

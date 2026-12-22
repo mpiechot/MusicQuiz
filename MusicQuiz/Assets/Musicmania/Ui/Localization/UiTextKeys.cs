@@ -11,9 +11,79 @@ namespace Musicmania.Ui.Localization
     public static class UiTextKeys
     {
         /// <summary>
-        ///     The title of the pack list.
+        ///     The location label in the top bar of the main menu.
+        /// </summary>
+        public const string MenuLocation = "menu.location";
+
+        /// <summary>
+        ///     The headline of the main menu.
         /// </summary>
         public const string MenuTitle = "menu.title";
+
+        /// <summary>
+        ///     The line below the main menu headline.
+        /// </summary>
+        public const string MenuSubtitle = "menu.subtitle";
+
+        /// <summary>
+        ///     The label of the add pack button.
+        /// </summary>
+        public const string MenuAddPack = "menu.add-pack";
+
+        /// <summary>
+        ///     The message shown while custom packs are not available.
+        /// </summary>
+        public const string MenuAddPackUnavailable = "menu.add-pack-unavailable";
+
+        /// <summary>
+        ///     The tooltip of a pack card; placeholder <c>{0}</c> is the pack name.
+        /// </summary>
+        public const string MenuOpenPack = "menu.open-pack";
+
+        /// <summary>
+        ///     The tooltip of the remove button; placeholder <c>{0}</c> is the pack name.
+        /// </summary>
+        public const string MenuRemovePack = "menu.remove-pack";
+
+        /// <summary>
+        ///     The message shown while packs cannot be removed; placeholder <c>{0}</c> is the pack name.
+        /// </summary>
+        public const string MenuRemovePackUnavailable = "menu.remove-pack-unavailable";
+
+        /// <summary>
+        ///     The progress of a pack; placeholders <c>{0}</c> and <c>{1}</c> are the solved and total questions.
+        /// </summary>
+        public const string MenuPackProgress = "menu.pack-progress";
+
+        /// <summary>
+        ///     The pack count in the footer; placeholder <c>{0}</c> is the number of packs.
+        /// </summary>
+        public const string MenuPackCount = "menu.pack-count";
+
+        /// <summary>
+        ///     The pack count in the footer for a single pack.
+        /// </summary>
+        public const string MenuPackCountOne = "menu.pack-count-one";
+
+        /// <summary>
+        ///     The small line on the Games sleeve.
+        /// </summary>
+        public const string MenuSubtitleGames = "menu.subtitle-games";
+
+        /// <summary>
+        ///     The small line on the Filme sleeve.
+        /// </summary>
+        public const string MenuSubtitleFilms = "menu.subtitle-films";
+
+        /// <summary>
+        ///     The small line on the Disney sleeve.
+        /// </summary>
+        public const string MenuSubtitleDisney = "menu.subtitle-disney";
+
+        /// <summary>
+        ///     The small line on the sleeve of other packs.
+        /// </summary>
+        public const string MenuSubtitleCustom = "menu.subtitle-custom";
 
         /// <summary>
         ///     The label of the quit button.
@@ -36,6 +106,16 @@ namespace Musicmania.Ui.Localization
         public const string MenuLoadFailed = "menu.load-failed";
 
         /// <summary>
+        ///     The location label in the top bar of the quiz screen.
+        /// </summary>
+        public const string QuizLocation = "quiz.location";
+
+        /// <summary>
+        ///     The label of the link back to the main menu.
+        /// </summary>
+        public const string QuizBack = "quiz.back";
+
+        /// <summary>
         ///     The status while the questions of a pack are loading.
         /// </summary>
         public const string QuizLoading = "quiz.loading";
@@ -51,39 +131,69 @@ namespace Musicmania.Ui.Localization
         public const string QuizLoadFailed = "quiz.load-failed";
 
         /// <summary>
-        ///     The prompt shown before a question is selected.
+        ///     The range of the shown round; placeholders <c>{0}</c> and <c>{1}</c> are the first and last question number.
         /// </summary>
-        public const string QuizSelectQuestion = "quiz.select-question";
+        public const string QuizRound = "quiz.round";
 
         /// <summary>
-        ///     The prompt for questions that ask for the exact title.
+        ///     The progress of the shown round; placeholders <c>{0}</c> and <c>{1}</c> are the solved and required questions.
         /// </summary>
-        public const string QuizAskTitle = "quiz.ask-title";
+        public const string QuizRoundProgress = "quiz.round-progress";
 
         /// <summary>
-        ///     The prompt for questions that ask for the series.
+        ///     The title of the record stage.
         /// </summary>
-        public const string QuizAskSeries = "quiz.ask-series";
+        public const string QuizPickMelody = "quiz.pick-melody";
 
         /// <summary>
-        ///     The result for a correct answer.
+        ///     The unlock rule; placeholder <c>{0}</c> is the number of required answers.
         /// </summary>
-        public const string QuizCorrect = "quiz.correct";
+        public const string QuizRequirement = "quiz.requirement";
 
         /// <summary>
-        ///     The result for an almost correct answer.
+        ///     The message when the next round is unlocked.
         /// </summary>
-        public const string QuizClose = "quiz.close";
+        public const string QuizNextUnlocked = "quiz.next-unlocked";
 
         /// <summary>
-        ///     The result for an incorrect answer.
+        ///     The message when the last round meets its requirement.
         /// </summary>
-        public const string QuizIncorrect = "quiz.incorrect";
+        public const string QuizPackComplete = "quiz.pack-complete";
 
         /// <summary>
-        ///     The label of the answer field.
+        ///     The message in the last round; placeholder <c>{0}</c> is the number of missing answers.
         /// </summary>
-        public const string QuizAnswer = "quiz.answer";
+        public const string QuizRemaining = "quiz.remaining";
+
+        /// <summary>
+        ///     The label of the button that opens the next round.
+        /// </summary>
+        public const string QuizNextRound = "quiz.next-round";
+
+        /// <summary>
+        ///     The title of the answer box.
+        /// </summary>
+        public const string QuizAnswerTitle = "quiz.answer-title";
+
+        /// <summary>
+        ///     The answer box label before a question is selected.
+        /// </summary>
+        public const string QuizNoSelection = "quiz.no-selection";
+
+        /// <summary>
+        ///     The label of a question; placeholder <c>{0}</c> is the question number.
+        /// </summary>
+        public const string QuizQuestionNumber = "quiz.question-number";
+
+        /// <summary>
+        ///     The answer placeholder for questions that ask for the exact title.
+        /// </summary>
+        public const string QuizPlaceholderTitle = "quiz.placeholder-title";
+
+        /// <summary>
+        ///     The answer placeholder for questions that ask for the series.
+        /// </summary>
+        public const string QuizPlaceholderSeries = "quiz.placeholder-series";
 
         /// <summary>
         ///     The label of the submit button.
@@ -91,29 +201,79 @@ namespace Musicmania.Ui.Localization
         public const string QuizSubmit = "quiz.submit";
 
         /// <summary>
-        ///     The label of the replay button.
-        /// </summary>
-        public const string QuizRepeat = "quiz.repeat";
-
-        /// <summary>
         ///     The label of the hint button.
         /// </summary>
         public const string QuizHint = "quiz.hint";
 
         /// <summary>
-        ///     One line in the list of revealed hints; placeholder <c>{0}</c> is the hint number and <c>{1}</c> the hint text.
+        ///     The feedback before a question is selected.
         /// </summary>
-        public const string QuizHintLine = "quiz.hint-line";
+        public const string QuizStart = "quiz.start";
 
         /// <summary>
-        ///     The label of the back button.
+        ///     The feedback after selecting an unsolved question.
         /// </summary>
-        public const string QuizExit = "quiz.exit";
+        public const string QuizSelected = "quiz.selected";
 
         /// <summary>
-        ///     The label of a question list entry; placeholder <c>{0}</c> is the question number.
+        ///     The feedback after selecting a solved question.
         /// </summary>
-        public const string QuizQuestionNumber = "quiz.question-number";
+        public const string QuizAlreadySolved = "quiz.already-solved";
+
+        /// <summary>
+        ///     The feedback when an empty answer is submitted.
+        /// </summary>
+        public const string QuizEnterAnswer = "quiz.enter-answer";
+
+        /// <summary>
+        ///     The feedback for a correct answer; placeholder <c>{0}</c> is the solution.
+        /// </summary>
+        public const string QuizCorrect = "quiz.correct";
+
+        /// <summary>
+        ///     The feedback for an almost correct answer.
+        /// </summary>
+        public const string QuizClose = "quiz.close";
+
+        /// <summary>
+        ///     The feedback for an incorrect answer.
+        /// </summary>
+        public const string QuizIncorrect = "quiz.incorrect";
+
+        /// <summary>
+        ///     The title of the hint column.
+        /// </summary>
+        public const string QuizHintsTitle = "quiz.hints-title";
+
+        /// <summary>
+        ///     The hint counter; placeholders <c>{0}</c> and <c>{1}</c> are the revealed and available hints.
+        /// </summary>
+        public const string QuizHintCount = "quiz.hint-count";
+
+        /// <summary>
+        ///     The label of the button that reveals the next hint.
+        /// </summary>
+        public const string QuizNextHint = "quiz.next-hint";
+
+        /// <summary>
+        ///     The status below a solved record.
+        /// </summary>
+        public const string QuizStatusCorrect = "quiz.status-correct";
+
+        /// <summary>
+        ///     The status below the playing record.
+        /// </summary>
+        public const string QuizStatusPlaying = "quiz.status-playing";
+
+        /// <summary>
+        ///     The status below the selected, paused record.
+        /// </summary>
+        public const string QuizStatusPaused = "quiz.status-paused";
+
+        /// <summary>
+        ///     The tooltip of the disabled microphone button.
+        /// </summary>
+        public const string QuizMicUnavailable = "quiz.mic-unavailable";
 
         /// <summary>
         ///     The status while progress is being saved.
@@ -161,17 +321,17 @@ namespace Musicmania.Ui.Localization
         public const string ProgressResetFailed = "progress.reset-failed";
 
         /// <summary>
-        ///     The status when a question has no clip.
+        ///     The status below a record whose question has no clip.
         /// </summary>
         public const string AudioUnavailable = "audio.unavailable";
 
         /// <summary>
-        ///     The status while a clip is loading.
+        ///     The status below a record while its clip loads.
         /// </summary>
         public const string AudioLoading = "audio.loading";
 
         /// <summary>
-        ///     The status when a clip cannot be loaded.
+        ///     The status below a record whose clip cannot be loaded.
         /// </summary>
         public const string AudioLoadFailed = "audio.load-failed";
     }

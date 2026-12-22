@@ -19,6 +19,11 @@ namespace Musicmania
         private ResourceLease<AudioClip>? clip;
         private ResourceHandle<AudioClip>? currentHandle;
 
+        /// <summary>
+        ///     Gets a value indicating whether a loaded clip is paused.
+        /// </summary>
+        public bool IsPaused { get; private set; }
+
         private AudioSource Source => SerializeFieldNotAssignedException.ThrowIfNull(audioSource);
 
         /// <summary>Loads the selected clip and replaces any previous playback.</summary>
@@ -79,6 +84,31 @@ namespace Musicmania
             clip?.Dispose();
             clip = null;
             currentHandle = null;
+            IsPaused = false;
+        }
+
+        /// <summary>
+        ///     Pauses the loaded clip at its current position.
+        /// </summary>
+        public void Pause()
+        {
+            if (clip != null && Source.isPlaying)
+            {
+                Source.Pause();
+                IsPaused = true;
+            }
+        }
+
+        /// <summary>
+        ///     Continues a paused clip from its position.
+        /// </summary>
+        public void Resume()
+        {
+            if (clip != null && IsPaused)
+            {
+                Source.UnPause();
+                IsPaused = false;
+            }
         }
 
         /// <summary>Starts the current clip from the beginning.</summary>
@@ -88,6 +118,7 @@ namespace Musicmania
             {
                 Source.Stop();
                 Source.Play();
+                IsPaused = false;
             }
         }
 

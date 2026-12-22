@@ -4,7 +4,7 @@ MusicQuiz is a Unity music quiz for small gatherings. Players listen to a clip a
 
 ## Quiz
 
-- The UI Toolkit menu shows installed question packs and their saved progress. Opening a pack loads its question metadata. Selecting a question loads its audio.
+- The UI follows the prototype in `Documentations/Musicmania-UI.html`: the main menu shows the installed packs as album sleeves with their progress. A quiz shows five questions per round as records on a staff; three correct answers unlock the next five. Selecting a record plays its clip. See [user interface](Documentations/ui.md).
 - On the first visit to a pack, questions are grouped by difficulty and shuffled within each group. Each profile saves its question numbers, latest answers, solved status and revealed hints in local SQLite.
 - AppLoad installs the bundled packs Games, Disney and Filme through ResourceManager when they are missing from the local catalog or a newer version is bundled. Pre-release builds use the current development database schema. See [quiz storage and packages](Documentations/quiz-storage.md) for the data format, media handling and test results.
 - The interface is available in German and English. It uses Unity's built-in localization and follows the device language, falling back to English. Input runs through the Input System package. See [localization and input](Documentations/localization.md).
