@@ -5,6 +5,123 @@
   "version": 1,
   "questions": [
     {
+      "id": "f8ce4a25-bb0a-4e07-8b9c-050d71912883",
+      "name": "avatar",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Movies/avatar.mp3",
+      "tipps": [
+        "Ein Science-Fiction-Film von James Cameron aus dem Jahr 2009",
+        "Ein querschnittsgelähmter Soldat steuert auf einem fremden Mond einen künstlichen Körper",
+        "Die blauen Na'vi auf dem Mond Pandora"
+      ]
+    },
+    {
+      "id": "eaed8f96-135f-4449-8150-bc8841171a0a",
+      "name": "blade runner",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Movies/blade runner.mp3",
+      "tipps": [
+        "Ein Science-Fiction-Film von Ridley Scott aus dem Jahr 1982",
+        "Spielt in einem dunklen, verregneten Los Angeles der Zukunft",
+        "Harrison Ford jagt künstliche Menschen, die Replikanten"
+      ]
+    },
+    {
+      "id": "2529b9a2-9928-48a3-a362-fe422991e6c5",
+      "name": "braveheart",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Movies/braveheart.mp3",
+      "tipps": [
+        "Ein Historienfilm von und mit Mel Gibson aus dem Jahr 1995",
+        "Spielt im Schottland des 13. Jahrhunderts",
+        "William Wallace führt die Schotten mit blau bemaltem Gesicht gegen die Engländer"
+      ]
+    },
+    {
+      "id": "c4cffc36-0b8c-4fe7-99f0-f4bbe3cc6c56",
+      "name": "das boot",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Movies/das boot.mp3",
+      "tipps": [
+        "Ein deutscher Kriegsfilm von Wolfgang Petersen aus dem Jahr 1981",
+        "Die Besatzung erlebt Enge und Angst einer Feindfahrt im Zweiten Weltkrieg",
+        "Ein U-Boot im Atlantik, mit Jürgen Prochnow als Kapitän"
+      ]
+    },
+    {
+      "id": "1b7d25f7-5184-41c4-9e80-ec1964d4661c",
+      "name": "der exorzist",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Movies/der exorzist.mp3",
+      "tipps": [
+        "Ein Horrorfilm aus dem Jahr 1973",
+        "Ein junges Mädchen verhält sich zunehmend unheimlich",
+        "Zwei Priester sollen einen Dämon aus der zwölfjährigen Regan austreiben"
+      ]
+    },
+    {
+      "id": "3faa6155-f4ad-48d9-b461-e430a8453c72",
+      "name": "der herr der ringe",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Movies/der herr der ringe.mp3",
+      "tipps": [
+        "Eine Fantasy-Filmtrilogie nach Romanen von J. R. R. Tolkien",
+        "Gedreht in Neuseeland von Peter Jackson",
+        "Frodo, Gandalf und ein Ring, der im Schicksalsberg zerstört werden muss"
+      ]
+    },
+    {
+      "id": "eb478394-a765-4207-8bd6-6c51c8b21887",
+      "name": "der letzte mohikaner",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Movies/der letzte mohikaner.mp3",
+      "tipps": [
+        "Ein Historienfilm aus dem Jahr 1992",
+        "Spielt während des Kriegs zwischen Briten und Franzosen in Nordamerika",
+        "Daniel Day-Lewis spielt Hawkeye, der bei Ureinwohnern aufgewachsen ist"
+      ]
+    },
+    {
+      "id": "b59f5b83-4145-4364-b810-19cccd811185",
+      "name": "der pate",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Movies/der pate.mp3",
+      "tipps": [
+        "Eine Filmreihe von Francis Ford Coppola ab 1972",
+        "Die Geschichte einer italoamerikanischen Mafiafamilie",
+        "Marlon Brando als Don Vito Corleone macht ein Angebot, das man nicht ablehnen kann"
+      ]
+    },
+    {
+      "id": "3d96d067-7f23-4ed1-ab98-0464fab670bf",
+      "name": "der rosarote panther",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Movies/der rosarote panther.mp3",
+      "tipps": [
+        "Eine Krimikomödien-Reihe ab 1963",
+        "Ein tollpatschiger französischer Inspektor jagt einen Juwelendieb",
+        "Peter Sellers als Inspektor Clouseau, im Vorspann schleicht eine rosa Zeichentrickfigur"
+      ]
+    },
+    {
       "id": "c4df467f-73f0-4fb9-814b-e0ab14f38fd5",
       "name": "der weiße hai",
       "revision": 1,
@@ -18,6 +135,19 @@
       ]
     },
     {
+      "id": "c195766e-a830-41af-b690-8d60c0cd0fee",
+      "name": "die fabelhafte welt der amélie",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Movies/die fabelhafte welt der amelie.mp3",
+      "tipps": [
+        "Ein französischer Film aus dem Jahr 2001",
+        "Eine schüchterne Kellnerin aus Montmartre beschließt, heimlich das Leben anderer zu verbessern",
+        "Audrey Tautou als Amélie Poulain"
+      ]
+    },
+    {
       "id": "623e897d-ce36-4561-803f-7f9aa3c36515",
       "name": "django unchained",
       "revision": 1,
@@ -28,6 +158,45 @@
         "Ein Western von Quentin Tarantino aus dem Jahr 2012",
         "Christoph Waltz spielt einen deutschen Kopfgeldjäger",
         "Ein befreiter Sklave, gespielt von Jamie Foxx, will seine Frau befreien"
+      ]
+    },
+    {
+      "id": "17703182-87ea-4e3f-ac39-a1bdd453c5d2",
+      "name": "drive",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Movies/drive.mp3",
+      "tipps": [
+        "Ein Thriller von Nicolas Winding Refn aus dem Jahr 2011",
+        "Ein wortkarger Mann arbeitet tagsüber als Stuntfahrer und nachts als Fluchtwagenfahrer",
+        "Ryan Gosling in einer Satinjacke mit einem Skorpion auf dem Rücken"
+      ]
+    },
+    {
+      "id": "9ea9c7b0-bf76-40ba-b4e4-b70bd48e52aa",
+      "name": "dune",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Movies/dune.mp3",
+      "tipps": [
+        "Eine Science-Fiction-Verfilmung von Denis Villeneuve ab 2021",
+        "Spielt auf einem Wüstenplaneten, um den mächtige Adelshäuser kämpfen",
+        "Timothée Chalamet als Paul Atreides auf Arrakis mit riesigen Sandwürmern"
+      ]
+    },
+    {
+      "id": "ebc652c8-e7ba-4c56-8a78-fe0ba990205e",
+      "name": "e.t.",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Movies/et.mp3",
+      "tipps": [
+        "Ein Film von Steven Spielberg aus dem Jahr 1982",
+        "Ein Junge versteckt einen gestrandeten Außerirdischen vor den Erwachsenen",
+        "Ein Fahrrad fliegt vor dem Vollmond, der Besucher will „nach Hause telefonieren“"
       ]
     },
     {
@@ -67,6 +236,58 @@
         "Ein Martial-Arts-Fantasyfilm von 2008",
         "Ein Jugendlicher aus Boston landet im alten China",
         "Jackie Chan und Jet Li stehen erstmals gemeinsam vor der Kamera"
+      ]
+    },
+    {
+      "id": "51d21eef-9b21-45f7-a327-ac18c95b1e61",
+      "name": "forrest gump",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Movies/forrest gump.mp3",
+      "tipps": [
+        "Ein Film mit Tom Hanks aus dem Jahr 1994",
+        "Ein einfacher Mann erlebt zufällig große Momente der US-Geschichte",
+        "„Das Leben ist wie eine Schachtel Pralinen“ und eine Feder, die durch die Luft schwebt"
+      ]
+    },
+    {
+      "id": "145b316c-a297-47f8-a2a7-f534904934c6",
+      "name": "ghostbusters",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Movies/ghostbusters.mp3",
+      "tipps": [
+        "Eine Komödie aus dem Jahr 1984",
+        "Wissenschaftler aus New York machen sich selbstständig und fangen Geister ein",
+        "Bill Murray, ein riesiger Marshmallow-Mann und die Frage „Who you gonna call?“"
+      ]
+    },
+    {
+      "id": "2ece1909-18b9-4c94-9c17-9f8cb41a1fae",
+      "name": "gladiator",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Movies/gladiator.mp3",
+      "tipps": [
+        "Ein Historienfilm von Ridley Scott aus dem Jahr 2000",
+        "Ein verratener römischer Feldherr muss als Sklave in der Arena kämpfen",
+        "Russell Crowe als Maximus gegen Kaiser Commodus"
+      ]
+    },
+    {
+      "id": "e7684860-665d-4acd-9b37-52b41feba871",
+      "name": "halloween",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Movies/halloween.mp3",
+      "tipps": [
+        "Eine Horrorfilmreihe von John Carpenter ab 1978",
+        "Ein entflohener Mörder kehrt in seine Heimatstadt zurück",
+        "Michael Myers mit weißer Maske und Küchenmesser"
       ]
     },
     {
@@ -148,6 +369,19 @@
       ]
     },
     {
+      "id": "54e58462-e972-4225-a235-36cdedc0ead5",
+      "name": "matrix",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Movies/matrix.mp3",
+      "tipps": [
+        "Eine Science-Fiction-Filmreihe ab 1999",
+        "Die Welt ist eine Computersimulation, in der die Menschen gefangen sind",
+        "Keanu Reeves als Neo wählt die rote Pille"
+      ]
+    },
+    {
       "id": "8223b3b0-e200-419a-86c9-373812557700",
       "name": "mission: impossible",
       "revision": 1,
@@ -161,6 +395,45 @@
       ]
     },
     {
+      "id": "b5dc440d-2342-42a3-8c0c-644513b6f78a",
+      "name": "oppenheimer",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Movies/oppenheimer.mp3",
+      "tipps": [
+        "Ein Film von Christopher Nolan aus dem Jahr 2023",
+        "Ein Physiker leitet ein geheimes Forschungsprojekt in der Wüste von New Mexico",
+        "Cillian Murphy als Vater der Atombombe"
+      ]
+    },
+    {
+      "id": "508fe6ee-a250-4c87-aef8-4bdf1d79e901",
+      "name": "psycho",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Movies/psycho.mp3",
+      "tipps": [
+        "Ein Thriller von Alfred Hitchcock aus dem Jahr 1960",
+        "Eine Frau mit gestohlenem Geld übernachtet in einem abgelegenen Motel",
+        "Die berühmte Mordszene unter der Dusche im Bates Motel"
+      ]
+    },
+    {
+      "id": "31beca35-a7cb-4feb-aeb5-7573c7036e92",
+      "name": "requiem for a dream",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Movies/requiem for a dream.mp3",
+      "tipps": [
+        "Ein Drama von Darren Aronofsky aus dem Jahr 2000",
+        "Vier Menschen verfallen nach und nach ihrer Sucht",
+        "Jared Leto und Ellen Burstyn in einer Geschichte über Drogen- und Tablettensucht"
+      ]
+    },
+    {
       "id": "131ba977-68be-4767-8ff7-c2c6caf8d0ab",
       "name": "rocky",
       "revision": 1,
@@ -171,6 +444,19 @@
         "Eine Filmreihe über einen Boxer",
         "Ein Außenseiter aus Philadelphia bekommt seine Chance auf den Weltmeistertitel",
         "Sylvester Stallone rennt die Stufen eines Museums hinauf"
+      ]
+    },
+    {
+      "id": "92bb4c78-014c-4db0-a3e0-beb4f26ca13e",
+      "name": "schindlers liste",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Movies/schindlers liste.mp3",
+      "tipps": [
+        "Ein Schwarz-Weiß-Film von Steven Spielberg aus dem Jahr 1993",
+        "Spielt während des Zweiten Weltkriegs im besetzten Polen",
+        "Ein deutscher Fabrikant rettet über tausend Juden das Leben"
       ]
     },
     {
@@ -213,6 +499,32 @@
       ]
     },
     {
+      "id": "721a8a15-0e69-4ccc-ac43-94790b202942",
+      "name": "superman",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Movies/superman.mp3",
+      "tipps": [
+        "Eine Comic-Verfilmung mit Christopher Reeve aus dem Jahr 1978",
+        "Ein Außerirdischer vom Planeten Krypton wächst bei einer Farmerfamilie auf",
+        "Der Reporter Clark Kent trägt ein blaues Kostüm mit rotem Umhang und einem S auf der Brust"
+      ]
+    },
+    {
+      "id": "92ebdd03-416e-4201-b217-6f07a0f2ec0b",
+      "name": "terminator",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Movies/terminator.mp3",
+      "tipps": [
+        "Eine Science-Fiction-Filmreihe von James Cameron ab 1984",
+        "Ein Kampfroboter wird aus der Zukunft in die Vergangenheit geschickt",
+        "Arnold Schwarzenegger sagt „I'll be back“"
+      ]
+    },
+    {
       "id": "e25b08b4-3f26-4e9b-a39d-c1c2e7cfa6e9",
       "name": "the avengers",
       "revision": 1,
@@ -223,6 +535,19 @@
         "Eine Comic-Verfilmung von Marvel",
         "Mehrere Superhelden schließen sich zusammen, um die Erde zu retten",
         "Iron Man, Captain America, Thor und Hulk"
+      ]
+    },
+    {
+      "id": "c05f65e4-66d8-49bc-bd79-8a083d2f1f8f",
+      "name": "the dark knight",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Movies/the dark knight.mp3",
+      "tipps": [
+        "Eine Comic-Verfilmung von Christopher Nolan aus dem Jahr 2008",
+        "Der zweite Teil einer Trilogie, die in Gotham City spielt",
+        "Batman gegen den Joker, gespielt von Heath Ledger"
       ]
     },
     {
@@ -239,6 +564,32 @@
       ]
     },
     {
+      "id": "ac912cae-3f8c-485c-901f-265a4f0ecd43",
+      "name": "the revenant",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Movies/the revenant.mp3",
+      "tipps": [
+        "Ein Western-Drama von Alejandro González Iñárritu aus dem Jahr 2015",
+        "Ein Trapper wird schwer verletzt in der Wildnis zurückgelassen und sinnt auf Rache",
+        "Leonardo DiCaprio wird von einem Bären angegriffen und gewinnt für diese Rolle seinen Oscar"
+      ]
+    },
+    {
+      "id": "1e7a4224-1c66-4eaf-8d1f-82db0f42afcd",
+      "name": "the social network",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Movies/the social network.mp3",
+      "tipps": [
+        "Ein Film von David Fincher aus dem Jahr 2010",
+        "Erzählt die Gründung eines bekannten Internetunternehmens nach",
+        "Jesse Eisenberg als Mark Zuckerberg"
+      ]
+    },
+    {
       "id": "cb25b961-3a18-44a8-8052-c3fc6a9e10f1",
       "name": "titanic",
       "revision": 1,
@@ -252,6 +603,32 @@
       ]
     },
     {
+      "id": "711aad00-8b9a-469d-a852-de011070aa29",
+      "name": "top gun",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Movies/top gun.mp3",
+      "tipps": [
+        "Ein Actionfilm aus dem Jahr 1986",
+        "Junge Kampfpiloten der US Navy messen sich an einer Eliteschule",
+        "Tom Cruise als Pilot Maverick"
+      ]
+    },
+    {
+      "id": "424bd2f9-edab-49c7-b000-626e4161a58e",
+      "name": "tron: legacy",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Movies/tron legacy.mp3",
+      "tipps": [
+        "Ein Science-Fiction-Film von Disney aus dem Jahr 2010",
+        "Ein junger Mann wird in eine digitale Welt gezogen, in der sein verschollener Vater lebt",
+        "Leuchtende Lichträder in einer Computerwelt, die Musik stammt von Daft Punk"
+      ]
+    },
+    {
       "id": "474a78c0-d994-4f6e-9e23-9613066cea1a",
       "name": "zurück in die zukunft",
       "revision": 1,
@@ -262,6 +639,19 @@
         "Eine Science-Fiction-Komödie aus den 80ern",
         "Ein Jugendlicher reist versehentlich in die Jugendzeit seiner Eltern",
         "Marty McFly, Doc Brown und ein DeLorean als Zeitmaschine"
+      ]
+    },
+    {
+      "id": "e66faee7-68d0-45e2-8e52-8cf2cad5cacd",
+      "name": "zwei glorreiche halunken",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Movies/zwei glorreiche halunken.mp3",
+      "tipps": [
+        "Ein Italowestern von Sergio Leone aus dem Jahr 1966",
+        "Drei Männer jagen im amerikanischen Bürgerkrieg einem vergrabenen Goldschatz hinterher",
+        "Clint Eastwood als „der Gute“, im Original heißt der Film „The Good, the Bad and the Ugly“"
       ]
     }
   ]
