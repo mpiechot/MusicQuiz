@@ -40,5 +40,10 @@ namespace Musicmania.Sqlite
                 locator TEXT NOT NULL UNIQUE, sha256 TEXT UNIQUE, bytes INTEGER, mime TEXT NOT NULL,
                 attribution TEXT NOT NULL, license TEXT NOT NULL, export_allowed INTEGER NOT NULL CHECK(export_allowed IN (0,1)));
         ";
+
+        // Additive table that also existing development databases of schema 2 receive on open, so removing a pack
+        // does not require a fresh database.
+        private const string RemovedPackDefinition = @"
+            CREATE TABLE IF NOT EXISTS removed_pack(id TEXT PRIMARY KEY NOT NULL, removed_at TEXT NOT NULL)";
     }
 }

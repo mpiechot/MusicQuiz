@@ -132,6 +132,57 @@ namespace Musicmania.Sqlite
         public Task ResetAsync(Guid packId, CancellationToken cancellationToken) =>
             Run(db => Execute(db, DeletePackProgress, profileId, packId), cancellationToken);
 
+        /// <inheritdoc />
+        /// <remarks>
+        ///     Deletes the packs with their membership and every profile's progress for them; the question definitions stay
+        ///     for other packs. The identifiers are remembered, so the catalog does not reinstall a removed bundled pack.
+        /// </remarks>
+        public Task RemovePacksAsync(IReadOnlyCollection<Guid> packIds, CancellationToken cancellationToken) =>
+            Run(db => Transaction(db, () =>
+            {
+                var now = DateTimeOffset.UtcNow.ToString("O");
+                foreach (var packId in packIds)
+                {
+                    RequireId(packId);
+                    Execute(db, DeletePack, packId);
+                    Execute(db, InsertRemovedPack, packId, now);
+                }
+
+                return packIds.Count;
+            }), cancellationToken);
+
+        /// <summary>
+        ///     Gets the identifiers of the packs the player removed.
+        /// </summary>
+        /// <param name="cancellationToken">The token that cancels the lookup.</param>
+        /// <returns>The removed pack identifiers.</returns>
+        public Task<IReadOnlyCollection<Guid>> LoadRemovedPackIdsAsync(CancellationToken cancellationToken) =>
+            Run(db =>
+            {
+                var ids = new HashSet<Guid>();
+                using var command = Command(db, SelectRemovedPacks);
+                using var rows = command.ExecuteReader();
+                while (rows.Read())
+                {
+                    ids.Add(Guid.Parse(rows.GetString(0)));
+                }
+
+                return (IReadOnlyCollection<Guid>)ids;
+            }, cancellationToken);
+
+        /// <inheritdoc />
+        /// <remarks>
+        ///     Only forgets the removal; the caller that owns the pack content installs it again.
+        /// </remarks>
+        public Task<int> RestoreRemovedPacksAsync(CancellationToken cancellationToken) =>
+            Run(
+                db =>
+                {
+                    Execute(db, ClearRemovedPacks);
+                    return Scalar(db, SelectChangedRowCount);
+                },
+                cancellationToken);
+
         /// <summary>
         ///     Installs a pack and its explicit membership in one transaction.
         /// </summary>
@@ -370,6 +421,7 @@ namespace Musicmania.Sqlite
                 db.ExecuteNonQuery(WriteSchemaVersion);
             }
 
+            db.ExecuteNonQuery(RemovedPackDefinition);
             return true;
         });
 

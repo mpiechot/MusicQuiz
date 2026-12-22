@@ -45,6 +45,14 @@ namespace Musicmania.Sqlite
 
         private const string ClearPackMembers = "DELETE FROM member WHERE pack_id=?";
 
+        private const string DeletePack = "DELETE FROM pack WHERE id=?";
+
+        private const string InsertRemovedPack = "INSERT OR REPLACE INTO removed_pack(id,removed_at) VALUES(?,?)";
+
+        private const string SelectRemovedPacks = "SELECT id FROM removed_pack";
+
+        private const string ClearRemovedPacks = "DELETE FROM removed_pack";
+
         private const string SelectQuestionRevision = "SELECT revision FROM question WHERE id=?";
 
         private const string CountConflictingQuestionDefinitions = @"

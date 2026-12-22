@@ -136,6 +136,35 @@ namespace Musicmania.Core.Tests
         }
 
         /// <summary>
+        ///     Verifies that removing a pack deletes it with its progress, keeps shared questions and is remembered until restored.
+        /// </summary>
+        /// <returns>The asynchronous test operation.</returns>
+        [Test]
+        public async Task RemovedPacksDisappearWithTheirProgressUntilRestored()
+        {
+            var shared = Question(AlphaId, "Alpha");
+            var store = new SqliteQuizStore(database);
+            await store.InstallAsync(Pack(GamesPackId, shared));
+            await store.InstallAsync(Pack(FavoritesPackId, shared));
+            var session = await Open(store, GamesPackId);
+            session.Questions[0].SubmitAnswer("Alpha");
+            await store.SaveAsync(GamesPackId, session.Questions[0].CaptureProgress());
+
+            await store.RemovePacksAsync(new[] { GamesPackId }, CancellationToken.None);
+
+            var packs = await store.LoadPacksAsync(CancellationToken.None);
+            Assert.That(packs.Select(pack => pack.Id), Is.EqualTo(new[] { FavoritesPackId }));
+            Assert.That(await store.GetInstalledPackVersionAsync(GamesPackId, CancellationToken.None), Is.EqualTo(0));
+            Assert.That((await store.LoadQuestionsAsync(FavoritesPackId, CancellationToken.None)).Single().Id, Is.EqualTo(AlphaId));
+            Assert.That(await new SqliteQuizStore(database).LoadRemovedPackIdsAsync(CancellationToken.None), Is.EquivalentTo(new[] { GamesPackId }));
+
+            await store.InstallAsync(Pack(GamesPackId, shared));
+            Assert.That((await Open(store, GamesPackId)).Questions[0].IsSolved, Is.False);
+            Assert.That(await store.RestoreRemovedPacksAsync(CancellationToken.None), Is.EqualTo(1));
+            Assert.That(await store.LoadRemovedPackIdsAsync(CancellationToken.None), Is.Empty);
+        }
+
+        /// <summary>
         ///     Verifies metadata-only portable updates retain already installed media.
         /// </summary>
         /// <returns>The asynchronous test operation.</returns>
