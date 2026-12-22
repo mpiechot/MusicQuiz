@@ -1,5 +1,6 @@
 #nullable enable
 
+using System;
 using System.Collections.Generic;
 using Newtonsoft.Json;
 
@@ -27,7 +28,7 @@ namespace Musicmania.Questions
         /// <param name="id">A durable ID supplied by the catalog.</param>
         /// <param name="revision">The compatible revision of this question.</param>
         /// <param name="imageResourceKey">The optional artwork key.</param>
-        public QuestionData(string solution, string audioResourceKey, QuestionDifficulty difficulty, bool askForExactName, string id = "", int revision = 1, string imageResourceKey = "")
+        public QuestionData(string solution, string audioResourceKey, QuestionDifficulty difficulty, bool askForExactName, Guid id = default, int revision = 1, string imageResourceKey = "")
         {
             Id = id;
             Revision = revision;
@@ -42,7 +43,7 @@ namespace Musicmania.Questions
         ///     Gets the catalog's durable question identifier.
         /// </summary>
         [JsonProperty("id")]
-        public string Id { get; private set; } = string.Empty;
+        public Guid Id { get; private set; }
 
         /// <summary>
         ///     Gets the compatible content revision.

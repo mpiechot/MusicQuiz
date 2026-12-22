@@ -1,23 +1,28 @@
 #nullable enable
 
 using System;
-using Musicmania.Data;
 
 namespace Musicmania.ResourceManagement
 {
-    /// <summary>Resolves resource keys into typed, cached handles.</summary>
+    /// <summary>
+    ///     Resolves resource keys into typed, cached handles.
+    /// </summary>
     public sealed class ResourceManager : IDisposable
     {
         private readonly ResourceCache cache;
 
-        /// <summary>Initializes a new instance of the <see cref="ResourceManager"/> class.</summary>
-        /// <param name="mediaCatalog">The app-managed media registry.</param>
-        public ResourceManager(IQuizMediaCatalog? mediaCatalog = null)
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="ResourceManager"/> class.
+        /// </summary>
+        /// <param name="sourceRegistry">The registered media sources used by the file and web providers.</param>
+        public ResourceManager(IResourceSourceRegistry? sourceRegistry = null)
         {
-            cache = new ResourceCache(mediaCatalog);
+            cache = new ResourceCache(sourceRegistry);
         }
 
-        /// <summary>Returns the handle for the resource and asset type.</summary>
+        /// <summary>
+        ///     Returns the handle for the resource and asset type.
+        /// </summary>
         /// <typeparam name="T">The type of asset to load.</typeparam>
         /// <param name="key">The resource key in the form prefix://path.</param>
         /// <returns>The cached resource handle.</returns>

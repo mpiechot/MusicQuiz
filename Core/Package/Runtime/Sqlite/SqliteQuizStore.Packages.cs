@@ -32,7 +32,7 @@ namespace Musicmania.Sqlite
         /// <param name="includeMedia">Whether to include media that permits redistribution.</param>
         /// <param name="token">The token that cancels export before the archive is published.</param>
         /// <returns>A task that completes after the archive is written.</returns>
-        public async Task ExportPackageAsync(string packId, string target, bool includeMedia, CancellationToken token)
+        public async Task ExportPackageAsync(Guid packId, string target, bool includeMedia, CancellationToken token)
         {
             var pack = await ReadPackAsync(packId, token).ConfigureAwait(false);
             var manifest = await Run(db =>

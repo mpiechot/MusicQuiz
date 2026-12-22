@@ -1,15 +1,17 @@
 #nullable enable
 
-namespace Musicmania.Data.Categories
+using System;
+
+namespace Musicmania.Questions
 {
     /// <summary>
     ///     Describes an installed question pack for the catalog menu.
     ///     The catalog supplies the metadata and the current profile's progress counts.
     /// </summary>
-    public sealed class CategoryData
+    public sealed class QuestionPackSummary
     {
         /// <summary>
-        ///     Initializes a new instance of the <see cref="CategoryData"/> class.
+        ///     Initializes a new instance of the <see cref="QuestionPackSummary"/> class.
         /// </summary>
         /// <param name="id">The stable identifier of the pack.</param>
         /// <param name="name">The name shown in the menu.</param>
@@ -17,7 +19,7 @@ namespace Musicmania.Data.Categories
         /// <param name="version">The installed version of the pack.</param>
         /// <param name="questionCount">The number of questions currently in the pack.</param>
         /// <param name="solvedCount">The number of those questions the current profile has solved.</param>
-        public CategoryData(string id, string name, string thumbnailResourceKey, int version, int questionCount, int solvedCount)
+        public QuestionPackSummary(Guid id, string name, string thumbnailResourceKey, int version, int questionCount, int solvedCount)
         {
             Id = id;
             Name = name;
@@ -30,7 +32,7 @@ namespace Musicmania.Data.Categories
         /// <summary>
         ///     Gets the stable identifier used to open the pack and look up its progress.
         /// </summary>
-        public string Id { get; }
+        public Guid Id { get; }
 
         /// <summary>
         ///     Gets the pack name shown in the menu.

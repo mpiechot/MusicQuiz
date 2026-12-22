@@ -25,19 +25,19 @@
     margin-bottom: 8px;
 }
 
-.category-row {
+.pack-row {
     flex-direction: row;
     align-items: center;
     margin-bottom: 8px;
 }
 
-.category-image {
+.pack-image {
     width: 52px;
     height: 52px;
     margin-right: 8px;
 }
 
-.category-button {
+.pack-button {
     flex-grow: 1;
     min-height: 48px;
 }

@@ -7,7 +7,7 @@ namespace Musicmania.Sqlite
     /// </summary>
     public sealed partial class SqliteQuizStore
     {
-        private const string SchemaV1 = @"
+        private const string SchemaDefinition = @"
             CREATE TABLE pack(
                 id TEXT PRIMARY KEY NOT NULL, name TEXT NOT NULL, description TEXT NOT NULL,
                 author TEXT NOT NULL, version INTEGER NOT NULL CHECK(version>0), cover TEXT NOT NULL,
@@ -32,7 +32,6 @@ namespace Musicmania.Sqlite
                 solved INTEGER NOT NULL CHECK(solved IN (0,1)), hints INTEGER NOT NULL CHECK(hints>=0),
                 PRIMARY KEY(profile_id,pack_id,question_id), UNIQUE(profile_id,pack_id,position),
                 FOREIGN KEY(profile_id,pack_id) REFERENCES pack_progress(profile_id,pack_id) ON DELETE CASCADE);
-            CREATE TABLE import_history(id TEXT PRIMARY KEY NOT NULL);
             CREATE TABLE web_clip(
                 id TEXT PRIMARY KEY NOT NULL, version INTEGER NOT NULL CHECK(version>0), locator TEXT NOT NULL,
                 attribution TEXT NOT NULL, license TEXT NOT NULL, cache_allowed INTEGER NOT NULL CHECK(cache_allowed IN (0,1)));

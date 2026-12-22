@@ -8,7 +8,6 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
-using Musicmania.Data;
 using UnityEngine;
 using UnityEngine.Networking;
 using Object = UnityEngine.Object;
@@ -22,14 +21,14 @@ namespace Musicmania.ResourceManagement.Providers
     {
         private const int MaxClipBytes = 8 * 1024 * 1024;
         private const long CacheBudgetBytes = 64 * 1024 * 1024;
-        private readonly IQuizMediaCatalog mediaCatalog;
+        private readonly IResourceSourceRegistry sourceRegistry;
         private readonly SemaphoreSlim cacheWrites = new(1, 1);
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="WebResourceProvider"/> class.
         /// </summary>
-        /// <param name="mediaCatalog">The registry of authorized HTTPS media sources.</param>
-        public WebResourceProvider(IQuizMediaCatalog mediaCatalog) => this.mediaCatalog = mediaCatalog;
+        /// <param name="sourceRegistry">The registry of authorized HTTPS media sources.</param>
+        public WebResourceProvider(IResourceSourceRegistry sourceRegistry) => this.sourceRegistry = sourceRegistry;
 
         /// <summary>
         ///     Gets the authorized web resource key prefix.
@@ -44,10 +43,15 @@ namespace Musicmania.ResourceManagement.Providers
                 throw new NotSupportedException("Web clips require an AudioClip request.");
             }
 
-            var source = await mediaCatalog.ResolveWebClipAsync(key, token)
+            if (!Guid.TryParse(key, out var id))
+            {
+                throw new ArgumentException("Web audio requires a registered clip identifier.", nameof(key));
+            }
+
+            var source = await sourceRegistry.ResolveWebClipAsync(id, token)
                 ?? throw new FileNotFoundException("No authorized web clip is registered for this reference.");
             var folder = Path.Combine(Application.temporaryCachePath, "Musicmania", "Cache");
-            var cachePath = Path.Combine(folder, CacheName(key, source.Version));
+            var cachePath = Path.Combine(folder, CacheName(id, source.Version));
             if (source.AllowCache && await Task.Run(() => File.Exists(cachePath), token))
             {
                 using var cached = CreateRequest(new Uri(cachePath).AbsoluteUri);
@@ -123,7 +127,7 @@ namespace Musicmania.ResourceManagement.Providers
         /// <param name="id">The registered clip identifier.</param>
         /// <param name="version">The registered clip version.</param>
         /// <returns>The filename of the cached MP3.</returns>
-        private static string CacheName(string id, int version)
+        private static string CacheName(Guid id, int version)
         {
             using var sha = SHA256.Create();
             var hash = sha.ComputeHash(Encoding.UTF8.GetBytes($"{id}:{version}"));

@@ -3,7 +3,6 @@
 using System;
 using System.IO;
 using Cysharp.Threading.Tasks;
-using Musicmania.Data;
 using Musicmania.Exceptions;
 using Musicmania.Questions;
 using Musicmania.ResourceManagement;
@@ -22,8 +21,6 @@ namespace Musicmania
     /// </summary>
     public sealed class AppInitializer : LifetimeScope
     {
-        private const string LocalProfileId = "local";
-
         [SerializeField]
         private MusicmaniaSettings? settings;
 
@@ -44,15 +41,13 @@ namespace Musicmania
                 Lifetime.Scoped);
             builder.Register<ScreenCreator>(Lifetime.Scoped).WithParameter(transform);
             var persistent = Application.persistentDataPath;
-            var streaming = Application.streamingAssetsPath;
-            var legacy = Path.Combine(persistent, appSettings.ResourceSettings.SaveDataLocation);
-            builder.Register(_ => new SqliteQuizStore(Path.Combine(persistent, "musicmania.db"), LocalProfileId), Lifetime.Scoped);
+            builder.Register(_ => new SqliteQuizStore(Path.Combine(persistent, "musicmania.db")), Lifetime.Scoped);
             builder.Register<IQuizProgressStore>(resolver => resolver.Resolve<SqliteQuizStore>(), Lifetime.Scoped);
-            builder.Register<IQuizMediaCatalog>(resolver => resolver.Resolve<SqliteQuizStore>(), Lifetime.Scoped);
+            builder.Register<IResourceSourceRegistry>(resolver => resolver.Resolve<SqliteQuizStore>(), Lifetime.Scoped);
             builder.Register<IQuizCatalog>(
-                resolver => new InstalledQuizCatalog(resolver.Resolve<SqliteQuizStore>(), streaming, persistent, legacy),
+                resolver => new InstalledQuizCatalog(resolver.Resolve<SqliteQuizStore>(), resolver.Resolve<ResourceManager>()),
                 Lifetime.Scoped);
-            builder.Register<ScreenManager>(Lifetime.Scoped).WithParameter("profileId", LocalProfileId);
+            builder.Register<ScreenManager>(Lifetime.Scoped);
             builder.RegisterEntryPoint<AppStart>(Lifetime.Scoped);
         }
 

@@ -2,11 +2,12 @@
 
 using System;
 using System.Collections.Generic;
-using Musicmania.Data;
 
 namespace Musicmania.ResourceManagement
 {
-    /// <summary>Caches one handle per resource key and requested asset type.</summary>
+    /// <summary>
+    ///     Caches one handle per resource key and requested asset type.
+    /// </summary>
     internal sealed class ResourceCache : IDisposable
     {
         private readonly Dictionary<(string Prefix, string Path, Type Type), IResourceHandle> cache = new();
@@ -16,10 +17,10 @@ namespace Musicmania.ResourceManagement
         /// <summary>
         ///     Initializes a new instance of the <see cref="ResourceCache"/> class.
         /// </summary>
-        /// <param name="mediaCatalog">The optional registry of authorized media.</param>
-        public ResourceCache(IQuizMediaCatalog? mediaCatalog)
+        /// <param name="sourceRegistry">The optional registry of authorized media.</param>
+        public ResourceCache(IResourceSourceRegistry? sourceRegistry)
         {
-            factory = new ResourceHandleFactory(mediaCatalog);
+            factory = new ResourceHandleFactory(sourceRegistry);
         }
 
         /// <summary>

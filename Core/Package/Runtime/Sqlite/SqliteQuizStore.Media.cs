@@ -3,11 +3,12 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
 using CsSqlite;
+using Musicmania.Media;
+using Musicmania.ResourceManagement;
 using Newtonsoft.Json;
 
 namespace Musicmania.Sqlite
@@ -26,17 +27,11 @@ namespace Musicmania.Sqlite
         private string MediaRoot => Path.Combine(Path.GetDirectoryName(Path.GetFullPath(path))!, "Media");
 
         /// <inheritdoc />
-        public Task<string?> ResolveMediaAsync(string id, CancellationToken cancellationToken) =>
+        public Task<string?> ResolveLocalPathAsync(MediaContentHash hash, CancellationToken cancellationToken) =>
             Run<string?>(db =>
             {
-                var media = ReadMedia(db, id);
-                if (media == null)
-                {
-                    return null;
-                }
-
-                var file = Path.Combine(MediaRoot, media.FileName);
-                return File.Exists(file) ? file : null;
+                var media = ReadMedia(db, hash.ToString());
+                return media == null ? null : Path.Combine(MediaRoot, media.FileName);
             }, cancellationToken);
 
         /// <summary>
@@ -50,7 +45,7 @@ namespace Musicmania.Sqlite
         /// <param name="allowCache">Whether the license permits storing a cached copy.</param>
         /// <param name="token">The token that cancels registration.</param>
         /// <returns>A task that completes after registration.</returns>
-        public Task RegisterWebClipAsync(string id, int version, Uri locator, string attribution, string license,
+        public Task RegisterWebClipAsync(Guid id, int version, Uri locator, string attribution, string license,
             bool allowCache, CancellationToken token)
         {
             RequireId(id);
@@ -63,20 +58,17 @@ namespace Musicmania.Sqlite
 
             return Run(db =>
             {
-                Execute(db, @"INSERT INTO web_clip(id,version,locator,attribution,license,cache_allowed)
-                    VALUES(?,?,?,COALESCE(?,''),?,?) ON CONFLICT(id) DO UPDATE SET version=excluded.version,
-                    locator=excluded.locator,attribution=excluded.attribution,license=excluded.license,
-                    cache_allowed=excluded.cache_allowed WHERE excluded.version>=web_clip.version",
+                Execute(db, UpsertWebClip,
                     id, version, locator.AbsoluteUri, attribution, license, allowCache ? 1 : 0);
                 return true;
             }, token);
         }
 
         /// <inheritdoc />
-        public Task<(Uri Locator, int Version, bool AllowCache)?> ResolveWebClipAsync(string id, CancellationToken cancellationToken) =>
+        public Task<(Uri Locator, int Version, bool AllowCache)?> ResolveWebClipAsync(Guid id, CancellationToken cancellationToken) =>
             Run<(Uri Locator, int Version, bool AllowCache)?>(db =>
             {
-                using var command = Command(db, "SELECT locator,version,cache_allowed FROM web_clip WHERE id=?", id);
+                using var command = Command(db, SelectWebClip, id);
                 using var reader = command.ExecuteReader();
                 return reader.Read() ? (new Uri(reader.GetString(0)), reader.GetInt(1), reader.GetInt(2) != 0) : null;
             }, cancellationToken);
@@ -158,7 +150,7 @@ namespace Musicmania.Sqlite
         /// <param name="id">The candidate media identifier.</param>
         /// <returns>Whether the identifier is a lowercase hexadecimal SHA-256 digest.</returns>
         private static bool IsAssetId(string id) =>
-            id != null && id.Length == 64 && id.All(character => character is >= '0' and <= '9' or >= 'a' and <= 'f');
+            MediaContentHash.TryParse(id, out _);
 
         /// <summary>
         ///     Computes the content identifier without loading the complete file into memory.
@@ -199,9 +191,7 @@ namespace Musicmania.Sqlite
             }
 
             var mime = media.Extension == ".mp3" ? "audio/mpeg" : media.Extension == ".png" ? "image/png" : "image/jpeg";
-            Execute(db, @"INSERT INTO media(id,kind,source,locator,sha256,bytes,mime,attribution,license,export_allowed)
-                VALUES(?,?,'local',?,?,?,?,COALESCE(?,''),COALESCE(?,''),?)
-                ON CONFLICT(id) DO NOTHING", media.Id, media.Extension == ".mp3" ? "audio" : "image",
+            Execute(db, InsertLocalMedia, media.Id, media.Extension == ".mp3" ? "audio" : "image",
                 media.FileName, media.Id, checked((int)media.Bytes), mime, media.Attribution, media.License,
                 media.ExportAllowed ? 1 : 0);
         }
@@ -219,7 +209,7 @@ namespace Musicmania.Sqlite
                 return null;
             }
 
-            using var command = Command(db, "SELECT locator,bytes,attribution,license,export_allowed FROM media WHERE id=?", id);
+            using var command = Command(db, SelectLocalMedia, id);
             using var reader = command.ExecuteReader();
             return reader.Read() ? new PortableMedia
             {

@@ -15,7 +15,7 @@
         <mxCell id="catalog" value="IQuizCatalog&#10;Übersicht und gewähltes Fragen-Paket" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
           <mxGeometry x="360" y="200" width="250" height="70" as="geometry" />
         </mxCell>
-        <mxCell id="source" value="InstalledQuizCatalog&#10;Startpaket und Altstand-Import" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+        <mxCell id="source" value="InstalledQuizCatalog&#10;Startpaket über ResourceManager" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
           <mxGeometry x="690" y="200" width="245" height="70" as="geometry" />
         </mxCell>
         <mxCell id="session" value="QuizSession&#10;Reihenfolge, Antworten, Tipps" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">

@@ -4,10 +4,14 @@ using System;
 
 namespace Musicmania.Extensions
 {
-    /// <summary>Provides string operations used by the quiz answer evaluator.</summary>
+    /// <summary>
+    ///     Provides string operations used by the quiz answer evaluator.
+    /// </summary>
     public static class StringExtensions
     {
-        /// <summary>Computes the case-insensitive edit distance between two non-null strings.</summary>
+        /// <summary>
+        ///     Computes the case-insensitive edit distance between two non-null strings.
+        /// </summary>
         /// <param name="source">The submitted string.</param>
         /// <param name="target">The string to compare against.</param>
         /// <returns>The minimum number of insertions, deletions and substitutions.</returns>

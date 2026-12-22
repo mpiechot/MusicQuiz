@@ -3,11 +3,12 @@
 using System;
 using System.Collections.Generic;
 using Musicmania.ResourceManagement.Providers;
-using Musicmania.Data;
 
 namespace Musicmania.ResourceManagement
 {
-    /// <summary>Creates providers for resource keys and owns shared provider services.</summary>
+    /// <summary>
+    ///     Creates providers for resource keys and owns shared provider services.
+    /// </summary>
     internal sealed class ResourceHandleFactory
     {
         private readonly Dictionary<string, Func<IResourceProvider>> providers;
@@ -15,21 +16,22 @@ namespace Musicmania.ResourceManagement
         /// <summary>
         ///     Initializes a new instance of the <see cref="ResourceHandleFactory"/> class.
         /// </summary>
-        /// <param name="mediaCatalog">The optional catalog used to enable local and authorized web providers.</param>
-        public ResourceHandleFactory(IQuizMediaCatalog? mediaCatalog)
+        /// <param name="sourceRegistry">The optional catalog used to enable local and authorized web providers.</param>
+        public ResourceHandleFactory(IResourceSourceRegistry? sourceRegistry)
         {
             providers = new Dictionary<string, Func<IResourceProvider>>(StringComparer.Ordinal)
             {
                 [AddressablesProvider.Prefix] = () => new AddressablesProvider(),
                 [ResourcesFolderProvider.Prefix] = () => new ResourcesFolderProvider(),
                 [JsonResourceProvider.Prefix] = () => new JsonResourceProvider(),
+                [StreamingTextProvider.Prefix] = () => new StreamingTextProvider(),
             };
 
-            if (mediaCatalog != null)
+            if (sourceRegistry != null)
             {
-                var local = new LocalMediaProvider(mediaCatalog);
+                var local = new LocalMediaProvider(sourceRegistry);
                 providers[LocalMediaProvider.Prefix] = () => local;
-                var web = new WebResourceProvider(mediaCatalog);
+                var web = new WebResourceProvider(sourceRegistry);
                 providers[WebResourceProvider.Prefix] = () => web;
             }
         }

@@ -50,12 +50,7 @@ namespace Musicmania.Tests
             var root = Path.Combine(Path.GetTempPath(), "musicmania-unity-" + Guid.NewGuid().ToString("N"));
             storageRoot = root;
             var db = new SqliteQuizStore(Path.Combine(root, "musicmania.db"));
-            var catalog = new InstalledQuizCatalog(db, Application.streamingAssetsPath, root, Path.Combine(root, "saves"));
-            using (LifetimeScope.Enqueue(builder =>
-            {
-                builder.RegisterInstance(db);
-                builder.RegisterInstance<IQuizCatalog>(catalog);
-            }))
+            using (LifetimeScope.Enqueue(builder => builder.RegisterInstance(db)))
             {
                 yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Additive);
             }
@@ -75,11 +70,11 @@ namespace Musicmania.Tests
             storageRoot = root;
             var path = Path.Combine(root, "musicmania.db");
             var db = new SqliteQuizStore(path);
-            var question = new QuestionData("Song One", string.Empty, QuestionDifficulty.Easy, true, "one");
+            var question = new QuestionData("Song One", string.Empty, QuestionDifficulty.Easy, true, Guid.NewGuid());
             question.Tipps.Add("A saved hint");
             var install = db.InstallAsync(new QuestionPack
             {
-                Id = "games",
+                Id = Guid.NewGuid(),
                 Name = "Games",
                 Questions = new[] { question },
             });
@@ -130,12 +125,12 @@ namespace Musicmania.Tests
             var root = Path.Combine(Path.GetTempPath(), "musicmania-unity-" + Guid.NewGuid().ToString("N"));
             storageRoot = root;
             var db = new SqliteQuizStore(Path.Combine(root, "musicmania.db"));
-            var first = new QuestionData("Song One", $"addressables://{FirstKey}", QuestionDifficulty.Easy, true, "one");
-            var second = new QuestionData("Song Two", $"addressables://{SecondKey}", QuestionDifficulty.Medium, true, "two");
+            var first = new QuestionData("Song One", $"addressables://{FirstKey}", QuestionDifficulty.Easy, true, Guid.NewGuid());
+            var second = new QuestionData("Song Two", $"addressables://{SecondKey}", QuestionDifficulty.Medium, true, Guid.NewGuid());
             second.Tipps.Add("Second hint");
             yield return db.InstallAsync(new QuestionPack
             {
-                Id = "games",
+                Id = Guid.NewGuid(),
                 Name = "Games",
                 Questions = new[] { first, second },
             }).AsUniTask().ToCoroutine();
@@ -146,7 +141,7 @@ namespace Musicmania.Tests
 
             yield return WaitFor(() => FindButton<MainScreen>("Games · 0/2") != null);
             var menu = FindRoot<MainScreen>()!;
-            Assert.That(menu.Q<Image>(className: "category-image").sprite, Is.Not.Null);
+            Assert.That(menu.Q<Image>(className: "pack-image").sprite, Is.Not.Null);
 
             Click(FindButton<MainScreen>("Games · 0/2")!);
             yield return WaitFor(() => FindButton<QuizScreen>("Frage 1") != null);

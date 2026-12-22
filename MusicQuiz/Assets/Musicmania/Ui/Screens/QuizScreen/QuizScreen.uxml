@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
   <Style src="../QuizScreens.uss" />
   <ui:VisualElement class="screen">
-    <ui:Label name="categoryTitle" class="title" />
+    <ui:Label name="packTitle" class="title" />
     <ui:VisualElement name="artwork" />
     <ui:Label name="answerPrompt" class="status" />
     <ui:Label name="playbackStatus" class="status" />

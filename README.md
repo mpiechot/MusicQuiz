@@ -6,7 +6,7 @@ MusicQuiz is a Unity music quiz for small gatherings. Players listen to a clip a
 
 - The UI Toolkit menu shows installed question packs and their saved progress. Opening a pack loads its question metadata. Selecting a question loads its audio.
 - On the first visit to a pack, questions are grouped by difficulty and shuffled within each group. Each profile saves its question numbers, latest answers, solved status and revealed hints in local SQLite.
-- AppLoad installs the bundled Games pack on first run. Existing JSON saves are backed up before migration. See [quiz storage and packages](Documentations/quiz-storage.md) for the data format, media handling and test results.
+- AppLoad loads the bundled Games pack through ResourceManager when it is missing from the local catalog. Pre-release builds use the current development database schema. See [quiz storage and packages](Documentations/quiz-storage.md) for the data format, media handling and test results.
 
 ## Getting Started
 

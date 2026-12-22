@@ -1,7 +1,7 @@
 #nullable enable
 
 using System;
-using Musicmania.Data.Categories;
+using Musicmania.Questions;
 using Musicmania.ResourceManagement;
 using Musicmania.Settings.Ui;
 using Musicmania.Ui.Controls;
@@ -9,30 +9,32 @@ using UnityEngine.UIElements;
 
 namespace Musicmania.Ui.Presenter
 {
-    /// <summary>Presents a category and its artwork.</summary>
-    internal sealed class CategoryPresenter : VisualElement, IDisposable
+    /// <summary>
+    ///     Presents a pack and its artwork.
+    /// </summary>
+    internal sealed class QuestionPackPresenter : VisualElement, IDisposable
     {
         private readonly ButtonControl button;
         private readonly ResourceImage thumbnail;
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="CategoryPresenter"/> class.
+        ///     Initializes a new instance of the <see cref="QuestionPackPresenter"/> class.
         /// </summary>
-        /// <param name="category">The pack summary to display.</param>
+        /// <param name="pack">The pack summary to display.</param>
         /// <param name="theme">The current menu theme.</param>
         /// <param name="resources">The resource manager used by the thumbnail.</param>
-        public CategoryPresenter(CategoryData category, UITheme theme, ResourceManager resources)
+        public QuestionPackPresenter(QuestionPackSummary pack, UITheme theme, ResourceManager resources)
         {
-            Category = category;
-            AddToClassList("category-row");
+            Pack = pack;
+            AddToClassList("pack-row");
 
             thumbnail = new ResourceImage(resources, theme.FallbackImage);
-            thumbnail.AddToClassList("category-image");
-            thumbnail.ShowImage(category.ThumbnailResourceKey);
+            thumbnail.AddToClassList("pack-image");
+            thumbnail.ShowImage(pack.ThumbnailResourceKey);
             Add(thumbnail);
 
-            button = new ButtonControl(theme.ButtonStyle) { Text = category.QuestionCount > 0 ? $"{category.Name} · {category.SolvedCount}/{category.QuestionCount}" : category.Name };
-            button.AddToClassList("category-button");
+            button = new ButtonControl(theme.ButtonStyle) { Text = pack.QuestionCount > 0 ? $"{pack.Name} · {pack.SolvedCount}/{pack.QuestionCount}" : pack.Name };
+            button.AddToClassList("pack-button");
             button.OnClick += OnClicked;
             Add(button);
         }
@@ -40,12 +42,12 @@ namespace Musicmania.Ui.Presenter
         /// <summary>
         ///     Raised when a player selects the represented pack.
         /// </summary>
-        public event Action<CategoryData>? Selected;
+        public event Action<QuestionPackSummary>? Selected;
 
         /// <summary>
         ///     Gets the pack summary displayed by the presenter.
         /// </summary>
-        public CategoryData Category { get; }
+        public QuestionPackSummary Pack { get; }
 
         /// <summary>
         ///     Updates the button using the supplied theme.
@@ -61,6 +63,6 @@ namespace Musicmania.Ui.Presenter
             button.Dispose();
         }
 
-        private void OnClicked(object? sender, EventArgs e) => Selected?.Invoke(Category);
+        private void OnClicked(object? sender, EventArgs e) => Selected?.Invoke(Pack);
     }
 }

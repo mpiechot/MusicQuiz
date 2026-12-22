@@ -6,7 +6,9 @@ using Musicmania.Extensions;
 
 namespace Musicmania.Questions
 {
-    /// <summary>Represents a numbered question and its state in the current category.</summary>
+    /// <summary>
+    ///     Represents a numbered question and its state in the current category.
+    /// </summary>
     public sealed class QuizQuestion
     {
         private const int CloseAnswerDistance = 3;
@@ -38,7 +40,9 @@ namespace Musicmania.Questions
         /// </summary>
         public int Number { get; }
 
-        /// <summary>Gets the question definition.</summary>
+        /// <summary>
+        ///     Gets the question definition.
+        /// </summary>
         public QuestionData Definition { get; }
 
         /// <summary>
@@ -46,7 +50,9 @@ namespace Musicmania.Questions
         /// </summary>
         public string Answer { get; private set; } = string.Empty;
 
-        /// <summary>Gets the result of the latest attempt.</summary>
+        /// <summary>
+        ///     Gets the result of the latest attempt.
+        /// </summary>
         public AnswerResult Result { get; private set; }
 
         /// <summary>
@@ -54,13 +60,19 @@ namespace Musicmania.Questions
         /// </summary>
         public bool IsSolved { get; private set; }
 
-        /// <summary>Gets a value indicating whether another hint can be revealed.</summary>
+        /// <summary>
+        ///     Gets a value indicating whether another hint can be revealed.
+        /// </summary>
         public bool HasNextHint => revealedHintCount < hints.Length;
 
-        /// <summary>Gets the most recently revealed hint.</summary>
+        /// <summary>
+        ///     Gets the most recently revealed hint.
+        /// </summary>
         public string? CurrentHint => revealedHintCount == 0 ? null : hints[revealedHintCount - 1];
 
-        /// <summary>Evaluates and remembers a nonempty answer.</summary>
+        /// <summary>
+        ///     Evaluates and remembers a nonempty answer.
+        /// </summary>
         /// <param name="answer">The submitted text.</param>
         public void SubmitAnswer(string answer)
         {
@@ -91,7 +103,9 @@ namespace Musicmania.Questions
         public QuestionProgress CaptureProgress() =>
             new(Definition.Id, Number, Definition.Revision, Answer, Result, IsSolved, revealedHintCount);
 
-        /// <summary>Reveals the next available hint.</summary>
+        /// <summary>
+        ///     Reveals the next available hint.
+        /// </summary>
         public void RevealHint()
         {
             if (HasNextHint)

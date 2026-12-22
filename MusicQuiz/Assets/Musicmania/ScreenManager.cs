@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
-using Musicmania.Data.Categories;
 using Musicmania.Questions;
 using Musicmania.Screens;
 using Musicmania.Ui.Screens;
@@ -22,12 +21,11 @@ namespace Musicmania
         private readonly ScreenCreator screenCreator;
         private readonly IQuizCatalog catalog;
         private readonly IQuizProgressStore progressStore;
-        private readonly string profileId;
         private readonly ProgressWriteQueue saves;
-        private readonly Dictionary<string, (int Version, QuizSession Session)> sessions = new(StringComparer.Ordinal);
+        private readonly Dictionary<Guid, (int Version, QuizSession Session)> sessions = new();
         private readonly CancellationTokenSource lifetime = new();
-        private string? activePack;
-        private CancellationTokenSource? loadingCategory;
+        private Guid? activePackId;
+        private CancellationTokenSource? loadingPack;
         private MainScreen? menu;
         private QuizScreen? quiz;
         private ScreenBase? current;
@@ -38,32 +36,32 @@ namespace Musicmania
         /// <param name="screenCreator">The factory for the UI Toolkit screens.</param>
         /// <param name="catalog">The source of the pack summaries displayed in the menu.</param>
         /// <param name="progressStore">The store for sessions and progress snapshots.</param>
-        /// <param name="profileId">The active profile used to load and save sessions.</param>
-        public ScreenManager(ScreenCreator screenCreator, IQuizCatalog catalog, IQuizProgressStore progressStore, string profileId)
+        public ScreenManager(ScreenCreator screenCreator, IQuizCatalog catalog, IQuizProgressStore progressStore)
         {
             this.screenCreator = screenCreator;
             this.catalog = catalog;
             this.progressStore = progressStore;
-            this.profileId = profileId;
-            saves = new ProgressWriteQueue(progressStore, profileId);
+            saves = new ProgressWriteQueue(progressStore);
         }
 
-        /// <summary>Shows the menu and loads category summaries.</summary>
+        /// <summary>
+        ///     Shows the menu and loads pack summaries.
+        /// </summary>
         /// <param name="cancellationToken">The app start token.</param>
         /// <returns>The menu loading operation.</returns>
         public async UniTask StartAsync(CancellationToken cancellationToken)
         {
             var screen = screenCreator.CreateMainScreen();
             menu = screen;
-            menu.CategorySelected += OpenCategory;
+            menu.PackSelected += OpenPack;
             ChangeScreen(screen);
             screen.SetStatus("Fragen-Pakete werden geladen …");
             try
             {
-                var categories = await catalog.LoadCategoriesAsync(cancellationToken);
+                var packs = await catalog.LoadPacksAsync(cancellationToken);
                 cancellationToken.ThrowIfCancellationRequested();
-                screen.ShowCategories(categories);
-                screen.SetStatus(categories.Count == 0 ? "Keine Fragen-Pakete verfügbar." : string.Empty);
+                screen.ShowPacks(packs);
+                screen.SetStatus(packs.Count == 0 ? "Keine Fragen-Pakete verfügbar." : string.Empty);
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
             {
@@ -80,10 +78,10 @@ namespace Musicmania
         {
             lifetime.Cancel();
             lifetime.Dispose();
-            CancelCategoryLoad();
+            CancelPackLoad();
             if (menu != null)
             {
-                menu.CategorySelected -= OpenCategory;
+                menu.PackSelected -= OpenPack;
             }
 
             if (quiz != null)
@@ -95,14 +93,14 @@ namespace Musicmania
             }
         }
 
-        private void OpenCategory(CategoryData category) => LoadCategoryAsync(category).Forget();
+        private void OpenPack(QuestionPackSummary pack) => LoadPackAsync(pack).Forget();
 
         /// <summary>
         ///     Restores or reuses the active profile's pack session; a newer selection cancels the previous request.
         /// </summary>
-        /// <param name="category">The selected question pack summary.</param>
-        /// <returns>The category loading operation.</returns>
-        private async UniTask LoadCategoryAsync(CategoryData category)
+        /// <param name="pack">The selected question pack summary.</param>
+        /// <returns>The pack loading operation.</returns>
+        private async UniTask LoadPackAsync(QuestionPackSummary pack)
         {
             if (menu == null)
             {
@@ -110,20 +108,20 @@ namespace Musicmania
             }
 
             var mainScreen = menu;
-            CancelCategoryLoad();
+            CancelPackLoad();
             using var request = new CancellationTokenSource();
-            loadingCategory = request;
+            loadingPack = request;
             try
             {
-                if (string.IsNullOrWhiteSpace(category.Id))
+                if (pack.Id == Guid.Empty)
                 {
-                    throw new InvalidOperationException("The selected category has no stable identifier.");
+                    throw new InvalidOperationException("The selected pack has no stable identifier.");
                 }
 
-                if (!sessions.TryGetValue(category.Id, out var saved) || saved.Version != category.Version)
+                if (!sessions.TryGetValue(pack.Id, out var saved) || saved.Version != pack.Version)
                 {
                     mainScreen.SetStatus("Fragen werden geladen …");
-                    var session = await progressStore.OpenAsync(profileId, category.Id, request.Token);
+                    var session = await progressStore.OpenAsync(pack.Id, request.Token);
                     request.Token.ThrowIfCancellationRequested();
                     if (session.Questions.Count == 0)
                     {
@@ -131,8 +129,8 @@ namespace Musicmania
                         return;
                     }
 
-                    saved = (category.Version, session);
-                    sessions[category.Id] = saved;
+                    saved = (pack.Version, session);
+                    sessions[pack.Id] = saved;
                 }
 
                 if (quiz == null)
@@ -144,8 +142,8 @@ namespace Musicmania
                     quiz.ResetRequested += ResetProgress;
                 }
 
-                activePack = category.Id;
-                quiz.Bind(category, saved.Session);
+                activePackId = pack.Id;
+                quiz.Bind(pack, saved.Session);
                 ChangeScreen(quiz);
                 mainScreen.SetStatus(string.Empty);
             }
@@ -162,9 +160,9 @@ namespace Musicmania
             }
             finally
             {
-                if (loadingCategory == request)
+                if (loadingPack == request)
                 {
-                    loadingCategory = null;
+                    loadingPack = null;
                 }
             }
         }
@@ -211,9 +209,9 @@ namespace Musicmania
         /// <param name="progress">The changed question state.</param>
         private void QueueProgress(QuestionProgress progress)
         {
-            if (activePack != null)
+            if (activePackId is Guid packId)
             {
-                saves.Enqueue(activePack, progress);
+                saves.Enqueue(packId, progress);
                 quiz?.SetSaveStatus("Wird gespeichert …", false);
                 FlushProgress().Forget();
             }
@@ -229,8 +227,7 @@ namespace Musicmania
         /// <returns>The asynchronous reset operation.</returns>
         private async UniTask ResetProgressAsync()
         {
-            var packId = activePack;
-            if (packId == null)
+            if (activePackId is not Guid packId)
             {
                 return;
             }
@@ -245,7 +242,7 @@ namespace Musicmania
             try
             {
                 await FlushPendingProgressAsync();
-                await progressStore.ResetAsync(profileId, packId, token);
+                await progressStore.ResetAsync(packId, token);
                 token.ThrowIfCancellationRequested();
                 sessions.Remove(packId);
                 ReturnToMenu();
@@ -276,7 +273,7 @@ namespace Musicmania
         /// </summary>
         private void ReturnToMenu()
         {
-            CancelCategoryLoad();
+            CancelPackLoad();
             if (menu != null)
             {
                 ChangeScreen(menu);
@@ -295,10 +292,10 @@ namespace Musicmania
             try
             {
                 await FlushPendingProgressAsync();
-                var categories = await catalog.LoadCategoriesAsync(token);
-                if (!token.IsCancellationRequested && screen != null && current == screen && loadingCategory == null)
+                var packs = await catalog.LoadPacksAsync(token);
+                if (!token.IsCancellationRequested && screen != null && current == screen && loadingPack == null)
                 {
-                    screen.ShowCategories(categories);
+                    screen.ShowPacks(packs);
                     screen.SetStatus(string.Empty);
                 }
             }
@@ -319,10 +316,10 @@ namespace Musicmania
         /// <summary>
         ///     Cancels an in-flight pack selection before another screen can become active.
         /// </summary>
-        private void CancelCategoryLoad()
+        private void CancelPackLoad()
         {
-            var request = loadingCategory;
-            loadingCategory = null;
+            var request = loadingPack;
+            loadingPack = null;
             request?.Cancel();
         }
 

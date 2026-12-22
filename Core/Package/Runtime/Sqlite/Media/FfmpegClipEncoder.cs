@@ -6,7 +6,7 @@ using System.Globalization;
 using System.IO;
 using System.Threading;
 
-namespace Musicmania.Sqlite
+namespace Musicmania.Media
 {
     /// <summary>
     ///     Creates an independent MP3 excerpt using the installed desktop FFmpeg executable.

@@ -4,7 +4,6 @@ using System;
 using System.IO;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using Musicmania.Data;
 using UnityEngine;
 using UnityEngine.Networking;
 using Object = UnityEngine.Object;
@@ -16,13 +15,13 @@ namespace Musicmania.ResourceManagement.Providers
     /// </summary>
     internal sealed class LocalMediaProvider : IResourceProvider
     {
-        private readonly IQuizMediaCatalog mediaCatalog;
+        private readonly IResourceSourceRegistry sourceRegistry;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="LocalMediaProvider"/> class.
         /// </summary>
-        /// <param name="mediaCatalog">The registry that resolves app-owned file paths.</param>
-        public LocalMediaProvider(IQuizMediaCatalog mediaCatalog) => this.mediaCatalog = mediaCatalog;
+        /// <param name="sourceRegistry">The registry that resolves app-owned file paths.</param>
+        public LocalMediaProvider(IResourceSourceRegistry sourceRegistry) => this.sourceRegistry = sourceRegistry;
 
         /// <summary>
         ///     Gets the local media resource key prefix.
@@ -32,7 +31,12 @@ namespace Musicmania.ResourceManagement.Providers
         /// <inheritdoc />
         public async UniTask<T> LoadAsync<T>(string key, CancellationToken cancellationToken) where T : Object
         {
-            var path = await mediaCatalog.ResolveMediaAsync(key, cancellationToken);
+            if (!MediaContentHash.TryParse(key, out var hash))
+            {
+                throw new ArgumentException("Local media requires a SHA-256 resource key.", nameof(key));
+            }
+
+            var path = await sourceRegistry.ResolveLocalPathAsync(hash, cancellationToken);
             if (path == null)
             {
                 throw new FileNotFoundException("The selected pack has no installed file for this media reference.");

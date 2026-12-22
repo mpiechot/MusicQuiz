@@ -12,4 +12,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ff1787dcd898af4893ad5e2ca91857b, type: 3}
   m_Name: ResourceSettings
   m_EditorClassIdentifier: 
-  <SaveDataLocation>k__BackingField: saves

@@ -12,7 +12,7 @@ namespace Musicmania.Questions
         /// <summary>
         ///     Gets or sets the stable identity for the same pack across imports.
         /// </summary>
-        public string Id { get; set; } = string.Empty;
+        public Guid Id { get; set; }
 
         /// <summary>
         ///     Gets or sets the name shown to players.

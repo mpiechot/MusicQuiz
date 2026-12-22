@@ -3,7 +3,6 @@
 using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
-using Musicmania.Data.Categories;
 using Musicmania.Exceptions;
 using Musicmania.Questions;
 using Musicmania.ResourceManagement;
@@ -16,7 +15,9 @@ using VContainer;
 
 namespace Musicmania.Ui.Screens
 {
-    /// <summary>Displays the active quiz session and forwards player actions.</summary>
+    /// <summary>
+    ///     Displays the active quiz session and forwards player actions.
+    /// </summary>
     public sealed class QuizScreen : ScreenBase
     {
         private ResourceManager? resources;
@@ -39,7 +40,9 @@ namespace Musicmania.Ui.Screens
         private bool resetConfirmationPending;
         private bool initialized;
 
-        /// <summary>Raised when the player returns to the main menu.</summary>
+        /// <summary>
+        ///     Raised when the player returns to the main menu.
+        /// </summary>
         public event Action? ExitRequested;
 
         /// <summary>
@@ -98,14 +101,14 @@ namespace Musicmania.Ui.Screens
         /// <summary>
         ///     Binds a restored session and rebuilds the virtualized question list without opening a new progress session.
         /// </summary>
-        /// <param name="category">The selected pack summary.</param>
+        /// <param name="pack">The selected pack summary.</param>
         /// <param name="session">The existing or restored quiz session.</param>
-        internal void Bind(CategoryData category, QuizSession session)
+        internal void Bind(QuestionPackSummary pack, QuizSession session)
         {
             ReleaseQuestions();
             selected = null;
             answer.SetValueWithoutNotify(string.Empty);
-            Root.Q<Label>("categoryTitle").text = category.Name;
+            Root.Q<Label>("packTitle").text = pack.Name;
             Root.Q<Label>("playbackStatus").text = string.Empty;
 
             questionList = new QuestionListPresenter(NotInitializedException.ThrowIfNull(theme), session.Questions);

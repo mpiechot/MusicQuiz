@@ -1,5 +1,7 @@
 #nullable enable
 
+using System;
+
 namespace Musicmania.Questions
 {
     /// <summary>
@@ -17,7 +19,7 @@ namespace Musicmania.Questions
         /// <param name="result">The result of the most recent answer.</param>
         /// <param name="solved">Whether the question has been answered correctly before.</param>
         /// <param name="hints">The number of hints revealed.</param>
-        public QuestionProgress(string questionId, int position, int revision, string answer, AnswerResult result, bool solved, int hints)
+        public QuestionProgress(Guid questionId, int position, int revision, string answer, AnswerResult result, bool solved, int hints)
         {
             QuestionId = questionId;
             Position = position;
@@ -31,7 +33,7 @@ namespace Musicmania.Questions
         /// <summary>
         ///     Gets the stable question identifier.
         /// </summary>
-        public string QuestionId { get; }
+        public Guid QuestionId { get; }
 
         /// <summary>
         ///     Gets the one-based position assigned to the question in this pack.

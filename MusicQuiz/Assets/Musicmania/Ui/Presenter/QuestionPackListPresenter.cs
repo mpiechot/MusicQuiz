@@ -2,7 +2,7 @@
 
 using System;
 using System.Collections.Generic;
-using Musicmania.Data.Categories;
+using Musicmania.Questions;
 using Musicmania.ResourceManagement;
 using Musicmania.Settings.Ui;
 using Musicmania.Ui.Theming;
@@ -10,22 +10,24 @@ using UnityEngine.UIElements;
 
 namespace Musicmania.Ui.Presenter
 {
-    /// <summary>Renders the available category summaries.</summary>
-    internal sealed class CategoryListPresenter : VisualElement, IDisposable
+    /// <summary>
+    ///     Renders the available pack summaries.
+    /// </summary>
+    internal sealed class QuestionPackListPresenter : VisualElement, IDisposable
     {
         private readonly IThemeProvider themeProvider;
-        private readonly List<CategoryPresenter> presenters = new();
+        private readonly List<QuestionPackPresenter> presenters = new();
 
-        public CategoryListPresenter(
+        public QuestionPackListPresenter(
             IThemeProvider themeProvider,
             ResourceManager resources,
-            IEnumerable<CategoryData> categories)
+            IEnumerable<QuestionPackSummary> packs)
         {
             this.themeProvider = themeProvider;
-            foreach (var category in categories)
+            foreach (var pack in packs)
             {
-                var presenter = new CategoryPresenter(category, themeProvider.CurrentTheme, resources);
-                presenter.Selected += SelectCategory;
+                var presenter = new QuestionPackPresenter(pack, themeProvider.CurrentTheme, resources);
+                presenter.Selected += SelectPack;
                 presenters.Add(presenter);
                 Add(presenter);
             }
@@ -33,21 +35,21 @@ namespace Musicmania.Ui.Presenter
             themeProvider.ThemeChanged += OnThemeChanged;
         }
 
-        public event Action<CategoryData>? Selected;
+        public event Action<QuestionPackSummary>? Selected;
 
         public void Dispose()
         {
             themeProvider.ThemeChanged -= OnThemeChanged;
             foreach (var presenter in presenters)
             {
-                presenter.Selected -= SelectCategory;
+                presenter.Selected -= SelectPack;
                 presenter.Dispose();
             }
 
             RemoveFromHierarchy();
         }
 
-        private void SelectCategory(CategoryData category) => Selected?.Invoke(category);
+        private void SelectPack(QuestionPackSummary pack) => Selected?.Invoke(pack);
 
         private void OnThemeChanged(object? sender, UITheme theme)
         {
