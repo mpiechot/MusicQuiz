@@ -15,8 +15,14 @@ MonoBehaviour:
   m_GroupName: Default Local Group
   m_GUID: d03fd75e966b07f4c89969f54edde381
   m_SerializeEntries:
-  - m_GUID: 3c49137acf05d154b9925680cec40c45
-    m_Address: Assets/Artwork/Packs
+  - m_GUID: bb49024d2c9e4f0439b8001d02e01a54
+    m_Address: Assets/Artwork/Categories
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bc2aa178d50cdf64fb573a789cf6ade0
+    m_Address: Assets/Artwork/Questions/Games
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

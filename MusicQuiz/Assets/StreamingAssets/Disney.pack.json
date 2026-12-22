@@ -2,8 +2,8 @@
   "id": "7a0c3f4e-5b1d-4e8a-9c2f-1d6e8b3a4f50",
   "name": "Disney",
   "description": "Disney-Musik",
-  "cover": "addressables://Assets/Artwork/Packs/disney.jpg",
-  "version": 2,
+  "cover": "addressables://Assets/Artwork/Categories/disney_img.jpg",
+  "version": 3,
   "questions": [
     {
       "id": "f99d7852-fc5f-4c8e-8b52-45197c99d340",

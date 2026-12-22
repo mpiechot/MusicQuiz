@@ -2,8 +2,8 @@
   "id": "c4e9a2b7-3f6d-4a1c-8e5b-9d2f7a6c1e83",
   "name": "Filme",
   "description": "Filmmusik",
-  "cover": "addressables://Assets/Artwork/Packs/movies.jpg",
-  "version": 2,
+  "cover": "addressables://Assets/Artwork/Categories/movies_img.jpg",
+  "version": 3,
   "questions": [
     {
       "id": "f8ce4a25-bb0a-4e07-8b9c-050d71912883",

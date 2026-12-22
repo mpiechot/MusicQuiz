@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Musicmania.Data;
@@ -57,6 +58,22 @@ namespace Musicmania
             return await database.LoadQuestionsAsync(packId, cancellationToken);
         }
 
+        /// <inheritdoc />
+        public Task RemovePacksAsync(IReadOnlyCollection<Guid> packIds, CancellationToken cancellationToken) =>
+            database.RemovePacksAsync(packIds, cancellationToken);
+
+        /// <inheritdoc />
+        /// <remarks>
+        ///     Removed bundled packs are installed again from StreamingAssets; their earlier progress is gone.
+        /// </remarks>
+        public async Task<int> RestoreRemovedPacksAsync(CancellationToken cancellationToken)
+        {
+            var restored = await database.RestoreRemovedPacksAsync(cancellationToken);
+            started = false;
+            await EnsureBundleInstalledAsync(cancellationToken);
+            return restored;
+        }
+
         private async Task EnsureBundleInstalledAsync(CancellationToken cancellationToken)
         {
             if (started)
@@ -64,9 +81,14 @@ namespace Musicmania
                 return;
             }
 
+            // Packs the player removed stay removed until they are restored in the settings.
+            var removed = await database.LoadRemovedPackIdsAsync(cancellationToken);
             foreach (var (id, resource) in BundledPacks)
             {
-                await InstallOrUpdateAsync(id, resource, cancellationToken);
+                if (!removed.Contains(id))
+                {
+                    await InstallOrUpdateAsync(id, resource, cancellationToken);
+                }
             }
 
             started = true;
