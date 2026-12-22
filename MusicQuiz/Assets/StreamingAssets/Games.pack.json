@@ -1,8 +1,9 @@
 {
   "id": "d3cbf99a-c421-4840-9d6d-25e5f218667a",
   "name": "Games",
+  "description": "Videospielmusik",
   "cover": "addressables://Assets/Artwork/Packs/games.jpg",
-  "version": 3,
+  "version": 4,
   "questions": [
     {
       "id": "6faf78bf-4131-4078-b974-67b4261e0e1c",

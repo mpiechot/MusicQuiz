@@ -65,6 +65,11 @@ namespace Musicmania.Questions
         public bool IsSolved { get; private set; }
 
         /// <summary>
+        ///     Gets the number of usable hints; placeholders and empty entries do not count.
+        /// </summary>
+        public int HintCount => hints.Length;
+
+        /// <summary>
         ///     Gets a value indicating whether another hint can be revealed.
         /// </summary>
         public bool HasNextHint => revealedHintCount < hints.Length;

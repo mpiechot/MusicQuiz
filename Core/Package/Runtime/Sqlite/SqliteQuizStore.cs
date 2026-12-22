@@ -53,7 +53,8 @@ namespace Musicmania.Sqlite
                         thumbnailResourceKey: rows.GetString(2),
                         version: rows.GetInt(3),
                         questionCount: rows.GetInt(4),
-                        solvedCount: rows.GetInt(5)));
+                        solvedCount: rows.GetInt(5),
+                        description: rows.GetString(6)));
                 }
 
                 return packs;
