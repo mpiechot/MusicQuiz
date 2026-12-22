@@ -18,11 +18,11 @@
         <ui:VisualElement name="selectionBar" class="selection-bar">
           <ui:Button name="removeSelected" class="btn-danger" />
         </ui:VisualElement>
-        <ui:VisualElement class="footer-strip">
-          <ui:Label name="packCount" />
-          <ui:Label name="menuStatus" class="toast" />
-        </ui:VisualElement>
       </ui:VisualElement>
     </ui:ScrollView>
+    <ui:VisualElement class="footer-strip">
+      <ui:Label name="packCount" />
+      <ui:Label name="menuStatus" class="toast" />
+    </ui:VisualElement>
   </ui:VisualElement>
 </ui:UXML>

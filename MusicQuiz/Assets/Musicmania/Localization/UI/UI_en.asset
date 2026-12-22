@@ -17,7 +17,6 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_Entries:
-  - rid: 8124822990978285581
   - rid: 8124822990978285583
   - rid: 8124822990978285585
   - rid: 8124822990978285587
@@ -37,10 +36,6 @@ MonoBehaviour:
   - rid: 8124822996723695631
   - rid: 8124822996723695633
   - rid: 8124822996723695635
-  - rid: 8124822996723695637
-  - rid: 8124822996723695639
-  - rid: 8124822996723695641
-  - rid: 8124822996723695643
   - rid: 8124822996723695647
   - rid: 8124822996723695651
   - rid: 8124822996723695663
@@ -81,13 +76,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 8124822990978285581
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 2262130688
-        m_Metadata:
-          m_Items: []
-        m_Value: Quit
     - rid: 8124822990978285583
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:
@@ -221,34 +209,6 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: 1 question pack
-    - rid: 8124822996723695637
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91935579922432
-        m_Metadata:
-          m_Items: []
-        m_Value: Game soundtracks
-    - rid: 8124822996723695639
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91936418783232
-        m_Metadata:
-          m_Items: []
-        m_Value: Motion picture scores
-    - rid: 8124822996723695641
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91937270226944
-        m_Metadata:
-          m_Items: []
-        m_Value: Magical soundtracks
-    - rid: 8124822996723695643
-      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
-      data:
-        m_KeyId: 91938151030784
-        m_Metadata:
-          m_Items: []
-        m_Value: Custom collection
     - rid: 8124822996723695647
       type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
       data:

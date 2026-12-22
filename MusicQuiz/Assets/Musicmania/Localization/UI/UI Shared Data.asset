@@ -17,11 +17,6 @@ MonoBehaviour:
   m_KeyGenerator:
     rid: 8124822990978285577
   m_Entries:
-  - m_Id: 2262130688
-    m_Key: menu.quit
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
   - m_Id: 3059048448
     m_Key: menu.loading
     m_Flags: 0
@@ -114,26 +109,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 91934678147072
     m_Key: menu.pack-count-one
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91935579922432
-    m_Key: menu.subtitle-games
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91936418783232
-    m_Key: menu.subtitle-films
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91937270226944
-    m_Key: menu.subtitle-disney
-    m_Flags: 0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 91938151030784
-    m_Key: menu.subtitle-custom
     m_Flags: 0
     m_Metadata:
       m_Items: []

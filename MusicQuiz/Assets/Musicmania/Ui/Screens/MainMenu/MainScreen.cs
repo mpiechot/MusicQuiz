@@ -9,7 +9,6 @@ using Musicmania.ResourceManagement;
 using Musicmania.Ui.Controls;
 using Musicmania.Ui.Localization;
 using Musicmania.Ui.Presenter;
-using UnityEngine;
 using UnityEngine.UIElements;
 using VContainer;
 
@@ -176,7 +175,6 @@ namespace Musicmania.Ui.Screens.MainMenu
                 panel.Close();
                 RestorePacksRequested?.Invoke();
             };
-            panel.QuitRequested += Application.Quit;
             Root.Add(panel);
         }
 

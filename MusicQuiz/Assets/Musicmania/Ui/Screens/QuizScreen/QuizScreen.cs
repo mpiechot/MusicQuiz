@@ -510,7 +510,6 @@ namespace Musicmania.Ui.Screens
                     UiText.Get(UiTextKeys.DialogNo),
                     () => ResetRequested?.Invoke());
             };
-            panel.QuitRequested += Application.Quit;
             Root.Add(panel);
         }
 

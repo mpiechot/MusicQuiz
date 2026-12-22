@@ -14,16 +14,17 @@ Vorlage: [`Musicmania-UI.html`](Musicmania-UI.html) (HTML-Prototyp). Umgesetzt m
 
 - **Kopfleiste:** Logo „MUSICMANIA QUIZ“, rechts „Paket-Creator“ und „Einstellungen“. Der Paket-Creator zeigt bis zum Frage-Editor ([#27](https://github.com/mpiechot/MusicQuiz/issues/27)) nur einen Hinweis.
 - **Paketkarten** (`QuestionPackPresenter`): das Paketbild als Plattencover (`PackSleeve`), hinter dem eine Schallplatte (`VinylRecord`) hervorschaut. Bei Hover rutscht das Cover nach links und die Platte dreht sich heraus.
-  - Die Bilder kommen aus `Artwork/Categories` (Feld `cover` im Paket). Ein Verlauf oben und unten hält Paketname und Untertitel lesbar.
+  - Die Bilder kommen aus `Artwork/Categories` (Feld `cover` im Paket). Ein Verlauf oben und unten hält den Paketnamen lesbar. Der Name steht nur auf dem Cover; einen erfundenen Untertitel gibt es nicht.
   - Fehlt das Bild, bleibt das mit `Painter2D` gezeichnete Motiv (Games, Filme, Disney oder neutral) sichtbar.
-  - Unter dem Cover stehen Name, Beschreibung (`description` im Paket) und der Fortschritt („0 / 103 gelöst“).
+  - Unter dem Cover steht zentriert nur der Fortschritt („0 / 103 gelöst“). Die Paketbeschreibung (`description`) wird im Menü nicht angezeigt.
+  - Die Platte hinter dem Cover bekommt per Code eine exakt quadratische Pixelgröße. Mit Prozentangaben in USS war sie leicht oval, und ihr runder Schatten passte nicht zur gezeichneten Scheibe.
 - **Pakete entfernen** wie auf einem Smartphone-Homescreen:
   - Langes Drücken (550 ms) auf eine Karte startet die Auswahl. Ausgewählte Karten wackeln und tragen oben rechts einen Haken.
   - Weitere einfache Klicks wählen Karten an oder ab. Ist keine Karte mehr gewählt, endet die Auswahl.
   - Unter den Karten erscheint „Entfernen (n)“. Danach fragt ein Dialog „Wirklich entfernen?“ mit „Ja“ / „Nein“.
   - Ein Klick auf eine freie Stelle bricht die Auswahl ab.
   - Entfernte Pakete verschwinden mit ihrem Spielstand. Mitgelieferte Pakete werden beim nächsten Start nicht wieder installiert, bis man sie in den Einstellungen mit „Entfernte Pakete wiederherstellen“ zurückholt.
-- In der Fußzeile steht die Anzahl der Pakete; rechts erscheinen Statusmeldungen.
+- Ganz unten steht eine Fußzeile mit der Anzahl der Pakete; rechts erscheinen Statusmeldungen.
 
 ## Einstellungen (`SettingsPresenter`)
 
@@ -32,7 +33,6 @@ Ein Dialog über dem aktuellen Screen:
 - **Sprache:** Deutsch / English. Die Wahl gilt sofort; alle sichtbaren Texte werden neu gesetzt. Die Sprache wird gespeichert (siehe [Lokalisierung](localization.md)).
 - **Im Hauptmenü:** „Entfernte Pakete wiederherstellen“.
 - **Im Quiz:** Abschnitt „Paket „Name““ mit „Fortschritt zurücksetzen“, danach ein Bestätigungsdialog.
-- **Beenden** beendet die App.
 
 ## Quiz (`QuizScreen`)
 
@@ -75,7 +75,7 @@ Ein Dialog über dem aktuellen Screen:
 | `MusicBackdrop` | Glühender, weichgezeichneter Notenhintergrund hinter dem Quiz, blendet beim Abspielen ein und aus. |
 | `CelebrationLayer` | Vollbild-Feier aus fliegenden Noten mit Banner, über der ganzen UI und ohne Klicks abzufangen. |
 | `FeedbackTones` | Erzeugt die kurzen Antwort-Töne als `AudioClip`. `AudioPlayer.PlayEffect` spielt sie neben dem Clip ab. |
-| `SettingsPresenter` | Einstellungsdialog (Sprache, Paket, Beenden). |
+| `SettingsPresenter` | Einstellungsdialog (Sprache, Paket-Fortschritt, entfernte Pakete). |
 | `QuestionRoundPresenter` | Zeigt die Fragen einer Runde als Schallplatten, animiert Noten und Antwort-Effekte und lädt die Bilder gelöster Fragen (eigene Leases, beim Rundenwechsel freigegeben). |
 | `QuestionPackPresenter`, `QuestionPackListPresenter` | Paketkarten, langes Drücken, Auswahlmodus und Anordnung im Hauptmenü. |
 

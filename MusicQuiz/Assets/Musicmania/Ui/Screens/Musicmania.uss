@@ -338,11 +338,6 @@ Label {
     color: #281c13;
 }
 
-.settings-quit {
-    align-self: flex-end;
-    margin-top: 18px;
-}
-
 /* Main menu */
 
 .pack-grid {
@@ -372,7 +367,7 @@ Label {
     margin: 3px 4px 14px 0;
 }
 
-/* The height follows from the art box: 79% of the width at an aspect ratio of 1.13 is 89.3% of the height. */
+/* QuestionPackPresenter sets an exact square size in pixels; the percentages only cover the first frame. */
 .cover-vinyl {
     position: absolute;
     right: 0;
@@ -469,13 +464,6 @@ Label {
     text-shadow: 0 3px 16px rgba(0, 0, 0, 0.6);
 }
 
-.cover-detail {
-    margin-top: 8px;
-    font-size: 9px;
-    letter-spacing: 1.5px;
-    color: rgba(255, 255, 255, 0.78);
-}
-
 .select-badge {
     display: none;
     position: absolute;
@@ -507,15 +495,12 @@ Label {
     border-color: var(--mm-accent);
 }
 
-.pack-name {
-    font-size: 17px;
-    -unity-font-definition: url("project://database/Assets/Musicmania/Ui/Fonts/Inter-Bold.ttf");
-}
-
-.pack-desc {
-    margin-top: 3px;
+/* Centered under the sleeve, which takes the left 85% of the card. */
+.pack-progress {
+    width: 85%;
     color: var(--mm-muted);
     font-size: 13px;
+    -unity-text-align: middle-center;
 }
 
 .selection-bar {
@@ -534,11 +519,11 @@ Label {
 }
 
 .footer-strip {
+    flex-shrink: 0;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    margin-top: 6px;
-    padding-top: 12px;
+    padding: 10px 28px 12px 28px;
     border-top-width: 1px;
     border-top-color: rgba(255, 255, 255, 0.055);
     color: var(--mm-muted);

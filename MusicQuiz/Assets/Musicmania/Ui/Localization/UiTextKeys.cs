@@ -81,26 +81,6 @@ namespace Musicmania.Ui.Localization
         public const string MenuPackCountOne = "menu.pack-count-one";
 
         /// <summary>
-        ///     The small line on the Games sleeve.
-        /// </summary>
-        public const string MenuSubtitleGames = "menu.subtitle-games";
-
-        /// <summary>
-        ///     The small line on the Filme sleeve.
-        /// </summary>
-        public const string MenuSubtitleFilms = "menu.subtitle-films";
-
-        /// <summary>
-        ///     The small line on the Disney sleeve.
-        /// </summary>
-        public const string MenuSubtitleDisney = "menu.subtitle-disney";
-
-        /// <summary>
-        ///     The small line on the sleeve of other packs.
-        /// </summary>
-        public const string MenuSubtitleCustom = "menu.subtitle-custom";
-
-        /// <summary>
         ///     The remove button of the selection mode; placeholder <c>{0}</c> is the number of selected packs.
         /// </summary>
         public const string MenuRemoveSelected = "menu.remove-selected";
@@ -124,11 +104,6 @@ namespace Musicmania.Ui.Localization
         ///     The status when no pack was removed.
         /// </summary>
         public const string MenuNothingToRestore = "menu.nothing-to-restore";
-
-        /// <summary>
-        ///     The label of the quit button.
-        /// </summary>
-        public const string MenuQuit = "menu.quit";
 
         /// <summary>
         ///     The status while the pack list is loading.

@@ -8,8 +8,8 @@ using UnityEngine.UIElements;
 namespace Musicmania.Ui.Presenter
 {
     /// <summary>
-    ///     Shows the settings as a modal panel: the language, optionally the settings of the open pack, restoring removed
-    ///     packs and quitting.
+    ///     Shows the settings as a modal panel: the language, optionally the settings of the open pack, and restoring
+    ///     removed packs.
     /// </summary>
     /// <remarks>
     ///     The panel rebuilds its texts when the language changes. A click on the dimmed backdrop closes it.
@@ -57,11 +57,6 @@ namespace Musicmania.Ui.Presenter
         ///     Raised when the player asks to bring back removed packs.
         /// </summary>
         public event Action? RestorePacksRequested;
-
-        /// <summary>
-        ///     Raised when the player asks to quit the app.
-        /// </summary>
-        public event Action? QuitRequested;
 
         /// <summary>
         ///     Closes the panel.
@@ -118,11 +113,6 @@ namespace Musicmania.Ui.Presenter
                 restore.AddToClassList("btn-dark");
                 card.Add(restore);
             }
-
-            var quit = new Button(() => QuitRequested?.Invoke()) { text = uiText.Get(UiTextKeys.MenuQuit) };
-            quit.AddToClassList("btn-quiet");
-            quit.AddToClassList("settings-quit");
-            card.Add(quit);
         }
     }
 }

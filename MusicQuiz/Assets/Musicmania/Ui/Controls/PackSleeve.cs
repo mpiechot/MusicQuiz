@@ -28,8 +28,7 @@ namespace Musicmania.Ui.Controls
         /// <param name="art">The drawn motif.</param>
         /// <param name="title">The pack name on the sleeve.</param>
         /// <param name="brand">The small brand line at the top.</param>
-        /// <param name="detail">The small subtitle below the title.</param>
-        public PackSleeve(ResourceManager resources, PackArt art, string title, string brand, string detail)
+        public PackSleeve(ResourceManager resources, PackArt art, string title, string brand)
         {
             this.resources = resources;
             this.art = art;
@@ -49,7 +48,6 @@ namespace Musicmania.Ui.Controls
             Add(Text(brand.ToUpperInvariant(), "cover-type"));
             var bottom = new VisualElement { pickingMode = PickingMode.Ignore };
             bottom.Add(Text(title, "cover-title"));
-            bottom.Add(Text(detail.ToUpperInvariant(), "cover-detail"));
             Add(bottom);
         }
 

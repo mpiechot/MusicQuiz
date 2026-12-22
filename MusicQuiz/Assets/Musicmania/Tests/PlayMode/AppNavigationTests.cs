@@ -162,15 +162,24 @@ namespace Musicmania.Tests
             var source = Object.FindAnyObjectByType<AudioPlayer>().GetComponent<AudioSource>();
             var testClips = clips!;
 
+            // Questions of one difficulty are shuffled, so find out which number plays which clip.
             Click(FindRecord(1)!);
-            yield return WaitFor(() => source.clip == testClips.First);
-            Click(FindRecord(2)!);
+            yield return WaitFor(() => source.clip != null);
+            var firstNumber = source.clip == testClips.First ? 1 : 2;
+            var secondNumber = 3 - firstNumber;
+            if (firstNumber != 1)
+            {
+                Click(FindRecord(firstNumber)!);
+                yield return WaitFor(() => source.clip == testClips.First);
+            }
+
+            Click(FindRecord(secondNumber)!);
             yield return WaitFor(() => source.clip == testClips.Second);
             Assert.That(testClips.Released, Does.Contain(FirstKey));
 
             quiz.Q<TextField>("answer").value = "Song Two";
             Click(quiz.Q<Button>("submit"));
-            Assert.That(FindRecord(2)!.ClassListContains("correct"), Is.True);
+            Assert.That(FindRecord(secondNumber)!.ClassListContains("correct"), Is.True);
             Assert.That(source.clip, Is.Null, "A correct answer stops the clip.");
             Click(quiz.Q<Button>("hint"));
             Assert.That(HintTexts(quiz), Is.EqualTo(new[] { "Second hint" }));
@@ -191,11 +200,11 @@ namespace Musicmania.Tests
 
             yield return WaitFor(() => FindPack("Games", 1, 2) != null);
             Click(FindPack("Games", 1, 2)!);
-            yield return WaitFor(() => FindRecord(2) != null);
-            Click(FindRecord(2)!);
+            yield return WaitFor(() => FindRecord(secondNumber) != null);
+            Click(FindRecord(secondNumber)!);
 
             // A solved record still plays its clip; the quiz shows the saved state and the updated hint.
-            Assert.That(FindRecord(2)!.ClassListContains("correct"), Is.True);
+            Assert.That(FindRecord(secondNumber)!.ClassListContains("correct"), Is.True);
             yield return WaitFor(() => source.clip == testClips.Second);
             Assert.That(HintTexts(quiz), Is.EqualTo(new[] { "Updated second hint" }));
         }
@@ -387,8 +396,8 @@ namespace Musicmania.Tests
         {
             var progress = $"{solved} / {total} gelöst";
             var card = FindRoot<MainScreen>()?.Query(className: "pack-card").ToList().FirstOrDefault(
-                element => element.Q<Label>(className: "pack-name")?.text == name
-                    && element.Q<Label>(className: "pack-desc")?.text.EndsWith(progress, StringComparison.Ordinal) == true);
+                element => element.Q<Label>(className: "cover-title")?.text == name
+                    && element.Q<Label>(className: "pack-progress")?.text == progress);
             return card?.Q<Button>(className: "pack-open");
         }
 

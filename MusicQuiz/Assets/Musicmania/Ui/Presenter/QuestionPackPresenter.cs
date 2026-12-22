@@ -11,7 +11,7 @@ using UnityEngine.UIElements;
 namespace Musicmania.Ui.Presenter
 {
     /// <summary>
-    ///     Shows one pack as an album card: a sleeve with a record peeking out, the name, the description and the
+    ///     Shows one pack as an album card: a sleeve with the pack name and a record peeking out, and below it the
     ///     progress of the current profile.
     /// </summary>
     /// <remarks>
@@ -49,7 +49,8 @@ namespace Musicmania.Ui.Presenter
             var record = new VinylRecord(VinylLabel.Pack);
             record.AddToClassList("cover-vinyl");
             artBox.Add(record);
-            sleeve = new PackSleeve(resources, art, pack.Name, "Musicmania", uiText.Get(SubtitleKey(art)));
+            artBox.RegisterCallback<GeometryChangedEvent>(evt => FitRecord(record, evt.newRect.size));
+            sleeve = new PackSleeve(resources, art, pack.Name, "Musicmania");
             sleeve.ShowCover(pack.ThumbnailResourceKey);
             artBox.Add(sleeve);
             var badge = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -59,13 +60,9 @@ namespace Musicmania.Ui.Presenter
             open.Add(artBox);
             Add(open);
 
-            var name = new Label(pack.Name);
-            name.AddToClassList("pack-name");
-            Add(name);
-            var progress = uiText.Get(UiTextKeys.MenuPackProgress, pack.SolvedCount, pack.QuestionCount);
-            var description = new Label(string.IsNullOrWhiteSpace(pack.Description) ? progress : $"{pack.Description} · {progress}");
-            description.AddToClassList("pack-desc");
-            Add(description);
+            var progress = new Label(uiText.Get(UiTextKeys.MenuPackProgress, pack.SolvedCount, pack.QuestionCount));
+            progress.AddToClassList("pack-progress");
+            Add(progress);
 
             open.RegisterCallback<PointerDownEvent>(OnPointerDown, TrickleDown.TrickleDown);
             open.RegisterCallback<PointerMoveEvent>(OnPointerMove, TrickleDown.TrickleDown);
@@ -135,13 +132,22 @@ namespace Musicmania.Ui.Presenter
             RemoveFromHierarchy();
         }
 
-        private static string SubtitleKey(PackArt art) => art switch
+        /// <summary>
+        ///     Keeps the record behind the sleeve exactly square, so its shadow and grooves form one circle.
+        /// </summary>
+        /// <param name="record">The record behind the sleeve.</param>
+        /// <param name="box">The size of the art box.</param>
+        /// <remarks>
+        ///     Percentages in USS refer to the width for one axis and the height for the other; with rounding they
+        ///     leave the element slightly oval, and the round shadow then no longer matches the drawn disc.
+        /// </remarks>
+        private static void FitRecord(VisualElement record, Vector2 box)
         {
-            PackArt.Games => UiTextKeys.MenuSubtitleGames,
-            PackArt.Films => UiTextKeys.MenuSubtitleFilms,
-            PackArt.Disney => UiTextKeys.MenuSubtitleDisney,
-            _ => UiTextKeys.MenuSubtitleCustom,
-        };
+            var size = Mathf.Round(Mathf.Min(box.x * 0.79f, box.y * 0.9f));
+            record.style.width = size;
+            record.style.height = size;
+            record.style.top = Mathf.Round((box.y - size) / 2f);
+        }
 
         private void OnClicked()
         {
