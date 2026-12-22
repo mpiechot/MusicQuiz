@@ -242,12 +242,13 @@ namespace Musicmania.Ui.Screens
 
         private void ShowRound(int value)
         {
+            var previous = round;
             round = Mathf.Clamp(value, 0, Mathf.Max(QuizRounds.Count(Questions.Count) - 1, 0));
             selected = null;
             hintsOpen = false;
             InvalidatePlayback();
             answer.SetValueWithoutNotify(string.Empty);
-            records?.Show(round, QuizRounds.Questions(Questions, round));
+            records?.Show(round, QuizRounds.Questions(Questions, round), Math.Sign(round - previous));
             Refresh();
         }
 

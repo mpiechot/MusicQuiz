@@ -20,9 +20,20 @@ namespace Musicmania.Ui.Presenter
     ///     Each round gets its own random vertical offsets, as in the prototype, so the records look like notes on
     ///     the staff. Solved records show the question picture over their grooves; the presenter owns those picture
     ///     leases and releases them when the round changes.
+    ///     <para>
+    ///     Changing the round swipes the old records off to the side and leaves the empty staff. The new records then
+    ///     fade in at their positions, one after another, each as soon as its picture has loaded, so no picture pops
+    ///     in later. Clicks are ignored while the old records leave.
+    ///     </para>
     /// </remarks>
     public sealed class QuestionRoundPresenter : VisualElement, IDisposable
     {
+        private const float SwipeSeconds = 0.32f;
+        private const float SwipeDistance = 420f;
+        private const float EmptyStaffSeconds = 0.15f;
+        private const float AppearStagger = 0.09f;
+        private const float PictureTimeout = 1.5f;
+
         private static readonly float[] Rises = { -19f, 25f, -40f, 14f, -4f };
 
         // Quarter, eighth, beamed eighths, beamed sixteenths, half and sixteenth note from Noto Music.
@@ -36,6 +47,10 @@ namespace Musicmania.Ui.Presenter
         private readonly List<ResourceLease<Sprite>> pictures = new();
         private readonly IVisualElementScheduledItem animation;
         private CancellationTokenSource? loading;
+        private (int Round, IReadOnlyList<QuizQuestion> Questions)? pendingRound;
+        private (QuizQuestion? Selected, bool Playing, bool Unavailable) state;
+        private float swipeStart = -1f;
+        private int swipeDirection;
         private float time;
 
         /// <summary>
@@ -48,7 +63,7 @@ namespace Musicmania.Ui.Presenter
             this.uiText = uiText;
             this.resources = resources;
             AddToClassList("records");
-            animation = schedule.Execute(Animate).Every(33);
+            animation = schedule.Execute(Animate).Every(16);
         }
 
         /// <summary>
@@ -61,33 +76,26 @@ namespace Musicmania.Ui.Presenter
         /// </summary>
         /// <param name="round">The zero-based round index.</param>
         /// <param name="questions">The up to five questions of the round.</param>
-        public void Show(int round, IReadOnlyList<QuizQuestion> questions)
+        /// <param name="direction">
+        ///     1 when moving forward, -1 when moving back, 0 to replace the records without a swipe.
+        /// </param>
+        public void Show(int round, IReadOnlyList<QuizQuestion> questions, int direction)
         {
-            ReleasePictures();
-            Clear();
-            records.Clear();
-            if (!offsets.TryGetValue(round, out var rises))
+            if (direction == 0 || records.Count == 0)
             {
-                rises = (float[])Rises.Clone();
-                for (var index = rises.Length - 1; index > 0; index--)
-                {
-                    var other = random.Next(index + 1);
-                    (rises[index], rises[other]) = (rises[other], rises[index]);
-                }
-
-                offsets[round] = rises;
+                pendingRound = null;
+                swipeStart = -1f;
+                Build(round, questions);
+                return;
             }
 
-            for (var index = 0; index < questions.Count; index++)
+            // A second change during the swipe only replaces the round that comes in afterwards.
+            pendingRound = (round, questions);
+            if (swipeStart < 0f)
             {
-                var record = new Record(questions[index], rises[index % rises.Length], random);
-                record.Button.tooltip = uiText.Get(UiTextKeys.QuizQuestionNumber, questions[index].Number);
-                record.Button.clicked += () => Selected?.Invoke(record.Question);
-                records.Add(record);
-                Add(record.Button);
+                swipeStart = time;
+                swipeDirection = direction;
             }
-
-            LoadPicturesAsync().Forget();
         }
 
         /// <summary>
@@ -98,6 +106,7 @@ namespace Musicmania.Ui.Presenter
         /// <param name="unavailable">Whether the clip of the selected question is missing.</param>
         public void Refresh(QuizQuestion? selected, bool playing, bool unavailable)
         {
+            state = (selected, playing, unavailable);
             foreach (var record in records)
             {
                 var isSelected = record.Question == selected;
@@ -153,13 +162,68 @@ namespace Musicmania.Ui.Presenter
             RemoveFromHierarchy();
         }
 
+        private void Build(int round, IReadOnlyList<QuizQuestion> questions)
+        {
+            ReleasePictures();
+            style.translate = new Translate(0f, 0f);
+            style.opacity = 1f;
+            Clear();
+            records.Clear();
+            if (!offsets.TryGetValue(round, out var rises))
+            {
+                rises = (float[])Rises.Clone();
+                for (var index = rises.Length - 1; index > 0; index--)
+                {
+                    var other = random.Next(index + 1);
+                    (rises[index], rises[other]) = (rises[other], rises[index]);
+                }
+
+                offsets[round] = rises;
+            }
+
+            for (var index = 0; index < questions.Count; index++)
+            {
+                var record = new Record(questions[index], rises[index % rises.Length], random, time + EmptyStaffSeconds + (index * AppearStagger));
+                record.Button.tooltip = uiText.Get(UiTextKeys.QuizQuestionNumber, questions[index].Number);
+                record.Button.clicked += () =>
+                {
+                    if (pendingRound == null)
+                    {
+                        Selected?.Invoke(record.Question);
+                    }
+                };
+                records.Add(record);
+                Add(record.Button);
+            }
+
+            Refresh(state.Selected, state.Playing, state.Unavailable);
+        }
+
         private Record? Find(QuizQuestion question) => records.Find(record => record.Question == question);
 
         private void Animate(TimerState timer)
         {
-            time += timer.deltaTime / 1000f;
+            time += Mathf.Min(timer.deltaTime / 1000f, 0.05f);
+            if (swipeStart >= 0f)
+            {
+                var progress = Mathf.Clamp01((time - swipeStart) / SwipeSeconds);
+                style.translate = new Translate(-swipeDirection * SwipeDistance * progress * progress, 0f);
+                style.opacity = 1f - progress;
+                if (progress >= 1f && pendingRound is { } next)
+                {
+                    swipeStart = -1f;
+                    pendingRound = null;
+                    Build(next.Round, next.Questions);
+                }
+            }
+
             foreach (var record in records)
             {
+                if (record.WaitingToAppear && (record.PictureSettled || time - record.EarliestAppear > PictureTimeout))
+                {
+                    record.Appear(Mathf.Max(time, record.EarliestAppear));
+                }
+
                 record.Animate(time);
             }
         }
@@ -190,6 +254,7 @@ namespace Musicmania.Ui.Presenter
 
                         pictures.Add(lease);
                         record.Vinyl.ShowArt(lease.Asset);
+                        record.PictureSettled = true;
                     }
                     catch (OperationCanceledException) when (request.IsCancellationRequested)
                     {
@@ -198,6 +263,7 @@ namespace Musicmania.Ui.Presenter
                     catch (Exception exception)
                     {
                         // A missing picture is expected for questions without artwork; the plain record stays.
+                        record.PictureSettled = true;
                         Debug.Log($"Question picture not shown: {exception.Message}");
                     }
                 }
@@ -239,13 +305,17 @@ namespace Musicmania.Ui.Presenter
             private readonly List<(Label Note, float Hue, float Phase)> notes = new();
             private readonly List<(Label Note, Vector2 Direction, float Start)> sparks = new();
             private float shakeStart = -1f;
+            private float appearStart = -1f;
 
-            public Record(QuizQuestion question, float rise, System.Random random)
+            public Record(QuizQuestion question, float rise, System.Random random, float earliestAppear)
             {
                 Question = question;
+                EarliestAppear = earliestAppear;
+                PictureSettled = !NeedsPicture;
                 Button = new Button();
                 Button.AddToClassList("question");
                 Button.style.translate = new Translate(0f, rise);
+                Button.style.opacity = 0f;
 
                 var wrap = new VisualElement { pickingMode = PickingMode.Ignore };
                 wrap.AddToClassList("vinyl-wrap");
@@ -277,7 +347,15 @@ namespace Musicmania.Ui.Presenter
 
             public bool PictureRequested { get; set; }
 
+            public bool PictureSettled { get; set; }
+
+            public float EarliestAppear { get; }
+
+            public bool WaitingToAppear => appearStart < 0f;
+
             public bool NeedsPicture => Question.IsSolved && !PictureRequested && !string.IsNullOrWhiteSpace(Question.Definition.ImageResourceKey);
+
+            public void Appear(float start) => appearStart = start;
 
             public void Update(bool selected, bool playing, bool unavailable)
             {
@@ -314,6 +392,16 @@ namespace Musicmania.Ui.Presenter
 
             public void Animate(float now)
             {
+                if (appearStart >= 0f && now - appearStart <= 0.5f)
+                {
+                    // Fade in with a small, soft overshoot in size.
+                    var progress = Mathf.Clamp01((now - appearStart) / 0.45f);
+                    var eased = 1f - Mathf.Pow(1f - progress, 3f);
+                    var scale = Mathf.Lerp(0.78f, 1f, eased) + (Mathf.Sin(progress * Mathf.PI) * 0.04f);
+                    Button.style.opacity = eased;
+                    Button.style.scale = new Scale(new Vector2(scale, scale));
+                }
+
                 if (Button.ClassListContains("playing"))
                 {
                     foreach (var (note, hue, phase) in notes)
