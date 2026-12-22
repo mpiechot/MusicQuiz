@@ -1,7 +1,7 @@
-﻿using Cysharp.Threading.Tasks;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Threading;
+using Cysharp.Threading.Tasks;
 
 namespace Musicmania.Utils
 {
@@ -47,7 +47,6 @@ namespace Musicmania.Utils
             CancelExecution();
             cancellationTokenSource.Dispose();
         }
-
 
         private async UniTaskVoid RunAsync(Func<CancellationToken, UniTask> asyncFunction)
         {

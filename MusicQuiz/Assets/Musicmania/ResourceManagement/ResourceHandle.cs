@@ -11,6 +11,7 @@ namespace Musicmania.ResourceManagement
     ///     Shares one load among callers and releases the asset when its last lease ends.
     ///     Access occurs on Unity's main thread.
     /// </summary>
+    /// <typeparam name="T">The Unity asset type.</typeparam>
     public sealed class ResourceHandle<T> : IResourceHandle
         where T : UnityEngine.Object
     {

@@ -9,6 +9,7 @@ using Musicmania.ResourceManagement;
 using Musicmania.Screens;
 using Musicmania.Settings;
 using Musicmania.Sqlite;
+using Musicmania.Ui.Localization;
 using Musicmania.Ui.Theming;
 using UnityEngine;
 using VContainer;
@@ -39,6 +40,7 @@ namespace Musicmania
             builder.Register<IThemeProvider>(
                 _ => new ThemeProvider(appSettings.UiTheme, appSettings.ColorProfile),
                 Lifetime.Scoped);
+            builder.Register<IUiText, LocalizationUiText>(Lifetime.Scoped);
             builder.Register<ScreenCreator>(Lifetime.Scoped).WithParameter(transform);
             var persistent = Application.persistentDataPath;
             builder.Register(_ => new SqliteQuizStore(Path.Combine(persistent, "musicmania.db")), Lifetime.Scoped);

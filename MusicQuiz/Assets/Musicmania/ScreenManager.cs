@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Cysharp.Threading.Tasks;
 using Musicmania.Questions;
 using Musicmania.Screens;
+using Musicmania.Ui.Localization;
 using Musicmania.Ui.Screens;
 using Musicmania.Ui.Screens.MainMenu;
 using UnityEngine;
@@ -21,6 +22,7 @@ namespace Musicmania
         private readonly ScreenCreator screenCreator;
         private readonly IQuizCatalog catalog;
         private readonly IQuizProgressStore progressStore;
+        private readonly IUiText uiText;
         private readonly ProgressWriteQueue saves;
         private readonly Dictionary<Guid, QuizSession> sessions = new();
         private readonly CancellationTokenSource lifetime = new();
@@ -36,8 +38,10 @@ namespace Musicmania
         /// <param name="screenCreator">The factory for the UI Toolkit screens.</param>
         /// <param name="catalog">The source of the pack summaries displayed in the menu.</param>
         /// <param name="progressStore">The store for sessions and progress snapshots.</param>
-        public ScreenManager(ScreenCreator screenCreator, IQuizCatalog catalog, IQuizProgressStore progressStore)
+        /// <param name="uiText">The source of the localized status messages.</param>
+        public ScreenManager(ScreenCreator screenCreator, IQuizCatalog catalog, IQuizProgressStore progressStore, IUiText uiText)
         {
+            this.uiText = uiText;
             this.screenCreator = screenCreator;
             this.catalog = catalog;
             this.progressStore = progressStore;
@@ -55,20 +59,20 @@ namespace Musicmania
             menu = screen;
             menu.PackSelected += OpenPack;
             ChangeScreen(screen);
-            screen.SetStatus("Fragen-Pakete werden geladen …");
+            screen.SetStatus(uiText.Get(UiTextKeys.MenuLoading));
             try
             {
                 var packs = await catalog.LoadPacksAsync(cancellationToken);
                 cancellationToken.ThrowIfCancellationRequested();
                 screen.ShowPacks(packs);
-                screen.SetStatus(packs.Count == 0 ? "Keine Fragen-Pakete verfügbar." : string.Empty);
+                screen.SetStatus(packs.Count == 0 ? uiText.Get(UiTextKeys.MenuEmpty) : string.Empty);
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
             {
             }
             catch (Exception exception)
             {
-                screen.SetStatus("Die Fragen-Pakete konnten nicht geladen werden.");
+                screen.SetStatus(uiText.Get(UiTextKeys.MenuLoadFailed));
                 Debug.LogWarning(exception.Message);
             }
         }
@@ -90,6 +94,42 @@ namespace Musicmania
                 quiz.ProgressChanged -= QueueProgress;
                 quiz.RetrySaveRequested -= RetrySave;
                 quiz.ResetRequested -= ResetProgress;
+            }
+        }
+
+        /// <summary>
+        ///     Flushes pending snapshots without updating Unity UI, including from the bounded quit handler.
+        /// </summary>
+        /// <returns>The task that completes when pending progress is committed or propagates a write error.</returns>
+        public Task FlushPendingProgressAsync() => saves.FlushAsync();
+
+        /// <summary>
+        ///     Flushes pending progress and reports recoverable persistence failures in the visible UI.
+        /// </summary>
+        /// <returns>The asynchronous save and status operation.</returns>
+        public async UniTask FlushProgress()
+        {
+            try
+            {
+                await FlushPendingProgressAsync();
+                if (quiz != null)
+                {
+                    quiz.SetSaveStatus(string.Empty, false);
+                }
+            }
+            catch (Exception exception)
+            {
+                if (quiz != null)
+                {
+                    quiz.SetSaveStatus(uiText.Get(UiTextKeys.ProgressSaveFailed), true);
+                }
+
+                if (menu != null && current == menu)
+                {
+                    menu.SetStatus(uiText.Get(UiTextKeys.ProgressRetryAfterReopen));
+                }
+
+                Debug.LogWarning(exception.Message);
             }
         }
 
@@ -118,7 +158,7 @@ namespace Musicmania
                     throw new InvalidOperationException("The selected pack has no stable identifier.");
                 }
 
-                mainScreen.SetStatus("Fragen werden geladen …");
+                mainScreen.SetStatus(uiText.Get(UiTextKeys.QuizLoading));
                 try
                 {
                     await FlushPendingProgressAsync();
@@ -138,7 +178,7 @@ namespace Musicmania
                 request.Token.ThrowIfCancellationRequested();
                 if (session.Questions.Count == 0)
                 {
-                    mainScreen.SetStatus("Dieses Fragen-Paket enthält keine Fragen.");
+                    mainScreen.SetStatus(uiText.Get(UiTextKeys.QuizEmpty));
                     return;
                 }
 
@@ -157,7 +197,7 @@ namespace Musicmania
                 quiz.Bind(pack, session);
                 if (hasUnsavedProgress)
                 {
-                    quiz.SetSaveStatus("Der Fortschritt konnte nicht gespeichert werden.", true);
+                    quiz.SetSaveStatus(uiText.Get(UiTextKeys.ProgressSaveFailed), true);
                 }
 
                 ChangeScreen(quiz);
@@ -170,7 +210,7 @@ namespace Musicmania
             {
                 if (!request.IsCancellationRequested && mainScreen != null)
                 {
-                    mainScreen.SetStatus("Die Fragen konnten nicht geladen werden.");
+                    mainScreen.SetStatus(uiText.Get(UiTextKeys.QuizLoadFailed));
                     Debug.LogWarning(exception.Message);
                 }
             }
@@ -184,42 +224,6 @@ namespace Musicmania
         }
 
         /// <summary>
-        ///     Flushes pending snapshots without updating Unity UI, including from the bounded quit handler.
-        /// </summary>
-        /// <returns>The task that completes when pending progress is committed or propagates a write error.</returns>
-        internal Task FlushPendingProgressAsync() => saves.FlushAsync();
-
-        /// <summary>
-        ///     Flushes pending progress and reports recoverable persistence failures in the visible UI.
-        /// </summary>
-        /// <returns>The asynchronous save and status operation.</returns>
-        internal async UniTask FlushProgress()
-        {
-            try
-            {
-                await FlushPendingProgressAsync();
-                if (quiz != null)
-                {
-                    quiz.SetSaveStatus(string.Empty, false);
-                }
-            }
-            catch (Exception exception)
-            {
-                if (quiz != null)
-                {
-                    quiz.SetSaveStatus("Der Fortschritt konnte nicht gespeichert werden.", true);
-                }
-
-                if (menu != null && current == menu)
-                {
-                    menu.SetStatus("Fortschritt konnte nicht gespeichert werden. Öffne das Quiz erneut, um es zu versuchen.");
-                }
-
-                Debug.LogWarning(exception.Message);
-            }
-        }
-
-        /// <summary>
         ///     Queues an immutable progress snapshot against the currently active pack and starts a best-effort flush.
         /// </summary>
         /// <param name="progress">The changed question state.</param>
@@ -228,7 +232,7 @@ namespace Musicmania
             if (activePackId is Guid packId)
             {
                 saves.Enqueue(packId, progress);
-                quiz?.SetSaveStatus("Wird gespeichert …", false);
+                quiz?.SetSaveStatus(uiText.Get(UiTextKeys.ProgressSaving), false);
                 FlushProgress().Forget();
             }
         }
@@ -270,7 +274,7 @@ namespace Musicmania
             {
                 if (screen != null)
                 {
-                    screen.SetSaveStatus("Der Fortschritt konnte nicht zurückgesetzt werden.", false);
+                    screen.SetSaveStatus(uiText.Get(UiTextKeys.ProgressResetFailed), false);
                 }
 
                 Debug.LogWarning(exception.Message);
@@ -322,7 +326,7 @@ namespace Musicmania
             {
                 if (!token.IsCancellationRequested && screen != null && current == screen)
                 {
-                    screen.SetStatus("Der Fortschritt konnte nicht geladen oder gespeichert werden.");
+                    screen.SetStatus(uiText.Get(UiTextKeys.ProgressUnavailable));
                 }
 
                 Debug.LogWarning(exception.Message);

@@ -27,7 +27,7 @@ namespace Musicmania.ResourceManagement
 
             foreach (var character in text)
             {
-                if (character is not (>= '0' and <= '9' or >= 'a' and <= 'f'))
+                if (character is not ((>= '0' and <= '9') or (>= 'a' and <= 'f')))
                 {
                     return false;
                 }

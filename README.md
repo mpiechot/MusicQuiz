@@ -7,6 +7,7 @@ MusicQuiz is a Unity music quiz for small gatherings. Players listen to a clip a
 - The UI Toolkit menu shows installed question packs and their saved progress. Opening a pack loads its question metadata. Selecting a question loads its audio.
 - On the first visit to a pack, questions are grouped by difficulty and shuffled within each group. Each profile saves its question numbers, latest answers, solved status and revealed hints in local SQLite.
 - AppLoad loads the bundled Games pack through ResourceManager when it is missing from the local catalog. Pre-release builds use the current development database schema. See [quiz storage and packages](Documentations/quiz-storage.md) for the data format, media handling and test results.
+- The interface is available in German and English. It uses Unity's built-in localization and follows the device language, falling back to English. Input runs through the Input System package. See [localization and input](Documentations/localization.md).
 
 ## Getting Started
 
@@ -16,7 +17,7 @@ MusicQuiz is a Unity music quiz for small gatherings. Players listen to a clip a
 
 The legacy data and scenes are documented in [the archive](Archive/LegacyUnity/README.md). Local music lives in `MusicQuiz/Assets/Musicmania/Music/` and local quiz artwork in `MusicQuiz/Assets/Musicmania/Artwork/`. Git ignores both directories. Keep each artwork file with its Unity `.meta` file so its asset reference stays valid.
 
-See [AGENTS.md](AGENTS.md) for development rules and conventions.
+See [AGENTS.md](AGENTS.md) for development rules and [C# coding rules](Documentations/csharp-coding-rules.md) for the code style. StyleCop.Analyzers checks the style in the Core build and in Unity.
 
 ## Solutions
 
@@ -40,4 +41,4 @@ Both solutions compile the same Core files from the local package at `Core/Packa
 
 ## Verification
 
-Run the Core tests from the repository root with `dotnet test Core/MusicQuiz.Core.sln`. In Unity, run the Edit Mode tests for build scene and prefab references and the Play Mode tests for navigation and resource ownership.
+Run the Core tests from the repository root with `dotnet test Core/MusicQuiz.Core.sln`. In Unity, run the Edit Mode tests for build scene, prefab and localization table references and the Play Mode tests for navigation and resource ownership.

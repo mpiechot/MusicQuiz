@@ -6,6 +6,7 @@ using System.Linq;
 using Musicmania.Questions;
 using Musicmania.Settings.Ui;
 using Musicmania.Ui.Controls;
+using Musicmania.Ui.Localization;
 using Musicmania.Ui.Theming;
 using UnityEngine.UIElements;
 
@@ -14,9 +15,10 @@ namespace Musicmania.Ui.Presenter
     /// <summary>
     ///     Virtualizes the numbered question buttons.
     /// </summary>
-    internal sealed class QuestionListPresenter : VisualElement, IDisposable
+    public sealed class QuestionListPresenter : VisualElement, IDisposable
     {
         private readonly IThemeProvider themeProvider;
+        private readonly IUiText uiText;
         private readonly List<QuizQuestion> questions;
         private readonly ListView list;
         private QuizQuestion? selected;
@@ -25,10 +27,12 @@ namespace Musicmania.Ui.Presenter
         ///     Initializes a new instance of the <see cref="QuestionListPresenter"/> class.
         /// </summary>
         /// <param name="themeProvider">The source of the current UI theme.</param>
+        /// <param name="uiText">The source of the localized row labels.</param>
         /// <param name="questions">The questions in their persistent session order.</param>
-        public QuestionListPresenter(IThemeProvider themeProvider, IEnumerable<QuizQuestion> questions)
+        public QuestionListPresenter(IThemeProvider themeProvider, IUiText uiText, IEnumerable<QuizQuestion> questions)
         {
             this.themeProvider = themeProvider;
+            this.uiText = uiText;
             this.questions = questions.ToList();
             style.flexGrow = 1;
 
@@ -104,7 +108,7 @@ namespace Musicmania.Ui.Presenter
             var button = (ButtonControl)element;
             var question = questions[index];
             button.userData = question;
-            button.Text = $"Frage {question.Number}";
+            button.Text = uiText.Get(UiTextKeys.QuizQuestionNumber, question.Number);
             button.SetTheme(themeProvider.CurrentTheme.ButtonStyle);
             button.EnableInClassList("question-button--selected", question == selected);
             button.EnableInClassList("answer--correct", question.IsSolved);

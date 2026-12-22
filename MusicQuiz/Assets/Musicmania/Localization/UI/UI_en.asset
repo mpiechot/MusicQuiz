@@ -1,0 +1,278 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19402, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: UI_en
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.ResourceTable
+  m_LocaleCode: en
+  m_SharedData: {fileID: 11400000, guid: 61ec137566284db40880cb546bac2724, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_Entries:
+  - rid: 8124822990978285579
+  - rid: 8124822990978285581
+  - rid: 8124822990978285583
+  - rid: 8124822990978285585
+  - rid: 8124822990978285587
+  - rid: 8124822990978285589
+  - rid: 8124822990978285591
+  - rid: 8124822990978285593
+  - rid: 8124822990978285595
+  - rid: 8124822990978285597
+  - rid: 8124822990978285599
+  - rid: 8124822990978285601
+  - rid: 8124822990978285603
+  - rid: 8124822990978285605
+  - rid: 8124822990978285607
+  - rid: 8124822990978285609
+  - rid: 8124822990978285611
+  - rid: 8124822990978285613
+  - rid: 8124822990978285615
+  - rid: 8124822990978285617
+  - rid: 8124822990978285619
+  - rid: 8124822990978285621
+  - rid: 8124822990978285623
+  - rid: 8124822990978285625
+  - rid: 8124822990978285627
+  - rid: 8124822990978285629
+  - rid: 8124822990978285631
+  - rid: 8124822990978285633
+  - rid: 8124822990978285635
+  - rid: 8124822990978285637
+  - rid: 8124822990978285639
+  - rid: 8124822990978285641
+  references:
+    version: 2
+    RefIds:
+    - rid: 8124822990978285579
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 1490378752
+        m_Metadata:
+          m_Items: []
+        m_Value: Question packs
+    - rid: 8124822990978285581
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 2262130688
+        m_Metadata:
+          m_Items: []
+        m_Value: Quit
+    - rid: 8124822990978285583
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3059048448
+        m_Metadata:
+          m_Items: []
+        m_Value: "Loading question packs \u2026"
+    - rid: 8124822990978285585
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3876937728
+        m_Metadata:
+          m_Items: []
+        m_Value: No question packs available.
+    - rid: 8124822990978285587
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 4690632704
+        m_Metadata:
+          m_Items: []
+        m_Value: Could not load the question packs.
+    - rid: 8124822990978285589
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5470773248
+        m_Metadata:
+          m_Items: []
+        m_Value: "Loading questions \u2026"
+    - rid: 8124822990978285591
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 6297051136
+        m_Metadata:
+          m_Items: []
+        m_Value: This question pack contains no questions.
+    - rid: 8124822990978285593
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 7081385984
+        m_Metadata:
+          m_Items: []
+        m_Value: Could not load the questions.
+    - rid: 8124822990978285595
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 7890886656
+        m_Metadata:
+          m_Items: []
+        m_Value: Select a question
+    - rid: 8124822990978285597
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 8658444288
+        m_Metadata:
+          m_Items: []
+        m_Value: Name the title.
+    - rid: 8124822990978285599
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 9488916480
+        m_Metadata:
+          m_Items: []
+        m_Value: Name the series.
+    - rid: 8124822990978285601
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 10264862720
+        m_Metadata:
+          m_Items: []
+        m_Value: Correct
+    - rid: 8124822990978285603
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 11103723520
+        m_Metadata:
+          m_Items: []
+        m_Value: Almost correct
+    - rid: 8124822990978285605
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 11854503936
+        m_Metadata:
+          m_Items: []
+        m_Value: Incorrect
+    - rid: 8124822990978285607
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 12622061568
+        m_Metadata:
+          m_Items: []
+        m_Value: Answer
+    - rid: 8124822990978285609
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 13360259072
+        m_Metadata:
+          m_Items: []
+        m_Value: Check
+    - rid: 8124822990978285611
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 14123622400
+        m_Metadata:
+          m_Items: []
+        m_Value: Play again
+    - rid: 8124822990978285613
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 14937317376
+        m_Metadata:
+          m_Items: []
+        m_Value: Hint
+    - rid: 8124822990978285615
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 15679709184
+        m_Metadata:
+          m_Items: []
+        m_Value: Back
+    - rid: 8124822990978285617
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 16438878208
+        m_Metadata:
+          m_Items: []
+        m_Value: Question {0}
+    - rid: 8124822990978285619
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 17189658624
+        m_Metadata:
+          m_Items: []
+        m_Value: "Saving \u2026"
+    - rid: 8124822990978285621
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 17936244736
+        m_Metadata:
+          m_Items: []
+        m_Value: Could not save your progress.
+    - rid: 8124822990978285623
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 18687025152
+        m_Metadata:
+          m_Items: []
+        m_Value: Retry saving
+    - rid: 8124822990978285625
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19479748608
+        m_Metadata:
+          m_Items: []
+        m_Value: Could not save your progress. Open the quiz again to retry.
+    - rid: 8124822990978285627
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 20243111936
+        m_Metadata:
+          m_Items: []
+        m_Value: Could not load or save your progress.
+    - rid: 8124822990978285629
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 21073584128
+        m_Metadata:
+          m_Items: []
+        m_Value: Reset progress
+    - rid: 8124822990978285631
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 21853724672
+        m_Metadata:
+          m_Items: []
+        m_Value: Confirm reset
+    - rid: 8124822990978285633
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 22596116480
+        m_Metadata:
+          m_Items: []
+        m_Value: "Resetting \u2026"
+    - rid: 8124822990978285635
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 23351091200
+        m_Metadata:
+          m_Items: []
+        m_Value: Could not reset your progress.
+    - rid: 8124822990978285637
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 24093483008
+        m_Metadata:
+          m_Items: []
+        m_Value: No clip is available for this question.
+    - rid: 8124822990978285639
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 24907177984
+        m_Metadata:
+          m_Items: []
+        m_Value: "Loading clip \u2026"
+    - rid: 8124822990978285641
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 25670541312
+        m_Metadata:
+          m_Items: []
+        m_Value: Could not load the clip.

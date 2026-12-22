@@ -336,6 +336,15 @@ namespace Musicmania.Core.Tests
             Assert.That(store.Attempts, Is.EqualTo(2));
         }
 
+        private static QuestionData Question(Guid id, string solution) =>
+            new(solution, string.Empty, QuestionDifficulty.Easy, true, id);
+
+        private static QuestionPack Pack(Guid id, params QuestionData[] questions) =>
+            new() { Id = id, Name = "Test pack", Questions = questions };
+
+        private static Task<QuizSession> Open(SqliteQuizStore store, Guid packId) =>
+            store.OpenAsync(packId, CancellationToken.None);
+
         /// <summary>
         ///     Simulates an initial persistence failure to exercise the retry queue.
         /// </summary>
@@ -371,14 +380,5 @@ namespace Musicmania.Core.Tests
             public Task ResetAsync(Guid packId, CancellationToken cancellationToken) =>
                 throw new NotSupportedException();
         }
-
-        private static QuestionData Question(Guid id, string solution) =>
-            new(solution, string.Empty, QuestionDifficulty.Easy, true, id);
-
-        private static QuestionPack Pack(Guid id, params QuestionData[] questions) =>
-            new() { Id = id, Name = "Test pack", Questions = questions };
-
-        private static Task<QuizSession> Open(SqliteQuizStore store, Guid packId) =>
-            store.OpenAsync(packId, CancellationToken.None);
     }
 }

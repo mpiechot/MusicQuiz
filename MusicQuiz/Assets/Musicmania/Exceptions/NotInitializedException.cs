@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 
 using System;
 using System.Diagnostics.CodeAnalysis;
@@ -7,11 +7,19 @@ using System.Runtime.CompilerServices;
 
 namespace Musicmania.Exceptions
 {
+    /// <summary>
+    ///     Exception thrown when an object is used before its <c>Initialize</c> method was called.
+    /// </summary>
     [Serializable]
     public class NotInitializedException : Exception
     {
-        public NotInitializedException([CallerFilePath] string filePath = "", [CallerMemberName] string callerMemberName = "") :
-               base($"The object '{callerMemberName}' of '{Path.GetFileName(filePath)}' was not yet initialized by calling a 'Initialize' function.")
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="NotInitializedException"/> class.
+        /// </summary>
+        /// <param name="filePath">The source file of the caller; supplied by the compiler.</param>
+        /// <param name="callerMemberName">The member that was accessed too early; supplied by the compiler.</param>
+        public NotInitializedException([CallerFilePath] string filePath = "", [CallerMemberName] string callerMemberName = "")
+               : base($"The object '{callerMemberName}' of '{Path.GetFileName(filePath)}' was not yet initialized by calling a 'Initialize' function.")
         {
         }
 

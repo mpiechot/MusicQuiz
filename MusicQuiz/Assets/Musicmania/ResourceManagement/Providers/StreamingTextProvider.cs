@@ -13,7 +13,7 @@ namespace Musicmania.ResourceManagement.Providers
     /// <summary>
     ///     Loads read-only text resources bundled in Unity StreamingAssets.
     /// </summary>
-    internal sealed class StreamingTextProvider : IResourceProvider
+    public sealed class StreamingTextProvider : IResourceProvider
     {
         /// <summary>
         ///     Gets the resource key prefix for bundled text files.

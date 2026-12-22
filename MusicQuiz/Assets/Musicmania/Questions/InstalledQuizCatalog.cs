@@ -16,7 +16,7 @@ namespace Musicmania
     /// <summary>
     ///     Seeds the bundled question pack when missing and serves the installed catalog.
     /// </summary>
-    internal sealed class InstalledQuizCatalog : IQuizCatalog
+    public sealed class InstalledQuizCatalog : IQuizCatalog
     {
         private const string BundledPackResource = "streaming-text://Games.pack.json";
         private static readonly Guid BundledPackId = new("d3cbf99a-c421-4840-9d6d-25e5f218667a");

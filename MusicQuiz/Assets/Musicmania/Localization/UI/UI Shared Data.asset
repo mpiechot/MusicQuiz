@@ -1,0 +1,188 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19403, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: UI Shared Data
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.SharedTableData
+  m_TableCollectionName: UI
+  m_TableCollectionNameGuid: 7eb8a88d764e09e49b360cfd065f123b
+  m_KeyGenerator:
+    rid: 8124822990978285577
+  m_Entries:
+  - m_Id: 1490378752
+    m_Key: menu.title
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2262130688
+    m_Key: menu.quit
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3059048448
+    m_Key: menu.loading
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3876937728
+    m_Key: menu.empty
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4690632704
+    m_Key: menu.load-failed
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5470773248
+    m_Key: quiz.loading
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6297051136
+    m_Key: quiz.empty
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7081385984
+    m_Key: quiz.load-failed
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7890886656
+    m_Key: quiz.select-question
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8658444288
+    m_Key: quiz.ask-title
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9488916480
+    m_Key: quiz.ask-series
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10264862720
+    m_Key: quiz.correct
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11103723520
+    m_Key: quiz.close
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11854503936
+    m_Key: quiz.incorrect
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12622061568
+    m_Key: quiz.answer
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13360259072
+    m_Key: quiz.submit
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14123622400
+    m_Key: quiz.repeat
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14937317376
+    m_Key: quiz.hint
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15679709184
+    m_Key: quiz.exit
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16438878208
+    m_Key: quiz.question-number
+    m_Flags: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17189658624
+    m_Key: progress.saving
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17936244736
+    m_Key: progress.save-failed
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18687025152
+    m_Key: progress.retry-save
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19479748608
+    m_Key: progress.retry-after-reopen
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20243111936
+    m_Key: progress.unavailable
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21073584128
+    m_Key: progress.reset
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 21853724672
+    m_Key: progress.confirm-reset
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22596116480
+    m_Key: progress.resetting
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 23351091200
+    m_Key: progress.reset-failed
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24093483008
+    m_Key: audio.unavailable
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24907177984
+    m_Key: audio.loading
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25670541312
+    m_Key: audio.load-failed
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 8124822990978285577
+      type: {class: DistributedUIDGenerator, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_CustomEpoch: 1797939340518

@@ -13,6 +13,7 @@ using Musicmania.Sqlite;
 using Musicmania.Ui.Screens;
 using Musicmania.Ui.Screens.MainMenu;
 using NUnit.Framework;
+using Unity.Localization;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.AddressableAssets.ResourceLocators;
@@ -38,6 +39,17 @@ namespace Musicmania.Tests
         private ResourceLocationMap? locator;
         private ClipProvider? clips;
         private string? storageRoot;
+
+        /// <summary>
+        ///     Selects German so that the text assertions do not depend on the language of the test machine.
+        /// </summary>
+        [SetUp]
+        public void SelectGerman()
+        {
+            var settings = LocalizationSettings.Instance;
+            Assert.That(settings, Is.Not.Null);
+            LocalizationSettings.SelectedLocale = settings!.GetLocale(new LocaleIdentifier("de"));
+        }
 
         /// <summary>
         ///     Verifies normal startup installs the bundled question pack.
@@ -297,26 +309,6 @@ namespace Musicmania.Tests
             }
         }
 
-        private IEnumerator RegisterTestClips()
-        {
-            var initialization = Addressables.InitializeAsync(false);
-            yield return initialization;
-            Addressables.Release(initialization);
-
-            clips = new ClipProvider();
-            Addressables.ResourceManager.ResourceProviders.Add(clips);
-            locator = new ResourceLocationMap(clips.ProviderId);
-            AddClip(FirstKey);
-            AddClip(SecondKey);
-            Addressables.AddResourceLocator(locator);
-        }
-
-        private void AddClip(string key)
-        {
-            var providerId = clips!.ProviderId;
-            locator!.Add(key, new ResourceLocationBase(key, $"{providerId}/{key}", providerId, typeof(AudioClip)));
-        }
-
         private static IEnumerator WaitFor(Func<bool> ready)
         {
             var deadline = Time.realtimeSinceStartup + 10f;
@@ -354,6 +346,26 @@ namespace Musicmania.Tests
                 builder.RegisterInstance(database);
                 builder.RegisterInstance<IQuizCatalog>(database);
             });
+
+        private IEnumerator RegisterTestClips()
+        {
+            var initialization = Addressables.InitializeAsync(false);
+            yield return initialization;
+            Addressables.Release(initialization);
+
+            clips = new ClipProvider();
+            Addressables.ResourceManager.ResourceProviders.Add(clips);
+            locator = new ResourceLocationMap(clips.ProviderId);
+            AddClip(FirstKey);
+            AddClip(SecondKey);
+            Addressables.AddResourceLocator(locator);
+        }
+
+        private void AddClip(string key)
+        {
+            var providerId = clips!.ProviderId;
+            locator!.Add(key, new ResourceLocationBase(key, $"{providerId}/{key}", providerId, typeof(AudioClip)));
+        }
 
         /// <summary>
         ///     Provides a controllable pending audio load for the shared-waiter test.
@@ -430,11 +442,11 @@ namespace Musicmania.Tests
             public override Type GetDefaultType(IResourceLocation location) => typeof(AudioClip);
 
             /// <inheritdoc />
-            public override void Provide(ProvideHandle handle)
+            public override void Provide(ProvideHandle provideHandle)
             {
-                var key = handle.Location.PrimaryKey;
+                var key = provideHandle.Location.PrimaryKey;
                 Provided.Add(key);
-                handle.Complete(key == FirstKey ? First : Second, true, null);
+                provideHandle.Complete(key == FirstKey ? First : Second, true, null);
             }
 
             /// <inheritdoc />

@@ -1,0 +1,278 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19402, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: UI_de
+  m_EditorClassIdentifier: UnityEngine.dll::Unity.Localization.ResourceTable
+  m_LocaleCode: de
+  m_SharedData: {fileID: 11400000, guid: 61ec137566284db40880cb546bac2724, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_Entries:
+  - rid: 8124822990978285578
+  - rid: 8124822990978285580
+  - rid: 8124822990978285582
+  - rid: 8124822990978285584
+  - rid: 8124822990978285586
+  - rid: 8124822990978285588
+  - rid: 8124822990978285590
+  - rid: 8124822990978285592
+  - rid: 8124822990978285594
+  - rid: 8124822990978285596
+  - rid: 8124822990978285598
+  - rid: 8124822990978285600
+  - rid: 8124822990978285602
+  - rid: 8124822990978285604
+  - rid: 8124822990978285606
+  - rid: 8124822990978285608
+  - rid: 8124822990978285610
+  - rid: 8124822990978285612
+  - rid: 8124822990978285614
+  - rid: 8124822990978285616
+  - rid: 8124822990978285618
+  - rid: 8124822990978285620
+  - rid: 8124822990978285622
+  - rid: 8124822990978285624
+  - rid: 8124822990978285626
+  - rid: 8124822990978285628
+  - rid: 8124822990978285630
+  - rid: 8124822990978285632
+  - rid: 8124822990978285634
+  - rid: 8124822990978285636
+  - rid: 8124822990978285638
+  - rid: 8124822990978285640
+  references:
+    version: 2
+    RefIds:
+    - rid: 8124822990978285578
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 1490378752
+        m_Metadata:
+          m_Items: []
+        m_Value: Fragen-Pakete
+    - rid: 8124822990978285580
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 2262130688
+        m_Metadata:
+          m_Items: []
+        m_Value: Beenden
+    - rid: 8124822990978285582
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3059048448
+        m_Metadata:
+          m_Items: []
+        m_Value: "Fragen-Pakete werden geladen \u2026"
+    - rid: 8124822990978285584
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 3876937728
+        m_Metadata:
+          m_Items: []
+        m_Value: "Keine Fragen-Pakete verf\xFCgbar."
+    - rid: 8124822990978285586
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 4690632704
+        m_Metadata:
+          m_Items: []
+        m_Value: Die Fragen-Pakete konnten nicht geladen werden.
+    - rid: 8124822990978285588
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 5470773248
+        m_Metadata:
+          m_Items: []
+        m_Value: "Fragen werden geladen \u2026"
+    - rid: 8124822990978285590
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 6297051136
+        m_Metadata:
+          m_Items: []
+        m_Value: "Dieses Fragen-Paket enth\xE4lt keine Fragen."
+    - rid: 8124822990978285592
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 7081385984
+        m_Metadata:
+          m_Items: []
+        m_Value: Die Fragen konnten nicht geladen werden.
+    - rid: 8124822990978285594
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 7890886656
+        m_Metadata:
+          m_Items: []
+        m_Value: "Frage ausw\xE4hlen"
+    - rid: 8124822990978285596
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 8658444288
+        m_Metadata:
+          m_Items: []
+        m_Value: Gesucht ist der Titel.
+    - rid: 8124822990978285598
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 9488916480
+        m_Metadata:
+          m_Items: []
+        m_Value: Gesucht ist die Reihe.
+    - rid: 8124822990978285600
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 10264862720
+        m_Metadata:
+          m_Items: []
+        m_Value: Richtig
+    - rid: 8124822990978285602
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 11103723520
+        m_Metadata:
+          m_Items: []
+        m_Value: Fast richtig
+    - rid: 8124822990978285604
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 11854503936
+        m_Metadata:
+          m_Items: []
+        m_Value: Falsch
+    - rid: 8124822990978285606
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 12622061568
+        m_Metadata:
+          m_Items: []
+        m_Value: Antwort
+    - rid: 8124822990978285608
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 13360259072
+        m_Metadata:
+          m_Items: []
+        m_Value: "Pr\xFCfen"
+    - rid: 8124822990978285610
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 14123622400
+        m_Metadata:
+          m_Items: []
+        m_Value: "Noch einmal h\xF6ren"
+    - rid: 8124822990978285612
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 14937317376
+        m_Metadata:
+          m_Items: []
+        m_Value: Tipp
+    - rid: 8124822990978285614
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 15679709184
+        m_Metadata:
+          m_Items: []
+        m_Value: "Zur\xFCck"
+    - rid: 8124822990978285616
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 16438878208
+        m_Metadata:
+          m_Items: []
+        m_Value: Frage {0}
+    - rid: 8124822990978285618
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 17189658624
+        m_Metadata:
+          m_Items: []
+        m_Value: "Wird gespeichert \u2026"
+    - rid: 8124822990978285620
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 17936244736
+        m_Metadata:
+          m_Items: []
+        m_Value: Der Fortschritt konnte nicht gespeichert werden.
+    - rid: 8124822990978285622
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 18687025152
+        m_Metadata:
+          m_Items: []
+        m_Value: Speichern wiederholen
+    - rid: 8124822990978285624
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 19479748608
+        m_Metadata:
+          m_Items: []
+        m_Value: "Fortschritt konnte nicht gespeichert werden. \xD6ffne das Quiz erneut, um es zu versuchen."
+    - rid: 8124822990978285626
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 20243111936
+        m_Metadata:
+          m_Items: []
+        m_Value: Der Fortschritt konnte nicht geladen oder gespeichert werden.
+    - rid: 8124822990978285628
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 21073584128
+        m_Metadata:
+          m_Items: []
+        m_Value: "Fortschritt zur\xFCcksetzen"
+    - rid: 8124822990978285630
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 21853724672
+        m_Metadata:
+          m_Items: []
+        m_Value: "Zur\xFCcksetzen best\xE4tigen"
+    - rid: 8124822990978285632
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 22596116480
+        m_Metadata:
+          m_Items: []
+        m_Value: "Wird zur\xFCckgesetzt \u2026"
+    - rid: 8124822990978285634
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 23351091200
+        m_Metadata:
+          m_Items: []
+        m_Value: "Der Fortschritt konnte nicht zur\xFCckgesetzt werden."
+    - rid: 8124822990978285636
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 24093483008
+        m_Metadata:
+          m_Items: []
+        m_Value: "F\xFCr diese Frage ist kein Clip verf\xFCgbar."
+    - rid: 8124822990978285638
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 24907177984
+        m_Metadata:
+          m_Items: []
+        m_Value: "Clip wird geladen \u2026"
+    - rid: 8124822990978285640
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 25670541312
+        m_Metadata:
+          m_Items: []
+        m_Value: Der Clip konnte nicht geladen werden.

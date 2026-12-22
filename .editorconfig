@@ -1,0 +1,40 @@
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{json,asmdef,uxml,uss,xml,csproj,props,targets,yml,yaml}]
+indent_size = 2
+
+[*.cs]
+# C# rules for Musicmania. The reasons are in Documentations/csharp-coding-rules.md.
+# Keep this list in sync with MusicQuiz/Assets/Musicmania/Musicmania.ruleset.
+
+# Fields are camelCase without a prefix; use this. only to resolve a name conflict.
+dotnet_diagnostic.SA1101.severity = none
+
+# Parameter line breaks are not enforced.
+dotnet_diagnostic.SA1116.severity = none
+dotnet_diagnostic.SA1117.severity = none
+
+# No file headers.
+dotnet_diagnostic.SA1633.severity = none
+dotnet_diagnostic.SA1634.severity = none
+dotnet_diagnostic.SA1635.severity = none
+dotnet_diagnostic.SA1636.severity = none
+dotnet_diagnostic.SA1637.severity = none
+dotnet_diagnostic.SA1638.severity = none
+dotnet_diagnostic.SA1639.severity = none
+dotnet_diagnostic.SA1640.severity = none
+dotnet_diagnostic.SA1641.severity = none
+
+# Test classes and test methods describe themselves through their names.
+[**/Tests/**.cs]
+dotnet_diagnostic.SA1600.severity = none
+dotnet_diagnostic.SA1601.severity = none
+dotnet_diagnostic.SA1602.severity = none
+dotnet_diagnostic.CS1591.severity = none
