@@ -69,6 +69,15 @@ MonoBehaviour:
   - rid: 8124822998164963360
   - rid: 8124822998737747968
   - rid: 8124822998737747970
+  - rid: 8124822998995697664
+  - rid: 8124822998995697666
+  - rid: 8124822998995697668
+  - rid: 8124822998995697670
+  - rid: 8124822998995697672
+  - rid: 8124822998995697674
+  - rid: 8124822998995697676
+  - rid: 8124822998995697678
+  - rid: 8124822998995697680
   references:
     version: 2
     RefIds:
@@ -438,3 +447,66 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: Perfekt! Alle {0} richtig
+    - rid: 8124822998995697664
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 128280243298304
+        m_Metadata:
+          m_Items: []
+        m_Value: Sehr leicht
+    - rid: 8124822998995697666
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 128282537582592
+        m_Metadata:
+          m_Items: []
+        m_Value: Leicht
+    - rid: 8124822998995697668
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 128283355471872
+        m_Metadata:
+          m_Items: []
+        m_Value: Mittel
+    - rid: 8124822998995697670
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 128284144001024
+        m_Metadata:
+          m_Items: []
+        m_Value: Schwer
+    - rid: 8124822998995697672
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 128284957696000
+        m_Metadata:
+          m_Items: []
+        m_Value: Sehr schwer
+    - rid: 8124822998995697674
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 128285783973888
+        m_Metadata:
+          m_Items: []
+        m_Value: "{0} / {1} f\xFCr {2}"
+    - rid: 8124822998995697676
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 128286635417600
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} freigeschaltet'
+    - rid: 8124822998995697678
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 128287457501184
+        m_Metadata:
+          m_Items: []
+        m_Value: Weiter zu {0}
+    - rid: 8124822998995697680
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 128288241836032
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} freigeschaltet!'

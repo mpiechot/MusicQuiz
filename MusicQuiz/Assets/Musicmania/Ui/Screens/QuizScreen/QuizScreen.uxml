@@ -18,9 +18,20 @@
       <ui:VisualElement class="section quiz-section">
         <ui:VisualElement class="stage">
           <ui:VisualElement class="stage-top">
-            <ui:VisualElement class="progress-box">
-              <ui:Label name="progressInfo" class="progress-info" />
-              <ui:VisualElement name="progressTrack" class="progress-track" />
+            <ui:VisualElement class="stage-status">
+              <ui:VisualElement name="difficultyRow" class="difficulty-row">
+                <ui:Label name="difficultyName" class="difficulty-name" />
+                <ui:VisualElement class="difficulty-track">
+                  <ui:VisualElement name="difficultyFill" class="difficulty-fill" />
+                  <ui:VisualElement name="difficultyMark" class="difficulty-mark" />
+                </ui:VisualElement>
+                <ui:Label name="difficultyInfo" class="difficulty-info" />
+                <ui:Button name="skipDifficulty" class="btn-dark skip-difficulty" />
+              </ui:VisualElement>
+              <ui:VisualElement class="progress-box">
+                <ui:Label name="progressInfo" class="progress-info" />
+                <ui:VisualElement name="progressTrack" class="progress-track" />
+              </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement class="stage-nav">
               <ui:Button name="nextAction" class="btn-primary next-action" />

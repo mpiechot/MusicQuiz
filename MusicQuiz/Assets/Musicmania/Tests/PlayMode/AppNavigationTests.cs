@@ -138,7 +138,7 @@ namespace Musicmania.Tests
             storageRoot = root;
             var db = new SqliteQuizStore(Path.Combine(root, "musicmania.db"));
             var first = new QuestionData("Song One", $"addressables://{FirstKey}", QuestionDifficulty.Easy, true, Guid.NewGuid());
-            var second = new QuestionData("Song Two", $"addressables://{SecondKey}", QuestionDifficulty.Medium, true, Guid.NewGuid());
+            var second = new QuestionData("Song Two", $"addressables://{SecondKey}", QuestionDifficulty.Easy, true, Guid.NewGuid());
             second.Tipps.Add("Second hint");
             yield return db.InstallAsync(new QuestionPack
             {
@@ -180,7 +180,7 @@ namespace Musicmania.Tests
             Assert.That(source.clip, Is.Null);
             Assert.That(testClips.Released, Does.Contain(SecondKey));
 
-            var updated = new QuestionData("Song Two", $"addressables://{SecondKey}", QuestionDifficulty.Medium, true, second.Id, revision: 2);
+            var updated = new QuestionData("Song Two", $"addressables://{SecondKey}", QuestionDifficulty.Easy, true, second.Id, revision: 2);
             updated.Tipps.Add("Updated second hint");
             yield return db.InstallAsync(new QuestionPack
             {

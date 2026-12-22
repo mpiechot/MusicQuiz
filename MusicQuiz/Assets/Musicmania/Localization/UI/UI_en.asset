@@ -69,6 +69,15 @@ MonoBehaviour:
   - rid: 8124822998164963361
   - rid: 8124822998737747969
   - rid: 8124822998737747971
+  - rid: 8124822998995697665
+  - rid: 8124822998995697667
+  - rid: 8124822998995697669
+  - rid: 8124822998995697671
+  - rid: 8124822998995697673
+  - rid: 8124822998995697675
+  - rid: 8124822998995697677
+  - rid: 8124822998995697679
+  - rid: 8124822998995697681
   references:
     version: 2
     RefIds:
@@ -438,3 +447,66 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: Perfect! All {0} correct
+    - rid: 8124822998995697665
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 128280243298304
+        m_Metadata:
+          m_Items: []
+        m_Value: Very easy
+    - rid: 8124822998995697667
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 128282537582592
+        m_Metadata:
+          m_Items: []
+        m_Value: Easy
+    - rid: 8124822998995697669
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 128283355471872
+        m_Metadata:
+          m_Items: []
+        m_Value: Medium
+    - rid: 8124822998995697671
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 128284144001024
+        m_Metadata:
+          m_Items: []
+        m_Value: Hard
+    - rid: 8124822998995697673
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 128284957696000
+        m_Metadata:
+          m_Items: []
+        m_Value: Very hard
+    - rid: 8124822998995697675
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 128285783973888
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} / {1} for {2}'
+    - rid: 8124822998995697677
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 128286635417600
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} unlocked'
+    - rid: 8124822998995697679
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 128287457501184
+        m_Metadata:
+          m_Items: []
+        m_Value: On to {0}
+    - rid: 8124822998995697681
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 128288241836032
+        m_Metadata:
+          m_Items: []
+        m_Value: '{0} unlocked!'

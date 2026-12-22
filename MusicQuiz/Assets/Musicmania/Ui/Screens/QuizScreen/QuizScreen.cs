@@ -48,6 +48,7 @@ namespace Musicmania.Ui.Screens
         private Button previousRound = null!;
         private Button nextRound = null!;
         private Button nextAction = null!;
+        private Button skipDifficulty = null!;
         private Button mic = null!;
         private CancellationTokenSource? prefetch;
         private ResourceLease<AudioClip>? prefetched;
@@ -112,6 +113,7 @@ namespace Musicmania.Ui.Screens
             previousRound = Root.Q<Button>("previousRound");
             nextRound = Root.Q<Button>("nextRound");
             nextAction = Root.Q<Button>("nextAction");
+            skipDifficulty = Root.Q<Button>("skipDifficulty");
             mic = Root.Q<Button>("mic");
             mic.Add(new LineIcon(LineIconKind.Microphone));
             mic.SetEnabled(false);
@@ -125,6 +127,7 @@ namespace Musicmania.Ui.Screens
             previousRound.clicked += ShowPreviousRound;
             nextRound.clicked += ShowNextRound;
             nextAction.clicked += ShowNextRound;
+            skipDifficulty.clicked += ShowNextDifficulty;
             answer.RegisterCallback<KeyDownEvent>(SubmitOnEnter, TrickleDown.TrickleDown);
             UiText.LanguageChanged += ApplyTexts;
             EnableResponsiveLayout();
@@ -138,7 +141,7 @@ namespace Musicmania.Ui.Screens
         }
 
         /// <summary>
-        ///     Binds a restored session and opens the highest unlocked round without opening a new progress session.
+        ///     Binds a restored session and opens the first round without opening a new progress session.
         /// </summary>
         /// <param name="summary">The selected pack summary.</param>
         /// <param name="quizSession">The existing or restored quiz session.</param>
@@ -243,7 +246,7 @@ namespace Musicmania.Ui.Screens
         private void ShowRound(int value)
         {
             var previous = round;
-            round = Mathf.Clamp(value, 0, Mathf.Max(QuizRounds.Count(Questions.Count) - 1, 0));
+            round = Mathf.Clamp(value, 0, Mathf.Max(QuizRounds.Count(Questions) - 1, 0));
             selected = null;
             hintsOpen = false;
             InvalidatePlayback();
@@ -252,13 +255,94 @@ namespace Musicmania.Ui.Screens
             Refresh();
         }
 
-        private void ShowPreviousRound() => ShowRound(round - 1);
+        private void ShowPreviousRound()
+        {
+            var previous = QuizRounds.NearestUnlocked(Questions, round, -1);
+            if (previous >= 0)
+            {
+                ShowRound(previous);
+            }
+        }
 
         private void ShowNextRound()
         {
-            if (round < QuizRounds.HighestUnlocked(Questions))
+            var next = QuizRounds.NearestUnlocked(Questions, round, 1);
+            if (next >= 0)
             {
-                ShowRound(round + 1);
+                ShowRound(next);
+            }
+        }
+
+        private void ShowNextDifficulty()
+        {
+            var target = QuizRounds.NextDifficultyRound(Questions, round);
+            if (QuizRounds.IsUnlocked(Questions, target))
+            {
+                ShowRound(target);
+            }
+        }
+
+        private string DifficultyName(QuestionDifficulty difficulty) => UiText.Get(difficulty switch
+        {
+            QuestionDifficulty.VeryEasy => UiTextKeys.QuizDifficultyVeryEasy,
+            QuestionDifficulty.Easy => UiTextKeys.QuizDifficultyEasy,
+            QuestionDifficulty.Medium => UiTextKeys.QuizDifficultyMedium,
+            QuestionDifficulty.Hard => UiTextKeys.QuizDifficultyHard,
+            _ => UiTextKeys.QuizDifficultyVeryHard,
+        });
+
+        /// <summary>
+        ///     Shows the difficulty of the current round, its progress towards the next difficulty and, once that is
+        ///     unlocked, the button that skips to it.
+        /// </summary>
+        private void RefreshDifficulty()
+        {
+            var row = Root.Q("difficultyRow");
+            var difficulty = QuizRounds.Difficulty(Questions, round);
+            row.style.display = difficulty == null ? DisplayStyle.None : DisplayStyle.Flex;
+            if (difficulty is not { } current)
+            {
+                return;
+            }
+
+            var progress = QuizRounds.Progress(Questions, current);
+            var nextRound = QuizRounds.NextDifficultyRound(Questions, round);
+            var next = nextRound >= 0 ? QuizRounds.Difficulty(Questions, nextRound) : null;
+            var name = Root.Q<Label>("difficultyName");
+            name.text = DifficultyName(current);
+            foreach (var value in (QuestionDifficulty[])Enum.GetValues(typeof(QuestionDifficulty)))
+            {
+                name.EnableInClassList("difficulty--" + value.ToString().ToLowerInvariant(), value == current);
+            }
+
+            var share = progress.Total == 0 ? 0f : progress.Solved / (float)progress.Total;
+            Root.Q("difficultyFill").style.width = Length.Percent(share * 100f);
+            var mark = Root.Q("difficultyMark");
+            mark.style.display = next == null ? DisplayStyle.None : DisplayStyle.Flex;
+            mark.style.left = Length.Percent(progress.Total == 0 ? 0f : progress.Required * 100f / progress.Total);
+            var reached = next != null && QuizRounds.IsUnlocked(Questions, nextRound);
+            row.EnableInClassList("reached", reached || (next == null && progress.Solved == progress.Total));
+
+            var info = Root.Q<Label>("difficultyInfo");
+            if (next is not { } following)
+            {
+                info.text = UiText.Get(UiTextKeys.MenuPackProgress, progress.Solved, progress.Total);
+            }
+            else if (reached)
+            {
+                info.text = UiText.Get(UiTextKeys.QuizDifficultyUnlocked, DifficultyName(following));
+            }
+            else
+            {
+                info.text = UiText.Get(UiTextKeys.QuizDifficultyProgress, progress.Solved, progress.Required, DifficultyName(following));
+            }
+
+            skipDifficulty.style.display = reached ? DisplayStyle.Flex : DisplayStyle.None;
+            if (reached && next is { } target)
+            {
+                skipDifficulty.Clear();
+                skipDifficulty.Add(new Label(UiText.Get(UiTextKeys.QuizSkipDifficulty, DifficultyName(target))));
+                skipDifficulty.Add(new LineIcon(LineIconKind.ChevronRight));
             }
         }
 
@@ -308,7 +392,7 @@ namespace Musicmania.Ui.Screens
                 return;
             }
 
-            var unlockedBefore = QuizRounds.HighestUnlocked(Questions);
+            var unlockedBefore = QuizRounds.Unlocked(Questions);
             if (selected.SubmitAnswer(answer.value))
             {
                 ProgressChanged?.Invoke(selected.CaptureProgress());
@@ -341,16 +425,28 @@ namespace Musicmania.Ui.Screens
         ///     Plays the full-screen celebration when a correct answer completes the round or unlocks the next one, and
         ///     the normal correct tone otherwise.
         /// </summary>
-        /// <param name="unlockedBefore">The highest unlocked round before the answer.</param>
-        private void CelebrateRound(int unlockedBefore)
+        /// <param name="unlockedBefore">The unlocked flags of all rounds before the answer.</param>
+        private void CelebrateRound(bool[] unlockedBefore)
         {
             var roundQuestions = QuizRounds.Questions(Questions, round);
-            if (QuizRounds.Solved(Questions, round) == roundQuestions.Count)
+            var unlockedNow = QuizRounds.Unlocked(Questions);
+            var opened = Enumerable.Range(0, unlockedNow.Length).Where(index => unlockedNow[index] && (index >= unlockedBefore.Length || !unlockedBefore[index])).ToList();
+            var newDifficulty = opened
+                .Where(index => index > 0 && QuizRounds.Difficulty(Questions, index) != QuizRounds.Difficulty(Questions, index - 1))
+                .Select(index => QuizRounds.Difficulty(Questions, index))
+                .FirstOrDefault();
+            if (newDifficulty is { } difficulty)
+            {
+                // Reaching the next difficulty is the biggest moment, so it gets the big celebration.
+                Player.PlayEffect(FeedbackTones.Perfect);
+                celebration.Rain(UiText.Get(UiTextKeys.QuizDifficultyBanner, DifficultyName(difficulty)));
+            }
+            else if (QuizRounds.Solved(Questions, round) == roundQuestions.Count)
             {
                 Player.PlayEffect(FeedbackTones.Perfect);
                 celebration.Rain(UiText.Get(UiTextKeys.QuizPerfect, roundQuestions.Count));
             }
-            else if (QuizRounds.HighestUnlocked(Questions) > unlockedBefore)
+            else if (opened.Count > 0)
             {
                 Player.PlayEffect(FeedbackTones.Unlocked);
                 celebration.Burst(UiText.Get(UiTextKeys.QuizUnlocked));
@@ -432,7 +528,6 @@ namespace Musicmania.Ui.Screens
         private void Refresh()
         {
             var questions = Questions;
-            var unlocked = QuizRounds.HighestUnlocked(questions);
             var required = QuizRounds.Required(questions, round);
             var solved = QuizRounds.Solved(questions, round);
 
@@ -447,9 +542,13 @@ namespace Musicmania.Ui.Screens
                 track.Add(bar);
             }
 
-            previousRound.SetEnabled(round > 0);
-            nextRound.SetEnabled(round < unlocked);
-            nextAction.style.display = round < unlocked ? DisplayStyle.Flex : DisplayStyle.None;
+            RefreshDifficulty();
+            previousRound.SetEnabled(QuizRounds.NearestUnlocked(questions, round, -1) >= 0);
+            nextRound.SetEnabled(QuizRounds.NearestUnlocked(questions, round, 1) >= 0);
+
+            // "Next 5" stays within the difficulty; the skip button covers the step to the next difficulty.
+            var nextInDifficulty = QuizRounds.IsUnlocked(questions, round + 1) && QuizRounds.Difficulty(questions, round + 1) == QuizRounds.Difficulty(questions, round);
+            nextAction.style.display = nextInDifficulty ? DisplayStyle.Flex : DisplayStyle.None;
             records?.Refresh(selected, playing, clipUnavailable);
             backdrop.Active = playing && !clipUnavailable;
 
@@ -640,6 +739,7 @@ namespace Musicmania.Ui.Screens
                 previousRound.clicked -= ShowPreviousRound;
                 nextRound.clicked -= ShowNextRound;
                 nextAction.clicked -= ShowNextRound;
+                skipDifficulty.clicked -= ShowNextDifficulty;
                 answer.UnregisterCallback<KeyDownEvent>(SubmitOnEnter, TrickleDown.TrickleDown);
                 UiText.LanguageChanged -= ApplyTexts;
             }

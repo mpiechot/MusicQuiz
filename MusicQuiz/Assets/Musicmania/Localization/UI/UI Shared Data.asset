@@ -277,6 +277,51 @@ MonoBehaviour:
     m_Flags: 1
     m_Metadata:
       m_Items: []
+  - m_Id: 128280243298304
+    m_Key: quiz.difficulty-very-easy
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 128282537582592
+    m_Key: quiz.difficulty-easy
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 128283355471872
+    m_Key: quiz.difficulty-medium
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 128284144001024
+    m_Key: quiz.difficulty-hard
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 128284957696000
+    m_Key: quiz.difficulty-very-hard
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 128285783973888
+    m_Key: quiz.difficulty-progress
+    m_Flags: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 128286635417600
+    m_Key: quiz.difficulty-unlocked
+    m_Flags: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 128287457501184
+    m_Key: quiz.skip-difficulty
+    m_Flags: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 128288241836032
+    m_Key: quiz.difficulty-banner
+    m_Flags: 1
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   references:

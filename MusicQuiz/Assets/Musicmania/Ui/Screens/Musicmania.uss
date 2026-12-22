@@ -573,6 +573,101 @@ Label {
     flex-grow: 1;
 }
 
+.stage-status {
+    flex-shrink: 1;
+}
+
+.difficulty-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 9px;
+}
+
+.difficulty-name {
+    margin-right: 12px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    letter-spacing: 0.6px;
+    -unity-font-definition: url("project://database/Assets/Musicmania/Ui/Fonts/Inter-Bold.ttf");
+    color: #17141f;
+    background-color: var(--mm-muted);
+}
+
+.difficulty--veryeasy {
+    background-color: #8fe3b8;
+}
+
+.difficulty--easy {
+    background-color: #8ad4e8;
+}
+
+.difficulty--medium {
+    background-color: #f9c97b;
+}
+
+.difficulty--hard {
+    background-color: #f7a072;
+}
+
+.difficulty--veryhard {
+    background-color: #f38ea8;
+}
+
+.difficulty-track {
+    width: 170px;
+    height: 7px;
+    margin-right: 12px;
+    border-radius: 4px;
+    background-color: #3a3647;
+}
+
+.narrow .difficulty-track {
+    width: 110px;
+}
+
+.difficulty-fill {
+    height: 100%;
+    border-radius: 4px;
+    background-color: #9b8cff;
+}
+
+.difficulty-row.reached .difficulty-fill {
+    background-color: var(--mm-good);
+}
+
+.difficulty-mark {
+    position: absolute;
+    top: -4px;
+    width: 2px;
+    height: 15px;
+    margin-left: -1px;
+    border-radius: 1px;
+    background-color: #f9f7fc;
+}
+
+.difficulty-info {
+    color: #c9c5d8;
+    font-size: 12px;
+    -unity-font-definition: url("project://database/Assets/Musicmania/Ui/Fonts/Inter-Bold.ttf");
+}
+
+.difficulty-row.reached .difficulty-info {
+    color: var(--mm-good);
+}
+
+.skip-difficulty {
+    min-height: 28px;
+    margin-left: 12px;
+    padding: 4px 8px 4px 11px;
+    font-size: 12px;
+}
+
+.skip-difficulty > .icon {
+    margin-left: 3px;
+    margin-right: 0;
+}
+
 .progress-box {
     flex-direction: row;
     align-items: center;
@@ -612,7 +707,7 @@ Label {
 
 .stage-top {
     flex-direction: row;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     min-height: 30px;
     color: #a6a4b9;

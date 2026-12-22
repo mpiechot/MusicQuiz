@@ -37,9 +37,12 @@ Ein Dialog über dem aktuellen Screen:
 ## Quiz (`QuizScreen`)
 
 - **Kopfleiste:** „MUSICMANIA / Paketname“. Ein Klick auf das Logo führt zurück zu den Paketen. Rechts öffnet das Zahnrad die Einstellungen.
-- **Runden:** Die Fragen werden in Runden zu je 5 aufgeteilt, in der Reihenfolge der Session, also nach Schwierigkeit. 3 richtige Antworten schalten die nächste Runde frei. Eine kürzere letzte Runde braucht nur so viele, wie sie Fragen hat.
-  - Die Regel liegt im Core (`QuizRounds`) und ist dort getestet.
-  - Beim Öffnen zeigt der Screen immer die erste Runde. Mit ‹ › oder „Nächste 5“ wechselt man zwischen freigeschalteten Runden.
+- **Runden und Schwierigkeiten:** Die Fragen werden pro Schwierigkeit (Sehr leicht bis Sehr schwer) in Runden zu je 5 aufgeteilt; eine Runde mischt nie zwei Schwierigkeiten. Innerhalb einer Schwierigkeit gilt die Reihenfolge der Session.
+  - Innerhalb einer Schwierigkeit schalten 3 richtige Antworten die nächste Runde frei. Eine kürzere Runde braucht nur so viele, wie sie Fragen hat.
+  - Die nächste Schwierigkeit öffnet sich, sobald 70 % der Fragen der aktuellen gelöst sind (aufgerundet, z. B. 15 von 21). Das gilt auch, wenn eine spätere Runde der aktuellen Schwierigkeit noch gesperrt ist.
+  - Die Regeln liegen im Core (`QuizRounds`, `DifficultyProgress`) und sind dort getestet.
+  - Beim Öffnen zeigt der Screen immer die erste Runde. ‹ › springen zur nächsten freigeschalteten Runde und überspringen gesperrte. „Nächste 5“ erscheint, wenn die folgende Runde derselben Schwierigkeit offen ist.
+  - Über dem Runden-Fortschritt steht die aktuelle Schwierigkeit als farbiges Etikett, ein Balken mit den gelösten Fragen der Schwierigkeit und einer Markierung bei 70 % sowie „9 / 15 für Leicht“. Ist die nächste Schwierigkeit offen, steht dort „Leicht freigeschaltet“ und der Button „Weiter zu Leicht“ springt in deren erste Runde. In der schwersten Schwierigkeit steht „n / m gelöst“.
   - Beim Rundenwechsel wischen die Platten zur Seite weg (vorwärts nach links, zurück nach rechts). Kurz bleiben nur die leeren Notenlinien stehen, dann blenden die neuen Platten nacheinander an ihren Positionen ein. Eine Platte mit Fragebild erscheint erst, wenn das Bild geladen ist (spätestens nach 1,5 s), damit keine Bilder nachträglich aufploppen. Während des Wegwischens werden Klicks ignoriert.
   - Oben links steht „n / 3 richtig“ mit drei Balken für die aktuelle Runde.
 - **Bühne:** Violinschlüssel und fünf Schallplatten (`QuestionRoundPresenter`) auf Notenlinien, mit zufälligem Höhenversatz pro Runde. Die Fragennummer steht auf dem Label in der Mitte der Platte und dreht sich mit.
@@ -53,6 +56,7 @@ Ein Dialog über dem aktuellen Screen:
 - **Antwort:** Eingabefeld (Platzhalter „Wie lautet der Titel?“ bzw. „Wie heißt die Reihe?“), Mikrofon, „Check“ und „Tipp“ in einer Zeile. Statt Text gibt es Rückmeldung über Effekte und kurze Töne (`FeedbackTones`, zur Laufzeit erzeugt):
   - richtig: Platte leuchtet grün auf, Noten sprühen heraus, aufsteigender Dur-Akkord; der Clip stoppt.
   - schaltet die Antwort die nächste Runde frei: Noten fliegen über den ganzen Screen, Banner „Nächste 5 freigeschaltet!“, schnelles Arpeggio über zwei Oktaven.
+  - schaltet die Antwort die nächste Schwierigkeit frei: Notenregen, Banner „Leicht freigeschaltet!“ und Fanfare.
   - sind alle Fragen der Runde gelöst: Notenregen von oben, Fontänen aus beiden unteren Ecken, goldenes Banner „Perfekt! Alle 5 richtig“ und eine kurze Fanfare (`CelebrationLayer`).
   - fast richtig: goldenes Leuchten, zwei gleiche Töne.
   - falsch: rotes Leuchten, Platte und Eingabefeld schütteln sich, absteigender Ton.
@@ -89,7 +93,8 @@ Ein Dialog über dem aktuellen Screen:
 
 ## Verifikation
 
-- Core-Tests für `QuizRounds` und für das Entfernen und Wiederherstellen von Paketen.
+- Core-Tests für `QuizRounds` (Runden pro Schwierigkeit, 3-von-5, 70 %-Regel mit gesperrter Zwischenrunde, Aufrunden) und für das Entfernen und Wiederherstellen von Paketen.
+- Die Schwierigkeitsanzeige wurde mit dem Games-Paket als Screenshot geprüft (Fortschritt, freigeschaltet mit Skip-Button, nächste Schwierigkeit, 4:3).
 - EditMode prüft die benannten Elemente beider Screens und dass Cover und Fragebilder der mitgelieferten Pakete existieren.
 - PlayMode prüft Navigation, Wiedergabe (auch einer gelösten Frage), Antworten (über die Klasse `correct` der Platte), Tipps, das Freischalt-Banner und den Wiedereinstieg in Runde 1 über die echte UI.
 - Hintergrund und beide Feiern wurden als Screenshots geprüft; die Töne wurden nicht angehört.

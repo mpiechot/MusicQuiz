@@ -176,6 +176,51 @@ namespace Musicmania.Ui.Localization
         public const string QuizNextRound = "quiz.next-round";
 
         /// <summary>
+        ///     The name of the very easy difficulty.
+        /// </summary>
+        public const string QuizDifficultyVeryEasy = "quiz.difficulty-very-easy";
+
+        /// <summary>
+        ///     The name of the easy difficulty.
+        /// </summary>
+        public const string QuizDifficultyEasy = "quiz.difficulty-easy";
+
+        /// <summary>
+        ///     The name of the medium difficulty.
+        /// </summary>
+        public const string QuizDifficultyMedium = "quiz.difficulty-medium";
+
+        /// <summary>
+        ///     The name of the hard difficulty.
+        /// </summary>
+        public const string QuizDifficultyHard = "quiz.difficulty-hard";
+
+        /// <summary>
+        ///     The name of the very hard difficulty.
+        /// </summary>
+        public const string QuizDifficultyVeryHard = "quiz.difficulty-very-hard";
+
+        /// <summary>
+        ///     The progress towards the next difficulty; placeholders <c>{0}</c>, <c>{1}</c> and <c>{2}</c> are the solved and required questions and the next difficulty.
+        /// </summary>
+        public const string QuizDifficultyProgress = "quiz.difficulty-progress";
+
+        /// <summary>
+        ///     The status once the next difficulty is unlocked; placeholder <c>{0}</c> is its name.
+        /// </summary>
+        public const string QuizDifficultyUnlocked = "quiz.difficulty-unlocked";
+
+        /// <summary>
+        ///     The button that jumps to the first round of the next difficulty; placeholder <c>{0}</c> is its name.
+        /// </summary>
+        public const string QuizSkipDifficulty = "quiz.skip-difficulty";
+
+        /// <summary>
+        ///     The celebration banner when a difficulty is unlocked; placeholder <c>{0}</c> is its name.
+        /// </summary>
+        public const string QuizDifficultyBanner = "quiz.difficulty-banner";
+
+        /// <summary>
         ///     The banner when a correct answer unlocks the next round.
         /// </summary>
         public const string QuizUnlocked = "quiz.unlocked";
