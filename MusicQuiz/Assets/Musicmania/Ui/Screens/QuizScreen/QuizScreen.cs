@@ -22,8 +22,9 @@ namespace Musicmania.Ui.Screens
     ///     prototype in Documentations/Musicmania-UI.html.
     /// </summary>
     /// <remarks>
-    ///     Answers give visual and sound feedback instead of text. The screen polls the audio player to notice when a
-    ///     clip played to the end and then stops the record.
+    ///     Answers give visual and sound feedback instead of text; unlocking the next round and a perfect round get a
+    ///     full-screen celebration. While a clip plays, a blurred backdrop of notes glows behind the UI. The screen polls
+    ///     the audio player to notice when a clip played to the end and then stops the record.
     /// </remarks>
     public sealed class QuizScreen : ScreenBase
     {
@@ -35,6 +36,8 @@ namespace Musicmania.Ui.Screens
         private QuestionPackSummary? pack;
         private QuizQuestion? selected;
         private IVisualElementScheduledItem? playbackWatch;
+        private MusicBackdrop backdrop = null!;
+        private CelebrationLayer celebration = null!;
         private TextField answer = null!;
         private Button submit = null!;
         private Button hint = null!;
@@ -87,6 +90,7 @@ namespace Musicmania.Ui.Screens
         public override void Hide()
         {
             InvalidatePlayback();
+            backdrop.Active = false;
             ReleaseRecords();
             selected = null;
             session = null;
@@ -125,6 +129,10 @@ namespace Musicmania.Ui.Screens
             UiText.LanguageChanged += ApplyTexts;
             EnableResponsiveLayout();
             playbackWatch = Root.schedule.Execute(WatchPlayback).Every(100);
+            backdrop = new MusicBackdrop();
+            Root.Q("shell").Insert(0, backdrop);
+            celebration = new CelebrationLayer();
+            Root.Add(celebration);
             initialized = true;
             ApplyTexts();
         }
@@ -149,7 +157,8 @@ namespace Musicmania.Ui.Screens
             Root.Q("questionList").Add(records);
             SetResetPending(false);
             SetSaveStatus(string.Empty, false);
-            ShowRound(QuizRounds.HighestUnlocked(quizSession.Questions));
+            // Always start on the first page; later rounds stay reachable with › and "Nächste 5".
+            ShowRound(0);
         }
 
         /// <summary>
@@ -254,7 +263,7 @@ namespace Musicmania.Ui.Screens
 
         private void SelectQuestion(QuizQuestion question)
         {
-            if (selected == question && !question.IsSolved)
+            if (selected == question)
             {
                 // A second click on the selected record toggles playback, as in the prototype.
                 if (playing)
@@ -281,11 +290,7 @@ namespace Musicmania.Ui.Screens
             hintsOpen = question.RevealedHints.Count > 0;
             answer.SetValueWithoutNotify(question.Answer);
             InvalidatePlayback();
-            if (!question.IsSolved)
-            {
-                PlayAsync(question).Forget();
-            }
-
+            PlayAsync(question).Forget();
             Refresh();
         }
 
@@ -302,6 +307,7 @@ namespace Musicmania.Ui.Screens
                 return;
             }
 
+            var unlockedBefore = QuizRounds.HighestUnlocked(Questions);
             if (selected.SubmitAnswer(answer.value))
             {
                 ProgressChanged?.Invoke(selected.CaptureProgress());
@@ -311,8 +317,8 @@ namespace Musicmania.Ui.Screens
             if (result == AnswerResult.Correct)
             {
                 InvalidatePlayback();
-                Player.PlayEffect(FeedbackTones.Correct);
                 Flash(answer, "input-good", 900);
+                CelebrateRound(unlockedBefore);
             }
             else if (result == AnswerResult.Close)
             {
@@ -328,6 +334,30 @@ namespace Musicmania.Ui.Screens
 
             records?.Celebrate(selected, result);
             Refresh();
+        }
+
+        /// <summary>
+        ///     Plays the full-screen celebration when a correct answer completes the round or unlocks the next one, and
+        ///     the normal correct tone otherwise.
+        /// </summary>
+        /// <param name="unlockedBefore">The highest unlocked round before the answer.</param>
+        private void CelebrateRound(int unlockedBefore)
+        {
+            var roundQuestions = QuizRounds.Questions(Questions, round);
+            if (QuizRounds.Solved(Questions, round) == roundQuestions.Count)
+            {
+                Player.PlayEffect(FeedbackTones.Perfect);
+                celebration.Rain(UiText.Get(UiTextKeys.QuizPerfect, roundQuestions.Count));
+            }
+            else if (QuizRounds.HighestUnlocked(Questions) > unlockedBefore)
+            {
+                Player.PlayEffect(FeedbackTones.Unlocked);
+                celebration.Burst(UiText.Get(UiTextKeys.QuizUnlocked));
+            }
+            else
+            {
+                Player.PlayEffect(FeedbackTones.Correct);
+            }
         }
 
         private void SubmitOnEnter(KeyDownEvent evt)
@@ -420,6 +450,7 @@ namespace Musicmania.Ui.Screens
             nextRound.SetEnabled(round < unlocked);
             nextAction.style.display = round < unlocked ? DisplayStyle.Flex : DisplayStyle.None;
             records?.Refresh(selected, playing, clipUnavailable);
+            backdrop.Active = playing && !clipUnavailable;
 
             var locked = selected == null || selected.IsSolved;
             answer.SetEnabled(!locked);

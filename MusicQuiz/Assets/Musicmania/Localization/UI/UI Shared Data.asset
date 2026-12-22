@@ -267,6 +267,16 @@ MonoBehaviour:
     m_Flags: 1
     m_Metadata:
       m_Items: []
+  - m_Id: 124150795821056
+    m_Key: quiz.unlocked
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 124153064939520
+    m_Key: quiz.perfect
+    m_Flags: 1
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   references:

@@ -39,16 +39,20 @@ Ein Dialog über dem aktuellen Screen:
 - **Kopfleiste:** „MUSICMANIA / Paketname“. Ein Klick auf das Logo führt zurück zu den Paketen. Rechts öffnet das Zahnrad die Einstellungen.
 - **Runden:** Die Fragen werden in Runden zu je 5 aufgeteilt, in der Reihenfolge der Session, also nach Schwierigkeit. 3 richtige Antworten schalten die nächste Runde frei. Eine kürzere letzte Runde braucht nur so viele, wie sie Fragen hat.
   - Die Regel liegt im Core (`QuizRounds`) und ist dort getestet.
-  - Beim Öffnen zeigt der Screen die höchste freigeschaltete Runde. Mit ‹ › oder „Nächste 5“ wechselt man zwischen freigeschalteten Runden.
+  - Beim Öffnen zeigt der Screen immer die erste Runde. Mit ‹ › oder „Nächste 5“ wechselt man zwischen freigeschalteten Runden.
   - Oben links steht „n / 3 richtig“ mit drei Balken für die aktuelle Runde.
 - **Bühne:** Violinschlüssel und fünf Schallplatten (`QuestionRoundPresenter`) auf Notenlinien, mit zufälligem Höhenversatz pro Runde. Die Fragennummer steht auf dem Label in der Mitte der Platte und dreht sich mit.
-  - Ein Klick wählt die Frage und spielt den Clip, ein zweiter Klick pausiert bzw. setzt fort.
+  - Ein Klick wählt die Frage und spielt den Clip, ein zweiter Klick pausiert bzw. setzt fort. Das gilt auch für bereits gelöste Fragen.
   - Die gewählte Platte hat einen Regenbogenrand. Während der Clip läuft, dreht sie sich und vier wechselnde Noten (♩ ♪ ♫ ♬ 𝅗𝅥 𝅘𝅥𝅯) schweben in Regenbogenfarben um sie.
   - Ist der Clip zu Ende, steht die Platte wieder in der Ausgangslage. Sie bleibt gewählt (Regenbogenrand), ohne Noten. Ein weiterer Klick spielt den Clip erneut.
+  - Wählt man eine andere Platte, dreht sich die vorherige ebenfalls zurück, damit ihre Nummer lesbar bleibt.
+  - Während ein Clip läuft, leuchtet der Hintergrund lila und rosa, und stark weichgezeichnete Noten ziehen langsam nach oben (`MusicBackdrop`, USS `filter: blur()`). Bühne und Antwortbereich sind halbtransparent, dadurch wirkt die UI wie Milchglas davor.
   - Eine richtig beantwortete Platte hat ein grünes Label und zeigt das Bild der Frage (`imageResourceKey`, falls vorhanden) über den Rillen. Gelöste Fragen spielen nicht erneut.
   - Fehlt der Clip, wird die Platte blass dargestellt.
 - **Antwort:** Eingabefeld (Platzhalter „Wie lautet der Titel?“ bzw. „Wie heißt die Reihe?“), Mikrofon, „Check“ und „Tipp“ in einer Zeile. Statt Text gibt es Rückmeldung über Effekte und kurze Töne (`FeedbackTones`, zur Laufzeit erzeugt):
   - richtig: Platte leuchtet grün auf, Noten sprühen heraus, aufsteigender Dur-Akkord; der Clip stoppt.
+  - schaltet die Antwort die nächste Runde frei: Noten fliegen über den ganzen Screen, Banner „Nächste 5 freigeschaltet!“, schnelles Arpeggio über zwei Oktaven.
+  - sind alle Fragen der Runde gelöst: Notenregen von oben, Fontänen aus beiden unteren Ecken, goldenes Banner „Perfekt! Alle 5 richtig“ und eine kurze Fanfare (`CelebrationLayer`).
   - fast richtig: goldenes Leuchten, zwei gleiche Töne.
   - falsch: rotes Leuchten, Platte und Eingabefeld schütteln sich, absteigender Ton.
   - leere Eingabe: das Eingabefeld schüttelt sich.
@@ -63,6 +67,8 @@ Ein Dialog über dem aktuellen Screen:
 | `PackSleeve` | Zeichnet das Plattencover-Motiv, beschriftet es und legt ein vorhandenes Paketbild darüber. |
 | `LineIcon` | Zeichnet die Lucide-Icons des Prototyps und zusätzlich Zahnrad, Stift und Schließen. |
 | `ConfirmDialog` | Ja/Nein-Dialog über dem Screen; ein Klick daneben zählt als „Nein“. |
+| `MusicBackdrop` | Glühender, weichgezeichneter Notenhintergrund hinter dem Quiz, blendet beim Abspielen ein und aus. |
+| `CelebrationLayer` | Vollbild-Feier aus fliegenden Noten mit Banner, über der ganzen UI und ohne Klicks abzufangen. |
 | `FeedbackTones` | Erzeugt die kurzen Antwort-Töne als `AudioClip`. `AudioPlayer.PlayEffect` spielt sie neben dem Clip ab. |
 | `SettingsPresenter` | Einstellungsdialog (Sprache, Paket, Beenden). |
 | `QuestionRoundPresenter` | Zeigt die Fragen einer Runde als Schallplatten, animiert Noten und Antwort-Effekte und lädt die Bilder gelöster Fragen (eigene Leases, beim Rundenwechsel freigegeben). |
@@ -84,5 +90,6 @@ Ein Dialog über dem aktuellen Screen:
 
 - Core-Tests für `QuizRounds` und für das Entfernen und Wiederherstellen von Paketen.
 - EditMode prüft die benannten Elemente beider Screens und dass Cover und Fragebilder der mitgelieferten Pakete existieren.
-- PlayMode prüft Navigation, Wiedergabe, Antworten (über die Klasse `correct` der Platte) und Tipps über die echte UI.
+- PlayMode prüft Navigation, Wiedergabe (auch einer gelösten Frage), Antworten (über die Klasse `correct` der Platte), Tipps, das Freischalt-Banner und den Wiedereinstieg in Runde 1 über die echte UI.
+- Hintergrund und beide Feiern wurden als Screenshots geprüft; die Töne wurden nicht angehört.
 - Zusätzlich wurden beide Screens in den drei Formaten oben, im Auswahlmodus, mit Dialogen, beim Abspielen und nach Clip-Ende in eine RenderTexture gerendert und angesehen. Der Test dafür wurde danach entfernt. Langes Drücken mit echter Maus oder Touch wurde dabei nicht ausgelöst (Batchmode), sondern über die Presenter-Methoden.

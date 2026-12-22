@@ -176,6 +176,16 @@ namespace Musicmania.Ui.Localization
         public const string QuizNextRound = "quiz.next-round";
 
         /// <summary>
+        ///     The banner when a correct answer unlocks the next round.
+        /// </summary>
+        public const string QuizUnlocked = "quiz.unlocked";
+
+        /// <summary>
+        ///     The banner when every question of a round is solved; placeholder <c>{0}</c> is the number of questions.
+        /// </summary>
+        public const string QuizPerfect = "quiz.perfect";
+
+        /// <summary>
         ///     The tooltip of a record; placeholder <c>{0}</c> is the question number.
         /// </summary>
         public const string QuizQuestionNumber = "quiz.question-number";

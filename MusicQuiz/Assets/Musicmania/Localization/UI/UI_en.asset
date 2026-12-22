@@ -67,6 +67,8 @@ MonoBehaviour:
   - rid: 8124822998164963357
   - rid: 8124822998164963359
   - rid: 8124822998164963361
+  - rid: 8124822998737747969
+  - rid: 8124822998737747971
   references:
     version: 2
     RefIds:
@@ -422,3 +424,17 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: "Really reset the progress of \u201C{0}\u201D?"
+    - rid: 8124822998737747969
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 124150795821056
+        m_Metadata:
+          m_Items: []
+        m_Value: Next 5 unlocked!
+    - rid: 8124822998737747971
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 124153064939520
+        m_Metadata:
+          m_Items: []
+        m_Value: Perfect! All {0} correct

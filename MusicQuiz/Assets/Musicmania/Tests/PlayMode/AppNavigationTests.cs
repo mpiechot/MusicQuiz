@@ -194,10 +194,57 @@ namespace Musicmania.Tests
             yield return WaitFor(() => FindRecord(2) != null);
             Click(FindRecord(2)!);
 
-            // A solved record does not play again; the quiz shows the saved state and the updated hint.
+            // A solved record still plays its clip; the quiz shows the saved state and the updated hint.
             Assert.That(FindRecord(2)!.ClassListContains("correct"), Is.True);
-            Assert.That(source.clip, Is.Null);
+            yield return WaitFor(() => source.clip == testClips.Second);
             Assert.That(HintTexts(quiz), Is.EqualTo(new[] { "Updated second hint" }));
+        }
+
+        /// <summary>
+        ///     Verifies that unlocking the next round celebrates and that a reopened pack starts on the first round.
+        /// </summary>
+        /// <returns>The Unity test coroutine.</returns>
+        [UnityTest]
+        public IEnumerator UnlockingCelebratesAndReopeningStartsOnTheFirstRound()
+        {
+            var root = Path.Combine(Path.GetTempPath(), "musicmania-unity-" + Guid.NewGuid().ToString("N"));
+            storageRoot = root;
+            var db = new SqliteQuizStore(Path.Combine(root, "musicmania.db"));
+            var questions = Enumerable.Range(0, 6)
+                .Select(_ => new QuestionData("Song", string.Empty, QuestionDifficulty.Easy, true, Guid.NewGuid()))
+                .ToArray();
+            yield return db.InstallAsync(new QuestionPack
+            {
+                Id = Guid.NewGuid(),
+                Name = "Games",
+                Questions = questions,
+            }).AsUniTask().ToCoroutine();
+            using (UseTestPack(db))
+            {
+                yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Additive);
+            }
+
+            yield return WaitFor(() => FindPack("Games", 0, 6) != null);
+            Click(FindPack("Games", 0, 6)!);
+            yield return WaitFor(() => FindRecord(1) != null);
+            var quiz = FindRoot<QuizScreen>()!;
+            var banner = quiz.Q<Label>(className: "celebration-banner");
+            for (var number = 1; number <= 3; number++)
+            {
+                Click(FindRecord(number)!);
+                quiz.Q<TextField>("answer").value = "Song";
+                Click(quiz.Q<Button>("submit"));
+                Assert.That(banner.style.display.value == DisplayStyle.Flex, Is.EqualTo(number == 3), $"Banner after answer {number}");
+            }
+
+            Assert.That(banner.text, Is.EqualTo("Nächste 5 freigeschaltet!"));
+            Assert.That(quiz.Q<Button>("nextRound").enabledSelf, Is.True);
+
+            Click(quiz.Q<Button>("exit"));
+            yield return WaitFor(() => FindPack("Games", 3, 6) != null);
+            Click(FindPack("Games", 3, 6)!);
+            yield return WaitFor(() => FindRecord(1) != null);
+            Assert.That(FindRecord(6), Is.Null, "The reopened pack shows the first round.");
         }
 
         /// <summary>

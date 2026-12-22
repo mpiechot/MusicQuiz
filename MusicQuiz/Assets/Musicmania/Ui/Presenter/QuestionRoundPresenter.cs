@@ -101,7 +101,7 @@ namespace Musicmania.Ui.Presenter
             foreach (var record in records)
             {
                 var isSelected = record.Question == selected;
-                record.Update(isSelected, isSelected && playing && !record.Question.IsSolved, isSelected && unavailable);
+                record.Update(isSelected, isSelected && playing, isSelected && unavailable);
             }
 
             LoadPicturesAsync().Forget();
@@ -289,6 +289,11 @@ namespace Musicmania.Ui.Presenter
                 Vinyl.Label = solved ? VinylLabel.Correct : selected ? VinylLabel.Selected : VinylLabel.Neutral;
                 Vinyl.Rainbow = selected;
                 Vinyl.Spinning = playing;
+                if (!selected)
+                {
+                    // A record left before its clip ended turns back, so its number stays readable.
+                    Vinyl.ResetRotation();
+                }
             }
 
             public void Burst(float now)

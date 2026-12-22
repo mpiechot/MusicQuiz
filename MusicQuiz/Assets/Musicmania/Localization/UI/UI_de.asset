@@ -67,6 +67,8 @@ MonoBehaviour:
   - rid: 8124822998164963356
   - rid: 8124822998164963358
   - rid: 8124822998164963360
+  - rid: 8124822998737747968
+  - rid: 8124822998737747970
   references:
     version: 2
     RefIds:
@@ -422,3 +424,17 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: "Fortschritt von \u201E{0}\u201C wirklich zur\xFCcksetzen?"
+    - rid: 8124822998737747968
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 124150795821056
+        m_Metadata:
+          m_Items: []
+        m_Value: "N\xE4chste 5 freigeschaltet!"
+    - rid: 8124822998737747970
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 124153064939520
+        m_Metadata:
+          m_Items: []
+        m_Value: Perfekt! Alle {0} richtig

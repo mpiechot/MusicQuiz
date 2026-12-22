@@ -604,10 +604,10 @@ Label {
     overflow: hidden;
     padding: 14px 20px 8px 20px;
     border-width: 1px;
-    border-color: #302d40;
+    border-color: rgba(72, 66, 96, 0.6);
     border-radius: 13px;
-    background-color: #15151f;
-    background-image: radial-gradient(ellipse at 50% 40%, #28233b 0%, rgba(21, 21, 31, 0) 70%);
+    background-color: rgba(21, 21, 31, 0.62);
+    background-image: radial-gradient(ellipse at 50% 40%, rgba(40, 35, 59, 0.8) 0%, rgba(21, 21, 31, 0) 70%);
 }
 
 .stage-top {
@@ -866,9 +866,9 @@ Label {
     margin-top: 12px;
     padding: 14px 16px;
     border-width: 1px;
-    border-color: #353344;
+    border-color: rgba(78, 74, 100, 0.6);
     border-radius: 13px;
-    background-color: #1b1b26;
+    background-color: rgba(27, 27, 38, 0.72);
 }
 
 .answer-side {
@@ -1009,4 +1009,100 @@ Label {
 .save-row .toast {
     margin: 8px 10px 0 0;
     min-height: 0;
+}
+
+/* Frosted-glass backdrop while a clip plays, behind the whole quiz UI. */
+
+.music-backdrop {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 1.2s;
+}
+
+.music-backdrop.active {
+    opacity: 1;
+}
+
+.backdrop-glow {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.backdrop-glow--purple {
+    background-image: radial-gradient(ellipse at 22% 72%, rgba(186, 92, 255, 0.45) 0%, rgba(186, 92, 255, 0) 55%);
+}
+
+.backdrop-glow--pink {
+    background-image: radial-gradient(ellipse at 78% 30%, rgba(255, 96, 190, 0.4) 0%, rgba(255, 96, 190, 0) 55%);
+}
+
+.backdrop-glow--rose {
+    background-image: radial-gradient(ellipse at 55% 95%, rgba(255, 168, 200, 0.3) 0%, rgba(255, 168, 200, 0) 50%);
+}
+
+.backdrop-notes {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0.95;
+    filter: blur(10px);
+}
+
+.backdrop-note {
+    position: absolute;
+    left: 0;
+    top: 0;
+    -unity-font-definition: url("project://database/Assets/Musicmania/Ui/Fonts/NotoMusic-Regular.ttf");
+}
+
+/* Full-screen celebration above everything. */
+
+.celebration {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.celebration-note {
+    position: absolute;
+    left: 0;
+    top: 0;
+    -unity-font-definition: url("project://database/Assets/Musicmania/Ui/Fonts/NotoMusic-Regular.ttf");
+}
+
+.celebration-banner {
+    padding: 16px 30px;
+    border-width: 2px;
+    border-color: var(--mm-good);
+    border-radius: 18px;
+    background-color: rgba(16, 32, 26, 0.88);
+    color: #c9f7de;
+    font-size: 34px;
+    -unity-font-definition: url("project://database/Assets/Musicmania/Ui/Fonts/Inter-Bold.ttf");
+    letter-spacing: -0.8px;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+}
+
+.celebration-banner.perfect {
+    border-color: var(--mm-accent);
+    background-color: rgba(40, 28, 12, 0.9);
+    background-image: linear-gradient(90deg, rgba(255, 110, 199, 0.25) 0%, rgba(249, 201, 123, 0.3) 50%, rgba(121, 215, 170, 0.25) 100%);
+    color: #ffe2b0;
+    font-size: 42px;
 }
