@@ -313,41 +313,6 @@ namespace Musicmania.Sqlite
                 item.Answer, (int)item.Result, item.Solved ? 1 : 0, item.Hints);
 
         /// <summary>
-        ///     Serializes database access per store, performs blocking I/O off the calling thread, and initializes the schema before executing an operation.
-        /// </summary>
-        /// <typeparam name="T">The result type.</typeparam>
-        /// <param name="operation">The operation that receives the open connection.</param>
-        /// <param name="token">The cancellation token for waiting or starting the operation.</param>
-        /// <returns>The result of the database operation.</returns>
-        private async Task<T> Run<T>(Func<SqliteConnection, T> operation, CancellationToken token)
-        {
-            await access.WaitAsync(token).ConfigureAwait(false);
-            try
-            {
-                return await Task.Run(() =>
-                {
-                    token.ThrowIfCancellationRequested();
-                    Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
-                    using var db = new SqliteConnection(path);
-                    db.Open();
-                    db.ExecuteNonQuery(ConfigureBusyTimeout);
-                    db.ExecuteNonQuery(EnableForeignKeys);
-                    if (!initialized)
-                    {
-                        EnsureSchema(db);
-                        initialized = true;
-                    }
-
-                    return operation(db);
-                }, token).ConfigureAwait(false);
-            }
-            finally
-            {
-                access.Release();
-            }
-        }
-
-        /// <summary>
         ///     Commits the database operation as a unit or rolls it back; compensates newly published files if the operation fails.
         /// </summary>
         /// <typeparam name="T">The result type.</typeparam>
@@ -400,6 +365,7 @@ namespace Musicmania.Sqlite
                         db.ExecuteNonQuery(statement);
                     }
                 }
+
                 db.ExecuteNonQuery(WriteSchemaVersion);
             }
 
@@ -460,6 +426,41 @@ namespace Musicmania.Sqlite
             using var command = Command(db, sql, arguments);
             using var row = command.ExecuteReader();
             return row.Read() ? row.GetInt(0) : 0;
+        }
+
+        /// <summary>
+        ///     Serializes database access per store, performs blocking I/O off the calling thread, and initializes the schema before executing an operation.
+        /// </summary>
+        /// <typeparam name="T">The result type.</typeparam>
+        /// <param name="operation">The operation that receives the open connection.</param>
+        /// <param name="token">The cancellation token for waiting or starting the operation.</param>
+        /// <returns>The result of the database operation.</returns>
+        private async Task<T> Run<T>(Func<SqliteConnection, T> operation, CancellationToken token)
+        {
+            await access.WaitAsync(token).ConfigureAwait(false);
+            try
+            {
+                return await Task.Run(() =>
+                {
+                    token.ThrowIfCancellationRequested();
+                    Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
+                    using var db = new SqliteConnection(path);
+                    db.Open();
+                    db.ExecuteNonQuery(ConfigureBusyTimeout);
+                    db.ExecuteNonQuery(EnableForeignKeys);
+                    if (!initialized)
+                    {
+                        EnsureSchema(db);
+                        initialized = true;
+                    }
+
+                    return operation(db);
+                }, token).ConfigureAwait(false);
+            }
+            finally
+            {
+                access.Release();
+            }
         }
     }
 }

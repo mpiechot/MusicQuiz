@@ -12,7 +12,7 @@ namespace Musicmania.Ui.Presenter
     /// <summary>
     ///     Presents a pack and its artwork.
     /// </summary>
-    internal sealed class QuestionPackPresenter : VisualElement, IDisposable
+    public sealed class QuestionPackPresenter : VisualElement, IDisposable
     {
         private readonly ButtonControl button;
         private readonly ResourceImage thumbnail;

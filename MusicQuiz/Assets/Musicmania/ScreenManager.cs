@@ -97,6 +97,42 @@ namespace Musicmania
             }
         }
 
+        /// <summary>
+        ///     Flushes pending snapshots without updating Unity UI, including from the bounded quit handler.
+        /// </summary>
+        /// <returns>The task that completes when pending progress is committed or propagates a write error.</returns>
+        public Task FlushPendingProgressAsync() => saves.FlushAsync();
+
+        /// <summary>
+        ///     Flushes pending progress and reports recoverable persistence failures in the visible UI.
+        /// </summary>
+        /// <returns>The asynchronous save and status operation.</returns>
+        public async UniTask FlushProgress()
+        {
+            try
+            {
+                await FlushPendingProgressAsync();
+                if (quiz != null)
+                {
+                    quiz.SetSaveStatus(string.Empty, false);
+                }
+            }
+            catch (Exception exception)
+            {
+                if (quiz != null)
+                {
+                    quiz.SetSaveStatus(uiText.Get(UiTextKeys.ProgressSaveFailed), true);
+                }
+
+                if (menu != null && current == menu)
+                {
+                    menu.SetStatus(uiText.Get(UiTextKeys.ProgressRetryAfterReopen));
+                }
+
+                Debug.LogWarning(exception.Message);
+            }
+        }
+
         private void OpenPack(QuestionPackSummary pack) => LoadPackAsync(pack).Forget();
 
         /// <summary>
@@ -184,42 +220,6 @@ namespace Musicmania
                 {
                     loadingPack = null;
                 }
-            }
-        }
-
-        /// <summary>
-        ///     Flushes pending snapshots without updating Unity UI, including from the bounded quit handler.
-        /// </summary>
-        /// <returns>The task that completes when pending progress is committed or propagates a write error.</returns>
-        internal Task FlushPendingProgressAsync() => saves.FlushAsync();
-
-        /// <summary>
-        ///     Flushes pending progress and reports recoverable persistence failures in the visible UI.
-        /// </summary>
-        /// <returns>The asynchronous save and status operation.</returns>
-        internal async UniTask FlushProgress()
-        {
-            try
-            {
-                await FlushPendingProgressAsync();
-                if (quiz != null)
-                {
-                    quiz.SetSaveStatus(string.Empty, false);
-                }
-            }
-            catch (Exception exception)
-            {
-                if (quiz != null)
-                {
-                    quiz.SetSaveStatus(uiText.Get(UiTextKeys.ProgressSaveFailed), true);
-                }
-
-                if (menu != null && current == menu)
-                {
-                    menu.SetStatus(uiText.Get(UiTextKeys.ProgressRetryAfterReopen));
-                }
-
-                Debug.LogWarning(exception.Message);
             }
         }
 

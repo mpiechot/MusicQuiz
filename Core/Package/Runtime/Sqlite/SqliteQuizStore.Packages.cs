@@ -13,9 +13,9 @@ using Newtonsoft.Json;
 
 namespace Musicmania.Sqlite
 {
-    /// <summary>
+    /// <content>
     ///     Reads and writes portable question-pack archives.
-    /// </summary>
+    /// </content>
     public sealed partial class SqliteQuizStore
     {
         private const int PortableFormatVersion = 1;
@@ -165,6 +165,71 @@ namespace Musicmania.Sqlite
         }
 
         /// <summary>
+        ///     Reads an archive entry with an explicit expanded-size limit, independent of the reported ZIP metadata.
+        /// </summary>
+        /// <param name="entry">The archive entry to read.</param>
+        /// <param name="maxBytes">The maximum permitted uncompressed byte count.</param>
+        /// <param name="token">The cancellation token.</param>
+        /// <returns>The validated entry bytes.</returns>
+        private static byte[] ReadEntry(ZipArchiveEntry entry, long maxBytes, CancellationToken token)
+        {
+            using var source = entry.Open();
+            using var output = new MemoryStream();
+            var buffer = new byte[81920];
+            int read;
+            while ((read = source.Read(buffer, 0, buffer.Length)) != 0)
+            {
+                token.ThrowIfCancellationRequested();
+                if (output.Length + read > maxBytes || output.Length + read > entry.Length)
+                {
+                    throw new InvalidDataException("A decompressed entry exceeds its expected size.");
+                }
+
+                output.Write(buffer, 0, read);
+            }
+
+            return output.ToArray();
+        }
+
+        /// <summary>
+        ///     Copies a question definition with replacement media keys, without copying progress or changing identity.
+        /// </summary>
+        /// <param name="question">The source definition.</param>
+        /// <param name="audio">The replacement audio key.</param>
+        /// <param name="image">The replacement image key.</param>
+        /// <returns>The copied definition with its existing hints and revision.</returns>
+        private static QuestionData CopyDefinition(QuestionData question, string audio, string image)
+        {
+            var copy = new QuestionData(question.Solution, audio, question.Difficulty,
+                question.AskForExactName, question.Id, question.Revision, image);
+            copy.Tipps.AddRange(question.Tipps);
+            return copy;
+        }
+
+        /// <summary>
+        ///     Checks the basic file signature against the allowed declared extension; this is not complete media decoding or license verification.
+        /// </summary>
+        /// <param name="bytes">The media contents.</param>
+        /// <param name="extension">The declared extension.</param>
+        /// <returns>Whether the signature matches a supported format.</returns>
+        private static bool HasMediaHeader(byte[] bytes, string extension)
+        {
+            if (bytes.Length < 8)
+            {
+                return false;
+            }
+
+            return extension switch
+            {
+                ".mp3" => (bytes[0] == 'I' && bytes[1] == 'D' && bytes[2] == '3')
+                    || (bytes[0] == 0xff && (bytes[1] & 0xe0) == 0xe0),
+                ".jpg" => bytes[0] == 0xff && bytes[1] == 0xd8 && bytes[2] == 0xff,
+                ".png" => bytes.Take(8).SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 }),
+                _ => false,
+            };
+        }
+
+        /// <summary>
         ///     Validates archive membership, bounds, media references and file hashes before the database transaction; stages only allowlisted media.
         /// </summary>
         /// <param name="source">The portable archive path.</param>
@@ -250,71 +315,6 @@ namespace Musicmania.Sqlite
             }
 
             return manifest.Pack;
-        }
-
-        /// <summary>
-        ///     Reads an archive entry with an explicit expanded-size limit, independent of the reported ZIP metadata.
-        /// </summary>
-        /// <param name="entry">The archive entry to read.</param>
-        /// <param name="maxBytes">The maximum permitted uncompressed byte count.</param>
-        /// <param name="token">The cancellation token.</param>
-        /// <returns>The validated entry bytes.</returns>
-        private static byte[] ReadEntry(ZipArchiveEntry entry, long maxBytes, CancellationToken token)
-        {
-            using var source = entry.Open();
-            using var output = new MemoryStream();
-            var buffer = new byte[81920];
-            int read;
-            while ((read = source.Read(buffer, 0, buffer.Length)) != 0)
-            {
-                token.ThrowIfCancellationRequested();
-                if (output.Length + read > maxBytes || output.Length + read > entry.Length)
-                {
-                    throw new InvalidDataException("A decompressed entry exceeds its expected size.");
-                }
-
-                output.Write(buffer, 0, read);
-            }
-
-            return output.ToArray();
-        }
-
-        /// <summary>
-        ///     Copies a question definition with replacement media keys, without copying progress or changing identity.
-        /// </summary>
-        /// <param name="question">The source definition.</param>
-        /// <param name="audio">The replacement audio key.</param>
-        /// <param name="image">The replacement image key.</param>
-        /// <returns>The copied definition with its existing hints and revision.</returns>
-        private static QuestionData CopyDefinition(QuestionData question, string audio, string image)
-        {
-            var copy = new QuestionData(question.Solution, audio, question.Difficulty,
-                question.AskForExactName, question.Id, question.Revision, image);
-            copy.Tipps.AddRange(question.Tipps);
-            return copy;
-        }
-
-        /// <summary>
-        ///     Checks the basic file signature against the allowed declared extension; this is not complete media decoding or license verification.
-        /// </summary>
-        /// <param name="bytes">The media contents.</param>
-        /// <param name="extension">The declared extension.</param>
-        /// <returns>Whether the signature matches a supported format.</returns>
-        private static bool HasMediaHeader(byte[] bytes, string extension)
-        {
-            if (bytes.Length < 8)
-            {
-                return false;
-            }
-
-            return extension switch
-            {
-                ".mp3" => (bytes[0] == 'I' && bytes[1] == 'D' && bytes[2] == '3')
-                    || (bytes[0] == 0xff && (bytes[1] & 0xe0) == 0xe0),
-                ".jpg" => bytes[0] == 0xff && bytes[1] == 0xd8 && bytes[2] == 0xff,
-                ".png" => bytes.Take(8).SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 }),
-                _ => false,
-            };
         }
 
         /// <summary>

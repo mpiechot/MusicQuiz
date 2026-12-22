@@ -12,11 +12,15 @@ namespace Musicmania
     /// <summary>
     ///     Initializes localization, loads the presentation scene and opens the main menu.
     /// </summary>
-    internal sealed class AppStart : IAsyncStartable
+    public sealed class AppStart : IAsyncStartable
     {
         private const string PresentationScene = "CategorieScene";
         private readonly ScreenManager screens;
 
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="AppStart"/> class.
+        /// </summary>
+        /// <param name="screens">The screen coordinator that opens the main menu.</param>
         public AppStart(ScreenManager screens)
         {
             this.screens = screens;

@@ -35,7 +35,7 @@ namespace Musicmania.Ui.Screens.MainMenu
         /// <summary>
         ///     Sets the localized menu labels and wires the quit action.
         /// </summary>
-        internal void Initialize()
+        public void Initialize()
         {
             Root.Q<Label>("menuTitle").text = UiText.Get(UiTextKeys.MenuTitle);
             quit = Root.Q<Button>("quit");
@@ -43,13 +43,17 @@ namespace Musicmania.Ui.Screens.MainMenu
             quit.clicked += Application.Quit;
         }
 
-        internal void SetStatus(string message) => Root.Q<Label>("menuStatus").text = message;
+        /// <summary>
+        ///     Shows a status message below the menu title.
+        /// </summary>
+        /// <param name="message">The localized message; an empty string clears it.</param>
+        public void SetStatus(string message) => Root.Q<Label>("menuStatus").text = message;
 
         /// <summary>
         ///     Replaces the pack list and unsubscribes previous rows from selection events.
         /// </summary>
         /// <param name="packs">The current catalog summaries and progress totals.</param>
-        internal void ShowPacks(IReadOnlyList<QuestionPackSummary> packs)
+        public void ShowPacks(IReadOnlyList<QuestionPackSummary> packs)
         {
             ReleasePacks();
             var provider = NotInitializedException.ThrowIfNull(theme);

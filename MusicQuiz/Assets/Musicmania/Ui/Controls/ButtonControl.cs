@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 
 using System;
 using Musicmania.Settings.Ui;
@@ -43,8 +43,8 @@ namespace Musicmania.Ui.Controls
         /// <summary>
         ///     Applies a new style to the button.
         /// </summary>
-        /// <param name="buttonStyle">The style to apply.</param>
-        /// <exception cref="ArgumentNullException">Thrown if <paramref name="buttonStyle"/> is null.</exception>
+        /// <param name="style">The style to apply.</param>
+        /// <exception cref="ArgumentNullException">Thrown if <paramref name="style"/> is null.</exception>
         public void SetTheme(ButtonStyle style)
         {
             buttonStyle = style ?? throw new ArgumentNullException(nameof(style));
@@ -83,22 +83,22 @@ namespace Musicmania.Ui.Controls
             OnClick?.Invoke(this, EventArgs.Empty);
         }
 
-        private void OnPointerEnter(PointerEnterEvent _)
+        private void OnPointerEnter(PointerEnterEvent pointerEvent)
         {
             style.unityBackgroundImageTintColor = buttonStyle.HighlightedColor;
         }
 
-        private void OnPointerLeave(PointerLeaveEvent _)
+        private void OnPointerLeave(PointerLeaveEvent pointerEvent)
         {
             style.unityBackgroundImageTintColor = buttonStyle.NormalColor;
         }
 
-        private void OnPointerDown(PointerDownEvent _)
+        private void OnPointerDown(PointerDownEvent pointerEvent)
         {
             style.unityBackgroundImageTintColor = buttonStyle.PressedColor;
         }
 
-        private void OnPointerUp(PointerUpEvent _)
+        private void OnPointerUp(PointerUpEvent pointerEvent)
         {
             style.unityBackgroundImageTintColor = buttonStyle.HighlightedColor;
         }

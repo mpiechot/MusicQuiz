@@ -17,7 +17,7 @@ namespace Musicmania.ResourceManagement.Providers
     /// <summary>
     ///     Resolves explicitly authorized web clips with a bounded, regenerable file cache.
     /// </summary>
-    internal sealed class WebResourceProvider : IResourceProvider
+    public sealed class WebResourceProvider : IResourceProvider
     {
         private const int MaxClipBytes = 8 * 1024 * 1024;
         private const long CacheBudgetBytes = 64 * 1024 * 1024;
@@ -36,7 +36,8 @@ namespace Musicmania.ResourceManagement.Providers
         public static string Prefix => "web";
 
         /// <inheritdoc />
-        public async UniTask<T> LoadAsync<T>(string key, CancellationToken token) where T : Object
+        public async UniTask<T> LoadAsync<T>(string key, CancellationToken cancellationToken)
+            where T : Object
         {
             if (typeof(T) != typeof(AudioClip))
             {
@@ -48,16 +49,16 @@ namespace Musicmania.ResourceManagement.Providers
                 throw new ArgumentException("Web audio requires a registered clip identifier.", nameof(key));
             }
 
-            var source = await sourceRegistry.ResolveWebClipAsync(id, token)
+            var source = await sourceRegistry.ResolveWebClipAsync(id, cancellationToken)
                 ?? throw new FileNotFoundException("No authorized web clip is registered for this reference.");
             var folder = Path.Combine(Application.temporaryCachePath, "Musicmania", "Cache");
             var cachePath = Path.Combine(folder, CacheName(id, source.Version));
-            if (source.AllowCache && await Task.Run(() => File.Exists(cachePath), token))
+            if (source.AllowCache && await Task.Run(() => File.Exists(cachePath), cancellationToken))
             {
                 using var cached = CreateRequest(new Uri(cachePath).AbsoluteUri);
                 try
                 {
-                    await cached.SendWebRequest().WithCancellation(token);
+                    await cached.SendWebRequest().WithCancellation(cancellationToken);
                     await TryUpdateCacheAsync(() => File.SetLastWriteTimeUtc(cachePath, DateTime.UtcNow));
                     return (T)(Object)DownloadHandlerAudioClip.GetContent(cached);
                 }
@@ -73,7 +74,7 @@ namespace Musicmania.ResourceManagement.Providers
             var download = request.SendWebRequest();
             while (!download.isDone)
             {
-                await UniTask.Yield(PlayerLoopTiming.Update, token);
+                await UniTask.Yield(PlayerLoopTiming.Update, cancellationToken);
                 if (request.downloadedBytes > MaxClipBytes)
                 {
                     request.Abort();
@@ -81,7 +82,7 @@ namespace Musicmania.ResourceManagement.Providers
                 }
             }
 
-            token.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested();
             if (request.result != UnityWebRequest.Result.Success || request.downloadedBytes > MaxClipBytes)
             {
                 throw new IOException("The authorized web clip could not be loaded.");
@@ -93,7 +94,7 @@ namespace Musicmania.ResourceManagement.Providers
                 await TryUpdateCacheAsync(() => SaveClip(folder, cachePath, bytes));
             }
 
-            token.ThrowIfCancellationRequested();
+            cancellationToken.ThrowIfCancellationRequested();
             return (T)(Object)DownloadHandlerAudioClip.GetContent(request);
         }
 

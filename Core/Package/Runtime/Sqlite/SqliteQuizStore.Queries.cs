@@ -2,9 +2,9 @@
 
 namespace Musicmania.Sqlite
 {
-    /// <summary>
+    /// <content>
     ///     Declares SQL statements used by the catalog, progress store and media registry.
-    /// </summary>
+    /// </content>
     public sealed partial class SqliteQuizStore
     {
         private const string SelectPackSummaries = @"
@@ -90,8 +90,6 @@ namespace Musicmania.Sqlite
 
         private const string ReadSchemaVersion = "PRAGMA user_version";
 
-        private static readonly string WriteSchemaVersion = $"PRAGMA user_version={SchemaVersion}";
-
         private const string UpsertWebClip = @"
             INSERT INTO web_clip(id,version,locator,attribution,license,cache_allowed)
             VALUES(?,?,?,COALESCE(?,''),?,?) ON CONFLICT(id) DO UPDATE SET version=excluded.version,
@@ -106,5 +104,7 @@ namespace Musicmania.Sqlite
             ON CONFLICT(id) DO NOTHING";
 
         private const string SelectLocalMedia = "SELECT locator,bytes,attribution,license,export_allowed FROM media WHERE id=?";
+
+        private static readonly string WriteSchemaVersion = $"PRAGMA user_version={SchemaVersion}";
     }
 }

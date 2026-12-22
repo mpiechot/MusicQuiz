@@ -8,7 +8,7 @@ namespace Musicmania.ResourceManagement
     /// <summary>
     ///     Caches one handle per resource key and requested asset type.
     /// </summary>
-    internal sealed class ResourceCache : IDisposable
+    public sealed class ResourceCache : IDisposable
     {
         private readonly Dictionary<(string Prefix, string Path, Type Type), IResourceHandle> cache = new();
         private readonly ResourceHandleFactory factory;

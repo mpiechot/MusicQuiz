@@ -14,21 +14,25 @@ namespace Musicmania.Questions
         ///     The lowest difficulty group.
         /// </summary>
         VeryEasy,
+
         /// <summary>
         ///     The easy difficulty group.
         /// </summary>
         Easy,
+
         /// <summary>
         ///     The intermediate difficulty group.
         /// </summary>
         Medium,
+
         /// <summary>
         ///     The hard difficulty group.
         /// </summary>
         Hard,
+
         /// <summary>
         ///     The highest difficulty group.
         /// </summary>
-        VeryHard
+        VeryHard,
     }
 }

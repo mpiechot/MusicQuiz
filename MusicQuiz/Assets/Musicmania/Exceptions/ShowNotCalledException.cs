@@ -16,8 +16,10 @@ namespace Musicmania.Exceptions
         /// <summary>
         ///     Initializes a new instance of the <see cref="ShowNotCalledException"/> class.
         /// </summary>
-        public ShowNotCalledException([CallerFilePath] string filePath = "", [CallerMemberName] string callerMemberName = "") :
-            base($"The member '{callerMemberName}' of '{Path.GetFileName(filePath)}' was accessed before its owner was shown.")
+        /// <param name="filePath">The source file of the caller; supplied by the compiler.</param>
+        /// <param name="callerMemberName">The member that was accessed too early; supplied by the compiler.</param>
+        public ShowNotCalledException([CallerFilePath] string filePath = "", [CallerMemberName] string callerMemberName = "")
+            : base($"The member '{callerMemberName}' of '{Path.GetFileName(filePath)}' was accessed before its owner was shown.")
         {
         }
 

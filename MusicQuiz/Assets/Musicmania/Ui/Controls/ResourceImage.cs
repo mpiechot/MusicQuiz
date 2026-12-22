@@ -10,7 +10,7 @@ using UnityEngine.UIElements;
 namespace Musicmania.Ui.Controls
 {
     /// <summary>Displays a fallback immediately and holds a lease for the requested image.</summary>
-    internal sealed class ResourceImage : Image, IDisposable
+    public sealed class ResourceImage : Image, IDisposable
     {
         private readonly ResourceManager resources;
         private readonly Sprite fallback;
@@ -18,6 +18,11 @@ namespace Musicmania.Ui.Controls
         private ResourceLease<Sprite>? loaded;
         private string? requestedKey;
 
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="ResourceImage"/> class.
+        /// </summary>
+        /// <param name="resources">The resource manager that loads the images.</param>
+        /// <param name="fallback">The image shown while loading and when no image is available.</param>
         public ResourceImage(ResourceManager resources, Sprite fallback)
         {
             this.resources = resources;
@@ -26,6 +31,10 @@ namespace Musicmania.Ui.Controls
             scaleMode = ScaleMode.ScaleToFit;
         }
 
+        /// <summary>
+        ///     Shows the image for a resource key and releases the previous image.
+        /// </summary>
+        /// <param name="key">The resource key, or null or whitespace to show the fallback image.</param>
         public void ShowImage(string? key)
         {
             if (requestedKey == key)
@@ -41,6 +50,7 @@ namespace Musicmania.Ui.Controls
             }
         }
 
+        /// <inheritdoc />
         public void Dispose() => Reset();
 
         private async UniTask LoadAsync(string key)

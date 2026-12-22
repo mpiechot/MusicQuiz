@@ -1,13 +1,14 @@
 #nullable enable
 
+using System;
+using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
+using System.Text;
+using System.Threading;
 using Cysharp.Threading.Tasks;
 using Musicmania.Exceptions;
 using Musicmania.Settings;
 using Musicmania.Utils;
-using System;
-using System.Globalization;
-using System.Text;
-using System.Threading;
 using UnityEngine;
 using UnityEngine.Networking;
 using Object = UnityEngine.Object;
@@ -19,19 +20,22 @@ namespace Musicmania.ResourceManagement.Providers
     /// </summary>
     public sealed class SpotifyResourceProvider : IResourceProvider, IDisposable
     {
-        public static string Prefix => "spotify";
-
         private const string TokenEndpoint = "https://accounts.spotify.com/api/token";
+
         private const string TrackEndpointFormat = "https://api.spotify.com/v1/tracks/{0}";
         private const int TokenRefreshBufferSeconds = 60;
-
         private readonly string clientId;
+
         private readonly string clientSecret;
         private readonly CancellableTaskCollection tokenTaskCollection = new();
-
         private SpotifyToken? currentToken;
+
         private UniTaskCompletionSource<string>? tokenExchangeCompletion;
 
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="SpotifyResourceProvider"/> class.
+        /// </summary>
+        /// <param name="resourceSettings">The settings that contain the Spotify client credentials.</param>
         public SpotifyResourceProvider(ResourceSettings resourceSettings)
         {
             if (resourceSettings == null)
@@ -43,8 +47,14 @@ namespace Musicmania.ResourceManagement.Providers
             clientSecret = resourceSettings.SpotifyClientSecret;
         }
 
+        /// <summary>
+        ///     Gets the resource key prefix that selects this provider.
+        /// </summary>
+        public static string Prefix => "spotify";
+
         /// <inheritdoc />
-        public async UniTask<T> LoadAsync<T>(string key, CancellationToken cancellationToken) where T : Object
+        public async UniTask<T> LoadAsync<T>(string key, CancellationToken cancellationToken)
+            where T : Object
         {
             if (typeof(T) != typeof(AudioClip))
             {
@@ -79,6 +89,87 @@ namespace Musicmania.ResourceManagement.Providers
         public void Save()
         {
             throw new NotImplementedException();
+        }
+
+        private static async UniTask<AudioClip> DownloadAudioClipAsync(string trackId, SpotifyTrackResponse track, CancellationToken cancellationToken)
+        {
+            using var request = UnityWebRequestMultimedia.GetAudioClip(track.preview_url, AudioType.MPEG);
+
+            await request.SendWebRequest().WithCancellation(cancellationToken);
+
+            if (request.result != UnityWebRequest.Result.Success)
+            {
+                throw new InvalidOperationException($"Failed to download Spotify preview for track '{trackId}': {request.error}");
+            }
+
+            var clip = DownloadHandlerAudioClip.GetContent(request);
+            clip.name = string.IsNullOrEmpty(track.name) ? trackId : track.name;
+            return clip;
+        }
+
+        /// <summary>
+        ///     Extracts the Spotify track identifier from a resource key that may contain prefixes or query parameters.
+        /// </summary>
+        /// <example>
+        ///     <para>Example keys: <c>spotify:track:3n3Ppam7vgaVa1iaRUc9Lp</c> or <c>https://open.spotify.com/track/3n3Ppam7vgaVa1iaRUc9Lp?si=1234567890abcdef</c>.</para>
+        /// </example>
+        private static string ParseTrackId(string key)
+        {
+            if (string.IsNullOrWhiteSpace(key))
+            {
+                throw new ArgumentException("Spotify resource key cannot be null or empty.", nameof(key));
+            }
+
+            var trimmed = key.Trim();
+
+            const string openSpotifySegment = "open.spotify.com/track/";
+            var openSpotifyIndex = trimmed.IndexOf(openSpotifySegment, StringComparison.OrdinalIgnoreCase);
+            if (openSpotifyIndex >= 0)
+            {
+                // Remove the share URL portion (e.g. https://open.spotify.com/track/...).
+                trimmed = trimmed[(openSpotifyIndex + openSpotifySegment.Length)..];
+            }
+
+            const string trackPrefix = "track/";
+            if (trimmed.StartsWith(trackPrefix, StringComparison.OrdinalIgnoreCase))
+            {
+                // Handle keys that still include the track segment after trimming the domain.
+                trimmed = trimmed[trackPrefix.Length..];
+            }
+
+            const string spotifyTrackPrefix = "spotify:track:";
+            if (trimmed.StartsWith(spotifyTrackPrefix, StringComparison.OrdinalIgnoreCase))
+            {
+                // Support Spotify URI format (spotify:track:{id}).
+                trimmed = trimmed[spotifyTrackPrefix.Length..];
+            }
+
+            var questionMarkIndex = trimmed.IndexOf('?');
+            if (questionMarkIndex >= 0)
+            {
+                // Drop any query parameters that follow the identifier.
+                trimmed = trimmed[..questionMarkIndex];
+            }
+
+            var ampersandIndex = trimmed.IndexOf('&');
+            if (ampersandIndex >= 0)
+            {
+                // Guard against additional query parameters appended without a question mark.
+                trimmed = trimmed[..ampersandIndex];
+            }
+
+            if (trimmed.Contains('/'))
+            {
+                // Fallback for unexpected path segments by taking the last token.
+                trimmed = trimmed[(trimmed.LastIndexOf('/') + 1)..];
+            }
+
+            if (string.IsNullOrEmpty(trimmed))
+            {
+                throw new InvalidOperationException("Spotify resource key did not contain a valid track identifier.");
+            }
+
+            return trimmed;
         }
 
         private async UniTask<SpotifyTrackResponse> GetTrackInfoWithRefreshAsync(string trackId, CancellationToken cancellationToken)
@@ -194,87 +285,12 @@ namespace Musicmania.ResourceManagement.Providers
             return track;
         }
 
-        private static async UniTask<AudioClip> DownloadAudioClipAsync(string trackId, SpotifyTrackResponse track, CancellationToken cancellationToken)
-        {
-            using var request = UnityWebRequestMultimedia.GetAudioClip(track.preview_url, AudioType.MPEG);
-
-            await request.SendWebRequest().WithCancellation(cancellationToken);
-
-            if (request.result != UnityWebRequest.Result.Success)
-            {
-                throw new InvalidOperationException($"Failed to download Spotify preview for track '{trackId}': {request.error}");
-            }
-
-            var clip = DownloadHandlerAudioClip.GetContent(request);
-            clip.name = string.IsNullOrEmpty(track.name) ? trackId : track.name;
-            return clip;
-        }
-
         /// <summary>
-        ///     Extracts the Spotify track identifier from a resource key that may contain prefixes or query parameters.
+        ///     The token response of the Spotify accounts service.
         /// </summary>
-        /// <example>
-        ///     <para>Example keys: <c>spotify:track:3n3Ppam7vgaVa1iaRUc9Lp</c> or <c>https://open.spotify.com/track/3n3Ppam7vgaVa1iaRUc9Lp?si=1234567890abcdef</c>.</para>
-        /// </example>
-        private static string ParseTrackId(string key)
-        {
-            if (string.IsNullOrWhiteSpace(key))
-            {
-                throw new ArgumentException("Spotify resource key cannot be null or empty.", nameof(key));
-            }
-
-            var trimmed = key.Trim();
-
-            const string openSpotifySegment = "open.spotify.com/track/";
-            var openSpotifyIndex = trimmed.IndexOf(openSpotifySegment, StringComparison.OrdinalIgnoreCase);
-            if (openSpotifyIndex >= 0)
-            {
-                // Remove the share URL portion (e.g. https://open.spotify.com/track/...).
-                trimmed = trimmed[(openSpotifyIndex + openSpotifySegment.Length)..];
-            }
-
-            const string trackPrefix = "track/";
-            if (trimmed.StartsWith(trackPrefix, StringComparison.OrdinalIgnoreCase))
-            {
-                // Handle keys that still include the track segment after trimming the domain.
-                trimmed = trimmed[trackPrefix.Length..];
-            }
-
-            const string spotifyTrackPrefix = "spotify:track:";
-            if (trimmed.StartsWith(spotifyTrackPrefix, StringComparison.OrdinalIgnoreCase))
-            {
-                // Support Spotify URI format (spotify:track:{id}).
-                trimmed = trimmed[spotifyTrackPrefix.Length..];
-            }
-
-            var questionMarkIndex = trimmed.IndexOf('?');
-            if (questionMarkIndex >= 0)
-            {
-                // Drop any query parameters that follow the identifier.
-                trimmed = trimmed[..questionMarkIndex];
-            }
-
-            var ampersandIndex = trimmed.IndexOf('&');
-            if (ampersandIndex >= 0)
-            {
-                // Guard against additional query parameters appended without a question mark.
-                trimmed = trimmed[..ampersandIndex];
-            }
-
-            if (trimmed.Contains('/'))
-            {
-                // Fallback for unexpected path segments by taking the last token.
-                trimmed = trimmed[(trimmed.LastIndexOf('/') + 1)..];
-            }
-
-            if (string.IsNullOrEmpty(trimmed))
-            {
-                throw new InvalidOperationException("Spotify resource key did not contain a valid track identifier.");
-            }
-
-            return trimmed;
-        }
-
+        [SuppressMessage("StyleCop.CSharp.NamingRules", "SA1307:AccessibleFieldsMustBeginWithUpperCaseLetter", Justification = "JsonUtility maps fields by their exact Spotify JSON names.")]
+        [SuppressMessage("StyleCop.CSharp.NamingRules", "SA1310:FieldNamesMustNotContainUnderscore", Justification = "JsonUtility maps fields by their exact Spotify JSON names.")]
+        [SuppressMessage("StyleCop.CSharp.MaintainabilityRules", "SA1401:FieldsMustBePrivate", Justification = "JsonUtility DTO read by the enclosing provider.")]
         [Serializable]
         private sealed class SpotifyTokenResponse
         {
@@ -282,6 +298,12 @@ namespace Musicmania.ResourceManagement.Providers
             public int expires_in;
         }
 
+        /// <summary>
+        ///     The subset of the Spotify track response that the provider reads.
+        /// </summary>
+        [SuppressMessage("StyleCop.CSharp.NamingRules", "SA1307:AccessibleFieldsMustBeginWithUpperCaseLetter", Justification = "JsonUtility maps fields by their exact Spotify JSON names.")]
+        [SuppressMessage("StyleCop.CSharp.NamingRules", "SA1310:FieldNamesMustNotContainUnderscore", Justification = "JsonUtility maps fields by their exact Spotify JSON names.")]
+        [SuppressMessage("StyleCop.CSharp.MaintainabilityRules", "SA1401:FieldsMustBePrivate", Justification = "JsonUtility DTO read by the enclosing provider.")]
         [Serializable]
         private sealed class SpotifyTrackResponse
         {
@@ -304,6 +326,5 @@ namespace Musicmania.ResourceManagement.Providers
 
             public bool IsExpired => DateTime.UtcNow >= ExpiresAt;
         }
-
     }
 }
