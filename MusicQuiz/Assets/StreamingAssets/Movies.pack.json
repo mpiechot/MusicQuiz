@@ -1,0 +1,268 @@
+{
+  "id": "c4e9a2b7-3f6d-4a1c-8e5b-9d2f7a6c1e83",
+  "name": "Filme",
+  "cover": "addressables://Assets/Artwork/Packs/movies.jpg",
+  "version": 1,
+  "questions": [
+    {
+      "id": "c4df467f-73f0-4fb9-814b-e0ab14f38fd5",
+      "name": "der weiße hai",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Movies/der weisse hai.mp3",
+      "tipps": [
+        "Ein Thriller von Steven Spielberg aus dem Jahr 1975",
+        "Ein Badeort wird von Angriffen aus dem Meer heimgesucht",
+        "Ein riesiger Hai frisst Badegäste"
+      ]
+    },
+    {
+      "id": "623e897d-ce36-4561-803f-7f9aa3c36515",
+      "name": "django unchained",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Movies/django unchained.mp3",
+      "tipps": [
+        "Ein Western von Quentin Tarantino aus dem Jahr 2012",
+        "Christoph Waltz spielt einen deutschen Kopfgeldjäger",
+        "Ein befreiter Sklave, gespielt von Jamie Foxx, will seine Frau befreien"
+      ]
+    },
+    {
+      "id": "bb799cde-f530-44f5-bbba-7fa75293c598",
+      "name": "ender's game",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Movies/enders game.mp3",
+      "tipps": [
+        "Ein Science-Fiction-Film von 2013 nach einem Roman",
+        "Kinder werden auf einer Raumstation zu Kommandanten im Krieg gegen Außerirdische ausgebildet",
+        "Harrison Ford spielt mit, der Held heißt Ender Wiggin"
+      ]
+    },
+    {
+      "id": "ef142e67-1613-41f8-826f-a7ca72d64de6",
+      "name": "fluch der karibik",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Movies/fluch der karibik.mp3",
+      "tipps": [
+        "Eine Piraten-Filmreihe von Disney",
+        "Orlando Bloom und Keira Knightley spielen mit",
+        "Johnny Depp als Captain Jack Sparrow"
+      ]
+    },
+    {
+      "id": "bb3d3857-1089-4cda-a789-fd3681a1359b",
+      "name": "forbidden kingdom",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Movies/forbidden kingdom.mp3",
+      "tipps": [
+        "Ein Martial-Arts-Fantasyfilm von 2008",
+        "Ein Jugendlicher aus Boston landet im alten China",
+        "Jackie Chan und Jet Li stehen erstmals gemeinsam vor der Kamera"
+      ]
+    },
+    {
+      "id": "bdc1ada7-f50b-4fc8-854f-6bab85473794",
+      "name": "harry potter",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Movies/harry potter.mp3",
+      "tipps": [
+        "Eine Filmreihe nach Büchern von J. K. Rowling",
+        "Spielt in einer Schule für Zauberei",
+        "Der Junge mit der Blitznarbe und seine Freunde Ron und Hermine"
+      ]
+    },
+    {
+      "id": "9bc11d0e-7758-4531-bfdf-0b00ae7f20a6",
+      "name": "inception",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Movies/inception.mp3",
+      "tipps": [
+        "Ein Science-Fiction-Film von Christopher Nolan aus dem Jahr 2010",
+        "Leonardo DiCaprio spielt einen Dieb, der Ideen stiehlt",
+        "Man dringt in Träume innerhalb von Träumen ein, ein Kreisel zeigt, ob man noch träumt"
+      ]
+    },
+    {
+      "id": "ad393161-f6d4-4a07-b043-7dc4075332d5",
+      "name": "indiana jones",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Movies/indiana jones.mp3",
+      "tipps": [
+        "Eine Abenteuer-Filmreihe von George Lucas und Steven Spielberg",
+        "Harrison Ford spielt einen Archäologen",
+        "Der Held mit Hut und Peitsche hat Angst vor Schlangen"
+      ]
+    },
+    {
+      "id": "a133af3d-4488-4a54-beac-de7f9db59b78",
+      "name": "interstellar",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Movies/interstellar.mp3",
+      "tipps": [
+        "Ein Science-Fiction-Film von Christopher Nolan aus dem Jahr 2014",
+        "Die Erde ist kaum noch bewohnbar, Astronauten suchen eine neue Heimat",
+        "Eine Reise durch ein Wurmloch zu einem Schwarzen Loch"
+      ]
+    },
+    {
+      "id": "42863774-36d1-4293-b962-2d97d01cd7d3",
+      "name": "james bond",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Movies/james bond.mp3",
+      "tipps": [
+        "Eine britische Filmreihe seit 1962",
+        "Ein Geheimagent mit der Lizenz zum Töten",
+        "Agent 007 trinkt seinen Martini geschüttelt, nicht gerührt"
+      ]
+    },
+    {
+      "id": "02b87432-c855-4403-b95d-4019e8b8ba11",
+      "name": "jurassic park",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Movies/jurassic park.mp3",
+      "tipps": [
+        "Ein Film von Steven Spielberg aus dem Jahr 1993",
+        "Auf einer Insel entsteht ein Freizeitpark mit geklonten Tieren",
+        "Dinosaurier brechen aus ihren Gehegen aus"
+      ]
+    },
+    {
+      "id": "8223b3b0-e200-419a-86c9-373812557700",
+      "name": "mission: impossible",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Movies/mission impossible.mp3",
+      "tipps": [
+        "Eine Action-Filmreihe nach einer US-Fernsehserie aus den 60ern",
+        "Tom Cruise spielt den Agenten Ethan Hunt",
+        "Die Aufträge zerstören sich nach dem Abhören selbst"
+      ]
+    },
+    {
+      "id": "131ba977-68be-4767-8ff7-c2c6caf8d0ab",
+      "name": "rocky",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Movies/rocky.mp3",
+      "tipps": [
+        "Eine Filmreihe über einen Boxer",
+        "Ein Außenseiter aus Philadelphia bekommt seine Chance auf den Weltmeistertitel",
+        "Sylvester Stallone rennt die Stufen eines Museums hinauf"
+      ]
+    },
+    {
+      "id": "e4e5385b-f491-45e9-8f53-7c05b13314a8",
+      "name": "spider-man",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Movies/spider man.mp3",
+      "tipps": [
+        "Eine Comic-Verfilmung über einen Superhelden aus New York",
+        "Ein Schüler bekommt nach einem Spinnenbiss besondere Kräfte",
+        "Er schwingt sich an Netzen von Hochhaus zu Hochhaus"
+      ]
+    },
+    {
+      "id": "47d3a7c0-ab04-4480-9ba0-018f7a0e3ca4",
+      "name": "spiel mir das lied vom tod",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Movies/spiel mir das lied vom tod.mp3",
+      "tipps": [
+        "Ein Italowestern von Sergio Leone aus dem Jahr 1968",
+        "Charles Bronson spielt einen namenlosen Rächer",
+        "Der Held spielt immer wieder eine eindringliche Melodie auf der Mundharmonika"
+      ]
+    },
+    {
+      "id": "b3002658-3cf5-48ce-bfa6-f29e220f6853",
+      "name": "star wars",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Movies/star wars.mp3",
+      "tipps": [
+        "Eine Science-Fiction-Filmreihe von George Lucas seit 1977",
+        "Spielt vor langer Zeit in einer weit, weit entfernten Galaxis",
+        "Luke Skywalker, Darth Vader und Lichtschwerter"
+      ]
+    },
+    {
+      "id": "e25b08b4-3f26-4e9b-a39d-c1c2e7cfa6e9",
+      "name": "the avengers",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Movies/the avengers.mp3",
+      "tipps": [
+        "Eine Comic-Verfilmung von Marvel",
+        "Mehrere Superhelden schließen sich zusammen, um die Erde zu retten",
+        "Iron Man, Captain America, Thor und Hulk"
+      ]
+    },
+    {
+      "id": "fc349c05-02ab-4564-905a-9ff03ba66169",
+      "name": "the expendables",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Movies/the expendables.mp3",
+      "tipps": [
+        "Eine Action-Filmreihe ab 2010",
+        "Eine Söldnertruppe aus Actionstars der 80er und 90er",
+        "Sylvester Stallone, Jason Statham und Arnold Schwarzenegger in einem Team"
+      ]
+    },
+    {
+      "id": "cb25b961-3a18-44a8-8052-c3fc6a9e10f1",
+      "name": "titanic",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Movies/titanic.mp3",
+      "tipps": [
+        "Ein Film von James Cameron aus dem Jahr 1997",
+        "Leonardo DiCaprio und Kate Winslet verlieben sich auf einer Schiffsreise",
+        "Das Schiff sinkt nach einer Kollision mit einem Eisberg"
+      ]
+    },
+    {
+      "id": "474a78c0-d994-4f6e-9e23-9613066cea1a",
+      "name": "zurück in die zukunft",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Movies/zurück in die zukunft.mp3",
+      "tipps": [
+        "Eine Science-Fiction-Komödie aus den 80ern",
+        "Ein Jugendlicher reist versehentlich in die Jugendzeit seiner Eltern",
+        "Marty McFly, Doc Brown und ein DeLorean als Zeitmaschine"
+      ]
+    }
+  ]
+}

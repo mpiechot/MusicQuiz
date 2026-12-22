@@ -14,12 +14,10 @@ using UnityEngine;
 namespace Musicmania
 {
     /// <summary>
-    ///     Installs or updates the bundled question pack and serves the installed catalog.
+    ///     Installs or updates the bundled question packs and serves the installed catalog.
     /// </summary>
     public sealed class InstalledQuizCatalog : IQuizCatalog
     {
-        private const string BundledPackResource = "streaming-text://Games.pack.json";
-        private static readonly Guid BundledPackId = new("d3cbf99a-c421-4840-9d6d-25e5f218667a");
         private readonly SqliteQuizStore database;
         private readonly ResourceManager resources;
         private bool started;
@@ -34,6 +32,16 @@ namespace Musicmania
             this.database = database;
             this.resources = resources;
         }
+
+        /// <summary>
+        ///     Gets the packs shipped in StreamingAssets with the identifier each file must declare.
+        /// </summary>
+        public static IReadOnlyList<(Guid Id, string Resource)> BundledPacks { get; } = new[]
+        {
+            (new Guid("d3cbf99a-c421-4840-9d6d-25e5f218667a"), "streaming-text://Games.pack.json"),
+            (new Guid("7a0c3f4e-5b1d-4e8a-9c2f-1d6e8b3a4f50"), "streaming-text://Disney.pack.json"),
+            (new Guid("c4e9a2b7-3f6d-4a1c-8e5b-9d2f7a6c1e83"), "streaming-text://Movies.pack.json"),
+        };
 
         /// <inheritdoc />
         public async Task<IReadOnlyList<QuestionPackSummary>> LoadPacksAsync(CancellationToken cancellationToken)
@@ -56,25 +64,40 @@ namespace Musicmania
                 return;
             }
 
+            foreach (var (id, resource) in BundledPacks)
+            {
+                await InstallOrUpdateAsync(id, resource, cancellationToken);
+            }
+
+            started = true;
+        }
+
+        /// <summary>
+        ///     Installs a bundled pack when it is missing or older than the bundled version.
+        /// </summary>
+        /// <param name="id">The identifier the bundled file must declare.</param>
+        /// <param name="resource">The resource key of the bundled pack file.</param>
+        /// <param name="cancellationToken">The token that cancels loading and installation.</param>
+        /// <returns>The installation operation.</returns>
+        private async Task InstallOrUpdateAsync(Guid id, string resource, CancellationToken cancellationToken)
+        {
             QuestionPack pack;
-            var handle = resources.GetResource<TextAsset>(BundledPackResource);
+            var handle = resources.GetResource<TextAsset>(resource);
             using (var lease = await handle.AcquireAsync(cancellationToken))
             {
                 pack = QuizJson.Deserialize<QuestionPack>(lease.Asset.text);
             }
 
-            if (pack.Id != BundledPackId)
+            if (pack.Id != id)
             {
-                throw new InvalidDataException("The bundled Games pack has the wrong identifier.");
+                throw new InvalidDataException($"The bundled pack '{resource}' has the wrong identifier.");
             }
 
             // A newer bundled version updates hints and definitions; saved positions and progress stay.
-            if (await database.GetInstalledPackVersionAsync(BundledPackId, cancellationToken) < pack.Version)
+            if (await database.GetInstalledPackVersionAsync(id, cancellationToken) < pack.Version)
             {
                 await database.InstallAsync(pack, cancellationToken);
             }
-
-            started = true;
         }
     }
 }

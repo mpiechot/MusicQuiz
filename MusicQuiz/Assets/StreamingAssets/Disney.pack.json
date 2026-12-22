@@ -1,0 +1,281 @@
+{
+  "id": "7a0c3f4e-5b1d-4e8a-9c2f-1d6e8b3a4f50",
+  "name": "Disney",
+  "cover": "addressables://Assets/Artwork/Packs/disney.jpg",
+  "version": 1,
+  "questions": [
+    {
+      "id": "db500fc3-e606-402e-8b67-f9ef62e45413",
+      "name": "aladdin",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Disney/aladdin.mp3",
+      "tipps": [
+        "Ein Zeichentrickfilm von 1992 aus der Welt von 1001 Nacht",
+        "Ein Straßenjunge findet eine Wunderlampe",
+        "Der Dschinni, Prinzessin Jasmin und der Affe Abu"
+      ]
+    },
+    {
+      "id": "049f9b97-b320-47f0-8e06-2d2ff2992237",
+      "name": "alice im wunderland",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Disney/alice im wunderland.mp3",
+      "tipps": [
+        "Ein Zeichentrickfilm von 1951 nach einem britischen Kinderbuch",
+        "Ein Mädchen folgt einem Kaninchen in eine verrückte Welt",
+        "Die Grinsekatze, der verrückte Hutmacher und die Herzkönigin"
+      ]
+    },
+    {
+      "id": "55279b6f-1857-4dca-8e95-5b7662f323c0",
+      "name": "arielle die meerjungfrau",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Disney/arielle die meerjungfrau.mp3",
+      "tipps": [
+        "Ein Zeichentrickfilm von 1989, der größtenteils unter Wasser spielt",
+        "Die Heldin tauscht ihre Stimme gegen Beine, um bei einem Prinzen an Land zu sein",
+        "Die Seehexe Ursula, die Krabbe Sebastian und der Fisch Fabius"
+      ]
+    },
+    {
+      "id": "4f5ffc5f-190a-470e-9e71-5670045793eb",
+      "name": "bambi",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Disney/bambi.mp3",
+      "tipps": [
+        "Ein Zeichentrickfilm von 1942 über Tiere im Wald",
+        "Ein junges Tier verliert seine Mutter durch einen Jäger",
+        "Ein Rehkitz und sein Freund, der Hase Klopfer"
+      ]
+    },
+    {
+      "id": "d8bc8a27-0d7b-4d42-8f0d-e7426f0649e9",
+      "name": "chaos im netz",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Disney/chaos im netz.mp3",
+      "tipps": [
+        "Ein Animationsfilm von 2018, die Fortsetzung eines Films über Videospielfiguren",
+        "Zwei Freunde reisen ins Internet, um ein Ersatzteil für einen Spielautomaten zu besorgen",
+        "Ralph und Vanellope"
+      ]
+    },
+    {
+      "id": "e04d5fc3-77a6-4dad-a8a6-6a6ffa2acc3c",
+      "name": "cinderella",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Disney/cinderella.mp3",
+      "tipps": [
+        "Ein Zeichentrickfilm von 1950 nach einem Märchen",
+        "Eine junge Frau wird von ihrer Stiefmutter und ihren Stiefschwestern schikaniert",
+        "Eine gute Fee zaubert eine Kutsche aus einem Kürbis, um Mitternacht verliert die Heldin einen gläsernen Schuh"
+      ]
+    },
+    {
+      "id": "a3afbe14-85c5-4357-82a8-fd0ad2adf2d5",
+      "name": "der glöckner von notre dame",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Disney/der gloeckner von notre dame.mp3",
+      "tipps": [
+        "Ein Zeichentrickfilm von 1996 nach einem Roman von Victor Hugo",
+        "Spielt im mittelalterlichen Paris",
+        "Der bucklige Quasimodo lebt im Turm einer Kathedrale und verliebt sich in Esmeralda"
+      ]
+    },
+    {
+      "id": "bda5f884-7f6e-48d3-ab80-4f5bea186297",
+      "name": "der könig der löwen",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Disney/der koenig der loewen.mp3",
+      "tipps": [
+        "Ein Zeichentrickfilm von 1994, der in der afrikanischen Savanne spielt",
+        "Der junge Held muss nach dem Tod seines Vaters erst erwachsen werden, bevor er zurückkehrt",
+        "Simba, Mufasa, Scar, Timon und Pumbaa"
+      ]
+    },
+    {
+      "id": "3f723468-4813-4c8a-9a5f-4fd1034a2124",
+      "name": "die eiskönigin",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Disney/die eiskoenigin.mp3",
+      "tipps": [
+        "Ein Animationsfilm von 2013 über zwei Schwestern",
+        "Eine der Schwestern hat magische Kräfte und versetzt ihr Königreich in ewigen Winter",
+        "Elsa, Anna und der Schneemann Olaf"
+      ]
+    },
+    {
+      "id": "459a32b7-b4d6-4e5b-be22-de8f9a2ad6e8",
+      "name": "die schöne und das biest",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Disney/die schoene und das biest.mp3",
+      "tipps": [
+        "Ein Zeichentrickfilm von 1991 nach einem französischen Märchen",
+        "Eine junge Frau lebt in einem verzauberten Schloss mit sprechenden Möbeln",
+        "Belle, Gaston, der Leuchter Lumière und die Teekanne Madame Pottine"
+      ]
+    },
+    {
+      "id": "4bee3428-30a9-4386-8fd5-b20b71bff90d",
+      "name": "die unglaublichen",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Disney/die unglaublichen.mp3",
+      "tipps": [
+        "Ein Animationsfilm von Pixar aus dem Jahr 2004",
+        "Eine Familie muss ihre besonderen Fähigkeiten im Alltag verstecken",
+        "Die Superhelden-Familie Parr mit Mr. Incredible und Elastigirl"
+      ]
+    },
+    {
+      "id": "d1bd7e34-d25b-4d46-a00d-8ccd8fd21aea",
+      "name": "encanto",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Disney/encanto.mp3",
+      "tipps": [
+        "Ein Animationsfilm von 2021, der in Kolumbien spielt",
+        "Jedes Familienmitglied hat eine magische Gabe, nur die Heldin nicht",
+        "Mirabel und die Familie Madrigal, über Bruno spricht man nicht"
+      ]
+    },
+    {
+      "id": "8abf0921-023b-4c1d-aac4-38b9c0f5a1c9",
+      "name": "findet nemo",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Disney/findet nemo.mp3",
+      "tipps": [
+        "Ein Animationsfilm von Pixar aus dem Jahr 2003, der im Meer spielt",
+        "Ein Vater durchquert den Ozean, um seinen verschleppten Sohn zu finden",
+        "Ein Clownfisch und die vergessliche Doktorfisch-Dame Dorie"
+      ]
+    },
+    {
+      "id": "7eca171c-9721-4413-ae77-f4efe3607ec5",
+      "name": "hercules",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Disney/hercules.mp3",
+      "tipps": [
+        "Ein Zeichentrickfilm von 1997 nach der griechischen Mythologie",
+        "Fünf singende Musen erzählen die Geschichte",
+        "Der Sohn des Zeus muss sich als wahrer Held beweisen, sein Gegenspieler ist Hades"
+      ]
+    },
+    {
+      "id": "8e89898f-8103-4ff7-bf3c-2800195cab5f",
+      "name": "mulan",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Disney/mulan.mp3",
+      "tipps": [
+        "Ein Zeichentrickfilm von 1998, der im alten China spielt",
+        "Eine junge Frau verkleidet sich als Mann, um an Stelle ihres Vaters in den Krieg zu ziehen",
+        "Ihr Begleiter ist der kleine Drache Mushu"
+      ]
+    },
+    {
+      "id": "4ad1759f-eff3-45a6-ba2f-ce3cf30ead4f",
+      "name": "peter pan",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Disney/peter pan.mp3",
+      "tipps": [
+        "Ein Zeichentrickfilm von 1953 nach einem britischen Theaterstück",
+        "Kinder aus London fliegen in ein Land, in dem man nie erwachsen wird",
+        "Die Fee Tinker Bell und der Pirat Captain Hook"
+      ]
+    },
+    {
+      "id": "2900828f-409b-4706-8751-d88200a0dac9",
+      "name": "pocahontas",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Disney/pocahontas.mp3",
+      "tipps": [
+        "Ein Zeichentrickfilm von 1995 über eine historische Figur",
+        "Spielt zur Zeit der ersten englischen Siedler in Nordamerika",
+        "Die Tochter eines Häuptlings verliebt sich in John Smith"
+      ]
+    },
+    {
+      "id": "d16f954f-28ef-4557-9b64-ddd3354ba1b3",
+      "name": "susi und strolch",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Disney/susi und strolch.mp3",
+      "tipps": [
+        "Ein Zeichentrickfilm von 1955 über Hunde",
+        "Ein verwöhnter Haushund verliebt sich in einen Straßenhund",
+        "Die berühmte Szene, in der sich zwei Hunde beim Spaghetti-Essen küssen"
+      ]
+    },
+    {
+      "id": "cfa6353a-f215-48f3-9758-2e36b421edc0",
+      "name": "tarzan",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Disney/tarzan.mp3",
+      "tipps": [
+        "Ein Zeichentrickfilm von 1999, die Songs stammen von Phil Collins",
+        "Ein Menschenkind wächst bei Gorillas im Dschungel auf",
+        "Er schwingt sich an Lianen durch den Urwald und verliebt sich in Jane"
+      ]
+    },
+    {
+      "id": "64d248f3-02f2-4e42-a793-91185584f964",
+      "name": "toy story",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Disney/toy story.mp3",
+      "tipps": [
+        "Der erste komplett computeranimierte Kinofilm (1995)",
+        "Kinderspielzeuge erwachen zum Leben, wenn niemand hinsieht",
+        "Der Cowboy Woody und der Space Ranger Buzz Lightyear"
+      ]
+    },
+    {
+      "id": "a92eebb5-d33c-4d1a-ba07-a2578336127e",
+      "name": "vaiana",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Disney/vaiana.mp3",
+      "tipps": [
+        "Ein Animationsfilm von 2016, der in der Südsee spielt",
+        "Eine Häuptlingstochter segelt aufs Meer hinaus, um ihr Volk zu retten",
+        "Der Halbgott Maui begleitet sie"
+      ]
+    }
+  ]
+}
