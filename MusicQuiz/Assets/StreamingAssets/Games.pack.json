@@ -4,6 +4,45 @@
   "version": 2,
   "questions": [
     {
+      "id": "6faf78bf-4131-4078-b974-67b4261e0e1c",
+      "name": "among us",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/among us.mp3",
+      "tipps": [
+        "Ein Mehrspieler-Partyspiel, das 2020 durch Streamer berühmt wurde",
+        "In Diskussionsrunden wird abgestimmt, wer verdächtig ist",
+        "Bunte Crewmitglieder auf einem Raumschiff suchen den Hochstapler unter sich"
+      ]
+    },
+    {
+      "id": "0710f504-d3b9-4718-81c6-6e01f713cead",
+      "name": "angry birds",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/angry birds.mp3",
+      "tipps": [
+        "Ein Handyspiel aus Finnland von 2009",
+        "Man schießt mit einer Schleuder auf wackelige Bauwerke",
+        "Wütende Vögel greifen grüne Schweine an, die ihre Eier gestohlen haben"
+      ]
+    },
+    {
+      "id": "b3c7b471-11c4-48e9-8fd3-88797317e480",
+      "name": "animal crossing",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/animal crossing.mp3",
+      "tipps": [
+        "Eine gemütliche Lebenssimulation von Nintendo",
+        "Man richtet sein Haus ein, fängt Insekten und Fische und zahlt Kredite ab",
+        "Man lebt in einem Dorf voller Tiere, der Waschbär Tom Nook verkauft einem das Haus"
+      ]
+    },
+    {
       "id": "ba07f0f9-ce77-47e9-9f5f-befbb9cf8444",
       "name": "anno 2070",
       "revision": 2,
@@ -34,7 +73,7 @@
       "name": "ark survival evolved",
       "revision": 2,
       "exact": true,
-      "difficulty": 1,
+      "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Games/ark survival evolved.mp3",
       "tipps": [
         "Genre: Action-Survival-Adventure",
@@ -112,7 +151,7 @@
       "name": "beyond two souls",
       "revision": 1,
       "exact": true,
-      "difficulty": 2,
+      "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Games/beyond two souls.mp3",
       "tipps": [
         "Ein interaktives Drama, in dem Entscheidungen den Verlauf bestimmen",
@@ -186,11 +225,24 @@
       ]
     },
     {
+      "id": "eb58c470-aa69-4037-a8cf-822a8d08210f",
+      "name": "crash bandicoot",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/crash bandicoot.mp3",
+      "tipps": [
+        "Ein Jump'n'Run-Klassiker für die erste PlayStation",
+        "Man zerschlägt Kisten und sammelt Wumpa-Früchte",
+        "Ein orangefarbener Beuteldachs kämpft gegen Dr. Neo Cortex"
+      ]
+    },
+    {
       "id": "db5119f2-820d-4870-8ae4-5e08d415d9f4",
       "name": "crysis",
       "revision": 2,
       "exact": false,
-      "difficulty": 2,
+      "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Games/crysis.mp3",
       "tipps": [
         "Genre: Ego-Shooter",
@@ -203,7 +255,7 @@
       "name": "desperados",
       "revision": 1,
       "exact": false,
-      "difficulty": 2,
+      "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Games/desperados.mp3",
       "tipps": [
         "Ein Echtzeit-Taktikspiel mit Schleichelementen",
@@ -242,7 +294,7 @@
       "name": "diddy kong racing",
       "revision": 1,
       "exact": true,
-      "difficulty": 3,
+      "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Games/diddy kong racing.mp3",
       "tipps": [
         "Ein Rennspiel für den Nintendo 64",
@@ -251,11 +303,37 @@
       ]
     },
     {
+      "id": "430cde2e-2ffe-4af1-a7cf-3e1f667bd3f4",
+      "name": "donkey kong country",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/donkey kong country.mp3",
+      "tipps": [
+        "Ein Jump'n'Run für das Super Nintendo",
+        "Entwickelt von Rare, bekannt für die damals beeindruckende vorgerenderte 3D-Grafik",
+        "Ein großer Affe mit roter Krawatte holt sich seine gestohlenen Bananen zurück"
+      ]
+    },
+    {
+      "id": "59705065-0059-4d7e-a5db-0ca0392819ac",
+      "name": "doom",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/doom.mp3",
+      "tipps": [
+        "Ein Ego-Shooter-Klassiker von id Software",
+        "Ein Space Marine kämpft auf dem Mars gegen Horden aus der Hölle",
+        "Die stärkste Waffe heißt BFG, man zerlegt Dämonen mit Kettensäge und Schrotflinte"
+      ]
+    },
+    {
       "id": "abfd7d87-d797-48c9-84aa-04ec751896d8",
       "name": "dungeon defenders",
       "revision": 2,
       "exact": false,
-      "difficulty": 3,
+      "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Games/dungeon defenders.mp3",
       "tipps": [
         "Genre: Tower Defense",
@@ -307,7 +385,7 @@
       "name": "final fantasy",
       "revision": 1,
       "exact": false,
-      "difficulty": 2,
+      "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Games/final fantasy crystal chronicles.mp3",
       "tipps": [
         "Eine japanische Rollenspiel-Reihe, deren Teile meist in eigenen Welten spielen",
@@ -333,7 +411,7 @@
       "name": "genesis",
       "revision": 2,
       "exact": false,
-      "difficulty": 3,
+      "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Games/genesis.mp3",
       "tipps": [
         "Genre: Free2Play-MOBA",
@@ -411,7 +489,7 @@
       "name": "heavy rain",
       "revision": 2,
       "exact": true,
-      "difficulty": 2,
+      "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Games/heavy rain.mp3",
       "tipps": [
         "Ein interaktiver Film-Thriller, in dem ein Serienmörder gesucht wird",
@@ -437,7 +515,7 @@
       "name": "hollow knight",
       "revision": 2,
       "exact": true,
-      "difficulty": 1,
+      "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Games/hollow knight.mp3",
       "tipps": [
         "Ein 2D-Metroidvania eines kleinen australischen Studios",
@@ -489,7 +567,7 @@
       "name": "kirby",
       "revision": 1,
       "exact": false,
-      "difficulty": 2,
+      "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Games/kirby.mp3",
       "tipps": [
         "Eine Nintendo-Reihe mit einem sehr niedlichen Helden",
@@ -554,12 +632,25 @@
       "name": "mega man",
       "revision": 1,
       "exact": false,
-      "difficulty": 3,
+      "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Games/megaman.mp3",
       "tipps": [
         "Ein 2D-Action-Plattformer von Capcom aus den 80ern",
         "Besiegte Bosse geben dem Helden ihre Waffe",
         "Der blaue Roboter-Held kämpft gegen Dr. Wily"
+      ]
+    },
+    {
+      "id": "594b0ba8-2bb1-4a35-954b-0873644da1ce",
+      "name": "metal gear solid",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/metal gear solid.mp3",
+      "tipps": [
+        "Eine Stealth-Action-Reihe von Hideo Kojima",
+        "Man versteckt sich gern unter einem Pappkarton",
+        "Der Held trägt den Codenamen Solid Snake"
       ]
     },
     {
@@ -576,11 +667,37 @@
       ]
     },
     {
+      "id": "84e1e1aa-1a73-45c8-a632-4b8922575c61",
+      "name": "minecraft",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/minecraft.mp3",
+      "tipps": [
+        "Eines der meistverkauften Spiele aller Zeiten",
+        "Man baut und gräbt in einer zufällig erzeugten Welt",
+        "Alles besteht aus Blöcken, ein bekannter Gegner ist der Creeper"
+      ]
+    },
+    {
+      "id": "e2c8633f-43fb-422e-8bc2-2a1665915573",
+      "name": "mortal kombat",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/mortal kombat.mp3",
+      "tipps": [
+        "Eine Prügelspiel-Reihe aus den USA",
+        "Bekannt für besonders brutale Finishing Moves",
+        "Bekannte Kämpfer sind Scorpion und Sub-Zero, der Ansager ruft „Fatality!“"
+      ]
+    },
+    {
       "id": "9fa57785-4a03-45f2-93c3-299f7dc2b6e3",
       "name": "motorstorm",
       "revision": 1,
       "exact": false,
-      "difficulty": 2,
+      "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Games/motorstorm.mp3",
       "tipps": [
         "Ein Rennspiel für die PlayStation 3",
@@ -593,7 +710,7 @@
       "name": "neverwinter",
       "revision": 1,
       "exact": true,
-      "difficulty": 3,
+      "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Games/neverwinter.mp3",
       "tipps": [
         "Ein kostenloses Online-Rollenspiel (MMORPG)",
@@ -645,7 +762,7 @@
       "name": "overwatch",
       "revision": 2,
       "exact": false,
-      "difficulty": 0,
+      "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Games/overwatch.mp3",
       "tipps": [
         "Ein Mehrspieler Ego-Shooter mit Fähigkeiten",
@@ -658,7 +775,7 @@
       "name": "pac-man",
       "revision": 1,
       "exact": false,
-      "difficulty": 2,
+      "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Games/pac-man.mp3",
       "tipps": [
         "Ein Arcade-Klassiker aus Japan von 1980",
@@ -719,6 +836,19 @@
       ]
     },
     {
+      "id": "7f176071-ad8c-4286-a073-de71032b47b5",
+      "name": "plants vs. zombies",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/plants vs. zombies.mp3",
+      "tipps": [
+        "Ein Tower-Defense-Spiel von PopCap",
+        "Man verteidigt seinen Garten vor dem eigenen Haus",
+        "Erbsen schießende Pflanzen halten Untote auf"
+      ]
+    },
+    {
       "id": "a9861125-3c16-4bc1-92e9-124733026108",
       "name": "pokemon",
       "revision": 1,
@@ -729,6 +859,32 @@
         "Eine Rollenspiel-Reihe von Nintendo und Game Freak",
         "Man fängt Monster und lässt sie gegeneinander kämpfen",
         "Das bekannteste Wesen ist ein gelbes Elektro-Tier namens Pikachu"
+      ]
+    },
+    {
+      "id": "6f43ee4e-42e0-4dcb-ba0b-681cbb917021",
+      "name": "portal",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/portal.mp3",
+      "tipps": [
+        "Ein Rätselspiel aus der Ego-Perspektive von Valve",
+        "Eine KI namens GLaDOS führt einen durch Testkammern und verspricht Kuchen",
+        "Mit einer Waffe erzeugt man zwei verbundene Öffnungen in Wänden"
+      ]
+    },
+    {
+      "id": "dd7b8396-f685-4779-8fa1-3829f48762fe",
+      "name": "rayman",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/rayman.mp3",
+      "tipps": [
+        "Eine Jump'n'Run-Reihe von Ubisoft",
+        "Bekannte Gegner sind die verrückten Hasen, die Rabbids",
+        "Der Held hat keine Arme und Beine, Hände und Füße schweben frei"
       ]
     },
     {
@@ -749,7 +905,7 @@
       "name": "rocket league",
       "revision": 2,
       "exact": true,
-      "difficulty": 0,
+      "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Games/rocket league.mp3",
       "tipps": [
         "Ein Mix aus Fußball und Autorennen",
@@ -775,7 +931,7 @@
       "name": "shadow of the colossus",
       "revision": 1,
       "exact": true,
-      "difficulty": 2,
+      "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Games/shadow of the colossus.mp3",
       "tipps": [
         "Ein Action-Adventure von Team Ico für die PlayStation 2",
@@ -801,7 +957,7 @@
       "name": "snowboard kids",
       "revision": 1,
       "exact": true,
-      "difficulty": 3,
+      "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Games/snowboard kids.mp3",
       "tipps": [
         "Ein Sport-Rennspiel für den Nintendo 64",
@@ -814,12 +970,38 @@
       "name": "socom",
       "revision": 1,
       "exact": false,
-      "difficulty": 3,
+      "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Games/socom ii.mp3",
       "tipps": [
         "Ein Taktik-Shooter für die PlayStation 2",
         "Man führt ein Team aus Navy SEALs per Sprachbefehl über ein Headset",
         "Der Reihenname ist eine Abkürzung für „Special Operations Command“"
+      ]
+    },
+    {
+      "id": "36115c45-4529-4080-9501-b6f1858545dc",
+      "name": "sonic the hedgehog",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/sonic the hedgehog.mp3",
+      "tipps": [
+        "Das Maskottchen eines japanischen Konsolenherstellers",
+        "Ein Jump'n'Run, bei dem es vor allem um Geschwindigkeit und das Sammeln goldener Ringe geht",
+        "Ein blauer Igel mit roten Schuhen kämpft gegen Dr. Eggman"
+      ]
+    },
+    {
+      "id": "f5c5e83d-f5bc-4e43-af51-8eb885b69044",
+      "name": "space invaders",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/space invaders.mp3",
+      "tipps": [
+        "Ein Arcade-Klassiker aus Japan von 1978",
+        "Man steuert eine Kanone am unteren Bildschirmrand und schießt nach oben",
+        "Reihen von Außerirdischen rücken langsam von oben nach unten vor"
       ]
     },
     {
@@ -833,6 +1015,19 @@
         "Ein Third-Person-Shooter von Nintendo",
         "Statt Gegner zu treffen, zählt vor allem, möglichst viel Fläche einzufärben",
         "Die Spielfiguren können sich in Tintenfische verwandeln"
+      ]
+    },
+    {
+      "id": "793f0aab-da38-41fe-a1b8-88b72b2c9fe1",
+      "name": "spyro",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/spyro.mp3",
+      "tipps": [
+        "Ein 3D-Jump'n'Run für die erste PlayStation",
+        "Man sammelt Edelsteine und befreit versteinerte Artgenossen",
+        "Ein kleiner lila Drache speit Feuer und gleitet durch die Luft"
       ]
     },
     {
@@ -875,6 +1070,19 @@
       ]
     },
     {
+      "id": "3615124f-0354-4447-b5d2-2a412894468c",
+      "name": "street fighter",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/street fighter.mp3",
+      "tipps": [
+        "Eine Prügelspiel-Reihe von Capcom",
+        "Kämpfer aus aller Welt treten in Eins-gegen-eins-Duellen an",
+        "Bekannte Kämpfer sind Ryu, Ken und Chun-Li, ein berühmter Angriff heißt Hadouken"
+      ]
+    },
+    {
       "id": "ae939da2-d421-42b6-a976-50a815bb409d",
       "name": "super mario 64",
       "revision": 2,
@@ -885,6 +1093,19 @@
         "Eines der ersten 3D-Jump'n'Runs (1996)",
         "Der Held ist ein Klempner, der Power-Sterne sammelt",
         "Man betritt die Level, indem man in Gemälde in einem Schloss springt"
+      ]
+    },
+    {
+      "id": "02d793d1-8b74-47d4-97a9-288ff4c0360f",
+      "name": "super mario bros.",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/super mario bros..mp3",
+      "tipps": [
+        "Ein Jump'n'Run-Klassiker für das NES von 1985",
+        "Man rettet eine Prinzessin vor einem feuerspeienden Schildkrötenkönig",
+        "Zwei Klempner-Brüder hüpfen auf Pilze und rutschen durch grüne Röhren"
       ]
     },
     {
@@ -905,7 +1126,7 @@
       "name": "supreme commander",
       "revision": 2,
       "exact": false,
-      "difficulty": 2,
+      "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Games/supreme commander.mp3",
       "tipps": [
         "Ein Echtzeit-Strategiespiel",
@@ -979,6 +1200,19 @@
       ]
     },
     {
+      "id": "2993b2be-53b6-45e1-a819-fa91633575a5",
+      "name": "the sims",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/the sims.mp3",
+      "tipps": [
+        "Eine Lebenssimulation von Maxis und EA",
+        "Man baut Häuser und steuert den Alltag virtueller Menschen",
+        "Die Figuren sprechen Simlisch und tragen einen grünen Kristall über dem Kopf"
+      ]
+    },
+    {
       "id": "4388653e-3659-448d-a46c-5453ffe8c25b",
       "name": "the witcher",
       "revision": 1,
@@ -1009,7 +1243,7 @@
       "name": "tomb raider",
       "revision": 1,
       "exact": false,
-      "difficulty": 3,
+      "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Games/tomb raider.mp3",
       "tipps": [
         "Eine Action-Adventure-Reihe mit Erkundung antiker Ruinen",
@@ -1048,12 +1282,38 @@
       "name": "wave race",
       "revision": 1,
       "exact": false,
-      "difficulty": 3,
+      "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Games/wave race.mp3",
       "tipps": [
         "Ein Rennspiel für den Nintendo 64",
         "Gefahren wird auf dem Wasser",
         "Man fährt Jetski und muss Bojen auf der richtigen Seite umfahren"
+      ]
+    },
+    {
+      "id": "ac00328a-3d70-4e88-8617-b11b56b48fb9",
+      "name": "wii sports",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/wii sports.mp3",
+      "tipps": [
+        "Lag einer Nintendo-Konsole bei",
+        "Enthält Tennis, Bowling, Golf, Baseball und Boxen",
+        "Man spielt mit seinem Mii und schwingt die Fernbedienung wie einen Schläger"
+      ]
+    },
+    {
+      "id": "fdfc911b-7f78-4712-bd55-1eccda87ea4b",
+      "name": "world of warcraft",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/world of warcraft.mp3",
+      "tipps": [
+        "Ein Online-Rollenspiel (MMORPG) von Blizzard",
+        "Spielt in der Welt Azeroth",
+        "Die Fraktionen Allianz und Horde kämpfen gegeneinander"
       ]
     },
     {
