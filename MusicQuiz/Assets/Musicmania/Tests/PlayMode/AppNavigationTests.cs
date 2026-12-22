@@ -66,7 +66,7 @@ namespace Musicmania.Tests
                 yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Additive);
             }
 
-            yield return WaitFor(() => FindButton<MainScreen>("Games · 0/78") != null);
+            yield return WaitFor(() => FindButton<MainScreen>("Games · 0/83") != null);
             Assert.That(Object.FindAnyObjectByType<AudioPlayer>().GetComponent<AudioSource>().clip, Is.Null);
         }
 
