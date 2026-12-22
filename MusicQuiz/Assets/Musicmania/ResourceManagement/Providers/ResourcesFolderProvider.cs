@@ -1,7 +1,7 @@
 #nullable enable
 
-using Cysharp.Threading.Tasks;
 using System.Threading;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 
 namespace Musicmania.ResourceManagement.Providers
@@ -11,12 +11,16 @@ namespace Musicmania.ResourceManagement.Providers
     /// </summary>
     public class ResourcesFolderProvider : IResourceProvider
     {
-        public static string Prefix => "resources";
-
         private Object? loadedResource;
 
+        /// <summary>
+        ///     Gets the resource key prefix that selects this provider.
+        /// </summary>
+        public static string Prefix => "resources";
+
         /// <inheritdoc />
-        public async UniTask<T> LoadAsync<T>(string key, CancellationToken cancellationToken) where T : Object
+        public async UniTask<T> LoadAsync<T>(string key, CancellationToken cancellationToken)
+            where T : Object
         {
             loadedResource = await Resources.LoadAsync<T>(key);
 
@@ -38,6 +42,7 @@ namespace Musicmania.ResourceManagement.Providers
             }
         }
 
+        /// <inheritdoc />
         public void Save()
         {
             throw new System.NotImplementedException();

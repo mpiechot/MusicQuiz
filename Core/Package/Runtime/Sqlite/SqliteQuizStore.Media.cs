@@ -12,9 +12,9 @@ using Newtonsoft.Json;
 
 namespace Musicmania.Sqlite
 {
-    /// <summary>
+    /// <content>
     ///     Finds and stores quiz media and authorized web clip metadata.
-    /// </summary>
+    /// </content>
     public sealed partial class SqliteQuizStore
     {
         private const long MaxMediaBytes = 32 * 1024 * 1024;
@@ -102,6 +102,37 @@ namespace Musicmania.Sqlite
         }
 
         /// <summary>
+        ///     Reads the local media metadata without opening the media file itself.
+        /// </summary>
+        /// <param name="db">The open database connection.</param>
+        /// <param name="id">The content identifier.</param>
+        /// <returns>The registered media metadata, or null if not installed.</returns>
+        private static PortableMedia? ReadMedia(SqliteConnection db, string id)
+        {
+            if (!IsAssetId(id))
+            {
+                return null;
+            }
+
+            using var command = Command(db, SelectLocalMedia, id);
+            using var reader = command.ExecuteReader();
+            if (!reader.Read())
+            {
+                return null;
+            }
+
+            return new PortableMedia
+            {
+                Id = id,
+                Extension = Path.GetExtension(reader.GetString(0)),
+                Bytes = reader.GetInt64(1),
+                Attribution = reader.GetString(2),
+                License = reader.GetString(3),
+                ExportAllowed = reader.GetInt(4) != 0,
+            };
+        }
+
+        /// <summary>
         ///     Publishes a staged file only if absent, verifies an existing file before reuse, and records newly published paths for rollback.
         /// </summary>
         /// <param name="db">The connection with an active transaction.</param>
@@ -131,28 +162,6 @@ namespace Musicmania.Sqlite
             Execute(db, InsertLocalMedia, media.Id, media.Extension == ".mp3" ? "audio" : "image",
                 media.FileName, media.Id, checked((int)media.Bytes), mime, media.Attribution, media.License,
                 media.ExportAllowed ? 1 : 0);
-        }
-
-        /// <summary>
-        ///     Reads the local media metadata without opening the media file itself.
-        /// </summary>
-        /// <param name="db">The open database connection.</param>
-        /// <param name="id">The content identifier.</param>
-        /// <returns>The registered media metadata, or null if not installed.</returns>
-        private static PortableMedia? ReadMedia(SqliteConnection db, string id)
-        {
-            if (!IsAssetId(id))
-            {
-                return null;
-            }
-
-            using var command = Command(db, SelectLocalMedia, id);
-            using var reader = command.ExecuteReader();
-            return reader.Read() ? new PortableMedia
-            {
-                Id = id, Extension = Path.GetExtension(reader.GetString(0)), Bytes = reader.GetInt64(1),
-                Attribution = reader.GetString(2), License = reader.GetString(3), ExportAllowed = reader.GetInt(4) != 0,
-            } : null;
         }
 
         /// <summary>

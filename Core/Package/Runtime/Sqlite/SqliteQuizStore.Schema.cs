@@ -2,9 +2,9 @@
 
 namespace Musicmania.Sqlite
 {
-    /// <summary>
+    /// <content>
     ///     Defines the versioned schema for quiz storage.
-    /// </summary>
+    /// </content>
     public sealed partial class SqliteQuizStore
     {
         private const string SchemaDefinition = @"

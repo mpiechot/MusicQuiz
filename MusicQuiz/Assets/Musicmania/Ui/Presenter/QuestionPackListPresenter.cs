@@ -13,7 +13,7 @@ namespace Musicmania.Ui.Presenter
     /// <summary>
     ///     Renders the available pack summaries.
     /// </summary>
-    internal sealed class QuestionPackListPresenter : VisualElement, IDisposable
+    public sealed class QuestionPackListPresenter : VisualElement, IDisposable
     {
         private readonly IThemeProvider themeProvider;
         private readonly List<QuestionPackPresenter> presenters = new();

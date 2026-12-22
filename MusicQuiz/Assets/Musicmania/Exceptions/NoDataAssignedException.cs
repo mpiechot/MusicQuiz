@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 
 using System;
 using System.Diagnostics.CodeAnalysis;
@@ -7,11 +7,19 @@ using System.Runtime.CompilerServices;
 
 namespace Musicmania.Exceptions
 {
+    /// <summary>
+    ///     Exception thrown when data is read before it was assigned through an <c>AssignData</c> method.
+    /// </summary>
     [Serializable]
     public class NoDataAssignedException : Exception
     {
-        public NoDataAssignedException([CallerFilePath] string filePath = "", [CallerMemberName] string callerMemberName = "") :
-               base($"The data '{callerMemberName}' of '{Path.GetFileName(filePath)}' was not yet assigned by calling a 'AssignData' function.")
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="NoDataAssignedException"/> class.
+        /// </summary>
+        /// <param name="filePath">The source file of the caller; supplied by the compiler.</param>
+        /// <param name="callerMemberName">The member that was accessed too early; supplied by the compiler.</param>
+        public NoDataAssignedException([CallerFilePath] string filePath = "", [CallerMemberName] string callerMemberName = "")
+               : base($"The data '{callerMemberName}' of '{Path.GetFileName(filePath)}' was not yet assigned by calling a 'AssignData' function.")
         {
         }
 

@@ -50,17 +50,17 @@ namespace Musicmania.Ui.Screens
         /// <summary>
         ///     Raised after a valid answer or hint changes the progress snapshot.
         /// </summary>
-        internal event Action<QuestionProgress>? ProgressChanged;
+        public event Action<QuestionProgress>? ProgressChanged;
 
         /// <summary>
         ///     Raised when the player requests another save attempt.
         /// </summary>
-        internal event Action? RetrySaveRequested;
+        public event Action? RetrySaveRequested;
 
         /// <summary>
         ///     Raised only after the player confirms resetting the pack progress.
         /// </summary>
-        internal event Action? ResetRequested;
+        public event Action? ResetRequested;
 
         private IUiText UiText => NotInitializedException.ThrowIfNull(uiText);
 
@@ -77,7 +77,7 @@ namespace Musicmania.Ui.Screens
         /// <summary>
         ///     Binds the required UI controls and subscribes once to their interaction events.
         /// </summary>
-        internal void Initialize()
+        public void Initialize()
         {
             answer = Root.Q<TextField>("answer");
             submit = Root.Q<Button>("submit");
@@ -115,7 +115,7 @@ namespace Musicmania.Ui.Screens
         /// </summary>
         /// <param name="pack">The selected pack summary.</param>
         /// <param name="session">The existing or restored quiz session.</param>
-        internal void Bind(QuestionPackSummary pack, QuizSession session)
+        public void Bind(QuestionPackSummary pack, QuizSession session)
         {
             ReleaseQuestions();
             selected = null;
@@ -136,7 +136,7 @@ namespace Musicmania.Ui.Screens
         /// </summary>
         /// <param name="message">The status text; an empty string clears it.</param>
         /// <param name="retry">Whether the retry action should be shown.</param>
-        internal void SetSaveStatus(string message, bool retry)
+        public void SetSaveStatus(string message, bool retry)
         {
             Root.Q<Label>("saveStatus").text = message;
             retrySave.style.display = retry ? DisplayStyle.Flex : DisplayStyle.None;
@@ -146,7 +146,7 @@ namespace Musicmania.Ui.Screens
         ///     Disables interaction while a confirmed reset is being saved and clears the confirmation state.
         /// </summary>
         /// <param name="value">Whether the reset operation is active.</param>
-        internal void SetResetPending(bool value)
+        public void SetResetPending(bool value)
         {
             resetConfirmationPending = false;
             Root.SetEnabled(!value);
@@ -183,6 +183,7 @@ namespace Musicmania.Ui.Screens
             {
                 ProgressChanged?.Invoke(selected.CaptureProgress());
             }
+
             RefreshQuestion();
         }
 
@@ -212,6 +213,7 @@ namespace Musicmania.Ui.Screens
             {
                 ProgressChanged?.Invoke(selected.CaptureProgress());
             }
+
             RefreshQuestion();
         }
 

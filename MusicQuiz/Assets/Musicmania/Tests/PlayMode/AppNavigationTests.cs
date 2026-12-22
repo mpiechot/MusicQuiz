@@ -309,26 +309,6 @@ namespace Musicmania.Tests
             }
         }
 
-        private IEnumerator RegisterTestClips()
-        {
-            var initialization = Addressables.InitializeAsync(false);
-            yield return initialization;
-            Addressables.Release(initialization);
-
-            clips = new ClipProvider();
-            Addressables.ResourceManager.ResourceProviders.Add(clips);
-            locator = new ResourceLocationMap(clips.ProviderId);
-            AddClip(FirstKey);
-            AddClip(SecondKey);
-            Addressables.AddResourceLocator(locator);
-        }
-
-        private void AddClip(string key)
-        {
-            var providerId = clips!.ProviderId;
-            locator!.Add(key, new ResourceLocationBase(key, $"{providerId}/{key}", providerId, typeof(AudioClip)));
-        }
-
         private static IEnumerator WaitFor(Func<bool> ready)
         {
             var deadline = Time.realtimeSinceStartup + 10f;
@@ -366,6 +346,26 @@ namespace Musicmania.Tests
                 builder.RegisterInstance(database);
                 builder.RegisterInstance<IQuizCatalog>(database);
             });
+
+        private IEnumerator RegisterTestClips()
+        {
+            var initialization = Addressables.InitializeAsync(false);
+            yield return initialization;
+            Addressables.Release(initialization);
+
+            clips = new ClipProvider();
+            Addressables.ResourceManager.ResourceProviders.Add(clips);
+            locator = new ResourceLocationMap(clips.ProviderId);
+            AddClip(FirstKey);
+            AddClip(SecondKey);
+            Addressables.AddResourceLocator(locator);
+        }
+
+        private void AddClip(string key)
+        {
+            var providerId = clips!.ProviderId;
+            locator!.Add(key, new ResourceLocationBase(key, $"{providerId}/{key}", providerId, typeof(AudioClip)));
+        }
 
         /// <summary>
         ///     Provides a controllable pending audio load for the shared-waiter test.
@@ -442,11 +442,11 @@ namespace Musicmania.Tests
             public override Type GetDefaultType(IResourceLocation location) => typeof(AudioClip);
 
             /// <inheritdoc />
-            public override void Provide(ProvideHandle handle)
+            public override void Provide(ProvideHandle provideHandle)
             {
-                var key = handle.Location.PrimaryKey;
+                var key = provideHandle.Location.PrimaryKey;
                 Provided.Add(key);
-                handle.Complete(key == FirstKey ? First : Second, true, null);
+                provideHandle.Complete(key == FirstKey ? First : Second, true, null);
             }
 
             /// <inheritdoc />

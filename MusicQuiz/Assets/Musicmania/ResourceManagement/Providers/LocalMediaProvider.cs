@@ -13,7 +13,7 @@ namespace Musicmania.ResourceManagement.Providers
     /// <summary>
     ///     Loads app-managed audio or artwork from persistent storage.
     /// </summary>
-    internal sealed class LocalMediaProvider : IResourceProvider
+    public sealed class LocalMediaProvider : IResourceProvider
     {
         private readonly IResourceSourceRegistry sourceRegistry;
 
@@ -29,7 +29,8 @@ namespace Musicmania.ResourceManagement.Providers
         public static string Prefix => "media";
 
         /// <inheritdoc />
-        public async UniTask<T> LoadAsync<T>(string key, CancellationToken cancellationToken) where T : Object
+        public async UniTask<T> LoadAsync<T>(string key, CancellationToken cancellationToken)
+            where T : Object
         {
             if (!MediaContentHash.TryParse(key, out var hash))
             {

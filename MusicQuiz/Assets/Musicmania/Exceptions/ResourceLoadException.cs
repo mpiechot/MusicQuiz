@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 
 using System;
 using System.Diagnostics.CodeAnalysis;
@@ -7,11 +7,19 @@ using System.Runtime.CompilerServices;
 
 namespace Musicmania.Exceptions
 {
+    /// <summary>
+    ///     Exception thrown when a resource cannot be loaded.
+    /// </summary>
     [Serializable]
     public class ResourceLoadException : Exception
     {
-        public ResourceLoadException([CallerFilePath] string filePath = "", [CallerMemberName] string callerMemberName = "") :
-               base($"Could not load the resource '{callerMemberName}' in '{Path.GetFileName(filePath)}'.")
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="ResourceLoadException"/> class.
+        /// </summary>
+        /// <param name="filePath">The source file of the caller; supplied by the compiler.</param>
+        /// <param name="callerMemberName">The member that was accessed too early; supplied by the compiler.</param>
+        public ResourceLoadException([CallerFilePath] string filePath = "", [CallerMemberName] string callerMemberName = "")
+               : base($"Could not load the resource '{callerMemberName}' in '{Path.GetFileName(filePath)}'.")
         {
         }
 

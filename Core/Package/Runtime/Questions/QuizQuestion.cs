@@ -21,6 +21,9 @@ namespace Musicmania.Questions
         /// <param name="number">The position assigned when the pack was first opened.</param>
         /// <param name="definition">The question definition supplied by the catalog.</param>
         /// <param name="progress">The persisted state, if available.</param>
+        /// <remarks>
+        ///     Internal because only <see cref="QuizSession"/> creates questions; it assigns the numbers and the order.
+        /// </remarks>
         internal QuizQuestion(int number, QuestionData definition, QuestionProgress? progress = null)
         {
             Number = number;

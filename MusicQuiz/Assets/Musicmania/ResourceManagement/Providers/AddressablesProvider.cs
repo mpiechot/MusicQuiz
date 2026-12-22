@@ -1,7 +1,7 @@
 #nullable enable
 
-using Cysharp.Threading.Tasks;
 using System.Threading;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -13,12 +13,16 @@ namespace Musicmania.ResourceManagement.Providers
     /// </summary>
     public class AddressablesProvider : IResourceProvider
     {
-        public static string Prefix { get; } = "addressables";
-
         private AsyncOperationHandle? handle;
 
+        /// <summary>
+        ///     Gets the resource key prefix that selects this provider.
+        /// </summary>
+        public static string Prefix { get; } = "addressables";
+
         /// <inheritdoc />
-        public async UniTask<T> LoadAsync<T>(string key, CancellationToken cancellationToken) where T : Object
+        public async UniTask<T> LoadAsync<T>(string key, CancellationToken cancellationToken)
+            where T : Object
         {
             var operation = Addressables.LoadAssetAsync<T>(key);
             handle = operation;
@@ -45,6 +49,7 @@ namespace Musicmania.ResourceManagement.Providers
             }
         }
 
+        /// <inheritdoc />
         public void Save()
         {
             throw new System.NotImplementedException();

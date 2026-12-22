@@ -9,7 +9,7 @@ namespace Musicmania.ResourceManagement
     /// <summary>
     ///     Creates providers for resource keys and owns shared provider services.
     /// </summary>
-    internal sealed class ResourceHandleFactory
+    public sealed class ResourceHandleFactory
     {
         private readonly Dictionary<string, Func<IResourceProvider>> providers;
 

@@ -20,8 +20,8 @@ namespace Musicmania.Exceptions
         /// </summary>
         /// <param name="filePath">The path of the file where the unassigned field was found. This parameter is automatically populated by the compiler.</param>
         /// <param name="callerMemberName">The name of the member (method, property, etc.) where the unassigned field was detected. This parameter is automatically populated by the compiler.</param>
-        public SerializeFieldNotAssignedException([CallerFilePath] string filePath = "", [CallerMemberName] string callerMemberName = "") :
-            base($"The object '{callerMemberName}' of '{Path.GetFileName(filePath)}' was not assigned via the inspector.")
+        public SerializeFieldNotAssignedException([CallerFilePath] string filePath = "", [CallerMemberName] string callerMemberName = "")
+            : base($"The object '{callerMemberName}' of '{Path.GetFileName(filePath)}' was not assigned via the inspector.")
         {
         }
 
