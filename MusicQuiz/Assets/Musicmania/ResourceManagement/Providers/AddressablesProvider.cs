@@ -5,6 +5,7 @@ using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
+using UnityEngine.ResourceManagement.ResourceLocations;
 
 namespace Musicmania.ResourceManagement.Providers
 {
@@ -24,7 +25,26 @@ namespace Musicmania.ResourceManagement.Providers
         public async UniTask<T> LoadAsync<T>(string key, CancellationToken cancellationToken)
             where T : Object
         {
-            var operation = Addressables.LoadAssetAsync<T>(key);
+            // Resolve the key first: loading an unknown key makes Addressables log an error before the
+            // caller can fall back, and a missing local clip or cover is an expected state.
+            var lookup = Addressables.LoadResourceLocationsAsync(key, typeof(T));
+            IResourceLocation location;
+            try
+            {
+                await lookup.WithCancellation(cancellationToken);
+                if (lookup.Status != AsyncOperationStatus.Succeeded || lookup.Result.Count == 0)
+                {
+                    throw new System.InvalidOperationException($"No addressable asset exists for key '{key}'.");
+                }
+
+                location = lookup.Result[0];
+            }
+            finally
+            {
+                Addressables.Release(lookup);
+            }
+
+            var operation = Addressables.LoadAssetAsync<T>(location);
             handle = operation;
 
             await operation.WithCancellation(cancellationToken);
