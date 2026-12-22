@@ -46,9 +46,11 @@ namespace Musicmania.Core.Tests
             var definition = new QuestionData("Song One", "resources://song", QuestionDifficulty.Easy, true);
             var session = new QuizSession(new[] { definition }, new Random(12));
 
-            session.Questions[0].SubmitAnswer(answer);
-
-            Assert.That(session.Questions[0].Result, Is.EqualTo(result));
+            var question = session.Questions[0];
+            Assert.That(question.SubmitAnswer(answer), Is.EqualTo(result != AnswerResult.Unanswered));
+            Assert.That(question.Result, Is.EqualTo(result));
+            Assert.That(question.SubmitAnswer(answer), Is.False);
+            Assert.That(question.SubmitAnswer(null), Is.False);
         }
 
         /// <summary>
@@ -69,12 +71,13 @@ namespace Musicmania.Core.Tests
             Assert.That(definition.AskForExactName, Is.True);
             Assert.That(question.CurrentHint, Is.Null);
 
-            question.RevealHint();
+            Assert.That(question.RevealHint(), Is.True);
             Assert.That(question.CurrentHint, Is.EqualTo("First hint"));
 
-            question.RevealHint();
+            Assert.That(question.RevealHint(), Is.True);
             Assert.That(question.CurrentHint, Is.EqualTo("Second hint"));
             Assert.That(question.HasNextHint, Is.False);
+            Assert.That(question.RevealHint(), Is.False);
         }
 
         /// <summary>

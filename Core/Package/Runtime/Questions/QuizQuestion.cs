@@ -7,7 +7,7 @@ using Musicmania.Extensions;
 namespace Musicmania.Questions
 {
     /// <summary>
-    ///     Represents a numbered question and its state in the current category.
+    ///     Represents a numbered question and its state in the current pack.
     /// </summary>
     public sealed class QuizQuestion
     {
@@ -18,7 +18,7 @@ namespace Musicmania.Questions
         /// <summary>
         ///     Initializes a new instance of the <see cref="QuizQuestion"/> class.
         /// </summary>
-        /// <param name="number">The position assigned when the category was first opened.</param>
+        /// <param name="number">The position assigned when the pack was first opened.</param>
         /// <param name="definition">The question definition supplied by the catalog.</param>
         /// <param name="progress">The persisted state, if available.</param>
         internal QuizQuestion(int number, QuestionData definition, QuestionProgress? progress = null)
@@ -74,12 +74,13 @@ namespace Musicmania.Questions
         ///     Evaluates and remembers a nonempty answer.
         /// </summary>
         /// <param name="answer">The submitted text.</param>
-        public void SubmitAnswer(string answer)
+        /// <returns>Whether the answer changed the question's progress.</returns>
+        public bool SubmitAnswer(string? answer)
         {
-            var candidate = answer.Trim();
-            if (candidate.Length == 0)
+            var candidate = answer?.Trim();
+            if (string.IsNullOrEmpty(candidate) || candidate == Answer)
             {
-                return;
+                return false;
             }
 
             Answer = candidate;
@@ -88,12 +89,13 @@ namespace Musicmania.Questions
             {
                 Result = AnswerResult.Correct;
                 IsSolved = true;
-                return;
+                return true;
             }
 
             Result = solution.LevenshteinDistance(candidate) <= CloseAnswerDistance
                 ? AnswerResult.Close
                 : AnswerResult.Incorrect;
+            return true;
         }
 
         /// <summary>
@@ -106,12 +108,16 @@ namespace Musicmania.Questions
         /// <summary>
         ///     Reveals the next available hint.
         /// </summary>
-        public void RevealHint()
+        /// <returns>Whether a new hint was revealed.</returns>
+        public bool RevealHint()
         {
-            if (HasNextHint)
+            if (!HasNextHint)
             {
-                revealedHintCount++;
+                return false;
             }
+
+            revealedHintCount++;
+            return true;
         }
     }
 }

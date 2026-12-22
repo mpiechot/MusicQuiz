@@ -113,11 +113,11 @@ namespace Musicmania.Tests
         }
 
         /// <summary>
-        ///     Verifies navigation and actual clip playback preserve session numbering.
+        ///     Verifies a reopened pack sees shared question updates while keeping answers, numbering and audio.
         /// </summary>
         /// <returns>The Unity test coroutine.</returns>
         [UnityTest]
-        public IEnumerator OpensAQuizPlaysTwoClipsAndKeepsTheSameNumberingOnReturn()
+        public IEnumerator ReopensTheQuizWithUpdatedSharedQuestionsAndSavedProgress()
         {
             yield return RegisterTestClips();
 
@@ -166,6 +166,15 @@ namespace Musicmania.Tests
             Assert.That(source.clip, Is.Null);
             Assert.That(testClips.Released, Does.Contain(SecondKey));
 
+            var updated = new QuestionData("Song Two", $"addressables://{SecondKey}", QuestionDifficulty.Medium, true, second.Id, revision: 2);
+            updated.Tipps.Add("Updated second hint");
+            yield return db.InstallAsync(new QuestionPack
+            {
+                Id = Guid.NewGuid(),
+                Name = "Shared questions",
+                Questions = new[] { updated },
+            }).AsUniTask().ToCoroutine();
+
             yield return WaitFor(() => FindButton<MainScreen>("Games · 1/2") != null);
             Click(FindButton<MainScreen>("Games · 1/2")!);
             yield return WaitFor(() => FindButton<QuizScreen>("Frage 2") != null);
@@ -173,6 +182,7 @@ namespace Musicmania.Tests
             yield return WaitFor(() => source.clip == testClips.Second);
 
             Assert.That(quiz.Q<Label>("answerResult").text, Is.EqualTo("Richtig"));
+            Assert.That(quiz.Q<Label>("currentHint").text, Is.EqualTo("Updated second hint"));
         }
 
         /// <summary>

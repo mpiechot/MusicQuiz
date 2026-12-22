@@ -55,22 +55,31 @@ namespace Musicmania.Sqlite
                 throw new InvalidDataException("A versioned web clip needs a license and a credential-free HTTPS locator.");
             }
 
-            return Run(db =>
+            return Run(db => Transaction(db, () =>
             {
+                var current = ReadWebClip(db, id);
+                if (current is { } registered && registered.Version == version &&
+                    !string.Equals(registered.Locator.AbsoluteUri, locator.AbsoluteUri, StringComparison.Ordinal))
+                {
+                    throw new InvalidOperationException("Changing the web clip location requires a new version.");
+                }
+
                 Execute(db, UpsertWebClip,
                     id, version, locator.AbsoluteUri, attribution, license, allowCache ? 1 : 0);
                 return true;
-            }, token);
+            }), token);
         }
 
         /// <inheritdoc />
         public Task<(Uri Locator, int Version, bool AllowCache)?> ResolveWebClipAsync(Guid id, CancellationToken cancellationToken) =>
-            Run<(Uri Locator, int Version, bool AllowCache)?>(db =>
-            {
-                using var command = Command(db, SelectWebClip, id);
-                using var reader = command.ExecuteReader();
-                return reader.Read() ? (new Uri(reader.GetString(0)), reader.GetInt(1), reader.GetInt(2) != 0) : null;
-            }, cancellationToken);
+            Run(db => ReadWebClip(db, id), cancellationToken);
+
+        private static (Uri Locator, int Version, bool AllowCache)? ReadWebClip(SqliteConnection db, Guid id)
+        {
+            using var command = Command(db, SelectWebClip, id);
+            using var reader = command.ExecuteReader();
+            return reader.Read() ? (new Uri(reader.GetString(0)), reader.GetInt(1), reader.GetInt(2) != 0) : null;
+        }
 
         /// <summary>
         ///     Validates a lowercase SHA-256 identifier before using it as a file reference.

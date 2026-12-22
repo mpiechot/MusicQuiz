@@ -2,8 +2,8 @@
 
 using System;
 using System.Collections.Generic;
-using Musicmania.Questions;
 using Musicmania.Exceptions;
+using Musicmania.Questions;
 using Musicmania.ResourceManagement;
 using Musicmania.Ui.Presenter;
 using Musicmania.Ui.Theming;
@@ -36,6 +36,10 @@ namespace Musicmania.Ui.Screens.MainMenu
 
         internal void SetStatus(string message) => Root.Q<Label>("menuStatus").text = message;
 
+        /// <summary>
+        ///     Replaces the pack list and unsubscribes previous rows from selection events.
+        /// </summary>
+        /// <param name="packs">The current catalog summaries and progress totals.</param>
         internal void ShowPacks(IReadOnlyList<QuestionPackSummary> packs)
         {
             ReleasePacks();

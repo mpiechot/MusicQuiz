@@ -22,7 +22,7 @@ namespace Musicmania
         private readonly IQuizCatalog catalog;
         private readonly IQuizProgressStore progressStore;
         private readonly ProgressWriteQueue saves;
-        private readonly Dictionary<Guid, (int Version, QuizSession Session)> sessions = new();
+        private readonly Dictionary<Guid, QuizSession> sessions = new();
         private readonly CancellationTokenSource lifetime = new();
         private Guid? activePackId;
         private CancellationTokenSource? loadingPack;
@@ -96,7 +96,7 @@ namespace Musicmania
         private void OpenPack(QuestionPackSummary pack) => LoadPackAsync(pack).Forget();
 
         /// <summary>
-        ///     Restores or reuses the active profile's pack session; a newer selection cancels the previous request.
+        ///     Reloads the pack and falls back to the last session if its pending progress could not be saved.
         /// </summary>
         /// <param name="pack">The selected question pack summary.</param>
         /// <returns>The pack loading operation.</returns>
@@ -118,20 +118,31 @@ namespace Musicmania
                     throw new InvalidOperationException("The selected pack has no stable identifier.");
                 }
 
-                if (!sessions.TryGetValue(pack.Id, out var saved) || saved.Version != pack.Version)
+                mainScreen.SetStatus("Fragen werden geladen …");
+                try
                 {
-                    mainScreen.SetStatus("Fragen werden geladen …");
-                    var session = await progressStore.OpenAsync(pack.Id, request.Token);
+                    await FlushPendingProgressAsync();
                     request.Token.ThrowIfCancellationRequested();
-                    if (session.Questions.Count == 0)
-                    {
-                        mainScreen.SetStatus("Dieses Fragen-Paket enthält keine Fragen.");
-                        return;
-                    }
-
-                    saved = (pack.Version, session);
-                    sessions[pack.Id] = saved;
+                    sessions.Clear();
                 }
+                catch (Exception exception) when (!request.IsCancellationRequested)
+                {
+                    Debug.LogWarning(exception.Message);
+                }
+
+                request.Token.ThrowIfCancellationRequested();
+                var hasUnsavedProgress = saves.HasPending(pack.Id);
+                var session = hasUnsavedProgress
+                    ? sessions[pack.Id]
+                    : await progressStore.OpenAsync(pack.Id, request.Token);
+                request.Token.ThrowIfCancellationRequested();
+                if (session.Questions.Count == 0)
+                {
+                    mainScreen.SetStatus("Dieses Fragen-Paket enthält keine Fragen.");
+                    return;
+                }
+
+                sessions[pack.Id] = session;
 
                 if (quiz == null)
                 {
@@ -143,7 +154,12 @@ namespace Musicmania
                 }
 
                 activePackId = pack.Id;
-                quiz.Bind(pack, saved.Session);
+                quiz.Bind(pack, session);
+                if (hasUnsavedProgress)
+                {
+                    quiz.SetSaveStatus("Der Fortschritt konnte nicht gespeichert werden.", true);
+                }
+
                 ChangeScreen(quiz);
                 mainScreen.SetStatus(string.Empty);
             }

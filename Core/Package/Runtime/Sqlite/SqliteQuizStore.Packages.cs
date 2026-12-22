@@ -80,6 +80,11 @@ namespace Musicmania.Sqlite
                         }
                     }
 
+                    using (var zip = ZipFile.OpenRead(temporary))
+                    {
+                        ReadManifestEntry(zip);
+                    }
+
                     token.ThrowIfCancellationRequested();
                     File.Move(temporary, target);
                 }
@@ -138,15 +143,12 @@ namespace Musicmania.Sqlite
         }
 
         /// <summary>
-        ///     Validates archive membership, bounds, media references and file hashes before the database transaction; stages only allowlisted media.
+        ///     Applies the same archive limits on exports and imports before either can be published.
         /// </summary>
-        /// <param name="source">The portable archive path.</param>
-        /// <param name="prepared">The staged media files that the caller owns and must clean up.</param>
-        /// <param name="token">The cancellation token.</param>
-        /// <returns>The validated pack with rewritten or verified media references.</returns>
-        private QuestionPack PreparePackage(string source, ICollection<(PortableMedia Asset, string Temp)> prepared, CancellationToken token)
+        /// <param name="zip">The archive to validate.</param>
+        /// <returns>The manifest entry of an archive within the format limits.</returns>
+        private static ZipArchiveEntry ReadManifestEntry(ZipArchive zip)
         {
-            using var zip = ZipFile.OpenRead(source);
             if (zip.Entries.Count > MaxPackageEntries || zip.Entries.Sum(entry => entry.Length) > MaxPackageBytes
                 || zip.Entries.Select(entry => entry.FullName).Distinct(StringComparer.OrdinalIgnoreCase).Count() != zip.Entries.Count)
             {
@@ -159,6 +161,20 @@ namespace Musicmania.Sqlite
                 throw new InvalidDataException("Package manifest is too large.");
             }
 
+            return manifestEntry;
+        }
+
+        /// <summary>
+        ///     Validates archive membership, bounds, media references and file hashes before the database transaction; stages only allowlisted media.
+        /// </summary>
+        /// <param name="source">The portable archive path.</param>
+        /// <param name="prepared">The staged media files that the caller owns and must clean up.</param>
+        /// <param name="token">The cancellation token.</param>
+        /// <returns>The validated pack with rewritten or verified media references.</returns>
+        private QuestionPack PreparePackage(string source, ICollection<(PortableMedia Asset, string Temp)> prepared, CancellationToken token)
+        {
+            using var zip = ZipFile.OpenRead(source);
+            var manifestEntry = ReadManifestEntry(zip);
             var manifest = JsonConvert.DeserializeObject<PortablePack>(
                 Encoding.UTF8.GetString(ReadEntry(manifestEntry, MaxManifestBytes, token)));
             if (manifest == null || manifest.Format != PortableFormatVersion || manifest.Pack == null || manifest.Media == null)

@@ -238,6 +238,25 @@ namespace Musicmania.Core.Tests
         }
 
         /// <summary>
+        ///     Verifies an export with an oversized manifest is rejected before the target file is published.
+        /// </summary>
+        /// <returns>The asynchronous test operation.</returns>
+        [Test]
+        public async Task RejectsExportWithOversizedManifest()
+        {
+            var store = new SqliteQuizStore(database);
+            var pack = Pack(GamesPackId, Question(AlphaId, "Alpha"));
+            pack.Description = new string('x', 4 * 1024 * 1024);
+            await store.InstallAsync(pack);
+            var target = Path.Combine(directory, "oversized.musicquiz");
+
+            Assert.ThrowsAsync<InvalidDataException>(() =>
+                store.ExportPackageAsync(pack.Id, target, false, CancellationToken.None));
+            Assert.That(File.Exists(target), Is.False);
+            Assert.That(Directory.EnumerateFiles(directory, "*.tmp"), Is.Empty);
+        }
+
+        /// <summary>
         ///     Verifies approved web clip metadata is resolved using stable identifiers and versioned updates.
         /// </summary>
         /// <returns>The asynchronous test operation.</returns>
@@ -251,7 +270,12 @@ namespace Musicmania.Core.Tests
             await store.RegisterWebClipAsync(clipId, 1, locator, "Author", "CC0-1.0", false, token);
             await store.RegisterWebClipAsync(clipId, 2, locator, "Author", "CC0-1.0", true, token);
             await store.RegisterWebClipAsync(clipId, 1, locator, "Author", "CC0-1.0", false, token);
+            var replacement = new Uri("https://example.test/replacement.mp3");
+            Assert.ThrowsAsync<InvalidOperationException>(() =>
+                store.RegisterWebClipAsync(clipId, 2, replacement, "Author", "CC0-1.0", true, token));
             Assert.That(await store.ResolveWebClipAsync(clipId, token), Is.EqualTo((locator, 2, true)));
+            await store.RegisterWebClipAsync(clipId, 3, replacement, "Author", "CC0-1.0", true, token);
+            Assert.That(await store.ResolveWebClipAsync(clipId, token), Is.EqualTo((replacement, 3, true)));
             Assert.ThrowsAsync<InvalidDataException>(async () => await store.RegisterWebClipAsync(Guid.NewGuid(),
                 1, locator, string.Empty, string.Empty, true, token));
         }

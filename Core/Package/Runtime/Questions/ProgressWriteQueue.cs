@@ -41,14 +41,29 @@ namespace Musicmania.Questions
         }
 
         /// <summary>
+        ///     Checks whether a pack still has progress that has not been committed.
+        /// </summary>
+        /// <param name="packId">The pack whose pending progress to check.</param>
+        /// <returns>Whether at least one progress snapshot is still queued.</returns>
+        public bool HasPending(Guid packId)
+        {
+            lock (pending)
+            {
+                return pending.Keys.Any(key => key.PackId == packId);
+            }
+        }
+
+        /// <summary>
         ///     Writes pending snapshots in sequence. A failed write propagates its exception
         ///     to the caller and leaves the snapshot pending for a later attempt.
         /// </summary>
         /// <returns>A task that completes after pending progress is saved or a write fails.</returns>
         public async Task FlushAsync()
         {
-            // Navigation and lifecycle callbacks can request a flush at the same time.
-            // One writer drains the queue so overlapping flushes cannot reorder commits.
+            // Hold the writer semaphore across selection, commit and removal. If an
+            // autosave and an exit flush both read the queue during an awaited write,
+            // they could both take the same snapshot and race to remove it.
+            // The queue lock alone cannot protect this sequence across the await.
             await writer.WaitAsync().ConfigureAwait(false);
             try
             {

@@ -18,6 +18,12 @@ namespace Musicmania.Ui.Presenter
         private readonly IThemeProvider themeProvider;
         private readonly List<QuestionPackPresenter> presenters = new();
 
+        /// <summary>
+        ///     Initializes a new instance of the <see cref="QuestionPackListPresenter"/> class.
+        /// </summary>
+        /// <param name="themeProvider">Supplies the theme for the pack rows.</param>
+        /// <param name="resources">Loads package cover images.</param>
+        /// <param name="packs">The catalog summaries to display.</param>
         public QuestionPackListPresenter(
             IThemeProvider themeProvider,
             ResourceManager resources,
@@ -35,8 +41,12 @@ namespace Musicmania.Ui.Presenter
             themeProvider.ThemeChanged += OnThemeChanged;
         }
 
+        /// <summary>
+        ///     Raised when the player opens a pack from the list.
+        /// </summary>
         public event Action<QuestionPackSummary>? Selected;
 
+        /// <inheritdoc />
         public void Dispose()
         {
             themeProvider.ThemeChanged -= OnThemeChanged;

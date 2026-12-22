@@ -9,6 +9,10 @@ namespace Musicmania.Questions
     /// <summary>
     ///     Represents a DTO for question data.
     /// </summary>
+    /// <remarks>
+    ///     The JSON names are shared by the bundled catalog and portable question packs.
+    ///     The SQLite store maps its rows directly to the constructor.
+    /// </remarks>
     public class QuestionData
     {
         /// <summary>

@@ -166,9 +166,8 @@ namespace Musicmania.Ui.Screens
         /// </summary>
         private void Submit()
         {
-            if (selected != null && !string.IsNullOrWhiteSpace(answer.value) && selected.Answer != answer.value.Trim())
+            if (selected != null && selected.SubmitAnswer(answer.value))
             {
-                selected.SubmitAnswer(answer.value);
                 ProgressChanged?.Invoke(selected.CaptureProgress());
             }
             RefreshQuestion();
@@ -196,9 +195,8 @@ namespace Musicmania.Ui.Screens
         /// </summary>
         private void RevealHint()
         {
-            if (selected?.HasNextHint == true)
+            if (selected != null && selected.RevealHint())
             {
-                selected.RevealHint();
                 ProgressChanged?.Invoke(selected.CaptureProgress());
             }
             RefreshQuestion();
