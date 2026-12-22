@@ -6,7 +6,7 @@ MusicQuiz is a Unity music quiz for small gatherings. Players listen to a clip a
 
 - The UI Toolkit menu shows installed question packs and their saved progress. Opening a pack loads its question metadata. Selecting a question loads its audio.
 - On the first visit to a pack, questions are grouped by difficulty and shuffled within each group. Each profile saves its question numbers, latest answers, solved status and revealed hints in local SQLite.
-- AppLoad loads the bundled Games pack through ResourceManager when it is missing from the local catalog. Pre-release builds use the current development database schema. See [quiz storage and packages](Documentations/quiz-storage.md) for the data format, media handling and test results.
+- AppLoad installs the bundled packs Games, Disney and Filme through ResourceManager when they are missing from the local catalog or a newer version is bundled. Pre-release builds use the current development database schema. See [quiz storage and packages](Documentations/quiz-storage.md) for the data format, media handling and test results.
 - The interface is available in German and English. It uses Unity's built-in localization and follows the device language, falling back to English. Input runs through the Input System package. See [localization and input](Documentations/localization.md).
 
 ## Getting Started
@@ -34,7 +34,7 @@ Both solutions compile the same Core files from the local package at `Core/Packa
     - `Settings/` – Unity rendering settings and player branding
     - `Third-Party/` – external assets imported directly under Assets
     - `AddressableAssetsData/` – Addressables configuration
-    - `StreamingAssets/` – existing `Games.json` reference data
+    - `StreamingAssets/` – bundled packs (`Games.pack.json`, `Disney.pack.json`, `Movies.pack.json`) and the historical `Games.json`
   - `Packages/` and `ProjectSettings/` – Unity configuration files
 - `MusicQuiz-Architecture.drawio` – diagram outlining the high‑level architecture
 - `GamesMusicDifficulty.ods` – spreadsheet with question metadata
