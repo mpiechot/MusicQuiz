@@ -69,6 +69,15 @@
       ]
     },
     {
+      "id": "68200dd2-ddb3-4364-af94-7e34dde3f5c6",
+      "name": "bad north",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Games/bad north.mp3",
+      "tipps": []
+    },
+    {
       "id": "adc1e7a9-11e2-42d1-bfea-33ee4b01da05",
       "name": "banjo kazooie",
       "revision": 2,
@@ -95,6 +104,24 @@
       ]
     },
     {
+      "id": "af02353f-869b-4660-b047-f2bc29bb2bf8",
+      "name": "beyond two souls",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/beyond two souls.mp3",
+      "tipps": []
+    },
+    {
+      "id": "1e7064b0-e922-48d6-b996-bd62f74e3fc0",
+      "name": "bioshock",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Games/bioshock.mp3",
+      "tipps": []
+    },
+    {
       "id": "7b5cc3bb-675b-4514-8ae3-904cb00d9929",
       "name": "borderlands",
       "revision": 2,
@@ -106,6 +133,15 @@
         "Man hat die Auswahl zwischen mehreren Klassen mit unterschiedlichen Fähigkeiten",
         "Ein Shooter im Comic-Look mit unzähligen Waffen, ein bekannter Roboter heißt Claptrap"
       ]
+    },
+    {
+      "id": "9d2ad45f-0b83-4ebb-bb40-06e24927b09c",
+      "name": "castle crashers",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Games/castle crashers.mp3",
+      "tipps": []
     },
     {
       "id": "b3302449-1432-4b8d-ba0d-4fdf357b115a",
@@ -134,6 +170,15 @@
       ]
     },
     {
+      "id": "d73168b9-e2a5-4886-872e-d11a30c8699a",
+      "name": "desperados",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/desperados.mp3",
+      "tipps": []
+    },
+    {
       "id": "28821edc-0504-44f7-a44a-446521b8c39b",
       "name": "destiny",
       "revision": 2,
@@ -160,6 +205,15 @@
       ]
     },
     {
+      "id": "e92d70e6-5466-4643-b4c9-e62781ce20f9",
+      "name": "diddy kong racing",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/diddy kong racing.mp3",
+      "tipps": []
+    },
+    {
       "id": "abfd7d87-d797-48c9-84aa-04ec751896d8",
       "name": "dungeon defenders",
       "revision": 2,
@@ -171,6 +225,15 @@
         "Bis zu vier Spieler verteidigen gemeinsam Kristalle und kämpfen selbst mit",
         "Die Heldenklassen heißen Squire, Apprentice, Huntress und Monk"
       ]
+    },
+    {
+      "id": "62eb29a5-097f-4f3d-9a30-a77bb4c6d739",
+      "name": "f-zero",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Games/f-zero.mp3",
+      "tipps": []
     },
     {
       "id": "b3d7d4a3-7ec7-4f0d-ab37-cddb25c5cfe4",
@@ -199,6 +262,24 @@
       ]
     },
     {
+      "id": "3f592a0c-a2cd-4fe0-a696-d6c2b9482188",
+      "name": "final fantasy",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/final fantasy crystal chronicles.mp3",
+      "tipps": []
+    },
+    {
+      "id": "0a0d7e89-19f7-4337-aeef-844b4f6765b6",
+      "name": "fortnite",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 1,
+      "audioResourceKey": "addressables://Assets/Music/Games/fortnite.mp3",
+      "tipps": []
+    },
+    {
       "id": "025c4a6b-1732-4a90-b9d2-1026a41ed060",
       "name": "genesis",
       "revision": 2,
@@ -223,6 +304,24 @@
         "Der Spieler kann mit einer Gruppe aus bis zu 4 Kämpfern die Welt erkunden",
         "Man spielt den Reisenden, begleitet von Paimon"
       ]
+    },
+    {
+      "id": "91d5cfc6-68f0-4e08-8ee2-d4be031bd074",
+      "name": "gran turismo",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/gran turismo.mp3",
+      "tipps": []
+    },
+    {
+      "id": "3ae1be54-a54d-426c-8b2a-eb1c0d88519a",
+      "name": "grand theft auto",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/grand theft auto.mp3",
+      "tipps": []
     },
     {
       "id": "dce71670-b4f1-45c2-bd1a-c61ebd63eb69",
@@ -329,6 +428,15 @@
       ]
     },
     {
+      "id": "0f2091b0-2f7e-4325-8ccd-e33f52e2e3a8",
+      "name": "kirby",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/kirby.mp3",
+      "tipps": []
+    },
+    {
       "id": "c2a12265-456c-4772-b979-cfe82fb8c9f5",
       "name": "life is strange",
       "revision": 2,
@@ -368,6 +476,24 @@
       ]
     },
     {
+      "id": "ab78b0d4-34cd-476b-b202-87146dcd31a0",
+      "name": "mario party",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/mario party.mp3",
+      "tipps": []
+    },
+    {
+      "id": "e85a3a2a-7b96-4cee-9e71-5cb90febd103",
+      "name": "megaman",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/megaman.mp3",
+      "tipps": []
+    },
+    {
       "id": "ba80ec77-c0fa-469e-b30e-bce8f332d27d",
       "name": "might and magic",
       "revision": 2,
@@ -379,6 +505,33 @@
         "3 gleiche Figuren hintereinander bilden einen stärkeren Angriff, 3 gleiche Figuren nebeneinander eine Mauer",
         "Der vollständige Titel endet auf „Clash of Heroes“"
       ]
+    },
+    {
+      "id": "9fa57785-4a03-45f2-93c3-299f7dc2b6e3",
+      "name": "motorstorm",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/motorstorm.mp3",
+      "tipps": []
+    },
+    {
+      "id": "0588e5cc-5cd5-4fdb-ab36-06802374bbb2",
+      "name": "neverwinter",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/neverwinter.mp3",
+      "tipps": []
+    },
+    {
+      "id": "8fc9bd73-6876-4af3-b125-b329ad3b3b7d",
+      "name": "nintendo world cup",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Games/nintendo world cup.mp3",
+      "tipps": []
     },
     {
       "id": "ecad541c-9e4a-4bf2-90a0-977b2ac87598",
@@ -420,6 +573,24 @@
       ]
     },
     {
+      "id": "4173c129-68fa-438a-a0e7-ab772e54928b",
+      "name": "payday",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/payday.mp3",
+      "tipps": []
+    },
+    {
+      "id": "741c291e-84bf-4d85-a4c1-b62c19b08872",
+      "name": "perfect dark",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/perfect dark.mp3",
+      "tipps": []
+    },
+    {
       "id": "24c449bb-f4a1-46c7-b926-973a99604013",
       "name": "pixeljunk monsters",
       "revision": 2,
@@ -431,6 +602,24 @@
         "Türme werden hier aus Bäumen gebaut",
         "Man beschützt als Tikiman seine Kinder vor anrückenden Monstern"
       ]
+    },
+    {
+      "id": "a9861125-3c16-4bc1-92e9-124733026108",
+      "name": "pokemon",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/pokemon.mp3",
+      "tipps": []
+    },
+    {
+      "id": "753e08d0-b033-485a-9e8d-7d35054de243",
+      "name": "red dead redemption",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/red dead redemption.mp3",
+      "tipps": []
     },
     {
       "id": "e2d2ae56-779e-48df-a941-eff210afc169",
@@ -446,6 +635,33 @@
       ]
     },
     {
+      "id": "81e43566-fedb-4727-a02e-5cac4434c187",
+      "name": "secret of mana",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/secret of mana.mp3",
+      "tipps": []
+    },
+    {
+      "id": "9afa02d0-4c94-4c84-85ea-18c8feb83942",
+      "name": "shadow of the colossus",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/shadow of the colossus.mp3",
+      "tipps": []
+    },
+    {
+      "id": "e6916fab-da2e-4b6f-8569-3f649fbe68dc",
+      "name": "snowboard kids",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/snowboard kids.mp3",
+      "tipps": []
+    },
+    {
       "id": "41f71eca-ab0b-47ee-9304-5a38a208c6cd",
       "name": "socom",
       "revision": 1,
@@ -457,6 +673,15 @@
         "Man führt ein Team aus Navy SEALs per Sprachbefehl über ein Headset",
         "Der Reihenname ist eine Abkürzung für „Special Operations Command“"
       ]
+    },
+    {
+      "id": "ba5af7a1-b935-496c-9cb7-6f259886fe93",
+      "name": "splatoon",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/splatoon.mp3",
+      "tipps": []
     },
     {
       "id": "5a8ac97c-1bfe-42e3-b666-99e62732bab2",
@@ -483,6 +708,15 @@
         "Große Mehrspielerschlachten auf Planeten wie Hoth und Endor",
         "Spielbare Helden sind unter anderem Luke Skywalker oder Darth Vader"
       ]
+    },
+    {
+      "id": "919ae685-6cf6-4de9-bb71-d366e9d12c65",
+      "name": "starcraft",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/starcraft.mp3",
+      "tipps": []
     },
     {
       "id": "ae939da2-d421-42b6-a976-50a815bb409d",
@@ -576,6 +810,42 @@
       ]
     },
     {
+      "id": "4388653e-3659-448d-a46c-5453ffe8c25b",
+      "name": "the witcher",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 2,
+      "audioResourceKey": "addressables://Assets/Music/Games/the witcher.mp3",
+      "tipps": []
+    },
+    {
+      "id": "5c37c20e-1267-4acb-b6e3-ba9d99135d58",
+      "name": "titan souls",
+      "revision": 1,
+      "exact": true,
+      "difficulty": 4,
+      "audioResourceKey": "addressables://Assets/Music/Games/titan souls.mp3",
+      "tipps": []
+    },
+    {
+      "id": "717ab045-fed3-42f0-bf9b-bca06cf8a0bf",
+      "name": "tomb raider",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/tomb raider.mp3",
+      "tipps": []
+    },
+    {
+      "id": "88c5c6c5-90ea-4c54-80b3-41a1a85fda17",
+      "name": "uncharted",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 0,
+      "audioResourceKey": "addressables://Assets/Music/Games/uncharted.mp3",
+      "tipps": []
+    },
+    {
       "id": "4f5c0ffb-c454-43b0-90ce-3e31d7b22eb4",
       "name": "undertale",
       "revision": 2,
@@ -587,6 +857,15 @@
         "Über das Reich der Unterwelt regieren König Asgore und Königin Toriel",
         "Während dieser Melodie bekämpft man den Boss Sans"
       ]
+    },
+    {
+      "id": "dbb4068b-0a6d-45af-aa3b-3a10fb240e20",
+      "name": "wave race",
+      "revision": 1,
+      "exact": false,
+      "difficulty": 3,
+      "audioResourceKey": "addressables://Assets/Music/Games/wave race.mp3",
+      "tipps": []
     },
     {
       "id": "3ac7553c-d8b7-4e0a-9306-82ee0e123091",
