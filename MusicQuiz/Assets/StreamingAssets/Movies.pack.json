@@ -147,8 +147,8 @@
     },
     {
       "id": "c195766e-a830-41af-b690-8d60c0cd0fee",
-      "name": "die fabelhafte welt der amélie",
-      "revision": 2,
+      "name": "die fabelhafte welt der amelie",
+      "revision": 1,
       "exact": true,
       "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Movies/die fabelhafte welt der amelie.mp3",
@@ -217,8 +217,8 @@
     },
     {
       "id": "bb799cde-f530-44f5-bbba-7fa75293c598",
-      "name": "ender's game",
-      "revision": 2,
+      "name": "enders game",
+      "revision": 1,
       "exact": true,
       "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Movies/enders game.mp3",
@@ -413,8 +413,8 @@
     },
     {
       "id": "8223b3b0-e200-419a-86c9-373812557700",
-      "name": "mission: impossible",
-      "revision": 2,
+      "name": "mission impossible",
+      "revision": 1,
       "exact": false,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Movies/mission impossible.mp3",
@@ -438,19 +438,6 @@
         "Cillian Murphy als Vater der Atombombe"
       ],
       "imageResourceKey": "addressables://Assets/Artwork/Questions/Movies/oppenheimer.jpg"
-    },
-    {
-      "id": "508fe6ee-a250-4c87-aef8-4bdf1d79e901",
-      "name": "psycho",
-      "revision": 1,
-      "exact": true,
-      "difficulty": 0,
-      "audioResourceKey": "addressables://Assets/Music/Movies/psycho.mp3",
-      "tipps": [
-        "Ein Thriller von Alfred Hitchcock aus dem Jahr 1960",
-        "Eine Frau mit gestohlenem Geld übernachtet in einem abgelegenen Motel",
-        "Die berühmte Mordszene unter der Dusche im Bates Motel"
-      ]
     },
     {
       "id": "31beca35-a7cb-4feb-aeb5-7573c7036e92",
@@ -496,8 +483,8 @@
     },
     {
       "id": "e4e5385b-f491-45e9-8f53-7c05b13314a8",
-      "name": "spider-man",
-      "revision": 2,
+      "name": "spider man",
+      "revision": 1,
       "exact": false,
       "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Movies/spider man.mp3",
@@ -551,20 +538,7 @@
       "imageResourceKey": "addressables://Assets/Artwork/Questions/Movies/superman.jpg"
     },
     {
-      "id": "92ebdd03-416e-4201-b217-6f07a0f2ec0b",
-      "name": "terminator",
-      "revision": 2,
-      "exact": false,
-      "difficulty": 1,
-      "audioResourceKey": "addressables://Assets/Music/Movies/terminator.mp3",
-      "tipps": [
-        "Eine Science-Fiction-Filmreihe von James Cameron ab 1984",
-        "Ein Kampfroboter wird aus der Zukunft in die Vergangenheit geschickt",
-        "Arnold Schwarzenegger sagt „I'll be back“"
-      ],
-      "imageResourceKey": "addressables://Assets/Artwork/Questions/Movies/terminator.jpg"
-    },
-    {
+
       "id": "e25b08b4-3f26-4e9b-a39d-c1c2e7cfa6e9",
       "name": "the avengers",
       "revision": 2,
