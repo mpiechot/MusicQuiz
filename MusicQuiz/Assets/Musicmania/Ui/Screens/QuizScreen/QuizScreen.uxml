@@ -53,6 +53,7 @@
         </ui:VisualElement>
         <ui:VisualElement name="answerBox" class="answer-box">
           <ui:VisualElement class="answer-side">
+            <ui:Label name="answerRequirement" class="answer-requirement" />
             <ui:VisualElement class="input-row">
               <ui:TextField name="answer" class="answer-input" />
               <ui:Button name="mic" class="btn-dark mic" />

@@ -73,6 +73,8 @@ MonoBehaviour:
   - rid: 8124822998995697679
   - rid: 8124822998995697681
   - rid: 8124822999164780545
+  - rid: 8124822999164780547
+  - rid: 8124822999164780549
   references:
     version: 2
     RefIds:
@@ -470,3 +472,17 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: Latest round
+    - rid: 8124822999164780547
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 130985217056769
+        m_Metadata:
+          m_Items: []
+        m_Value: Exact title required
+    - rid: 8124822999164780549
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 130985217056770
+        m_Metadata:
+          m_Items: []
+        m_Value: The series name is enough

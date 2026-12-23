@@ -297,6 +297,16 @@ MonoBehaviour:
     m_Flags: 0
     m_Metadata:
       m_Items: []
+  - m_Id: 130985217056769
+    m_Key: quiz.answer-exact
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 130985217056770
+    m_Key: quiz.answer-series
+    m_Flags: 0
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   references:

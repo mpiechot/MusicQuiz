@@ -39,6 +39,7 @@ namespace Musicmania.Ui.Screens
         private MusicBackdrop backdrop = null!;
         private CelebrationLayer celebration = null!;
         private TextField answer = null!;
+        private Label answerRequirement = null!;
         private Button submit = null!;
         private Button hint = null!;
         private Button nextHint = null!;
@@ -104,6 +105,7 @@ namespace Musicmania.Ui.Screens
         public void Initialize()
         {
             answer = Root.Q<TextField>("answer");
+            answerRequirement = Root.Q<Label>("answerRequirement");
             submit = Root.Q<Button>("submit");
             hint = Root.Q<Button>("hint");
             nextHint = Root.Q<Button>("nextHint");
@@ -554,7 +556,10 @@ namespace Musicmania.Ui.Screens
             answer.SetEnabled(!locked);
             submit.SetEnabled(!locked);
             hint.SetEnabled(selected != null && (selected.RevealedHints.Count > 0 || selected.HasNextHint));
-            answer.textEdition.placeholder = selected?.Definition.AskForExactName == false
+            var askForExactName = selected?.Definition.AskForExactName != false;
+            answerRequirement.style.display = selected == null ? DisplayStyle.None : DisplayStyle.Flex;
+            answerRequirement.text = UiText.Get(askForExactName ? UiTextKeys.QuizAnswerExact : UiTextKeys.QuizAnswerSeries);
+            answer.textEdition.placeholder = !askForExactName
                 ? UiText.Get(UiTextKeys.QuizPlaceholderSeries)
                 : UiText.Get(UiTextKeys.QuizPlaceholderTitle);
             answer.EnableInClassList("solved", selected?.IsSolved == true);

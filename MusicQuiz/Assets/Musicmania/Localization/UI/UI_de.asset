@@ -73,6 +73,8 @@ MonoBehaviour:
   - rid: 8124822998995697678
   - rid: 8124822998995697680
   - rid: 8124822999164780544
+  - rid: 8124822999164780546
+  - rid: 8124822999164780548
   references:
     version: 2
     RefIds:
@@ -470,3 +472,17 @@ MonoBehaviour:
         m_Metadata:
           m_Items: []
         m_Value: Zur neuesten Runde
+    - rid: 8124822999164780546
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 130985217056769
+        m_Metadata:
+          m_Items: []
+        m_Value: Exakter Titel erforderlich
+    - rid: 8124822999164780548
+      type: {class: StringEntry, ns: Unity.Localization, asm: UnityEngine.LocalizationRuntimeModule}
+      data:
+        m_KeyId: 130985217056770
+        m_Metadata:
+          m_Items: []
+        m_Value: Name der Reihe reicht

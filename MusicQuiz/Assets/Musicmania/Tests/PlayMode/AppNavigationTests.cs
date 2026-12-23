@@ -137,7 +137,7 @@ namespace Musicmania.Tests
             var root = Path.Combine(Path.GetTempPath(), "musicmania-unity-" + Guid.NewGuid().ToString("N"));
             storageRoot = root;
             var db = new SqliteQuizStore(Path.Combine(root, "musicmania.db"));
-            var first = new QuestionData("Song One", $"addressables://{FirstKey}", QuestionDifficulty.Easy, true, Guid.NewGuid());
+            var first = new QuestionData("Song One", $"addressables://{FirstKey}", QuestionDifficulty.Easy, false, Guid.NewGuid());
             var second = new QuestionData("Song Two", $"addressables://{SecondKey}", QuestionDifficulty.Easy, true, Guid.NewGuid());
             second.Tipps.Add("Second hint");
             yield return db.InstallAsync(new QuestionPack
@@ -159,6 +159,8 @@ namespace Musicmania.Tests
             yield return WaitFor(() => FindRecord(1) != null);
             var quiz = FindRoot<QuizScreen>()!;
             Assert.That(menu.style.display.value, Is.EqualTo(DisplayStyle.None));
+            var answerRequirement = quiz.Q<Label>("answerRequirement");
+            Assert.That(answerRequirement.style.display.value, Is.EqualTo(DisplayStyle.None));
             var source = Object.FindAnyObjectByType<AudioPlayer>().GetComponent<AudioSource>();
             var testClips = clips!;
 
@@ -173,8 +175,10 @@ namespace Musicmania.Tests
                 yield return WaitFor(() => source.clip == testClips.First);
             }
 
+            Assert.That(answerRequirement.text, Is.EqualTo("Name der Reihe reicht"));
             Click(FindRecord(secondNumber)!);
             yield return WaitFor(() => source.clip == testClips.Second);
+            Assert.That(answerRequirement.text, Is.EqualTo("Exakter Titel erforderlich"));
             Assert.That(testClips.Released, Does.Contain(FirstKey));
 
             quiz.Q<TextField>("answer").value = "Song Two";

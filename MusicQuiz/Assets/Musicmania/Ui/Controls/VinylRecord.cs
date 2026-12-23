@@ -40,6 +40,7 @@ namespace Musicmania.Ui.Controls
             art = new VisualElement { pickingMode = PickingMode.Ignore };
             art.AddToClassList("vinyl-art");
             art.style.display = DisplayStyle.None;
+            art.style.opacity = 1f;
             Add(art);
             center = new CenterLabel(label);
             Add(center);
@@ -82,6 +83,15 @@ namespace Musicmania.Ui.Controls
                 center.Number.text = value;
                 center.MarkDirtyRepaint();
             }
+        }
+
+        /// <summary>
+        ///     Gets or sets the opacity of the artwork over the grooves.
+        /// </summary>
+        public float ArtOpacity
+        {
+            get => art.style.opacity.value;
+            set => art.style.opacity = value;
         }
 
         /// <summary>

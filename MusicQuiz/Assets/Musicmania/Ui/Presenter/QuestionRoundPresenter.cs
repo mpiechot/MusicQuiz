@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Musicmania.Questions;
@@ -22,8 +23,8 @@ namespace Musicmania.Ui.Presenter
     ///     leases and releases them when the round changes.
     ///     <para>
     ///     Changing the round swipes the old records off to the side and leaves the empty staff. The new records then
-    ///     fade in at their positions, one after another, each as soon as its picture has loaded, so no picture pops
-    ///     in later. Clicks are ignored while the old records leave.
+    ///     fade in at their positions, one after another. Solved records wait briefly for their pictures.
+    ///     Unsolved records preload their pictures for the answer animation. Clicks are ignored while the old records leave.
     ///     </para>
     /// </remarks>
     public sealed class QuestionRoundPresenter : VisualElement, IDisposable
@@ -33,6 +34,7 @@ namespace Musicmania.Ui.Presenter
         private const float EmptyStaffSeconds = 0.15f;
         private const float AppearStagger = 0.09f;
         private const float PictureTimeout = 1.5f;
+        private const int FeedbackMilliseconds = 650;
 
         private static readonly float[] Rises = { -19f, 25f, -40f, 14f, -4f };
 
@@ -113,8 +115,6 @@ namespace Musicmania.Ui.Presenter
                 var isSelected = record.Question == selected;
                 record.Update(isSelected, isSelected && playing, isSelected && unavailable);
             }
-
-            LoadPicturesAsync().Forget();
         }
 
         /// <summary>
@@ -143,7 +143,7 @@ namespace Musicmania.Ui.Presenter
                 _ => "flash-bad",
             };
             record.Button.AddToClassList(className);
-            schedule.Execute(() => record.Button.RemoveFromClassList(className)).StartingIn(650);
+            schedule.Execute(() => record.Button.RemoveFromClassList(className)).StartingIn(FeedbackMilliseconds);
             if (result == AnswerResult.Correct)
             {
                 record.Burst(time);
@@ -199,6 +199,7 @@ namespace Musicmania.Ui.Presenter
             }
 
             Refresh(state.Selected, state.Playing, state.Unavailable);
+            LoadPicturesAsync().Forget();
         }
 
         private Record? Find(QuizQuestion question) => records.Find(record => record.Question == question);
@@ -232,8 +233,9 @@ namespace Musicmania.Ui.Presenter
 
         private async UniTask LoadPicturesAsync()
         {
-            var pending = records.FindAll(record => record.NeedsPicture);
-            if (pending.Count == 0 || loading != null)
+            var pending = records.Where(record => record.HasPicture)
+                .OrderByDescending(record => record.Question.IsSolved).ToArray();
+            if (pending.Length == 0)
             {
                 return;
             }
@@ -244,7 +246,6 @@ namespace Musicmania.Ui.Presenter
             {
                 foreach (var record in pending)
                 {
-                    record.PictureRequested = true;
                     try
                     {
                         var lease = await resources.GetResource<Sprite>(record.Question.Definition.ImageResourceKey).AcquireAsync(request.Token);
@@ -255,8 +256,7 @@ namespace Musicmania.Ui.Presenter
                         }
 
                         pictures.Add(lease);
-                        record.Vinyl.ShowArt(lease.Asset);
-                        record.PictureSettled = true;
+                        record.SetPicture(lease.Asset);
                     }
                     catch (OperationCanceledException) when (request.IsCancellationRequested)
                     {
@@ -276,11 +276,6 @@ namespace Musicmania.Ui.Presenter
                 {
                     loading = null;
                 }
-            }
-
-            if (records.Exists(record => record.NeedsPicture))
-            {
-                LoadPicturesAsync().Forget();
             }
         }
 
@@ -308,12 +303,14 @@ namespace Musicmania.Ui.Presenter
             private readonly List<(Label Note, Vector2 Direction, float Start)> sparks = new();
             private float shakeStart = -1f;
             private float appearStart = -1f;
+            private float pictureFadeStart = -1f;
+            private bool revealPicture;
 
             public Record(QuizQuestion question, int number, float rise, System.Random random, float earliestAppear)
             {
                 Question = question;
                 EarliestAppear = earliestAppear;
-                PictureSettled = !NeedsPicture;
+                PictureSettled = !question.IsSolved || !HasPicture;
                 Button = new Button();
                 Button.AddToClassList("question");
                 Button.style.translate = new Translate(0f, rise);
@@ -347,17 +344,25 @@ namespace Musicmania.Ui.Presenter
 
             public VinylRecord Vinyl { get; }
 
-            public bool PictureRequested { get; set; }
-
             public bool PictureSettled { get; set; }
 
             public float EarliestAppear { get; }
 
             public bool WaitingToAppear => appearStart < 0f;
 
-            public bool NeedsPicture => Question.IsSolved && !PictureRequested && !string.IsNullOrWhiteSpace(Question.Definition.ImageResourceKey);
+            public bool HasPicture => !string.IsNullOrWhiteSpace(Question.Definition.ImageResourceKey);
 
             public void Appear(float start) => appearStart = start;
+
+            public void SetPicture(Sprite picture)
+            {
+                PictureSettled = true;
+
+                // A restored answer can appear with its artwork as one element. A late picture always fades in.
+                revealPicture = revealPicture || !Question.IsSolved || !WaitingToAppear;
+                Vinyl.ArtOpacity = revealPicture ? 0f : 1f;
+                Vinyl.ShowArt(picture);
+            }
 
             public void Update(bool selected, bool playing, bool unavailable)
             {
@@ -378,6 +383,12 @@ namespace Musicmania.Ui.Presenter
 
             public void Burst(float now)
             {
+                // If the picture is ready, its fade starts on the same tick as the sparks.
+                if (revealPicture)
+                {
+                    pictureFadeStart = now;
+                }
+
                 for (var index = 0; index < 10; index++)
                 {
                     var angle = index / 10f * Mathf.PI * 2f;
@@ -394,6 +405,18 @@ namespace Musicmania.Ui.Presenter
 
             public void Animate(float now)
             {
+                if (revealPicture && Question.IsSolved)
+                {
+                    if (pictureFadeStart < 0f)
+                    {
+                        pictureFadeStart = now;
+                    }
+
+                    var progress = Mathf.Clamp01((now - pictureFadeStart) / (FeedbackMilliseconds / 1000f));
+                    Vinyl.ArtOpacity = Mathf.SmoothStep(0f, 1f, progress);
+                    revealPicture = progress < 1f;
+                }
+
                 if (appearStart >= 0f && now - appearStart <= 0.5f)
                 {
                     // Fade in with a small, soft overshoot in size.

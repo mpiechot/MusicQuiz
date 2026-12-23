@@ -969,6 +969,13 @@ Label {
     border-left-color: #393746;
 }
 
+.answer-requirement {
+    margin: 0 0 5px 0;
+    color: #b6b0c7;
+    font-size: 13px;
+    white-space: normal;
+}
+
 .input-row {
     flex-direction: row;
 }

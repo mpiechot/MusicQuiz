@@ -226,6 +226,16 @@ namespace Musicmania.Ui.Localization
         public const string QuizSubmit = "quiz.submit";
 
         /// <summary>
+        ///     Identifies the answer requirement for a question that asks for an exact title.
+        /// </summary>
+        public const string QuizAnswerExact = "quiz.answer-exact";
+
+        /// <summary>
+        ///     Identifies the answer requirement for a question that accepts the series name.
+        /// </summary>
+        public const string QuizAnswerSeries = "quiz.answer-series";
+
+        /// <summary>
         ///     The label of the hint button.
         /// </summary>
         public const string QuizHint = "quiz.hint";
