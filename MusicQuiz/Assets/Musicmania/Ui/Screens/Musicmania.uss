@@ -361,6 +361,12 @@ Label {
     justify-content: center;
 }
 
+/* MainScreen limits the width from the available height; the cards take a share of it. */
+#packList {
+    width: 100%;
+    align-self: center;
+}
+
 .pack-grid {
     flex-direction: row;
     justify-content: center;
@@ -1034,8 +1040,10 @@ Label {
     flex-shrink: 0;
 }
 
+/* Basis 0: the placeholder must not set a minimum width that pushes the buttons out of the column. */
 .answer-input {
     flex-grow: 1;
+    flex-basis: 0;
     min-width: 0;
     margin: 0;
 }
@@ -1086,12 +1094,19 @@ Label {
     padding: 0;
 }
 
-.narrow .input-row > Button > Label {
+.narrow .input-row > Button > Label,
+.compact-height .answer-box.with-hints .input-row > Button > Label {
     display: none;
 }
 
-.narrow .input-row > Button > .icon {
+.narrow .input-row > Button > .icon,
+.compact-height .answer-box.with-hints .input-row > Button > .icon {
     margin-right: 0;
+}
+
+.compact-height .answer-box.with-hints .input-row > Button {
+    min-width: 46px;
+    padding: 0;
 }
 
 .hint-head {
@@ -1306,14 +1321,6 @@ Label {
 .compact-height .section {
     padding-top: 6px;
     padding-bottom: 6px;
-}
-
-.compact-height .pack-card {
-    max-width: 170px;
-}
-
-.short-height .pack-card {
-    max-width: 142px;
 }
 
 .compact-height .pack-art {

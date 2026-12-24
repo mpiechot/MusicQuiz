@@ -35,7 +35,10 @@ namespace Musicmania.Ui.Presenter
         private const float AppearStagger = 0.09f;
         private const float PictureTimeout = 1.5f;
         private const int FeedbackMilliseconds = 650;
-        private const float MaxDiameter = 132f;
+        private const float MaxDiameter = 180f;
+
+        // The random vertical offsets of up to 40 units were designed for records of this diameter.
+        private const float RiseReferenceDiameter = 132f;
 
         private static readonly float[] Rises = { -19f, 25f, -40f, 14f, -4f };
 
@@ -151,7 +154,7 @@ namespace Musicmania.Ui.Presenter
             // Reserve room for the brief correct-answer scale and up to 40 units of vertical offset on either side.
             // Smaller records (narrow portrait staffs) also get a proportionally smaller offset to stay on the lines.
             var heightScale = Mathf.Clamp01((size.y - Mathf.Max(targetHeight, diameter * 1.12f) - 4f) / 80f);
-            var riseScale = Mathf.Min(heightScale, diameter / MaxDiameter);
+            var riseScale = Mathf.Min(heightScale, diameter / RiseReferenceDiameter);
             foreach (var record in records)
             {
                 record.Fit(diameter, targetHeight, riseScale);
@@ -398,7 +401,7 @@ namespace Musicmania.Ui.Presenter
                 wrap.style.height = diameter;
                 Button.style.height = targetHeight;
                 Button.style.translate = new Translate(0f, rise * riseScale);
-                Vinyl.Q<Label>(className: "vinyl-number").style.fontSize = Mathf.Clamp(diameter * 0.17f, 10f, 18f);
+                Vinyl.Q<Label>(className: "vinyl-number").style.fontSize = Mathf.Clamp(diameter * 0.17f, 10f, 24f);
             }
 
             public void SetPicture(Sprite picture)

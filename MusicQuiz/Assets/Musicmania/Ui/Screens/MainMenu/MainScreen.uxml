@@ -12,7 +12,7 @@
         <ui:Button name="settings" class="nav-button" />
       </ui:VisualElement>
     </ui:VisualElement>
-    <ui:VisualElement class="menu-body">
+    <ui:VisualElement name="menuBody" class="menu-body">
       <ui:VisualElement name="menuSection" class="section menu-section">
         <ui:VisualElement name="packList" />
         <ui:VisualElement name="selectionBar" class="selection-bar">

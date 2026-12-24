@@ -22,6 +22,14 @@ namespace Musicmania.Ui.Screens.MainMenu
     {
         private const int PacksPerPage = 3;
 
+        // Card geometry from Musicmania.uss: width share of the grid, artwork aspect ratio and right margin.
+        private const float CardShare = 0.31f;
+        private const float StackedCardShare = 0.46f;
+        private const float ArtAspect = 1.13f;
+        private const float ArtRightMargin = 4f;
+        private const float ProgressLineHeight = 18f;
+        private const float MaxCardWidth = 300f;
+
         private ResourceManager? resources;
         private IUiText? uiText;
         private QuestionPackListPresenter? packList;
@@ -67,6 +75,7 @@ namespace Musicmania.Ui.Screens.MainMenu
             previousPackPage.clicked += ShowPreviousPackPage;
             nextPackPage.clicked += ShowNextPackPage;
             Root.Q("menuSection").RegisterCallback<PointerDownEvent>(OnBackgroundPointerDown);
+            Root.Q("menuBody").RegisterCallback<GeometryChangedEvent>(OnMenuBodyGeometryChanged);
             UiText.LanguageChanged += ApplyTexts;
             EnableResponsiveLayout();
             initialized = true;
@@ -145,12 +154,55 @@ namespace Musicmania.Ui.Screens.MainMenu
             Root.Q<Label>("packPage").text = $"{page + 1} / {pages}";
             previousPackPage.SetEnabled(page > 0);
             nextPackPage.SetEnabled(page + 1 < pages);
+            FitPackCards();
+        }
+
+        private void OnMenuBodyGeometryChanged(GeometryChangedEvent evt) => FitPackCards();
+
+        /// <summary>
+        ///     Sizes the cards from the height the menu leaves, so they fill short phone screens without overflowing.
+        /// </summary>
+        /// <remarks>
+        ///     The cards take a fixed share of the grid width in USS. Limiting the grid width therefore limits the
+        ///     card width. The pager and the selection bar take their space first, because both sit below the cards.
+        /// </remarks>
+        private void FitPackCards()
+        {
+            var body = Root.Q("menuBody");
+            var section = Root.Q("menuSection");
+            var height = body.contentRect.height;
+            if (float.IsNaN(height) || height <= 0f)
+            {
+                return;
+            }
+
+            height -= section.resolvedStyle.paddingTop + section.resolvedStyle.paddingBottom;
+            var pager = Root.Q("packPager");
+            if (pager.style.display == DisplayStyle.Flex)
+            {
+                height -= Mathf.Max(pager.layout.height, 44f);
+            }
+
+            var selectionBar = Root.Q("selectionBar");
+            if (selectionBar.ClassListContains("visible"))
+            {
+                height -= 56f;
+            }
+
+            var stacked = Root.ClassListContains("stacked");
+            var rows = stacked ? 2 : 1;
+            var compact = Root.ClassListContains("compact-height");
+            var reserve = 3f + (compact ? 4f : 14f) + ProgressLineHeight + (stacked ? 14f : 0f);
+            var cardWidth = Mathf.Clamp((((height / rows) - reserve) * ArtAspect) + ArtRightMargin, 60f, MaxCardWidth);
+            var grid = Root.Q("packList");
+            grid.style.maxWidth = cardWidth / (stacked ? StackedCardShare : CardShare);
         }
 
         private void UpdateSelectionBar(IReadOnlyList<QuestionPackSummary> selected)
         {
             Root.Q("selectionBar").EnableInClassList("visible", selected.Count > 0);
             removeSelected.text = UiText.Get(UiTextKeys.MenuRemoveSelected, selected.Count);
+            FitPackCards();
         }
 
         private void OnBackgroundPointerDown(PointerDownEvent evt)

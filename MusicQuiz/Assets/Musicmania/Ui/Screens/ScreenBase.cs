@@ -15,6 +15,12 @@ namespace Musicmania.Ui.Screens
         private const float MinimumWidth = 360f;
         private const float MinimumHeight = 320f;
 
+        // Density-independent units (dpi / 160) enlarged so that the 44-unit touch targets get about 53 dp (8.5 mm).
+        private const float TouchZoom = 1.2f;
+
+        // Desktop windows scale like the original design, which was laid out for a height of 720.
+        private const float DesktopReferenceHeight = 720f;
+
         [SerializeField]
         private UIDocument? document;
 
@@ -37,8 +43,9 @@ namespace Musicmania.Ui.Screens
         ///     Keeps the screen inside the safe area and updates layout classes as the viewport changes.
         /// </summary>
         /// <remarks>
-        ///     The panel uses density-independent units on phones and pixels on desktop. Very small windows fit the
-        ///     minimum layout into the available safe area. Insets are polled because they can change without a resize.
+        ///     Phones and tablets use density-independent units with a touch zoom; desktop windows scale to a reference
+        ///     height of 720. Very small windows fit the minimum layout into the available safe area. Insets are polled
+        ///     because they can change without a resize.
         /// </remarks>
         protected void EnableResponsiveLayout()
         {
@@ -70,12 +77,18 @@ namespace Musicmania.Ui.Screens
                 return;
             }
 
-            var preferredScale = 1f;
+            float preferredScale;
             if (Application.isMobilePlatform)
             {
                 // Some devices report no or an implausible density; fall back to a 360-unit short side then.
                 var dpi = Screen.dpi;
-                preferredScale = dpi >= 80f && dpi <= 1000f ? dpi / 160f : Mathf.Min(Screen.width, Screen.height) / 360f;
+                preferredScale = dpi >= 80f && dpi <= 1000f
+                    ? dpi / 160f * TouchZoom
+                    : Mathf.Min(Screen.width, Screen.height) / 360f;
+            }
+            else
+            {
+                preferredScale = Mathf.Max(1f, safe.height / DesktopReferenceHeight);
             }
 
             var fitScale = Mathf.Min(safe.width / MinimumWidth, safe.height / MinimumHeight);
