@@ -4,11 +4,10 @@ Vorlage: [`Musicmania-UI.html`](Musicmania-UI.html) (HTML-Prototyp). Umgesetzt m
 
 ## Layout und Bildschirmgrößen
 
-- `PanelSettings` skaliert auf eine Referenzhöhe von 720 (1280 × 720, *Match* = Höhe). Die Höhe ist damit auf jedem Gerät gleich; breitere Bildschirme bekommen mehr Breite.
-- USS kennt keine Media Queries. `ScreenBase.EnableResponsiveLayout()` setzt deshalb die Klasse `narrow`, wenn das Panel schmaler als 1150 ist (unter etwa 16:10, z. B. ein 4:3-Fenster). Dann werden die Beschriftungen der Kopfleisten-Buttons und der Antwort-Buttons ausgeblendet und die Platten etwas kleiner.
-- Der Inhalt ist höchstens 1480 breit und zentriert, damit 20:9-Smartphones im Querformat keine überlangen Zeilen bekommen.
-- Der Quiz-Screen scrollt nicht. Die Bühne mit den Notenlinien nimmt die Höhe ein, die der Antwortbereich übrig lässt; Notenlinien, Schlüssel und Platten sind auf die Mitte ausgerichtet.
-- Geprüft wurden 1280 × 720 (Desktop, 16:9), 1600 × 720 (Smartphone 20:9 quer) und 960 × 720 (4:3), jeweils mit aufgeklappten drei Tipps.
+- `PanelSettings` steht auf *Constant Pixel Size*; `ScreenBase` setzt den Maßstab selbst. Auf Mobilgeräten gilt die gemeldete Pixeldichte / 160 (wie Android-dp, ein typisches Handy im Querformat hat damit etwa 900 × 410 Einheiten). Meldet ein Gerät keine plausible Dichte (unter 80 oder über 1000 dpi), wird die kurze Seite auf 360 Einheiten gesetzt. Der vorherige Modus *Constant Physical Size* mit Referenz-DPI 96 vergrößerte das UI auf Handys um etwa das Vierfache. `ScreenBase` berücksichtigt außerdem den sicheren Bildschirmbereich. Sehr kleine Fenster passen den Layoutbereich von mindestens 360 × 320 Einheiten in die verfügbare Fläche ein. Hochformat und beide Querformate sind für die automatische Drehung freigegeben.
+- Die Oberfläche reagiert getrennt auf schmale und flache Ansichten. Kleinere Beschriftungen, kompakte Abstände und Symbolbuttons sparen Platz. Die wichtigsten Touch-Flächen bleiben regulär mindestens 44 Layout-Einheiten groß.
+- Hauptmenü und Quiz nutzen ein festes Bildschirm-Layout. Das Hauptmenü zeigt bis zu drei Pakete auf einer Seite, im Hochformat (`stacked`) zwei pro Zeile und das dritte zentriert darunter. Bei weiteren Paketen erscheinen Seitenpfeile. Eine Auswahl zum Entfernen bleibt beim Blättern erhalten.
+- Die Quizbühne misst die nach dem Layout verfügbare Breite und Höhe. Davon hängen Plattendurchmesser und Höhenversatz ab. Die Notenlinien nehmen die halbe Bühnenhöhe ein, höchstens aber das 1,6-Fache des Plattendurchmessers. Der Schlüssel richtet sich nach ihrer Höhe. Im Hochformat bleiben die Proportionen dadurch wie im Querformat. Kleinere Platten bekommen auch einen proportional kleineren Höhenversatz. Auf schmalen, ausreichend hohen Panels stehen Tipps unter der Eingabe. In langen Tipptexten kann innerhalb der Tipp-Liste gescrollt werden. Die Liste hat dafür eine schmale Scrollleiste ohne Pfeiltasten.
 
 ## Hauptmenü (`MainScreen`)
 
@@ -42,7 +41,7 @@ Ein Dialog über dem aktuellen Screen:
   - Die nächste Schwierigkeit öffnet sich, sobald 70 % der Fragen der aktuellen gelöst sind (aufgerundet, z. B. 15 von 21). Das gilt auch, wenn eine spätere Runde der aktuellen Schwierigkeit noch gesperrt ist.
   - Die Regeln liegen im Core (`QuizRounds`, `DifficultyProgress`) und sind dort getestet.
   - Beim Öffnen zeigt der Screen immer die erste Runde. › geht genau eine Runde (5 Fragen) weiter und ist ausgegraut, solange diese gesperrt ist. ‹ geht zur vorherigen freigeschalteten Runde. „Zur neuesten Runde“ springt zur weitesten freigeschalteten Runde und erscheint nur, wenn man nicht schon dort ist.
-  - Über dem Runden-Fortschritt steht die aktuelle Schwierigkeit als farbiges Etikett, ein Balken mit den gelösten Fragen der Schwierigkeit und einer Markierung bei 70 % sowie „9 / 15 für Leicht“. Ist die nächste Schwierigkeit offen, steht dort „Leicht freigeschaltet“ und der Button „Weiter zu Leicht“ springt in deren erste Runde. In der schwersten Schwierigkeit steht „n / m gelöst“.
+  - Über dem Runden-Fortschritt steht die aktuelle Schwierigkeit als farbiges Etikett, ein Balken mit den gelösten Fragen der Schwierigkeit und einer Markierung bei 70 % sowie „9 / 15 für Leicht“. Ist die nächste Schwierigkeit offen, steht dort „Leicht freigeschaltet“ und der Button „Weiter zu Leicht“ springt in deren erste Runde. Schmale Ansichten zeigen für diese Aktion ↑ und für den Sprung zur neuesten Runde ». In der schwersten Schwierigkeit steht „n / m gelöst“.
   - Beim Rundenwechsel wischen die Platten zur Seite weg (vorwärts nach links, zurück nach rechts). Kurz bleiben nur die leeren Notenlinien stehen, dann blenden die neuen Platten nacheinander an ihren Positionen ein. Eine Platte mit Fragebild erscheint erst, wenn das Bild geladen ist (spätestens nach 1,5 s), damit keine Bilder nachträglich aufploppen. Während des Wegwischens werden Klicks ignoriert.
   - Oben links steht „n / 3 richtig“ mit drei Balken für die aktuelle Runde.
 - **Bühne:** Violinschlüssel und fünf Schallplatten (`QuestionRoundPresenter`) auf Notenlinien, mit zufälligem Höhenversatz pro Runde. Die Fragennummer steht auf dem Label in der Mitte der Platte und dreht sich mit. Sie zählt in der Reihenfolge der Runden (1–5, 6–10, …), nicht nach der gespeicherten Position: Nach Paket-Updates kann eine Schwierigkeit Lücken in den Positionen haben (Frage in eine andere Stufe verschoben, neue Fragen hinten angehängt).
@@ -61,7 +60,7 @@ Ein Dialog über dem aktuellen Screen:
   - fast richtig: goldenes Leuchten, zwei gleiche Töne.
   - falsch: rotes Leuchten, Platte und Eingabefeld schütteln sich, absteigender Ton.
   - leere Eingabe: das Eingabefeld schüttelt sich.
-- **Tipps:** „Tipp“ öffnet rechts neben der Eingabe die Spalte „Aufgedeckte Tipps“ und deckt beim ersten Mal den ersten Tipp auf. „Nächster Tipp“ deckt den nächsten auf. Alle aufgedeckten Tipps stehen untereinander, mit Zähler („2 / 3“).
+- **Tipps:** „Tipp“ öffnet „Aufgedeckte Tipps“ neben oder unter der Eingabe und deckt beim ersten Mal den ersten Tipp auf. „Nächster Tipp“ deckt den nächsten auf. Alle aufgedeckten Tipps stehen untereinander, mit Zähler („2 / 3“).
 - Speicherstatus und „Speichern wiederholen“ erscheinen nur bei Bedarf unter der Eingabe.
 
 ## Bausteine
@@ -98,4 +97,5 @@ Ein Dialog über dem aktuellen Screen:
 - EditMode prüft die benannten Elemente beider Screens und dass Cover und Fragebilder der mitgelieferten Pakete existieren.
 - PlayMode prüft Navigation, Wiedergabe (auch einer gelösten Frage), Antworten (über die Klasse `correct` der Platte), Tipps, das Freischalt-Banner und den Wiedereinstieg in Runde 1 über die echte UI.
 - Hintergrund und beide Feiern wurden als Screenshots geprüft; die Töne wurden nicht angehört.
-- Zusätzlich wurden beide Screens in den drei Formaten oben, im Auswahlmodus, mit Dialogen, beim Abspielen und nach Clip-Ende in eine RenderTexture gerendert und angesehen. Der Test dafür wurde danach entfernt. Langes Drücken mit echter Maus oder Touch wurde dabei nicht ausgelöst (Batchmode), sondern über die Presenter-Methoden.
+- Der PlayMode-Layouttest prüft die Paketnavigation und die sichtbaren Quiz-Bedienflächen mit drei aufgedeckten Tipps bei 760 × 340, 360 × 640, 960 × 720 und 360 × 320 Layout-Einheiten. Die Tests simulieren keine echte Android-Tastatur und keinen Touch.
+- Menü und Quiz (mit und ohne aufgedeckte Tipps) wurden mit den mitgelieferten Paketen bei 960 × 432, 800 × 360, 640 × 360, 412 × 915, 360 × 640 und 1280 × 800 Einheiten in eine RenderTexture gerendert und angesehen. Der Test dafür wurde danach entfernt. Die DPI-Skalierung selbst wurde noch nicht auf einem echten Gerät geprüft.

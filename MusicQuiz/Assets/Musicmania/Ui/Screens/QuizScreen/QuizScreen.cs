@@ -38,6 +38,9 @@ namespace Musicmania.Ui.Screens
         private IVisualElementScheduledItem? playbackWatch;
         private MusicBackdrop backdrop = null!;
         private CelebrationLayer celebration = null!;
+        private VisualElement staffArea = null!;
+        private Label clef = null!;
+        private VisualElement staffLines = null!;
         private TextField answer = null!;
         private Label answerRequirement = null!;
         private Button submit = null!;
@@ -117,6 +120,10 @@ namespace Musicmania.Ui.Screens
             nextAction = Root.Q<Button>("nextAction");
             skipDifficulty = Root.Q<Button>("skipDifficulty");
             mic = Root.Q<Button>("mic");
+            staffArea = Root.Q("staffArea");
+            clef = staffArea.Q<Label>(className: "clef");
+            staffLines = staffArea.Q(className: "staff-lines");
+            staffArea.RegisterCallback<GeometryChangedEvent>(OnStaffGeometryChanged);
             mic.Add(new LineIcon(LineIconKind.Microphone));
             mic.SetEnabled(false);
 
@@ -160,6 +167,7 @@ namespace Musicmania.Ui.Screens
             records = new QuestionRoundPresenter(UiText, NotInitializedException.ThrowIfNull(resources));
             records.Selected += SelectQuestion;
             Root.Q("questionList").Add(records);
+            records.FitStaff(staffArea.contentRect.size);
             SetResetPending(false);
             SetSaveStatus(string.Empty, false);
             // Always start on the first page; later rounds stay reachable with › and "Nächste 5".
@@ -188,6 +196,19 @@ namespace Musicmania.Ui.Screens
             button.Clear();
             button.Add(new LineIcon(icon));
             button.Add(new Label(text));
+        }
+
+        private static void WithCompactAction(Button button, string text, string symbol)
+        {
+            button.Clear();
+            var label = new Label(text);
+            label.AddToClassList("round-action-label");
+            button.Add(label);
+            button.Add(new LineIcon(LineIconKind.ChevronRight));
+            var compact = new Label(symbol);
+            compact.AddToClassList("round-action-symbol");
+            button.Add(compact);
+            button.tooltip = text;
         }
 
         private static void Flash(VisualElement element, string className, int milliseconds)
@@ -229,10 +250,10 @@ namespace Musicmania.Ui.Screens
             Root.Q<Label>("hintTitle").text = UiText.Get(UiTextKeys.QuizHintsTitle);
             WithIcon(submit, LineIconKind.Check, UiText.Get(UiTextKeys.QuizSubmit));
             WithIcon(hint, LineIconKind.Lightbulb, UiText.Get(UiTextKeys.QuizHint));
+            submit.tooltip = UiText.Get(UiTextKeys.QuizSubmit);
+            hint.tooltip = UiText.Get(UiTextKeys.QuizHint);
             WithIcon(nextHint, LineIconKind.Plus, UiText.Get(UiTextKeys.QuizNextHint));
-            nextAction.Clear();
-            nextAction.Add(new Label(UiText.Get(UiTextKeys.QuizLatestRound)));
-            nextAction.Add(new LineIcon(LineIconKind.ChevronRight));
+            WithCompactAction(nextAction, UiText.Get(UiTextKeys.QuizLatestRound), "»");
             settings.Clear();
             settings.Add(new LineIcon(LineIconKind.Settings));
             settings.tooltip = UiText.Get(UiTextKeys.NavSettings);
@@ -255,6 +276,19 @@ namespace Musicmania.Ui.Screens
             answer.SetValueWithoutNotify(string.Empty);
             records?.Show(round, QuizRounds.Questions(Questions, round), QuizRounds.FirstNumber(Questions, round), Math.Sign(round - previous));
             Refresh();
+        }
+
+        private void OnStaffGeometryChanged(GeometryChangedEvent evt)
+        {
+            // The lines take half the staff height but not much more than the records, so a tall portrait staff
+            // keeps the landscape proportions instead of spreading the lines far apart.
+            var size = evt.newRect.size;
+            var linesHeight = Mathf.Min(size.y * 0.5f, QuestionRoundPresenter.RecordDiameter(size) * 1.6f);
+            var margin = Mathf.Max(0f, (size.y - linesHeight) / 2f);
+            staffLines.style.top = margin;
+            staffLines.style.bottom = margin;
+            clef.style.fontSize = Mathf.Clamp(linesHeight * 1.3f, 20f, 122f);
+            records?.FitStaff(size);
         }
 
         private void ShowPreviousRound()
@@ -344,9 +378,7 @@ namespace Musicmania.Ui.Screens
             skipDifficulty.style.display = reached ? DisplayStyle.Flex : DisplayStyle.None;
             if (reached && next is { } target)
             {
-                skipDifficulty.Clear();
-                skipDifficulty.Add(new Label(UiText.Get(UiTextKeys.QuizSkipDifficulty, DifficultyName(target))));
-                skipDifficulty.Add(new LineIcon(LineIconKind.ChevronRight));
+                WithCompactAction(skipDifficulty, UiText.Get(UiTextKeys.QuizSkipDifficulty, DifficultyName(target)), "↑");
             }
         }
 
@@ -508,13 +540,13 @@ namespace Musicmania.Ui.Screens
             {
                 panel.Close();
                 ConfirmDialog.Show(
-                    Root,
+                    Root.Q("shell"),
                     UiText.Get(UiTextKeys.ProgressResetQuestion, pack?.Name ?? string.Empty),
                     UiText.Get(UiTextKeys.DialogYes),
                     UiText.Get(UiTextKeys.DialogNo),
                     () => ResetRequested?.Invoke());
             };
-            Root.Add(panel);
+            Root.Q("shell").Add(panel);
         }
 
         private void WatchPlayback()
@@ -734,6 +766,7 @@ namespace Musicmania.Ui.Screens
             {
                 playbackWatch?.Pause();
                 submit.clicked -= Submit;
+                staffArea.UnregisterCallback<GeometryChangedEvent>(OnStaffGeometryChanged);
                 hint.clicked -= ToggleHints;
                 nextHint.clicked -= RevealNextHint;
                 exit.clicked -= Exit;

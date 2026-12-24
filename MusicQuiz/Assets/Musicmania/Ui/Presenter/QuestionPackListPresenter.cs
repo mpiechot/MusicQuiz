@@ -61,6 +61,19 @@ namespace Musicmania.Ui.Presenter
         public IReadOnlyList<QuestionPackSummary> SelectedPacks => presenters.Where(card => card.Selected).Select(card => card.Pack).ToList();
 
         /// <summary>
+        ///     Displays a page of cards while retaining selections across pages.
+        /// </summary>
+        /// <param name="first">The index of the first card to display.</param>
+        /// <param name="count">The maximum number of cards on the page.</param>
+        public void ShowPage(int first, int count)
+        {
+            for (var index = 0; index < presenters.Count; index++)
+            {
+                presenters[index].style.display = index >= first && index - first < count ? DisplayStyle.Flex : DisplayStyle.None;
+            }
+        }
+
+        /// <summary>
         ///     Leaves the selection mode and clears the selection.
         /// </summary>
         public void EndSelection()

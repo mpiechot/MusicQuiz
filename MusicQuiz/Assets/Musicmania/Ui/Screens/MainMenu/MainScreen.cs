@@ -9,6 +9,7 @@ using Musicmania.ResourceManagement;
 using Musicmania.Ui.Controls;
 using Musicmania.Ui.Localization;
 using Musicmania.Ui.Presenter;
+using UnityEngine;
 using UnityEngine.UIElements;
 using VContainer;
 
@@ -19,6 +20,8 @@ namespace Musicmania.Ui.Screens.MainMenu
     /// </summary>
     public sealed class MainScreen : ScreenBase
     {
+        private const int PacksPerPage = 3;
+
         private ResourceManager? resources;
         private IUiText? uiText;
         private QuestionPackListPresenter? packList;
@@ -26,6 +29,9 @@ namespace Musicmania.Ui.Screens.MainMenu
         private Button creator = null!;
         private Button settings = null!;
         private Button removeSelected = null!;
+        private Button previousPackPage = null!;
+        private Button nextPackPage = null!;
+        private int page;
         private bool initialized;
 
         /// <summary>
@@ -53,15 +59,20 @@ namespace Musicmania.Ui.Screens.MainMenu
             creator = Root.Q<Button>("creator");
             settings = Root.Q<Button>("settings");
             removeSelected = Root.Q<Button>("removeSelected");
+            previousPackPage = Root.Q<Button>("previousPackPage");
+            nextPackPage = Root.Q<Button>("nextPackPage");
             creator.clicked += ShowCreatorUnavailable;
             settings.clicked += OpenSettings;
             removeSelected.clicked += ConfirmRemove;
+            previousPackPage.clicked += ShowPreviousPackPage;
+            nextPackPage.clicked += ShowNextPackPage;
             Root.Q("menuSection").RegisterCallback<PointerDownEvent>(OnBackgroundPointerDown);
             UiText.LanguageChanged += ApplyTexts;
             EnableResponsiveLayout();
             initialized = true;
             ApplyTexts();
             UpdateSelectionBar(Array.Empty<QuestionPackSummary>());
+            ShowPackPage(0);
         }
 
         /// <summary>
@@ -82,6 +93,7 @@ namespace Musicmania.Ui.Screens.MainMenu
             packList.Selected += SelectPack;
             packList.SelectionChanged += UpdateSelectionBar;
             Root.Q("packList").Add(packList);
+            ShowPackPage(page);
             UpdateSelectionBar(Array.Empty<QuestionPackSummary>());
             UpdatePackCount();
         }
@@ -120,6 +132,21 @@ namespace Musicmania.Ui.Screens.MainMenu
 
         private void SelectPack(QuestionPackSummary pack) => PackSelected?.Invoke(pack);
 
+        private void ShowPreviousPackPage() => ShowPackPage(page - 1);
+
+        private void ShowNextPackPage() => ShowPackPage(page + 1);
+
+        private void ShowPackPage(int requestedPage)
+        {
+            var pages = Math.Max(1, (packs.Count + PacksPerPage - 1) / PacksPerPage);
+            page = Mathf.Clamp(requestedPage, 0, pages - 1);
+            packList?.ShowPage(page * PacksPerPage, PacksPerPage);
+            Root.Q("packPager").style.display = pages > 1 ? DisplayStyle.Flex : DisplayStyle.None;
+            Root.Q<Label>("packPage").text = $"{page + 1} / {pages}";
+            previousPackPage.SetEnabled(page > 0);
+            nextPackPage.SetEnabled(page + 1 < pages);
+        }
+
         private void UpdateSelectionBar(IReadOnlyList<QuestionPackSummary> selected)
         {
             Root.Q("selectionBar").EnableInClassList("visible", selected.Count > 0);
@@ -155,7 +182,7 @@ namespace Musicmania.Ui.Screens.MainMenu
 
             var ids = selected.Select(pack => pack.Id).ToList();
             ConfirmDialog.Show(
-                Root,
+                Root.Q("shell"),
                 UiText.Get(UiTextKeys.MenuRemoveConfirm, string.Join(", ", selected.Select(pack => pack.Name))),
                 UiText.Get(UiTextKeys.DialogYes),
                 UiText.Get(UiTextKeys.DialogNo),
@@ -175,7 +202,7 @@ namespace Musicmania.Ui.Screens.MainMenu
                 panel.Close();
                 RestorePacksRequested?.Invoke();
             };
-            Root.Add(panel);
+            Root.Q("shell").Add(panel);
         }
 
         private void ShowCreatorUnavailable() => SetStatus(UiText.Get(UiTextKeys.CreatorUnavailable));
@@ -198,6 +225,8 @@ namespace Musicmania.Ui.Screens.MainMenu
                 creator.clicked -= ShowCreatorUnavailable;
                 settings.clicked -= OpenSettings;
                 removeSelected.clicked -= ConfirmRemove;
+                previousPackPage.clicked -= ShowPreviousPackPage;
+                nextPackPage.clicked -= ShowNextPackPage;
                 UiText.LanguageChanged -= ApplyTexts;
             }
 

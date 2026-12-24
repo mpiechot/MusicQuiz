@@ -12,6 +12,9 @@ namespace Musicmania.Ui.Screens
     [RequireComponent(typeof(UIDocument))]
     public abstract class ScreenBase : MonoBehaviour
     {
+        private const float MinimumWidth = 360f;
+        private const float MinimumHeight = 320f;
+
         [SerializeField]
         private UIDocument? document;
 
@@ -31,18 +34,61 @@ namespace Musicmania.Ui.Screens
         public virtual void Hide() => Root.style.display = DisplayStyle.None;
 
         /// <summary>
-        ///     Toggles the layout class <c>narrow</c> on the root whenever its size changes.
+        ///     Keeps the screen inside the safe area and updates layout classes as the viewport changes.
         /// </summary>
         /// <remarks>
-        ///     USS has no media queries. The panel scales to a constant reference height of 720, so the width alone
-        ///     tells the aspect ratio: <c>narrow</c> marks screens below about 16:10, such as 4:3 desktop windows.
+        ///     The panel uses density-independent units on phones and pixels on desktop. Very small windows fit the
+        ///     minimum layout into the available safe area. Insets are polled because they can change without a resize.
         /// </remarks>
         protected void EnableResponsiveLayout()
         {
-            Root.RegisterCallback<GeometryChangedEvent>(evt =>
+            Root.Q("shell").RegisterCallback<GeometryChangedEvent>(OnShellGeometryChanged);
+            Root.schedule.Execute(UpdateViewport).Every(100);
+            UpdateViewport();
+        }
+
+        private void OnShellGeometryChanged(GeometryChangedEvent evt)
+        {
+            var size = evt.newRect.size;
+            Root.EnableInClassList("narrow", size.x < 760f);
+            Root.EnableInClassList("stacked", size.x < 580f && size.y >= 400f);
+            Root.EnableInClassList("compact-height", size.y < 500f);
+            Root.EnableInClassList("short-height", size.y < 400f);
+        }
+
+        private void UpdateViewport()
+        {
+            var panel = SerializeFieldNotAssignedException.ThrowIfNull(document).panelSettings;
+            if (panel.targetTexture != null)
             {
-                Root.EnableInClassList("narrow", evt.newRect.width < 1150f);
-            });
+                return;
+            }
+
+            var safe = Screen.safeArea;
+            if (safe.width <= 0f || safe.height <= 0f)
+            {
+                return;
+            }
+
+            var preferredScale = 1f;
+            if (Application.isMobilePlatform)
+            {
+                // Some devices report no or an implausible density; fall back to a 360-unit short side then.
+                var dpi = Screen.dpi;
+                preferredScale = dpi >= 80f && dpi <= 1000f ? dpi / 160f : Mathf.Min(Screen.width, Screen.height) / 360f;
+            }
+
+            var fitScale = Mathf.Min(safe.width / MinimumWidth, safe.height / MinimumHeight);
+            var scale = Mathf.Min(preferredScale, fitScale);
+            if (!Mathf.Approximately(panel.scale, scale))
+            {
+                panel.scale = scale;
+            }
+
+            Root.style.paddingLeft = safe.xMin / scale;
+            Root.style.paddingRight = (Screen.width - safe.xMax) / scale;
+            Root.style.paddingTop = (Screen.height - safe.yMax) / scale;
+            Root.style.paddingBottom = safe.yMin / scale;
         }
     }
 }

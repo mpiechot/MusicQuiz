@@ -1,6 +1,6 @@
 /*
  * Styles for the main menu and quiz screens, translated from Documentations/Musicmania-UI.html.
- * The panel scales to a reference height of 720; ScreenBase adds .narrow below about 16:10 (for example 4:3 windows).
+ * ScreenBase applies layout classes according to the safe viewport's width and height in panel units.
  */
 
 :root {
@@ -15,6 +15,7 @@
 
 .shell {
     flex-grow: 1;
+    min-height: 0;
     background-color: var(--mm-bg);
     background-image: radial-gradient(ellipse at 82% 0%, #242037 0%, rgba(16, 16, 24, 0) 42%);
     color: var(--mm-text);
@@ -53,6 +54,7 @@ Label {
 }
 
 .brand-link {
+    min-height: 44px;
     margin: 0;
     padding: 4px 6px 4px 0;
     border-width: 0;
@@ -104,6 +106,10 @@ Label {
 }
 
 .crumb-title {
+    min-width: 0;
+    flex-shrink: 1;
+    overflow: hidden;
+    white-space: nowrap;
     font-size: 20px;
     -unity-font-definition: url("project://database/Assets/Musicmania/Ui/Fonts/Inter-Bold.ttf");
     letter-spacing: -0.5px;
@@ -119,7 +125,9 @@ Label {
 .nav-button {
     flex-direction: row;
     align-items: center;
-    min-height: 38px;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
     margin: 0 0 0 8px;
     padding: 8px 13px;
     border-width: 1px;
@@ -142,10 +150,6 @@ Label {
 
 .narrow .nav-label {
     display: none;
-}
-
-.section-scroll {
-    flex-grow: 1;
 }
 
 .section {
@@ -275,6 +279,17 @@ Label {
     box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
 }
 
+.dialog Label,
+.settings > Button {
+    white-space: normal;
+}
+
+.settings .icon-button,
+.settings .segment {
+    min-height: 44px;
+    min-width: 44px;
+}
+
 .dialog-text {
     margin-bottom: 20px;
     font-size: 15px;
@@ -340,15 +355,32 @@ Label {
 
 /* Main menu */
 
+.menu-body {
+    flex-grow: 1;
+    min-height: 0;
+    justify-content: center;
+}
+
 .pack-grid {
     flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: flex-start;
+    justify-content: center;
 }
 
 .pack-card {
     width: 31%;
-    margin: 0 2.3% 22px 0;
+    max-width: 300px;
+    margin: 0 1%;
+}
+
+.pack-pager {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    color: var(--mm-muted);
+}
+
+.pack-pager > Label {
+    margin: 0 8px;
 }
 
 .pack-open {
@@ -456,7 +488,7 @@ Label {
 }
 
 .cover-title {
-    font-size: 32px;
+    font-size: 26px;
     -unity-font-definition: url("project://database/Assets/Musicmania/Ui/Fonts/Inter-Bold.ttf");
     letter-spacing: -1.6px;
     color: #ffffff;
@@ -547,23 +579,29 @@ Label {
 
 .quiz-body {
     flex-grow: 1;
+    min-height: 0;
 }
 
 .quiz-section {
     flex-grow: 1;
+    min-height: 0;
     padding-top: 16px;
 }
 
 .quiz-section > .stage {
     flex-grow: 1;
+    flex-basis: 0;
+    min-height: 0;
 }
 
 .stage-status {
     flex-shrink: 1;
+    min-width: 0;
 }
 
 .difficulty-row {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     margin-bottom: 9px;
 }
@@ -601,6 +639,8 @@ Label {
 
 .difficulty-track {
     width: 170px;
+    min-width: 24px;
+    flex-shrink: 1;
     height: 7px;
     margin-right: 12px;
     border-radius: 4px;
@@ -608,7 +648,7 @@ Label {
 }
 
 .narrow .difficulty-track {
-    width: 110px;
+    width: 48px;
 }
 
 .difficulty-fill {
@@ -632,6 +672,8 @@ Label {
 }
 
 .difficulty-info {
+    flex-shrink: 1;
+    white-space: normal;
     color: #c9c5d8;
     font-size: 12px;
     -unity-font-definition: url("project://database/Assets/Musicmania/Ui/Fonts/Inter-Bold.ttf");
@@ -642,8 +684,8 @@ Label {
 }
 
 .skip-difficulty {
-    min-height: 28px;
-    margin-left: 12px;
+    min-height: 44px;
+    margin: 0 6px 0 0;
     padding: 4px 8px 4px 11px;
     font-size: 12px;
 }
@@ -695,18 +737,20 @@ Label {
     align-items: flex-start;
     justify-content: space-between;
     min-height: 30px;
+    flex-shrink: 0;
     color: #a6a4b9;
     font-size: 12px;
 }
 
 .stage-nav {
     flex-direction: row;
+    flex-shrink: 0;
     align-items: center;
 }
 
 .nav-mini {
-    min-width: 32px;
-    min-height: 29px;
+    min-width: 44px;
+    min-height: 44px;
     margin: 0 0 0 7px;
     padding: 4px 8px;
     border-width: 1px;
@@ -723,7 +767,7 @@ Label {
 }
 
 .next-action {
-    min-height: 30px;
+    min-height: 44px;
     padding: 6px 11px;
     font-size: 12px;
 }
@@ -733,22 +777,26 @@ Label {
     margin-right: 0;
 }
 
+.round-action-symbol {
+    display: none;
+    font-size: 17px;
+}
+
 /* Staff, clef and records are centered on the middle line, so the stage can grow with the panel. */
 .staff-area {
     flex-grow: 1;
-    min-height: 200px;
+    flex-basis: 0;
+    min-height: 0;
     justify-content: center;
     align-items: center;
-    padding-left: 9%;
 }
 
 .staff-lines {
     position: absolute;
     left: 0;
     right: 0;
-    top: 50%;
-    height: 116px;
-    margin-top: -58px;
+    top: 25%;
+    bottom: 25%;
     justify-content: space-between;
 }
 
@@ -760,8 +808,9 @@ Label {
 .clef {
     position: absolute;
     left: 0;
-    top: 50%;
-    margin-top: -104px;
+    top: 0;
+    bottom: 0;
+    -unity-text-align: middle-left;
     font-size: 122px;
     color: rgba(196, 186, 226, 0.55);
     -unity-font-definition: url("project://database/Assets/Musicmania/Ui/Fonts/NotoMusic-Regular.ttf");
@@ -782,6 +831,7 @@ Label {
     flex-grow: 1;
     flex-basis: 0;
     align-items: center;
+    justify-content: center;
     margin: 0 4px;
     padding: 0;
     border-width: 0;
@@ -798,11 +848,6 @@ Label {
     height: 132px;
     transition-property: scale;
     transition-duration: 0.18s;
-}
-
-.narrow .vinyl-wrap {
-    width: 108px;
-    height: 108px;
 }
 
 .question:hover .vinyl-wrap {
@@ -943,6 +988,7 @@ Label {
 
 .answer-box {
     flex-direction: row;
+    flex-shrink: 0;
     margin-top: 12px;
     padding: 14px 16px;
     border-width: 1px;
@@ -954,15 +1000,18 @@ Label {
 .answer-side {
     flex-grow: 1;
     flex-basis: 0;
+    min-width: 0;
 }
 
 .answer-box.with-hints .answer-side {
     flex-grow: 1.1;
+    min-width: 214px;
 }
 
 .hint-side {
     flex-grow: 0.9;
     flex-basis: 0;
+    min-width: 0;
     margin-left: 18px;
     padding-left: 18px;
     border-left-width: 1px;
@@ -982,15 +1031,17 @@ Label {
 
 .input-row > Button {
     margin-left: 8px;
+    flex-shrink: 0;
 }
 
 .answer-input {
     flex-grow: 1;
+    min-width: 0;
     margin: 0;
 }
 
 .answer-input .unity-text-field__input {
-    min-height: 42px;
+    min-height: 46px;
     padding: 12px 14px;
     border-width: 1px;
     border-color: #434050;
@@ -1047,7 +1098,17 @@ Label {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    flex-shrink: 0;
     margin-bottom: 8px;
+}
+
+.hint-caption {
+    flex-shrink: 1;
+    margin-right: 4px;
+}
+
+.hint-caption Label {
+    white-space: normal;
 }
 
 .hint-count {
@@ -1057,6 +1118,41 @@ Label {
 
 .hint-list {
     margin-bottom: 2px;
+}
+
+.hint-scroll {
+    max-height: 148px;
+}
+
+/* A slim track without arrow buttons; touch and wheel scrolling do the rest. */
+.hint-scroll .unity-scroller--vertical {
+    width: 6px;
+    margin-left: 4px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.hint-scroll .unity-scroller__low-button,
+.hint-scroll .unity-scroller__high-button {
+    display: none;
+}
+
+.hint-scroll .unity-scroller--vertical .unity-base-slider__drag-container,
+.hint-scroll .unity-scroller--vertical .unity-base-slider__tracker {
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.hint-scroll .unity-scroller--vertical .unity-base-slider__dragger {
+    width: 4px;
+    left: 1px;
+    border-width: 0;
+    border-radius: 2px;
+    background-color: #4a4760;
+}
+
+.hint-scroll .unity-scroller--vertical .unity-slider {
+    margin: 0;
 }
 
 .hint {
@@ -1082,7 +1178,8 @@ Label {
 }
 
 .hint-side .btn-dark {
-    min-height: 32px;
+    flex-shrink: 0;
+    min-height: 44px;
     padding: 6px 10px;
     font-size: 12px;
 }
@@ -1096,6 +1193,237 @@ Label {
 .save-row .toast {
     margin: 8px 10px 0 0;
     min-height: 0;
+}
+
+/* Adapt the structure at narrow widths and reclaim vertical space independently. */
+
+.narrow .topbar,
+.narrow .footer-strip {
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+.narrow .section {
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+.narrow .brand-name,
+.narrow .crumb-title {
+    font-size: 15px;
+}
+
+.narrow .crumb-separator {
+    margin: 0 5px;
+    font-size: 15px;
+}
+
+.narrow .brand-record {
+    width: 22px;
+    height: 22px;
+}
+
+.narrow .cover-title {
+    font-size: 17px;
+    letter-spacing: 0;
+}
+
+.narrow .sleeve {
+    padding: 6px;
+}
+
+.narrow .progress-step {
+    width: 17px;
+}
+
+.narrow .next-action,
+.narrow .skip-difficulty {
+    width: 44px;
+    padding: 0;
+}
+
+.narrow .stage-nav .round-action-label,
+.narrow .stage-nav .icon {
+    display: none;
+}
+
+.narrow .round-action-symbol {
+    display: flex;
+}
+
+.narrow .input-row > Button {
+    min-width: 44px;
+    min-height: 46px;
+    margin-left: 5px;
+    padding: 0;
+}
+
+.narrow .answer-input .unity-text-field__input {
+    padding: 8px;
+}
+
+.stacked .answer-box {
+    flex-direction: column;
+}
+
+/* Portrait: two cards per row instead of three tiny ones; a third card centers below. */
+.stacked .pack-grid {
+    flex-wrap: wrap;
+}
+
+.stacked .pack-card {
+    width: 46%;
+    max-width: 230px;
+    margin: 0 2% 14px 2%;
+}
+
+.stacked .answer-side,
+.stacked .answer-box.with-hints .answer-side {
+    flex-basis: auto;
+    flex-grow: 0;
+    min-width: 0;
+}
+
+.stacked .hint-side {
+    flex-basis: auto;
+    flex-grow: 0;
+    margin: 6px 0 0 0;
+    padding: 6px 0 0 0;
+    border-left-width: 0;
+    border-top-width: 1px;
+    border-top-color: #393746;
+}
+
+.compact-height .topbar {
+    height: 50px;
+}
+
+.compact-height .brand-name,
+.compact-height .crumb-title {
+    font-size: 16px;
+}
+
+.compact-height .section {
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.compact-height .pack-card {
+    max-width: 170px;
+}
+
+.short-height .pack-card {
+    max-width: 142px;
+}
+
+.compact-height .pack-art {
+    margin-bottom: 4px;
+}
+
+.compact-height .footer-strip {
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+.compact-height .stage {
+    padding: 4px 8px;
+}
+
+.compact-height .difficulty-row {
+    margin-bottom: 3px;
+}
+
+.compact-height .difficulty-name,
+.compact-height .difficulty-info,
+.compact-height .progress-info,
+.compact-height .answer-requirement,
+.compact-height .hint-text {
+    font-size: 11px;
+}
+
+.compact-height .answer-box {
+    margin-top: 5px;
+    padding: 5px 8px;
+}
+
+.compact-height .hint-side {
+    margin-left: 8px;
+    padding-left: 8px;
+}
+
+.compact-height .hint-head {
+    margin-bottom: 3px;
+}
+
+.compact-height .hint {
+    margin-bottom: 3px;
+    padding: 3px 6px;
+}
+
+.compact-height .hint-scroll {
+    max-height: 72px;
+}
+
+.compact-height.stacked .hint-side {
+    flex-direction: row;
+    margin-left: 0;
+    padding-left: 0;
+}
+
+.compact-height.stacked .hint-head {
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0 8px 0 0;
+}
+
+.compact-height.stacked .hint-caption {
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.compact-height.stacked .hint-count {
+    margin-left: 5px;
+}
+
+.compact-height.stacked .hint-scroll {
+    flex-grow: 1;
+    max-height: 64px;
+}
+
+.short-height.narrow .hint-head {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.short-height.narrow .hint-head .h2 {
+    font-size: 11px;
+}
+
+.short-height.narrow .hint-caption {
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.short-height.narrow .hint-scroll {
+    max-height: 48px;
+}
+
+.short-height.narrow .hint-count {
+    margin-left: 5px;
+}
+
+.short-height.narrow .hint-side .btn-dark {
+    max-width: 100%;
+    padding: 3px 4px;
+}
+
+.short-height.narrow .hint-side .btn-dark > Label {
+    flex-shrink: 1;
+    white-space: normal;
+}
+
+.compact-height .dialog {
+    padding: 12px;
 }
 
 /* Frosted-glass backdrop while a clip plays, behind the whole quiz UI. */

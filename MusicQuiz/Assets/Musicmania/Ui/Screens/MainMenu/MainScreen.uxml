@@ -12,14 +12,19 @@
         <ui:Button name="settings" class="nav-button" />
       </ui:VisualElement>
     </ui:VisualElement>
-    <ui:ScrollView name="menuScroll" class="section-scroll" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden">
+    <ui:VisualElement class="menu-body">
       <ui:VisualElement name="menuSection" class="section menu-section">
         <ui:VisualElement name="packList" />
         <ui:VisualElement name="selectionBar" class="selection-bar">
           <ui:Button name="removeSelected" class="btn-danger" />
         </ui:VisualElement>
       </ui:VisualElement>
-    </ui:ScrollView>
+      <ui:VisualElement name="packPager" class="pack-pager">
+        <ui:Button name="previousPackPage" text="‹" class="nav-mini" />
+        <ui:Label name="packPage" />
+        <ui:Button name="nextPackPage" text="›" class="nav-mini" />
+      </ui:VisualElement>
+    </ui:VisualElement>
     <ui:VisualElement class="footer-strip">
       <ui:Label name="packCount" />
       <ui:Label name="menuStatus" class="toast" />

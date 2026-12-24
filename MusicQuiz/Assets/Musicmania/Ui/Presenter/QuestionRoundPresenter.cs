@@ -35,6 +35,7 @@ namespace Musicmania.Ui.Presenter
         private const float AppearStagger = 0.09f;
         private const float PictureTimeout = 1.5f;
         private const int FeedbackMilliseconds = 650;
+        private const float MaxDiameter = 132f;
 
         private static readonly float[] Rises = { -19f, 25f, -40f, 14f, -4f };
 
@@ -54,6 +55,7 @@ namespace Musicmania.Ui.Presenter
         private float swipeStart = -1f;
         private int swipeDirection;
         private float time;
+        private Vector2 staffSize;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="QuestionRoundPresenter"/> class.
@@ -72,6 +74,14 @@ namespace Musicmania.Ui.Presenter
         ///     Raised when the player clicks a record.
         /// </summary>
         public event Action<QuizQuestion>? Selected;
+
+        /// <summary>
+        ///     Calculates the record diameter that five records use on a staff of the given size.
+        /// </summary>
+        /// <param name="size">The available staff width and height in panel units.</param>
+        /// <returns>The record diameter in panel units.</returns>
+        public static float RecordDiameter(Vector2 size) =>
+            Mathf.Max(0f, Mathf.Min(MaxDiameter, Mathf.Min((size.x / 5f) - 8f, size.y * 0.72f)));
 
         /// <summary>
         ///     Replaces the records with the questions of a round.
@@ -122,6 +132,31 @@ namespace Musicmania.Ui.Presenter
         /// </summary>
         /// <param name="question">The question of the record.</param>
         public void ResetRotation(QuizQuestion question) => Find(question)?.Vinyl.ResetRotation();
+
+        /// <summary>
+        ///     Fits the five record slots and their vertical offsets inside the available staff.
+        /// </summary>
+        /// <param name="size">The available staff width and height in panel units.</param>
+        public void FitStaff(Vector2 size)
+        {
+            if (size.x <= 0f || size.y <= 0f)
+            {
+                return;
+            }
+
+            staffSize = size;
+            var diameter = RecordDiameter(size);
+            var targetHeight = Mathf.Min(size.y, Mathf.Max(48f, diameter));
+
+            // Reserve room for the brief correct-answer scale and up to 40 units of vertical offset on either side.
+            // Smaller records (narrow portrait staffs) also get a proportionally smaller offset to stay on the lines.
+            var heightScale = Mathf.Clamp01((size.y - Mathf.Max(targetHeight, diameter * 1.12f) - 4f) / 80f);
+            var riseScale = Mathf.Min(heightScale, diameter / MaxDiameter);
+            foreach (var record in records)
+            {
+                record.Fit(diameter, targetHeight, riseScale);
+            }
+        }
 
         /// <summary>
         ///     Plays the visual answer feedback on a record.
@@ -198,6 +233,7 @@ namespace Musicmania.Ui.Presenter
                 Add(record.Button);
             }
 
+            FitStaff(staffSize);
             Refresh(state.Selected, state.Playing, state.Unavailable);
             LoadPicturesAsync().Forget();
         }
@@ -299,6 +335,8 @@ namespace Musicmania.Ui.Presenter
         {
             private readonly VisualElement noteLayer;
             private readonly VisualElement sparkLayer;
+            private readonly VisualElement wrap;
+            private readonly float rise;
             private readonly List<(Label Note, float Hue, float Phase)> notes = new();
             private readonly List<(Label Note, Vector2 Direction, float Start)> sparks = new();
             private float shakeStart = -1f;
@@ -309,14 +347,14 @@ namespace Musicmania.Ui.Presenter
             public Record(QuizQuestion question, int number, float rise, System.Random random, float earliestAppear)
             {
                 Question = question;
+                this.rise = rise;
                 EarliestAppear = earliestAppear;
                 PictureSettled = !question.IsSolved || !HasPicture;
                 Button = new Button();
                 Button.AddToClassList("question");
-                Button.style.translate = new Translate(0f, rise);
                 Button.style.opacity = 0f;
 
-                var wrap = new VisualElement { pickingMode = PickingMode.Ignore };
+                wrap = new VisualElement { pickingMode = PickingMode.Ignore };
                 wrap.AddToClassList("vinyl-wrap");
                 Vinyl = new VinylRecord { Number = number.ToString() };
                 wrap.Add(Vinyl);
@@ -353,6 +391,15 @@ namespace Musicmania.Ui.Presenter
             public bool HasPicture => !string.IsNullOrWhiteSpace(Question.Definition.ImageResourceKey);
 
             public void Appear(float start) => appearStart = start;
+
+            public void Fit(float diameter, float targetHeight, float riseScale)
+            {
+                wrap.style.width = diameter;
+                wrap.style.height = diameter;
+                Button.style.height = targetHeight;
+                Button.style.translate = new Translate(0f, rise * riseScale);
+                Vinyl.Q<Label>(className: "vinyl-number").style.fontSize = Mathf.Clamp(diameter * 0.17f, 10f, 18f);
+            }
 
             public void SetPicture(Sprite picture)
             {

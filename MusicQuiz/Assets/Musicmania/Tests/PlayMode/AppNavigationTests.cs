@@ -71,6 +71,110 @@ namespace Musicmania.Tests
         }
 
         /// <summary>
+        ///     Verifies pack paging and keeps the quiz controls in view when the panel changes size.
+        /// </summary>
+        /// <returns>The Unity test coroutine.</returns>
+        [UnityTest]
+        public IEnumerator PhoneViewportsKeepTheQuizAndPackControlsInBounds()
+        {
+            storageRoot = Path.Combine(Path.GetTempPath(), "musicmania-unity-" + Guid.NewGuid().ToString("N"));
+            var db = new SqliteQuizStore(Path.Combine(storageRoot, "musicmania.db"));
+            var questions = Enumerable.Range(1, 5).Select(number =>
+            {
+                var question = new QuestionData($"Song {number}", string.Empty, QuestionDifficulty.Easy, true, Guid.NewGuid());
+                question.Tipps.Add("Ein erster Tipp mit einem langen Satz, der auf einem schmalen Bildschirm umbricht.");
+                question.Tipps.Add("Ein zweiter Tipp mit zusätzlichen Informationen zur gesuchten Lösung.");
+                question.Tipps.Add("Ein dritter Tipp, der auch bei geringem Platz vollständig erreichbar bleiben soll.");
+                return question;
+            }).ToArray();
+            yield return db.InstallAsync(new QuestionPack { Id = Guid.NewGuid(), Name = "Games", Questions = questions }).AsUniTask().ToCoroutine();
+            foreach (var name in new[] { "Pack A", "Pack B", "Pack C" })
+            {
+                var question = new QuestionData(name, string.Empty, QuestionDifficulty.Easy, true, Guid.NewGuid());
+                yield return db.InstallAsync(new QuestionPack { Id = Guid.NewGuid(), Name = name, Questions = new[] { question } }).AsUniTask().ToCoroutine();
+            }
+
+            using (UseTestPack(db))
+            {
+                yield return SceneManager.LoadSceneAsync(0, LoadSceneMode.Additive);
+            }
+
+            yield return WaitFor(() => FindPack("Games", 0, 5) != null);
+            var menu = FindRoot<MainScreen>()!;
+            var panel = Object.FindAnyObjectByType<MainScreen>().GetComponent<UIDocument>().panelSettings;
+            var previousTarget = panel.targetTexture;
+            var previousScale = panel.scale;
+            RenderTexture? texture = null;
+            try
+            {
+                panel.scale = 1f;
+                texture = new RenderTexture(760, 340, 0);
+                panel.targetTexture = texture;
+                yield return WaitFor(() => Mathf.Abs(menu.layout.width - 760f) < 1f);
+                var nextPackPage = menu.Q<Button>("nextPackPage");
+                AssertInside(menu, nextPackPage);
+                var selectionBar = menu.Q("selectionBar");
+                selectionBar.AddToClassList("visible");
+                yield return null;
+                AssertInside(menu, menu.Q("removeSelected"));
+                AssertInside(menu, nextPackPage);
+                selectionBar.RemoveFromClassList("visible");
+                Assert.That(menu.Query(className: "pack-card").ToList().Count(card => card.resolvedStyle.display == DisplayStyle.Flex), Is.EqualTo(3));
+                Click(nextPackPage);
+                yield return null;
+                Assert.That(menu.Q<Label>("packPage").text, Is.EqualTo("2 / 2"));
+                Assert.That(FindPack("Pack C", 0, 1)!.parent.resolvedStyle.display, Is.EqualTo(DisplayStyle.Flex));
+                Click(menu.Q<Button>("previousPackPage"));
+                yield return null;
+                AssertInside(menu, FindPack("Games", 0, 5)!);
+                Click(FindPack("Games", 0, 5)!);
+
+                yield return WaitFor(() => FindRecord(1) != null);
+                var quiz = FindRoot<QuizScreen>()!;
+                Click(FindRecord(1)!);
+                Click(quiz.Q<Button>("hint"));
+                Click(quiz.Q<Button>("nextHint"));
+                Click(quiz.Q<Button>("nextHint"));
+                Assert.That(HintTexts(quiz), Has.Length.EqualTo(3));
+                quiz.Q<Button>("nextAction").style.display = DisplayStyle.Flex;
+                var skipDifficulty = quiz.Q<Button>("skipDifficulty");
+                skipDifficulty.style.display = DisplayStyle.Flex;
+                var skipLabel = new Label("Weiter zu Sehr schwer");
+                skipLabel.AddToClassList("round-action-label");
+                skipDifficulty.Add(skipLabel);
+
+                foreach (var size in new[] { new Vector2Int(760, 340), new Vector2Int(360, 640), new Vector2Int(960, 720), new Vector2Int(360, 320) })
+                {
+                    var old = texture;
+                    texture = new RenderTexture(size.x, size.y, 0);
+                    panel.targetTexture = texture;
+                    Object.Destroy(old);
+                    yield return WaitFor(() => Mathf.Abs(quiz.layout.width - size.x) < 1f && Mathf.Abs(quiz.layout.height - size.y) < 1f);
+                    yield return null;
+                    foreach (var name in new[] { "exit", "settings", "previousRound", "nextRound", "nextAction", "skipDifficulty", "answer", "mic", "submit", "hint", "nextHint" })
+                    {
+                        AssertInside(quiz, quiz.Q(name));
+                    }
+
+                    var staff = quiz.Q("staffArea");
+                    Assert.That(staff.layout.height, Is.GreaterThan(0f), $"Staff in {size} with answer box {quiz.Q("answerBox").layout}");
+                    foreach (var record in quiz.Query<Button>(className: "question").ToList())
+                    {
+                        AssertInside(staff, record);
+                        Assert.That(record.layout.height, Is.GreaterThanOrEqualTo(44f), size.ToString());
+                        Assert.That(record.Q(className: "vinyl-wrap").layout.width, Is.GreaterThanOrEqualTo(32f), size.ToString());
+                    }
+                }
+            }
+            finally
+            {
+                panel.targetTexture = previousTarget;
+                panel.scale = previousScale;
+                Object.Destroy(texture);
+            }
+        }
+
+        /// <summary>
         ///     Verifies the restored answer and hint through the actual app entry scene.
         /// </summary>
         /// <returns>The Unity test coroutine.</returns>
@@ -449,6 +553,19 @@ namespace Musicmania.Tests
         {
             var screen = Object.FindAnyObjectByType<T>();
             return screen == null ? null : screen.GetComponent<UIDocument>().rootVisualElement;
+        }
+
+        private static void AssertInside(VisualElement viewport, VisualElement element)
+        {
+            var area = viewport.worldBound;
+            var bounds = element.worldBound;
+            var label = $"{element.name} ({element.GetClasses().FirstOrDefault()}) at {bounds} in {area}";
+            Assert.That(bounds.width, Is.GreaterThan(0f), label);
+            Assert.That(bounds.height, Is.GreaterThan(0f), label);
+            Assert.That(bounds.xMin, Is.GreaterThanOrEqualTo(area.xMin - 1f), label);
+            Assert.That(bounds.yMin, Is.GreaterThanOrEqualTo(area.yMin - 1f), label);
+            Assert.That(bounds.xMax, Is.LessThanOrEqualTo(area.xMax + 1f), label);
+            Assert.That(bounds.yMax, Is.LessThanOrEqualTo(area.yMax + 1f), label);
         }
 
         private static Button? FindRecord(int number)

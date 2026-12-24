@@ -26,7 +26,6 @@
                   <ui:VisualElement name="difficultyMark" class="difficulty-mark" />
                 </ui:VisualElement>
                 <ui:Label name="difficultyInfo" class="difficulty-info" />
-                <ui:Button name="skipDifficulty" class="btn-dark skip-difficulty" />
               </ui:VisualElement>
               <ui:VisualElement class="progress-box">
                 <ui:Label name="progressInfo" class="progress-info" />
@@ -34,12 +33,13 @@
               </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement class="stage-nav">
+              <ui:Button name="skipDifficulty" class="btn-dark skip-difficulty" />
               <ui:Button name="nextAction" class="btn-primary next-action" />
               <ui:Button name="previousRound" text="‹" class="nav-mini" />
               <ui:Button name="nextRound" text="›" class="nav-mini" />
             </ui:VisualElement>
           </ui:VisualElement>
-          <ui:VisualElement class="staff-area">
+          <ui:VisualElement name="staffArea" class="staff-area">
             <ui:VisualElement class="staff-lines">
               <ui:VisualElement class="staff-line" />
               <ui:VisualElement class="staff-line" />
@@ -67,11 +67,15 @@
           </ui:VisualElement>
           <ui:VisualElement name="hintSide" class="hint-side">
             <ui:VisualElement class="hint-head">
-              <ui:Label name="hintTitle" class="h2" />
-              <ui:Label name="hintCount" class="hint-count" />
+              <ui:VisualElement class="hint-caption">
+                <ui:Label name="hintTitle" class="h2" />
+                <ui:Label name="hintCount" class="hint-count" />
+              </ui:VisualElement>
+              <ui:Button name="nextHint" class="btn-dark" />
             </ui:VisualElement>
-            <ui:VisualElement name="revealedHints" class="hint-list" />
-            <ui:Button name="nextHint" class="btn-dark" />
+            <ui:ScrollView class="hint-scroll" vertical-scroller-visibility="Auto" horizontal-scroller-visibility="Hidden">
+              <ui:VisualElement name="revealedHints" class="hint-list" />
+            </ui:ScrollView>
           </ui:VisualElement>
         </ui:VisualElement>
       </ui:VisualElement>
