@@ -3,12 +3,12 @@
   "name": "Games",
   "description": "Videospielmusik",
   "cover": "addressables://Assets/Artwork/Categories/games_img.jpg",
-  "version": 5,
+  "version": 8,
   "questions": [
     {
       "id": "6faf78bf-4131-4078-b974-67b4261e0e1c",
       "name": "among us",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Games/among us.mp3",
@@ -16,12 +16,13 @@
         "Ein Mehrspieler-Partyspiel, das 2020 durch Streamer berühmt wurde",
         "In Diskussionsrunden wird abgestimmt, wer verdächtig ist",
         "Bunte Crewmitglieder auf einem Raumschiff suchen den Hochstapler unter sich"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/among us.jpg"
     },
     {
       "id": "0710f504-d3b9-4718-81c6-6e01f713cead",
       "name": "angry birds",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Games/angry birds.mp3",
@@ -29,12 +30,13 @@
         "Ein Handyspiel aus Finnland von 2009",
         "Man schießt mit einer Schleuder auf wackelige Bauwerke",
         "Wütende Vögel greifen grüne Schweine an, die ihre Eier gestohlen haben"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/angry birds.jpg"
     },
     {
       "id": "b3c7b471-11c4-48e9-8fd3-88797317e480",
       "name": "animal crossing",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Games/animal crossing.mp3",
@@ -42,7 +44,8 @@
         "Eine gemütliche Lebenssimulation von Nintendo",
         "Man richtet sein Haus ein, fängt Insekten und Fische und zahlt Kredite ab",
         "Man lebt in einem Dorf voller Tiere, der Waschbär Tom Nook verkauft einem das Haus"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/animal crossing.jpg"
     },
     {
       "id": "ba07f0f9-ce77-47e9-9f5f-befbb9cf8444",
@@ -215,7 +218,7 @@
     {
       "id": "1abb4762-f102-4b75-947a-b896790f3350",
       "name": "chrono cross",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Games/chrono cross.mp3",
@@ -223,7 +226,8 @@
         "Ein Rollenspiel von Square für die PlayStation",
         "Der Held Serge reist zwischen zwei Parallelwelten",
         "Der Nachfolger von Chrono Trigger"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/chrono cross.jpg"
     },
     {
       "id": "b3302449-1432-4b8d-ba0d-4fdf357b115a",
@@ -242,7 +246,7 @@
     {
       "id": "eb58c470-aa69-4037-a8cf-822a8d08210f",
       "name": "crash bandicoot",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Games/crash bandicoot.mp3",
@@ -250,7 +254,8 @@
         "Ein Jump'n'Run-Klassiker für die erste PlayStation",
         "Man zerschlägt Kisten und sammelt Wumpa-Früchte",
         "Ein orangefarbener Beuteldachs kämpft gegen Dr. Neo Cortex"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/crash bandicoot.jpg"
     },
     {
       "id": "db5119f2-820d-4870-8ae4-5e08d415d9f4",
@@ -325,7 +330,7 @@
     {
       "id": "430cde2e-2ffe-4af1-a7cf-3e1f667bd3f4",
       "name": "donkey kong country",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Games/donkey kong country.mp3",
@@ -333,12 +338,13 @@
         "Ein Jump'n'Run für das Super Nintendo",
         "Entwickelt von Rare, bekannt für die damals beeindruckende vorgerenderte 3D-Grafik",
         "Ein großer Affe mit roter Krawatte holt sich seine gestohlenen Bananen zurück"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/donkey kong country.jpg"
     },
     {
       "id": "59705065-0059-4d7e-a5db-0ca0392819ac",
       "name": "doom",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Games/doom.mp3",
@@ -346,7 +352,8 @@
         "Ein Ego-Shooter-Klassiker von id Software",
         "Ein Space Marine kämpft auf dem Mars gegen Horden aus der Hölle",
         "Die stärkste Waffe heißt BFG, man zerlegt Dämonen mit Kettensäge und Schrotflinte"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/doom.jpg"
     },
     {
       "id": "abfd7d87-d797-48c9-84aa-04ec751896d8",
@@ -687,7 +694,7 @@
     {
       "id": "594b0ba8-2bb1-4a35-954b-0873644da1ce",
       "name": "metal gear solid",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Games/metal gear solid.mp3",
@@ -695,7 +702,8 @@
         "Eine Stealth-Action-Reihe von Hideo Kojima",
         "Man versteckt sich gern unter einem Pappkarton",
         "Der Held trägt den Codenamen Solid Snake"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/metal gear solid.jpg"
     },
     {
       "id": "ba80ec77-c0fa-469e-b30e-bce8f332d27d",
@@ -714,7 +722,7 @@
     {
       "id": "84e1e1aa-1a73-45c8-a632-4b8922575c61",
       "name": "minecraft",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Games/minecraft.mp3",
@@ -722,12 +730,13 @@
         "Eines der meistverkauften Spiele aller Zeiten",
         "Man baut und gräbt in einer zufällig erzeugten Welt",
         "Alles besteht aus Blöcken, ein bekannter Gegner ist der Creeper"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/minecraft.jpg"
     },
     {
       "id": "e2c8633f-43fb-422e-8bc2-2a1665915573",
       "name": "mortal kombat",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Games/mortal kombat.mp3",
@@ -735,7 +744,8 @@
         "Eine Prügelspiel-Reihe aus den USA",
         "Bekannt für besonders brutale Finishing Moves",
         "Bekannte Kämpfer sind Scorpion und Sub-Zero, der Ansager ruft „Fatality!“"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/mortal kombat.jpg"
     },
     {
       "id": "9fa57785-4a03-45f2-93c3-299f7dc2b6e3",
@@ -824,7 +834,7 @@
     {
       "id": "c2f16311-381b-4c50-af4f-367e4932684f",
       "name": "pac-man",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Games/pac-man.mp3",
@@ -832,7 +842,8 @@
         "Ein Arcade-Klassiker aus Japan von 1980",
         "Man frisst Punkte in einem Labyrinth und weicht vier Geistern aus",
         "Die gelbe, runde Spielfigur sieht aus wie eine Pizza mit fehlendem Stück"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/pac-man.jpg"
     },
     {
       "id": "4173c129-68fa-438a-a0e7-ab772e54928b",
@@ -865,7 +876,7 @@
     {
       "id": "b744430d-202f-46ab-bbe3-a1b86c39769b",
       "name": "persona 5",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Games/persona 5.mp3",
@@ -873,7 +884,8 @@
         "Ein japanisches Rollenspiel von Atlus",
         "Schüler führen tagsüber ein normales Leben und dringen nachts als Meisterdiebe in die Herzen von Menschen ein",
         "Die Diebesbande nennt sich Phantom Thieves, ihr Maskottchen ist die Katze Morgana"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/persona 5.jpg"
     },
     {
       "id": "24c449bb-f4a1-46c7-b926-973a99604013",
@@ -891,8 +903,8 @@
     },
     {
       "id": "7f176071-ad8c-4286-a073-de71032b47b5",
-      "name": "plants vs. zombies",
-      "revision": 1,
+      "name": "plants vs zombies",
+      "revision": 2,
       "exact": false,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Games/plants vs. zombies.mp3",
@@ -900,7 +912,8 @@
         "Ein Tower-Defense-Spiel von PopCap",
         "Man verteidigt seinen Garten vor dem eigenen Haus",
         "Erbsen schießende Pflanzen halten Untote auf"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/plants vs. zombies.jpg"
     },
     {
       "id": "a9861125-3c16-4bc1-92e9-124733026108",
@@ -919,7 +932,7 @@
     {
       "id": "6f43ee4e-42e0-4dcb-ba0b-681cbb917021",
       "name": "portal",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Games/portal.mp3",
@@ -927,12 +940,13 @@
         "Ein Rätselspiel aus der Ego-Perspektive von Valve",
         "Eine KI namens GLaDOS führt einen durch Testkammern und verspricht Kuchen",
         "Mit einer Waffe erzeugt man zwei verbundene Öffnungen in Wänden"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/portal.jpg"
     },
     {
       "id": "dd7b8396-f685-4779-8fa1-3829f48762fe",
       "name": "rayman",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Games/rayman.mp3",
@@ -940,7 +954,8 @@
         "Eine Jump'n'Run-Reihe von Ubisoft",
         "Bekannte Gegner sind die verrückten Hasen, die Rabbids",
         "Der Held hat keine Arme und Beine, Hände und Füße schweben frei"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/rayman.jpg"
     },
     {
       "id": "753e08d0-b033-485a-9e8d-7d35054de243",
@@ -1001,7 +1016,7 @@
     {
       "id": "47e4b3bb-727c-4be1-9cc4-b1662f5b8f7d",
       "name": "skyrim",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Games/skyrim.mp3",
@@ -1009,7 +1024,8 @@
         "Ein Open-World-Rollenspiel von Bethesda",
         "Spielt in einer nordischen, verschneiten Provinz",
         "Man ist das Drachenblut und lernt Drachenschreie wie „Fus Ro Dah“"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/skyrim.jpg"
     },
     {
       "id": "e6916fab-da2e-4b6f-8569-3f649fbe68dc",
@@ -1041,8 +1057,8 @@
     },
     {
       "id": "36115c45-4529-4080-9501-b6f1858545dc",
-      "name": "sonic the hedgehog",
-      "revision": 1,
+      "name": "sonic",
+      "revision": 2,
       "exact": false,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Games/sonic the hedgehog.mp3",
@@ -1050,12 +1066,13 @@
         "Das Maskottchen eines japanischen Konsolenherstellers",
         "Ein Jump'n'Run, bei dem es vor allem um Geschwindigkeit und das Sammeln goldener Ringe geht",
         "Ein blauer Igel mit roten Schuhen kämpft gegen Dr. Eggman"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/sonic the hedgehog.jpg"
     },
     {
       "id": "f5c5e83d-f5bc-4e43-af51-8eb885b69044",
       "name": "space invaders",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Games/space invaders.mp3",
@@ -1063,7 +1080,8 @@
         "Ein Arcade-Klassiker aus Japan von 1978",
         "Man steuert eine Kanone am unteren Bildschirmrand und schießt nach oben",
         "Reihen von Außerirdischen rücken langsam von oben nach unten vor"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/space invaders.jpg"
     },
     {
       "id": "ba5af7a1-b935-496c-9cb7-6f259886fe93",
@@ -1082,7 +1100,7 @@
     {
       "id": "793f0aab-da38-41fe-a1b8-88b72b2c9fe1",
       "name": "spyro",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Games/spyro.mp3",
@@ -1090,7 +1108,8 @@
         "Ein 3D-Jump'n'Run für die erste PlayStation",
         "Man sammelt Edelsteine und befreit versteinerte Artgenossen",
         "Ein kleiner lila Drache speit Feuer und gleitet durch die Luft"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/spyro.jpg"
     },
     {
       "id": "5a8ac97c-1bfe-42e3-b666-99e62732bab2",
@@ -1137,7 +1156,7 @@
     {
       "id": "3615124f-0354-4447-b5d2-2a412894468c",
       "name": "street fighter",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Games/street fighter.mp3",
@@ -1145,7 +1164,8 @@
         "Eine Prügelspiel-Reihe von Capcom",
         "Kämpfer aus aller Welt treten in Eins-gegen-eins-Duellen an",
         "Bekannte Kämpfer sind Ryu, Ken und Chun-Li, ein berühmter Angriff heißt Hadouken"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/street fighter.jpg"
     },
     {
       "id": "ae939da2-d421-42b6-a976-50a815bb409d",
@@ -1164,7 +1184,7 @@
     {
       "id": "02d793d1-8b74-47d4-97a9-288ff4c0360f",
       "name": "super mario bros.",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Games/super mario bros..mp3",
@@ -1172,7 +1192,8 @@
         "Ein Jump'n'Run-Klassiker für das NES von 1985",
         "Man rettet eine Prinzessin vor einem feuerspeienden Schildkrötenkönig",
         "Zwei Klempner-Brüder hüpfen auf Pilze und rutschen durch grüne Röhren"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/super mario bros.jpg"
     },
     {
       "id": "47b0e347-116d-4987-81cf-86a1d40680ad",
@@ -1219,7 +1240,7 @@
     {
       "id": "e77a9370-a322-4468-9172-20c3d07ea6b0",
       "name": "tetris",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Games/tetris.mp3",
@@ -1227,7 +1248,8 @@
         "Ein Puzzlespiel aus der Sowjetunion von 1984",
         "Fallende Blöcke müssen zu vollständigen Reihen gestapelt werden",
         "Die Blöcke bestehen aus je vier Quadraten"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/tetris.jpg"
     },
     {
       "id": "6159653f-9b9b-4d22-9f11-dfa04a03505b",
@@ -1274,7 +1296,7 @@
     {
       "id": "2993b2be-53b6-45e1-a819-fa91633575a5",
       "name": "the sims",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Games/the sims.mp3",
@@ -1282,7 +1304,8 @@
         "Eine Lebenssimulation von Maxis und EA",
         "Man baut Häuser und steuert den Alltag virtueller Menschen",
         "Die Figuren sprechen Simlisch und tragen einen grünen Kristall über dem Kopf"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/the sims.jpg"
     },
     {
       "id": "4388653e-3659-448d-a46c-5453ffe8c25b",
@@ -1371,7 +1394,7 @@
     {
       "id": "ac00328a-3d70-4e88-8617-b11b56b48fb9",
       "name": "wii sports",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Games/wii sports.mp3",
@@ -1379,12 +1402,13 @@
         "Lag einer Nintendo-Konsole bei",
         "Enthält Tennis, Bowling, Golf, Baseball und Boxen",
         "Man spielt mit seinem Mii und schwingt die Fernbedienung wie einen Schläger"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/wii sports.jpg"
     },
     {
       "id": "fdfc911b-7f78-4712-bd55-1eccda87ea4b",
       "name": "world of warcraft",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Games/world of warcraft.mp3",
@@ -1392,7 +1416,8 @@
         "Ein Online-Rollenspiel (MMORPG) von Blizzard",
         "Spielt in der Welt Azeroth",
         "Die Fraktionen Allianz und Horde kämpfen gegeneinander"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Games/world of warcraft.jpg"
     },
     {
       "id": "3ac7553c-d8b7-4e0a-9306-82ee0e123091",

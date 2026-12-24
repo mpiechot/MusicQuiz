@@ -3,12 +3,12 @@
   "name": "Disney",
   "description": "Disney-Musik",
   "cover": "addressables://Assets/Artwork/Categories/disney_img.jpg",
-  "version": 3,
+  "version": 5,
   "questions": [
     {
       "id": "f99d7852-fc5f-4c8e-8b52-45197c99d340",
       "name": "101 dalmatiner",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Disney/101 dalmatiner.mp3",
@@ -16,12 +16,13 @@
         "Ein Zeichentrickfilm von 1961 nach einem britischen Roman",
         "Hundewelpen werden entführt und von ihren Eltern gesucht",
         "Die Pelz-Liebhaberin Cruella de Vil will die gefleckten Welpen"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/101 dalmatiner.jpg"
     },
     {
       "id": "db500fc3-e606-402e-8b67-f9ef62e45413",
       "name": "aladdin",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Disney/aladdin.mp3",
@@ -29,12 +30,13 @@
         "Ein Zeichentrickfilm von 1992 aus der Welt von 1001 Nacht",
         "Ein Straßenjunge findet eine Wunderlampe",
         "Der Dschinni, Prinzessin Jasmin und der Affe Abu"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/aladdin.jpg"
     },
     {
       "id": "049f9b97-b320-47f0-8e06-2d2ff2992237",
       "name": "alice im wunderland",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Disney/alice im wunderland.mp3",
@@ -42,12 +44,13 @@
         "Ein Zeichentrickfilm von 1951 nach einem britischen Kinderbuch",
         "Ein Mädchen folgt einem Kaninchen in eine verrückte Welt",
         "Die Grinsekatze, der verrückte Hutmacher und die Herzkönigin"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/alice im wunderland.jpg"
     },
     {
       "id": "ab527ddd-8974-4c22-b777-bec878fe5739",
       "name": "alles steht kopf",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Disney/alles steht kopf.mp3",
@@ -55,12 +58,13 @@
         "Ein Animationsfilm von Pixar aus dem Jahr 2015",
         "Die Handlung spielt größtenteils im Kopf eines elfjährigen Mädchens",
         "Die Gefühle Freude, Kummer, Wut, Angst und Ekel steuern Riley"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/alles steht kopf.jpg"
     },
     {
       "id": "55279b6f-1857-4dca-8e95-5b7662f323c0",
       "name": "arielle die meerjungfrau",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Disney/arielle die meerjungfrau.mp3",
@@ -68,12 +72,13 @@
         "Ein Zeichentrickfilm von 1989, der größtenteils unter Wasser spielt",
         "Die Heldin tauscht ihre Stimme gegen Beine, um bei einem Prinzen an Land zu sein",
         "Die Seehexe Ursula, die Krabbe Sebastian und der Fisch Fabius"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/arielle die meerjungfrau.jpg"
     },
     {
       "id": "51a411df-a9a9-4737-aada-9d080069fed6",
       "name": "aristocats",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Disney/aristocats.mp3",
@@ -81,12 +86,13 @@
         "Ein Zeichentrickfilm von 1970, der in Paris spielt",
         "Ein Butler will eine reiche Familie loswerden, um an das Erbe zu kommen",
         "Die Katzenmutter Duchesse, ihre Kätzchen und der Straßenkater Thomas O'Malley"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/aristocats.jpg"
     },
     {
       "id": "a802aece-276b-469c-84ac-54dd6b251b68",
       "name": "atlantis",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Disney/atlantis.mp3",
@@ -94,12 +100,13 @@
         "Ein Zeichentrickfilm von 2001 im Abenteuer-Stil",
         "Ein Sprachforscher führt eine Expedition auf den Meeresgrund",
         "Die Suche nach einer sagenhaften versunkenen Stadt"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/atlantis.jpg"
     },
     {
       "id": "4f5ffc5f-190a-470e-9e71-5670045793eb",
       "name": "bambi",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Disney/bambi.mp3",
@@ -107,12 +114,13 @@
         "Ein Zeichentrickfilm von 1942 über Tiere im Wald",
         "Ein junges Tier verliert seine Mutter durch einen Jäger",
         "Ein Rehkitz und sein Freund, der Hase Klopfer"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/bambi.jpg"
     },
     {
       "id": "f28b7bb3-1ccf-44ac-baf7-157063eb2b65",
       "name": "bolt",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Disney/bolt.mp3",
@@ -120,12 +128,13 @@
         "Ein Animationsfilm von 2008",
         "Ein Filmstar hält seine Fernsehrolle für die Wirklichkeit",
         "Ein weißer Hund glaubt, Superkräfte zu haben, und reist mit einer Katze und einem Hamster quer durch die USA"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/bolt.jpg"
     },
     {
       "id": "3e7a3b0a-48c2-46fa-8724-97dc8e09e4b6",
       "name": "bärenbrüder",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Disney/baerenbrueder.mp3",
@@ -133,12 +142,13 @@
         "Ein Zeichentrickfilm von 2003 mit Songs von Phil Collins",
         "Spielt bei Ureinwohnern im Norden Amerikas nach der Eiszeit",
         "Ein junger Mann wird in einen Bären verwandelt und freundet sich mit dem Bärenjungen Koda an"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/baerenbrueder.jpg"
     },
     {
       "id": "ea9ed21a-6f8f-4fba-98c1-57709548487b",
       "name": "cap und capper",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Disney/cap und capper.mp3",
@@ -146,12 +156,13 @@
         "Ein Zeichentrickfilm von 1981",
         "Zwei Tiere sind als Kinder beste Freunde, werden später aber zu Gegnern",
         "Ein Fuchs und ein Jagdhund"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/cap und capper.jpg"
     },
     {
       "id": "1b06552f-f58e-4aee-b91d-d1cbc95eb9a6",
       "name": "cars",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Disney/cars.mp3",
@@ -159,12 +170,13 @@
         "Ein Animationsfilm von Pixar aus dem Jahr 2006",
         "Ein eingebildeter Rennwagen strandet in einer verschlafenen Kleinstadt an der Route 66",
         "Lightning McQueen und der Abschleppwagen Hook"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/cars.jpg"
     },
     {
       "id": "d8bc8a27-0d7b-4d42-8f0d-e7426f0649e9",
       "name": "chaos im netz",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Disney/chaos im netz.mp3",
@@ -172,12 +184,13 @@
         "Ein Animationsfilm von 2018, die Fortsetzung eines Films über Videospielfiguren",
         "Zwei Freunde reisen ins Internet, um ein Ersatzteil für einen Spielautomaten zu besorgen",
         "Ralph und Vanellope"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/chaos im netz.jpg"
     },
     {
       "id": "e04d5fc3-77a6-4dad-a8a6-6a6ffa2acc3c",
       "name": "cinderella",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Disney/cinderella.mp3",
@@ -185,12 +198,13 @@
         "Ein Zeichentrickfilm von 1950 nach einem Märchen",
         "Eine junge Frau wird von ihrer Stiefmutter und ihren Stiefschwestern schikaniert",
         "Eine gute Fee zaubert eine Kutsche aus einem Kürbis, um Mitternacht verliert die Heldin einen gläsernen Schuh"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/cinderella.jpg"
     },
     {
       "id": "e698c28d-2607-42fa-a63f-8d8998733b1e",
       "name": "coco",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Disney/coco.mp3",
@@ -198,12 +212,13 @@
         "Ein Animationsfilm von Pixar aus dem Jahr 2017, der in Mexiko spielt",
         "Ein Junge träumt davon, Musiker zu werden, obwohl seine Familie Musik verbietet",
         "Am Día de los Muertos gelangt Miguel ins Reich der Toten"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/coco.jpg"
     },
     {
       "id": "9829766b-5061-4a5a-b693-2a557e514050",
       "name": "das dschungelbuch",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Disney/das dschungelbuch.mp3",
@@ -211,12 +226,13 @@
         "Ein Zeichentrickfilm von 1967 nach Geschichten von Rudyard Kipling",
         "Ein Menschenjunge wächst bei Tieren im indischen Dschungel auf",
         "Mogli, der Bär Balu und der Panther Baghira"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/das dschungelbuch.jpg"
     },
     {
       "id": "a3afbe14-85c5-4357-82a8-fd0ad2adf2d5",
       "name": "der glöckner von notre dame",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Disney/der gloeckner von notre dame.mp3",
@@ -224,12 +240,13 @@
         "Ein Zeichentrickfilm von 1996 nach einem Roman von Victor Hugo",
         "Spielt im mittelalterlichen Paris",
         "Der bucklige Quasimodo lebt im Turm einer Kathedrale und verliebt sich in Esmeralda"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/der gloeckner von notre dame.jpg"
     },
     {
       "id": "bda5f884-7f6e-48d3-ab80-4f5bea186297",
       "name": "der könig der löwen",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Disney/der koenig der loewen.mp3",
@@ -237,12 +254,13 @@
         "Ein Zeichentrickfilm von 1994, der in der afrikanischen Savanne spielt",
         "Der junge Held muss nach dem Tod seines Vaters erst erwachsen werden, bevor er zurückkehrt",
         "Simba, Mufasa, Scar, Timon und Pumbaa"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/der koenig der loewen.jpg"
     },
     {
       "id": "bbfce9ba-6399-4a1d-9b97-df34c1edc2ea",
       "name": "der schatzplanet",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Disney/der schatzplanet.mp3",
@@ -250,12 +268,13 @@
         "Ein Zeichentrickfilm von 2002 nach einem Abenteuerroman",
         "Die Geschichte der Schatzinsel, verlegt in den Weltraum",
         "Jim Hawkins und der Cyborg-Koch John Silver suchen den Schatz von Kapitän Flint"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/der schatzplanet.jpg"
     },
     {
       "id": "3f723468-4813-4c8a-9a5f-4fd1034a2124",
       "name": "die eiskönigin",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Disney/die eiskoenigin.mp3",
@@ -263,12 +282,13 @@
         "Ein Animationsfilm von 2013 über zwei Schwestern",
         "Eine der Schwestern hat magische Kräfte und versetzt ihr Königreich in ewigen Winter",
         "Elsa, Anna und der Schneemann Olaf"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/die eiskoenigin.jpg"
     },
     {
       "id": "485dabe4-69fc-4e9d-b11c-f33410b038a2",
       "name": "die monster ag",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Disney/die monster ag.mp3",
@@ -276,12 +296,13 @@
         "Ein Animationsfilm von Pixar aus dem Jahr 2001",
         "Eine Firma gewinnt Energie aus den Schreien von Kindern",
         "Sulley, Mike Glotzkowski und das kleine Mädchen Buh"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/die monster ag.jpg"
     },
     {
       "id": "459a32b7-b4d6-4e5b-be22-de8f9a2ad6e8",
       "name": "die schöne und das biest",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Disney/die schoene und das biest.mp3",
@@ -289,12 +310,13 @@
         "Ein Zeichentrickfilm von 1991 nach einem französischen Märchen",
         "Eine junge Frau lebt in einem verzauberten Schloss mit sprechenden Möbeln",
         "Belle, Gaston, der Leuchter Lumière und die Teekanne Madame Pottine"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/die schoene und das biest.jpg"
     },
     {
       "id": "4bee3428-30a9-4386-8fd5-b20b71bff90d",
       "name": "die unglaublichen",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Disney/die unglaublichen.mp3",
@@ -302,12 +324,13 @@
         "Ein Animationsfilm von Pixar aus dem Jahr 2004",
         "Eine Familie muss ihre besonderen Fähigkeiten im Alltag verstecken",
         "Die Superhelden-Familie Parr mit Mr. Incredible und Elastigirl"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/die unglaublichen.jpg"
     },
     {
       "id": "a6e97fa4-68a8-4ee1-82ed-469c60932420",
       "name": "dornröschen",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Disney/dornroeschen.mp3",
@@ -315,12 +338,13 @@
         "Ein Zeichentrickfilm von 1959 nach einem Märchen",
         "Die Musik basiert auf einem Ballett von Tschaikowsky",
         "Die böse Fee Malefiz verflucht eine Prinzessin, die sich an einer Spindel sticht"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/dornroeschen.jpg"
     },
     {
       "id": "a750b80c-18bc-4fad-8fc1-895e7f5bea8d",
       "name": "dumbo",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Disney/dumbo.mp3",
@@ -328,12 +352,13 @@
         "Ein Zeichentrickfilm von 1941 über einen Zirkus",
         "Ein Tierkind wird wegen seines Aussehens verspottet",
         "Ein kleiner Elefant kann mit seinen riesigen Ohren fliegen"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/dumbo.jpg"
     },
     {
       "id": "004a4871-62e4-4a16-abd7-e785112addc7",
       "name": "ein königreich für ein lama",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Disney/ein koenigreich fuer ein lama.mp3",
@@ -341,12 +366,13 @@
         "Ein Zeichentrickfilm von 2000, der in einem südamerikanischen Königreich spielt",
         "Ein selbstverliebter junger Herrscher wird durch einen Zaubertrank verwandelt",
         "Kaiser Kuzco wird zum Lama, die Schurkin heißt Yzma"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/ein koenigreich fuer ein lama.jpg"
     },
     {
       "id": "d1bd7e34-d25b-4d46-a00d-8ccd8fd21aea",
       "name": "encanto",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Disney/encanto.mp3",
@@ -354,12 +380,13 @@
         "Ein Animationsfilm von 2021, der in Kolumbien spielt",
         "Jedes Familienmitglied hat eine magische Gabe, nur die Heldin nicht",
         "Mirabel und die Familie Madrigal, über Bruno spricht man nicht"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/encanto.jpg"
     },
     {
       "id": "e38fa625-82a9-4225-8e7c-4e233a8eebbd",
       "name": "fantasia",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Disney/fantasia.mp3",
@@ -367,12 +394,13 @@
         "Ein Zeichentrickfilm von 1940 ohne durchgehende Handlung",
         "Bekannte Stücke klassischer Musik werden mit Zeichentrick bebildert",
         "Micky Maus als Zauberlehrling mit lebendigen Besen"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/fantasia.jpg"
     },
     {
       "id": "8abf0921-023b-4c1d-aac4-38b9c0f5a1c9",
       "name": "findet nemo",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Disney/findet nemo.mp3",
@@ -380,12 +408,13 @@
         "Ein Animationsfilm von Pixar aus dem Jahr 2003, der im Meer spielt",
         "Ein Vater durchquert den Ozean, um seinen verschleppten Sohn zu finden",
         "Ein Clownfisch und die vergessliche Doktorfisch-Dame Dorie"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/findet nemo.jpg"
     },
     {
       "id": "7eca171c-9721-4413-ae77-f4efe3607ec5",
       "name": "hercules",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Disney/hercules.mp3",
@@ -393,12 +422,13 @@
         "Ein Zeichentrickfilm von 1997 nach der griechischen Mythologie",
         "Fünf singende Musen erzählen die Geschichte",
         "Der Sohn des Zeus muss sich als wahrer Held beweisen, sein Gegenspieler ist Hades"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/hercules.jpg"
     },
     {
       "id": "5a10fc33-f3a7-49bb-b17e-68d3ccc0983a",
       "name": "high school musical",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Disney/high school musical.mp3",
@@ -406,12 +436,13 @@
         "Ein Musicalfilm des Disney Channel von 2006",
         "Ein Basketballspieler und eine schüchterne Schülerin singen beim Schulmusical vor",
         "Troy Bolton und Gabriella, gespielt von Zac Efron und Vanessa Hudgens"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/high school musical.jpg"
     },
     {
       "id": "bd9b3193-0d3b-4537-96ca-72a8d3aa2afd",
       "name": "küss den frosch",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Disney/kuess den frosch.mp3",
@@ -419,12 +450,13 @@
         "Ein Zeichentrickfilm von 2009, der in New Orleans spielt",
         "Eine junge Frau träumt von einem eigenen Restaurant",
         "Ein Prinz wird von einem Voodoo-Zauberer in einen Frosch verwandelt"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/kuess den frosch.jpg"
     },
     {
       "id": "2b80f092-570e-4aeb-9623-ae739bd2e896",
       "name": "lilo & stitch",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Disney/lilo und stitch.mp3",
@@ -432,12 +464,13 @@
         "Ein Zeichentrickfilm von 2002, der auf Hawaii spielt",
         "Ein kleines Mädchen adoptiert einen vermeintlichen Hund aus dem Tierheim",
         "Ein blaues Alien-Experiment mit der Nummer 626"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/lilo und stitch.jpg"
     },
     {
       "id": "6b7cba4e-ab9d-457c-9d1e-98183602dd76",
       "name": "mary poppins",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Disney/mary poppins.mp3",
@@ -445,12 +478,13 @@
         "Ein Musicalfilm von 1964, der Realfilm und Zeichentrick mischt",
         "Ein Kindermädchen kommt mit einem Regenschirm angeflogen",
         "Julie Andrews singt, dass ein Löffelchen voll Zucker die Medizin versüßt"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/mary poppins.jpg"
     },
     {
       "id": "f91c1540-41de-498d-ae5a-ac720ba687a2",
       "name": "merida",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Disney/merida.mp3",
@@ -458,12 +492,13 @@
         "Ein Animationsfilm von Pixar aus dem Jahr 2012",
         "Spielt im mittelalterlichen Schottland",
         "Eine rothaarige Prinzessin mit Pfeil und Bogen verwandelt ihre Mutter versehentlich in einen Bären"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/merida.jpg"
     },
     {
       "id": "8e89898f-8103-4ff7-bf3c-2800195cab5f",
       "name": "mulan",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Disney/mulan.mp3",
@@ -471,12 +506,13 @@
         "Ein Zeichentrickfilm von 1998, der im alten China spielt",
         "Eine junge Frau verkleidet sich als Mann, um an Stelle ihres Vaters in den Krieg zu ziehen",
         "Ihr Begleiter ist der kleine Drache Mushu"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/mulan.jpg"
     },
     {
       "id": "d24ada05-37e4-478f-be99-c50b3eb3a311",
       "name": "oben",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Disney/oben.mp3",
@@ -484,12 +520,13 @@
         "Ein Animationsfilm von Pixar aus dem Jahr 2009",
         "Ein alter Witwer bricht nach Südamerika auf, ein Pfadfinder ist versehentlich mit an Bord",
         "Ein Haus fliegt an Tausenden Luftballons davon"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/oben.jpg"
     },
     {
       "id": "4ad1759f-eff3-45a6-ba2f-ce3cf30ead4f",
       "name": "peter pan",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Disney/peter pan.mp3",
@@ -497,12 +534,13 @@
         "Ein Zeichentrickfilm von 1953 nach einem britischen Theaterstück",
         "Kinder aus London fliegen in ein Land, in dem man nie erwachsen wird",
         "Die Fee Tinker Bell und der Pirat Captain Hook"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/peter pan.jpg"
     },
     {
       "id": "6a4a1251-c95b-48ae-92a2-8493336ac376",
       "name": "pinocchio",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Disney/pinocchio.mp3",
@@ -510,12 +548,13 @@
         "Ein Zeichentrickfilm von 1940 nach einem italienischen Kinderbuch",
         "Ein Holzschnitzer wünscht sich einen echten Sohn",
         "Eine Holzpuppe, deren Nase beim Lügen wächst, begleitet von der Grille Jiminy"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/pinocchio.jpg"
     },
     {
       "id": "2900828f-409b-4706-8751-d88200a0dac9",
       "name": "pocahontas",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Disney/pocahontas.mp3",
@@ -523,12 +562,13 @@
         "Ein Zeichentrickfilm von 1995 über eine historische Figur",
         "Spielt zur Zeit der ersten englischen Siedler in Nordamerika",
         "Die Tochter eines Häuptlings verliebt sich in John Smith"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/pocahontas.jpg"
     },
     {
       "id": "81b7e021-1b0d-42ac-88fe-609d86ee6ff1",
       "name": "rapunzel",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Disney/rapunzel.mp3",
@@ -536,12 +576,13 @@
         "Ein Animationsfilm von 2010 nach einem Märchen der Brüder Grimm",
         "Eine junge Frau lebt seit ihrer Kindheit in einem Turm",
         "Magische, meterlange Haare und der Dieb Flynn Rider"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/rapunzel.jpg"
     },
     {
       "id": "cc6c9cdf-7597-4363-b195-576187f9d357",
       "name": "ratatouille",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 4,
       "audioResourceKey": "addressables://Assets/Music/Disney/ratatouille.mp3",
@@ -549,12 +590,13 @@
         "Ein Animationsfilm von Pixar aus dem Jahr 2007, der in Paris spielt",
         "Ein junger Mann arbeitet in einem Restaurant, hat aber kein Talent zum Kochen",
         "Eine Ratte namens Remy ist ein großartiger Koch"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/ratatouille.jpg"
     },
     {
       "id": "671f134a-a14c-4e7c-a839-974ae6149bc2",
       "name": "robin hood",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Disney/robin hood.mp3",
@@ -562,12 +604,13 @@
         "Ein Zeichentrickfilm von 1973 nach einer englischen Sage",
         "Alle Figuren sind Tiere, der König ist ein Löwe",
         "Ein Fuchs bestiehlt die Reichen und gibt es den Armen"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/robin hood.jpg"
     },
     {
       "id": "0a385cb2-e7d4-46d4-bbdb-7406b0e48e45",
       "name": "schneewittchen",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Disney/schneewittchen.mp3",
@@ -575,12 +618,13 @@
         "Der erste abendfüllende Zeichentrickfilm von Disney (1937)",
         "Eine böse Königin befragt einen Zauberspiegel",
         "Eine Prinzessin lebt bei sieben Zwergen und beißt in einen vergifteten Apfel"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/schneewittchen.jpg"
     },
     {
       "id": "d16f954f-28ef-4557-9b64-ddd3354ba1b3",
       "name": "susi und strolch",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Disney/susi und strolch.mp3",
@@ -588,12 +632,13 @@
         "Ein Zeichentrickfilm von 1955 über Hunde",
         "Ein verwöhnter Haushund verliebt sich in einen Straßenhund",
         "Die berühmte Szene, in der sich zwei Hunde beim Spaghetti-Essen küssen"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/susi und strolch.jpg"
     },
     {
       "id": "cfa6353a-f215-48f3-9758-2e36b421edc0",
       "name": "tarzan",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Disney/tarzan.mp3",
@@ -601,12 +646,13 @@
         "Ein Zeichentrickfilm von 1999, die Songs stammen von Phil Collins",
         "Ein Menschenkind wächst bei Gorillas im Dschungel auf",
         "Er schwingt sich an Lianen durch den Urwald und verliebt sich in Jane"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/tarzan.jpg"
     },
     {
       "id": "64d248f3-02f2-4e42-a793-91185584f964",
       "name": "toy story",
-      "revision": 1,
+      "revision": 2,
       "exact": false,
       "difficulty": 0,
       "audioResourceKey": "addressables://Assets/Music/Disney/toy story.mp3",
@@ -614,12 +660,13 @@
         "Der erste komplett computeranimierte Kinofilm (1995)",
         "Kinderspielzeuge erwachen zum Leben, wenn niemand hinsieht",
         "Der Cowboy Woody und der Space Ranger Buzz Lightyear"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/toy story.jpg"
     },
     {
       "id": "a92eebb5-d33c-4d1a-ba07-a2578336127e",
       "name": "vaiana",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 2,
       "audioResourceKey": "addressables://Assets/Music/Disney/vaiana.mp3",
@@ -627,12 +674,13 @@
         "Ein Animationsfilm von 2016, der in der Südsee spielt",
         "Eine Häuptlingstochter segelt aufs Meer hinaus, um ihr Volk zu retten",
         "Der Halbgott Maui begleitet sie"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/vaiana.jpg"
     },
     {
       "id": "07ca431a-aec2-4090-9fed-579574b70610",
       "name": "wall-e",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 3,
       "audioResourceKey": "addressables://Assets/Music/Disney/wall-e.mp3",
@@ -640,12 +688,13 @@
         "Ein Animationsfilm von Pixar aus dem Jahr 2008",
         "Die Erde ist zugemüllt und von den Menschen verlassen",
         "Ein kleiner Müllroboter verliebt sich in die Roboterin EVE"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/wall-e.jpg"
     },
     {
       "id": "b74e0d84-7020-4936-b154-c8eb75e15d8d",
       "name": "zoomania",
-      "revision": 1,
+      "revision": 2,
       "exact": true,
       "difficulty": 1,
       "audioResourceKey": "addressables://Assets/Music/Disney/zoomania.mp3",
@@ -653,7 +702,8 @@
         "Ein Animationsfilm von 2016 in einer Stadt voller Tiere",
         "Ein Hase wird Polizistin und muss sich gegen größere Kollegen behaupten",
         "Judy Hopps und der Fuchs Nick Wilde lösen einen Fall"
-      ]
+      ],
+      "imageResourceKey": "addressables://Assets/Artwork/Questions/Disney/zoomania.jpg"
     }
   ]
 }
